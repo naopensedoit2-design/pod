@@ -1,0 +1,58 @@
+{
+ "prefix": "LENTO C02",
+ "ref_prefix": "lento-c02",
+ "suffix": {},
+ "designs": [
+  {
+   "id": "MRB",
+   "slug": "manga-rosa-brasiliano",
+   "name": "Camiseta Manga Rosa Brasiliano",
+   "front": "MRB-frente.png",
+   "back": "MRB-costas.png",
+   "colors": {
+    "40": [
+     "Branca",
+     "Off-White"
+    ]
+   },
+   "desc": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e logo Lento no peito, com cor viva e detalhe que aguenta lavagem.",
+   "placement": {
+    "backTop": 7
+   }
+  },
+  {
+   "id": "CAR",
+   "slug": "caramelo",
+   "name": "Camiseta Caramelo",
+   "front": "CAR-frente.png",
+   "back": "CAR-costas.png",
+   "colors": {
+    "40": [
+     "Off-White",
+     "Branca"
+    ]
+   },
+   "desc": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e logo Lento no peito, com cor viva e detalhe que aguenta lavagem.",
+   "placement": {
+    "backTop": 7
+   }
+  },
+  {
+   "id": "MRV",
+   "slug": "manga-rosa-botanica",
+   "name": "Camiseta Manga Rosa Botânica",
+   "front": "MRV-frente.png",
+   "back": "MRV-costas.png",
+   "colors": {
+    "40": [
+     "Off-White",
+     "Branca"
+    ]
+   },
+   "desc": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e logo Lento no peito, com cor viva e detalhe que aguenta lavagem.",
+   "placement": {
+    "backTop": 7
+   }
+  }
+ ]
+}
