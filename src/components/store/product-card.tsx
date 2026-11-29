@@ -41,7 +41,7 @@ export function ProductCard({ product, pricing, priority = false }: { product: C
   const p = priceLines(product.priceCents, pricing);
   return (
     <Link href={`/produto/${product.slug}`} className="group block">
-      <div className="relative aspect-[3/4] overflow-hidden bg-[#ECE9E4]">
+      <div className="relative aspect-[3/4] overflow-hidden bg-white">
         {product.image && (
           <ProductImage
             src={product.image}
@@ -57,7 +57,7 @@ export function ProductCard({ product, pricing, priority = false }: { product: C
             alt=""
             decorative
             sizes={CARD_SIZES}
-            className="bg-[#ECE9E4] opacity-0 transition duration-500 group-hover:opacity-100"
+            className="bg-white opacity-0 transition duration-500 group-hover:opacity-100"
           />
         )}
         <div className="absolute top-3 left-3">

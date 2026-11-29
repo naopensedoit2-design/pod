@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/components/store/cart-store";
 import { ProductBadges } from "@/components/store/product-card";
 import { ProductImage } from "@/components/store/product-image";
+import { ZoomGallery } from "@/components/store/zoom-gallery";
 import { installmentsFor, priceLines, type PricingConfig } from "@/components/store/pricing";
 import { track } from "@/components/store/tracking";
 import type { ProductDetail } from "@/lib/catalog";
@@ -28,6 +29,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
   const [color, setColor] = useState(firstColor);
   const [size, setSize] = useState(sizes.length === 1 ? sizes[0] : "");
   const [error, setError] = useState("");
+  const [zoomAt, setZoomAt] = useState<number | null>(null);
   const [modal, setModal] = useState<null | "sizes" | "payments">(null);
   const add = useCart((s) => s.add);
 
@@ -76,7 +78,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
       <div>
         <div className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto lg:hidden">
           {images.map((img, i) => (
-            <div key={img.id} className="relative aspect-[3/4] w-full shrink-0 snap-start bg-[#ECE9E4]">
+            <div key={img.id} className="relative aspect-[3/4] w-full shrink-0 snap-start cursor-zoom-in bg-white" onClick={() => setZoomAt(i)}>
               <ProductImage src={img.url} alt={img.alt || product.title} sizes="100vw" quality={90} eager={i === 0} />
               <span className="absolute right-3 bottom-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium tabular-nums">
                 {i + 1}/{images.length}
@@ -86,12 +88,16 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
         </div>
         <div className="hidden grid-cols-2 gap-1.5 lg:grid">
           {images.map((img, i) => (
-            <div key={img.id} className="relative aspect-[3/4] w-full bg-[#ECE9E4]">
+            <div key={img.id} className="relative aspect-[3/4] w-full cursor-zoom-in bg-white" onClick={() => setZoomAt(i)}>
               <ProductImage src={img.url} alt={img.alt || product.title} sizes="(min-width: 1024px) 32vw, 100vw" quality={90} eager={i < 2} />
             </div>
           ))}
         </div>
       </div>
+
+      {zoomAt !== null && (
+        <ZoomGallery images={images.map((x) => ({ id: x.id, url: x.url, alt: x.alt || product.title }))} start={zoomAt} onClose={() => setZoomAt(null)} />
+      )}
 
       {/* Informações */}
       <div className="px-4 lg:sticky lg:top-[96px] lg:self-start lg:px-0">

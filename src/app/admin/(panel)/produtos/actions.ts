@@ -410,7 +410,9 @@ async function importOne(ydId: string, priceCentsOverride?: number): Promise<Imp
   const queue: { url: string; color: string }[] = [];
   const seen = new Set<string>();
   for (const v of vs) {
-    for (const url of v.images.slice(0, 3)) {
+    // A YouDraw manda [frente, costas, ...]: as costas vêm primeiro, porque são a estampa principal e a capa da vitrine.
+    const ordered = v.images.length > 1 ? [v.images[1], v.images[0], ...v.images.slice(2)] : v.images;
+    for (const url of ordered.slice(0, 3)) {
       if (seen.has(url)) continue;
       seen.add(url);
       queue.push({ url, color: v.option1 });
