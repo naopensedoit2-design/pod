@@ -9,10 +9,12 @@ import { importAllYouDrawProductsAction, type ImportAllResult } from "../actions
 export function ImportAll() {
   const router = useRouter();
   const [pending, start] = useTransition();
-  const [price, setPrice] = useState("");
+  const [price, setPrice] = useState("109,90");
+  const [compare, setCompare] = useState("179,90");
   const [publish, setPublish] = useState(false);
   const [res, setRes] = useState<ImportAllResult | null>(null);
-  const cents = Math.round(Number(price.replace(/\./g, "").replace(",", ".")) * 100);
+  const toCents = (v: string) => Math.round(Number(v.replace(/\./g, "").replace(",", ".")) * 100) || 0;
+  const cents = toCents(price);
   return (
     <div className="mb-6 rounded-lg border bg-white p-4">
       <p className="text-sm font-medium">Importar tudo de uma vez</p>
@@ -24,6 +26,10 @@ export function ImportAll() {
           Preço único (R$, opcional)
           <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="129,90" inputMode="decimal" className={`${inputClass} mt-1 w-32`} />
         </label>
+        <label className="text-xs">
+          Preço &quot;de&quot; (riscado, opcional)
+          <input value={compare} onChange={(e) => setCompare(e.target.value)} placeholder="179,90" inputMode="decimal" className={`${inputClass} mt-1 w-32`} />
+        </label>
         <label className="flex items-center gap-2 text-xs">
           <input type="checkbox" checked={publish} onChange={(e) => setPublish(e.target.checked)} />
           Já publicar (senão entram como rascunho)
@@ -34,7 +40,7 @@ export function ImportAll() {
           className={buttonClass("primary", "md")}
           onClick={() =>
             start(async () => {
-              setRes(await importAllYouDrawProductsAction({ priceCents: price && cents > 0 ? cents : null, publish }));
+              setRes(await importAllYouDrawProductsAction({ priceCents: price && cents > 0 ? cents : null, compareAtCents: compare ? toCents(compare) : null, publish }));
               router.refresh();
             })
           }

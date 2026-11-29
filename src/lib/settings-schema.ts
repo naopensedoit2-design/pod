@@ -71,7 +71,7 @@ export const settingsSchema = z.object({
         .default([
           { strong: "5% OFF", text: "no Pix" },
           { strong: "Parcele em até 3x", text: "sem juros" },
-          { strong: "Produzido sob demanda", text: "& troca grátis" },
+          { strong: "Edição limitada", text: "& troca grátis" },
           { strong: "Frete grátis", text: "acima de R$ 299" },
         ]),
     })

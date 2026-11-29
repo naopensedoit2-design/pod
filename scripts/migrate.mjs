@@ -67,6 +67,35 @@ async function applyProductFixes(sql) {
   }
 }
 
+/**
+ * Ajustes de loja aplicados uma única vez (tabela data_patches):
+ * - faixa de benefícios: "Produzido sob demanda" vira "Edição limitada" (percepção de valor);
+ * - preço: cada produto fica "de R$ 179,90 por R$ 109,90" (39% off, dentro do "até 40%" da Black Lento).
+ *   Vale por produto, então produtos importados depois recebem o preço no deploy seguinte.
+ */
+async function applyStorePatches(sql) {
+  const ben = "store:benefits:edicao-limitada:v1";
+  const [b] = await sql`select 1 from data_patches where id = ${ben}`;
+  if (!b) {
+    const [row] = await sql`select data from settings where id = 'store'`;
+    const bars = row?.data?.bars;
+    if (bars?.benefits) {
+      bars.benefits = bars.benefits.map((x) => (/sob demanda/i.test(x.strong ?? "") ? { ...x, strong: "Edição limitada" } : x));
+      await sql`update settings set data = jsonb_set(data, '{bars}', ${sql.json(bars)}) where id = 'store'`;
+    }
+    await sql`insert into data_patches (id) values (${ben}) on conflict do nothing`;
+  }
+  const prods = await sql`select id from products where id not in (select split_part(id, ':', 3)::int from data_patches where id like 'price:10990:%')`;
+  for (const { id } of prods) {
+    await sql.begin(async (tx) => {
+      await tx`update products set price_cents = 10990, compare_at_cents = 17990, updated_at = now() where id = ${id}`;
+      await tx`update variants set price_cents = 10990 where product_id = ${id} and price_cents is not null`;
+      await tx`insert into data_patches (id) values (${"price:10990:" + id}) on conflict do nothing`;
+    });
+  }
+  if (prods.length) console.log(`[migrate] preço de R$ 179,90 por R$ 109,90 aplicado a ${prods.length} produto(s).`);
+}
+
 config({ path: [".env.local", ".env"], quiet: true });
 
 const url = process.env.DATABASE_URL;
@@ -91,6 +120,7 @@ try {
   }
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
+  await applyStorePatches(sql);
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

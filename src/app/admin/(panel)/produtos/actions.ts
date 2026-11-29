@@ -447,7 +447,7 @@ export type ImportAllResult = { imported: string[]; skipped: string[]; failed: {
  * Pula os que já foram importados e os que ainda estão gerando mockup (sem foto), que ficam para a próxima rodada.
  * priceCents: preço único para todos (opcional; sem ele vale custo × multiplicador). publish: já deixa ativos (padrão: rascunho).
  */
-export async function importAllYouDrawProductsAction(input: { priceCents?: number | null; publish?: boolean }): Promise<ImportAllResult> {
+export async function importAllYouDrawProductsAction(input: { priceCents?: number | null; compareAtCents?: number | null; publish?: boolean }): Promise<ImportAllResult> {
   await requireAdmin();
   const out: ImportAllResult = { imported: [], skipped: [], failed: [] };
   const price = input.priceCents && input.priceCents >= MIN_PRICE_CENTS ? Math.round(input.priceCents) : undefined;
@@ -470,7 +470,10 @@ export async function importAllYouDrawProductsAction(input: { priceCents?: numbe
     if (p.media && p.media.status !== "ready") { out.skipped.push(`${p.name} (mockup: ${p.media.status})`); continue; }
     const r = await importOne(p.id, price);
     if (!r.ok) { out.failed.push({ name: p.name, error: r.error }); continue; }
-    if (input.publish) await db.update(products).set({ status: "active" }).where(eq(products.id, r.id));
+    const patch: { status?: "active"; compareAtCents?: number } = {};
+    if (input.publish) patch.status = "active";
+    if (price && input.compareAtCents && input.compareAtCents > price) patch.compareAtCents = Math.round(input.compareAtCents);
+    if (Object.keys(patch).length) await db.update(products).set(patch).where(eq(products.id, r.id));
     out.imported.push(p.name);
   }
   updateTag("products");
