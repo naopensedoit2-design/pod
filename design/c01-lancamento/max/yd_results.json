@@ -1,10 +1,184 @@
 {
  "E02A": {
   "name": "Camiseta E02 Run Club Off-White",
-  "bases": {},
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.553,
+      "y": 0.2367,
+      "width": 0.1032,
+      "height": 0.0447
+     },
+     "back": {
+      "x": 0.3192,
+      "y": 0.1659,
+      "width": 0.3617,
+      "height": 0.5406
+     }
+    },
+    "productId": "5aa60b59-41dc-40a5-8f41-75a1df41c99d"
+   }
+  },
   "artworks": {
    "front": 77743,
    "back": 77744
+  }
+ },
+ "E02B": {
+  "name": "Camiseta E02 Run Club Preta",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.551,
+      "y": 0.2307,
+      "width": 0.1032,
+      "height": 0.0447
+     },
+     "back": {
+      "x": 0.3182,
+      "y": 0.1609,
+      "width": 0.3617,
+      "height": 0.5406
+     }
+    },
+    "productId": "90ac7372-5e68-438c-8101-638e83a979bf"
+   }
+  },
+  "artworks": {
+   "front": 77979,
+   "back": 77980
+  }
+ },
+ "E03A": {
+  "name": "Camiseta E03 Nothing to Prove Off-White",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.5594,
+      "y": 0.2367,
+      "width": 0.0903,
+      "height": 0.0543
+     },
+     "back": {
+      "x": 0.2838,
+      "y": 0.1659,
+      "width": 0.4325,
+      "height": 0.4459
+     }
+    },
+    "productId": "64b055bd-2afc-4bdf-82d7-73eae0ba6e03"
+   }
+  },
+  "artworks": {
+   "front": 77981,
+   "back": 77982
+  }
+ },
+ "E03B": {
+  "name": "Camiseta E03 Nothing to Prove Preta",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.5574,
+      "y": 0.2307,
+      "width": 0.0903,
+      "height": 0.0543
+     },
+     "back": {
+      "x": 0.2828,
+      "y": 0.1609,
+      "width": 0.4325,
+      "height": 0.4459
+     }
+    },
+    "productId": "91e856fd-1945-4a4b-8d2e-9873d52645f3"
+   }
+  },
+  "artworks": {
+   "front": 77983,
+   "back": 77984
+  }
+ },
+ "E07A": {
+  "name": "Camiseta E07 Chess Dept. Off-White",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.553,
+      "y": 0.2367,
+      "width": 0.1032,
+      "height": 0.0425
+     },
+     "back": {
+      "x": 0.3083,
+      "y": 0.1659,
+      "width": 0.3835,
+      "height": 0.5406
+     }
+    },
+    "productId": "a568cf08-c013-47fd-89ea-28eb75c3d5cf"
+   }
+  },
+  "artworks": {
+   "front": 77986,
+   "back": 77987
+  }
+ },
+ "E07B": {
+  "name": "Camiseta E07 Chess Dept. Preta",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.551,
+      "y": 0.2307,
+      "width": 0.1032,
+      "height": 0.0425
+     },
+     "back": {
+      "x": 0.3073,
+      "y": 0.1609,
+      "width": 0.3835,
+      "height": 0.5406
+     }
+    },
+    "productId": "fed2085d-05d7-48e2-895e-e4fd64878b9b"
+   }
+  },
+  "artworks": {
+   "front": 77988,
+   "back": 77989
+  }
+ },
+ "TL": {
+  "name": "Camiseta Torra Lenta",
+  "bases": {
+   "17": {
+    "placements": {
+     "front": {
+      "x": 0.5545,
+      "y": 0.2631,
+      "width": 0.0964,
+      "height": 0.0165
+     },
+     "back": {
+      "x": 0.3214,
+      "y": 0.1892,
+      "width": 0.3572,
+      "height": 0.4433
+     }
+    },
+    "productId": "be363105-1bb4-4302-968a-565968b1614b"
+   }
+  },
+  "artworks": {
+   "front": 75880,
+   "back": 77990
   }
  }
 }

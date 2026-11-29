@@ -1,607 +1,957 @@
 {
-  "_sobre": "Fotos de produto em alta resolução (3:4), geradas a partir das artes de impressão, e cores das bolinhas (swatches) quando a cor informada pela YouDraw não bate com a foto. A chave é o ID do produto na YouDraw. Ao publicar, scripts/migrate.mjs aplica cada versão uma única vez; a importação pela YouDraw também usa estes dados.",
-  "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7": {
-    "version": "e01-v1",
-    "images": [
-      {
-        "url": "/products/e01/v1/e01-classic-offwhite-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta E01 Social Club Off-White — costas"
-      },
-      {
-        "url": "/products/e01/v1/e01-classic-offwhite-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta E01 Social Club Off-White — frente"
-      },
-      {
-        "url": "/products/e01/v1/e01-classic-offwhite-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta E01 Social Club Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/e01/v1/e01-classic-offwhite-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta E01 Social Club Off-White — detalhe do logo do peito"
-      }
-    ]
-  },
-  "eb53a898-6868-4f0b-b2ad-5958ef8b6567": {
-    "version": "e01-v1",
-    "images": [
-      {
-        "url": "/products/e01/v1/e01-suedine-offwhite-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta E01 Social Club Off-White — costas"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-offwhite-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta E01 Social Club Off-White — frente"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-offwhite-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta E01 Social Club Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-offwhite-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta E01 Social Club Off-White — detalhe do logo do peito"
-      }
-    ]
-  },
-  "f92df304-66cf-4aeb-b40d-fd32b007c17f": {
-    "version": "e01-v1",
-    "images": [
-      {
-        "url": "/products/e01/v1/e01-suedine-preto-1-costas.webp",
-        "color": "Preto",
-        "alt": "Camiseta E01 Social Club Preta — costas"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-preto-2-frente.webp",
-        "color": "Preto",
-        "alt": "Camiseta E01 Social Club Preta — frente"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-preto-3-detalhe-costas.webp",
-        "color": "Preto",
-        "alt": "Camiseta E01 Social Club Preta — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-preto-4-detalhe-frente.webp",
-        "color": "Preto",
-        "alt": "Camiseta E01 Social Club Preta — detalhe do logo do peito"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-verde-militar-1-costas.webp",
-        "color": "Verde Militar",
-        "alt": "Camiseta E01 Social Club Verde Militar — costas"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-verde-militar-2-frente.webp",
-        "color": "Verde Militar",
-        "alt": "Camiseta E01 Social Club Verde Militar — frente"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-verde-militar-3-detalhe-costas.webp",
-        "color": "Verde Militar",
-        "alt": "Camiseta E01 Social Club Verde Militar — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/e01/v1/e01-suedine-verde-militar-4-detalhe-frente.webp",
-        "color": "Verde Militar",
-        "alt": "Camiseta E01 Social Club Verde Militar — detalhe do logo do peito"
-      }
-    ],
-    "colors": {
-      "Verde Militar": "#3B4229"
-    }
-  },
-  "2f0ac0ff-4c63-40e4-a851-7539fe2bc9f2": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/sombra-e-agua-fresca-40-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Sombra e Água Fresca Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/sombra-e-agua-fresca-40-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Sombra e Água Fresca Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/sombra-e-agua-fresca-40-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Sombra e Água Fresca Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/sombra-e-agua-fresca-40-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Sombra e Água Fresca Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "8dc4ebdc-da9e-421f-b3ef-1291edbafad9": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/sombra-e-agua-fresca-34-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Sombra e Água Fresca Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/sombra-e-agua-fresca-34-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Sombra e Água Fresca Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/sombra-e-agua-fresca-34-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Sombra e Água Fresca Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/sombra-e-agua-fresca-34-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Sombra e Água Fresca Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "db93cea7-5ab1-44d2-85e1-8be51d0d62e8": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/maracuja-40-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Maracujá Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/maracuja-40-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Maracujá Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/maracuja-40-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Maracujá Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/maracuja-40-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Maracujá Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "039b9dc8-a141-4a13-9ef5-84a5b5988932": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/maracuja-34-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Maracujá Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/maracuja-34-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Maracujá Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/maracuja-34-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Maracujá Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/maracuja-34-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Maracujá Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "b4e4b549-f6aa-4258-a5ee-fd38e693742e": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/caju-40-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Caju Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/caju-40-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Caju Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/caju-40-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Caju Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/caju-40-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Caju Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "6fdbc66d-3447-44fd-8c97-7ac8e5aef429": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/caju-34-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Caju Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/caju-34-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Caju Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/caju-34-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Caju Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/caju-34-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Caju Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "fb3a05fd-f3a5-4315-b68a-17169c73dcf0": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/cafe-torra-lenta-40-chocolate-1-costas.webp",
-        "color": "Chocolate",
-        "alt": "Camiseta Café Torra Lenta Chocolate — costas"
-      },
-      {
-        "url": "/products/d001/v1/cafe-torra-lenta-40-chocolate-2-frente.webp",
-        "color": "Chocolate",
-        "alt": "Camiseta Café Torra Lenta Chocolate — frente"
-      },
-      {
-        "url": "/products/d001/v1/cafe-torra-lenta-40-chocolate-3-detalhe-costas.webp",
-        "color": "Chocolate",
-        "alt": "Camiseta Café Torra Lenta Chocolate — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/cafe-torra-lenta-40-chocolate-4-detalhe-frente.webp",
-        "color": "Chocolate",
-        "alt": "Camiseta Café Torra Lenta Chocolate — detalhe da estampa do peito"
-      }
-    ],
-    "colors": {
-      "Chocolate": "#533833"
-    }
-  },
-  "52a174c9-92ed-43c4-8146-3cb47b9bf893": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/cafe-torra-lenta-34-marrom-1-costas.webp",
-        "color": "Marrom",
-        "alt": "Camiseta Café Torra Lenta Marrom — costas"
-      },
-      {
-        "url": "/products/d001/v1/cafe-torra-lenta-34-marrom-2-frente.webp",
-        "color": "Marrom",
-        "alt": "Camiseta Café Torra Lenta Marrom — frente"
-      },
-      {
-        "url": "/products/d001/v1/cafe-torra-lenta-34-marrom-3-detalhe-costas.webp",
-        "color": "Marrom",
-        "alt": "Camiseta Café Torra Lenta Marrom — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/cafe-torra-lenta-34-marrom-4-detalhe-frente.webp",
-        "color": "Marrom",
-        "alt": "Camiseta Café Torra Lenta Marrom — detalhe da estampa do peito"
-      }
-    ],
-    "colors": {
-      "Marrom": "#4D3226"
-    }
-  },
-  "7f9bafd6-6a51-4e8a-8ba9-697bff9f998e": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/mesa-01-reservado-40-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Mesa 01 Reservado Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/mesa-01-reservado-40-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Mesa 01 Reservado Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/mesa-01-reservado-40-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Mesa 01 Reservado Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/mesa-01-reservado-40-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Mesa 01 Reservado Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "36796b2b-6786-448c-9e7a-8fa4b97cd1fa": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/mesa-01-reservado-34-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Mesa 01 Reservado Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/mesa-01-reservado-34-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Mesa 01 Reservado Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/mesa-01-reservado-34-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Mesa 01 Reservado Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/mesa-01-reservado-34-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Mesa 01 Reservado Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "e1716886-ac34-4d7d-b151-37318baf06cf": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/fartura-tropical-40-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Fartura Tropical Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/fartura-tropical-40-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Fartura Tropical Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/fartura-tropical-40-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Fartura Tropical Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/fartura-tropical-40-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Fartura Tropical Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "a25ebf2a-e2fb-4a52-bdd4-7b6a97eabe01": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/fartura-tropical-34-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Fartura Tropical Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/fartura-tropical-34-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Fartura Tropical Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/fartura-tropical-34-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Fartura Tropical Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/fartura-tropical-34-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Fartura Tropical Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "da0e3258-f839-4638-8b5f-919998ad1537": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/manga-rosa-40-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Manga Rosa da Sombra Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/manga-rosa-40-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Manga Rosa da Sombra Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/manga-rosa-40-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Manga Rosa da Sombra Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/manga-rosa-40-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Manga Rosa da Sombra Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "8d919922-97db-4832-b1b6-f750476dec2b": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/manga-rosa-34-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Manga Rosa da Sombra Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/manga-rosa-34-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Manga Rosa da Sombra Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/manga-rosa-34-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Manga Rosa da Sombra Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/manga-rosa-34-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Manga Rosa da Sombra Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "608433e1-d4a2-4d77-bcae-57af96b499ff": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/interludio-40-preta-1-costas.webp",
-        "color": "Preta",
-        "alt": "Camiseta Interlúdio Preta — costas"
-      },
-      {
-        "url": "/products/d001/v1/interludio-40-preta-2-frente.webp",
-        "color": "Preta",
-        "alt": "Camiseta Interlúdio Preta — frente"
-      },
-      {
-        "url": "/products/d001/v1/interludio-40-preta-3-detalhe-costas.webp",
-        "color": "Preta",
-        "alt": "Camiseta Interlúdio Preta — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/interludio-40-preta-4-detalhe-frente.webp",
-        "color": "Preta",
-        "alt": "Camiseta Interlúdio Preta — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "e27e1b59-1dd2-408b-b52a-01a6d4f8c719": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/interludio-34-preto-1-costas.webp",
-        "color": "Preto",
-        "alt": "Camiseta Interlúdio Preto — costas"
-      },
-      {
-        "url": "/products/d001/v1/interludio-34-preto-2-frente.webp",
-        "color": "Preto",
-        "alt": "Camiseta Interlúdio Preto — frente"
-      },
-      {
-        "url": "/products/d001/v1/interludio-34-preto-3-detalhe-costas.webp",
-        "color": "Preto",
-        "alt": "Camiseta Interlúdio Preto — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/interludio-34-preto-4-detalhe-frente.webp",
-        "color": "Preto",
-        "alt": "Camiseta Interlúdio Preto — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "02c4e611-cd50-40fe-89ea-62caf46de506": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/marcha-lenta-40-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Marcha Lenta Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/marcha-lenta-40-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Marcha Lenta Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/marcha-lenta-40-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Marcha Lenta Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/marcha-lenta-40-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Marcha Lenta Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "111f358f-b602-4da8-872f-cbde42fd7d84": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/marcha-lenta-34-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Marcha Lenta Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/marcha-lenta-34-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Marcha Lenta Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/marcha-lenta-34-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Marcha Lenta Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/marcha-lenta-34-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Marcha Lenta Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "34ff029b-adec-4ae1-b8bc-ea03e10d3493": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/classico-members-only-40-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Clássico Members Only Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/classico-members-only-40-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Clássico Members Only Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/classico-members-only-40-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Clássico Members Only Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/classico-members-only-40-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Clássico Members Only Off-White — detalhe da estampa do peito"
-      }
-    ]
-  },
-  "1ef83d1b-9b11-49e4-9a91-e93c45bf2b17": {
-    "version": "d001-v1",
-    "images": [
-      {
-        "url": "/products/d001/v1/classico-members-only-34-off-white-1-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Clássico Members Only Off-White — costas"
-      },
-      {
-        "url": "/products/d001/v1/classico-members-only-34-off-white-2-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Clássico Members Only Off-White — frente"
-      },
-      {
-        "url": "/products/d001/v1/classico-members-only-34-off-white-3-detalhe-costas.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Clássico Members Only Off-White — detalhe da estampa das costas"
-      },
-      {
-        "url": "/products/d001/v1/classico-members-only-34-off-white-4-detalhe-frente.webp",
-        "color": "Off-White",
-        "alt": "Camiseta Clássico Members Only Off-White — detalhe da estampa do peito"
-      }
-    ]
+ "_sobre": "Fotos de produto em alta resolução (3:4), geradas a partir das artes de impressão, e cores das bolinhas (swatches) quando a cor informada pela YouDraw não bate com a foto. A chave é o ID do produto na YouDraw. Ao publicar, scripts/migrate.mjs aplica cada versão uma única vez; a importação pela YouDraw também usa estes dados.",
+ "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7": {
+  "version": "e01-v2-branco",
+  "images": [
+   {
+    "url": "/products/e01/v2/e01-classic-offwhite-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E01 Social Club Off-White — costas"
+   },
+   {
+    "url": "/products/e01/v2/e01-classic-offwhite-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E01 Social Club Off-White — frente"
+   },
+   {
+    "url": "/products/e01/v2/e01-classic-offwhite-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E01 Social Club Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/e01/v2/e01-classic-offwhite-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E01 Social Club Off-White — detalhe do logo do peito"
+   }
+  ]
+ },
+ "eb53a898-6868-4f0b-b2ad-5958ef8b6567": {
+  "version": "e01-v2-branco",
+  "images": [
+   {
+    "url": "/products/e01/v2/e01-suedine-offwhite-1-costas.webp",
+    "color": "Branco Gelo",
+    "alt": "Camiseta E01 Social Club Branco Gelo — costas"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-offwhite-2-frente.webp",
+    "color": "Branco Gelo",
+    "alt": "Camiseta E01 Social Club Branco Gelo — frente"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-offwhite-3-detalhe-costas.webp",
+    "color": "Branco Gelo",
+    "alt": "Camiseta E01 Social Club Branco Gelo — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-offwhite-4-detalhe-frente.webp",
+    "color": "Branco Gelo",
+    "alt": "Camiseta E01 Social Club Branco Gelo — detalhe do logo do peito"
+   }
+  ]
+ },
+ "f92df304-66cf-4aeb-b40d-fd32b007c17f": {
+  "version": "e01-v2-branco",
+  "images": [
+   {
+    "url": "/products/e01/v2/e01-suedine-preto-1-costas.webp",
+    "color": "Preto",
+    "alt": "Camiseta E01 Social Club Preta — costas"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-preto-2-frente.webp",
+    "color": "Preto",
+    "alt": "Camiseta E01 Social Club Preta — frente"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-preto-3-detalhe-costas.webp",
+    "color": "Preto",
+    "alt": "Camiseta E01 Social Club Preta — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-preto-4-detalhe-frente.webp",
+    "color": "Preto",
+    "alt": "Camiseta E01 Social Club Preta — detalhe do logo do peito"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-verde-militar-1-costas.webp",
+    "color": "Verde Militar",
+    "alt": "Camiseta E01 Social Club Verde Militar — costas"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-verde-militar-2-frente.webp",
+    "color": "Verde Militar",
+    "alt": "Camiseta E01 Social Club Verde Militar — frente"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-verde-militar-3-detalhe-costas.webp",
+    "color": "Verde Militar",
+    "alt": "Camiseta E01 Social Club Verde Militar — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/e01/v2/e01-suedine-verde-militar-4-detalhe-frente.webp",
+    "color": "Verde Militar",
+    "alt": "Camiseta E01 Social Club Verde Militar — detalhe do logo do peito"
+   }
+  ],
+  "colors": {
+   "Verde Militar": "#3B4229"
   }
+ },
+ "2f0ac0ff-4c63-40e4-a851-7539fe2bc9f2": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/sombra-e-agua-fresca-40-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Sombra e Água Fresca Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/sombra-e-agua-fresca-40-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Sombra e Água Fresca Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/sombra-e-agua-fresca-40-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Sombra e Água Fresca Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/sombra-e-agua-fresca-40-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Sombra e Água Fresca Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "8dc4ebdc-da9e-421f-b3ef-1291edbafad9": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/sombra-e-agua-fresca-34-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Sombra e Água Fresca Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/sombra-e-agua-fresca-34-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Sombra e Água Fresca Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/sombra-e-agua-fresca-34-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Sombra e Água Fresca Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/sombra-e-agua-fresca-34-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Sombra e Água Fresca Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "db93cea7-5ab1-44d2-85e1-8be51d0d62e8": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/maracuja-40-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Maracujá Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/maracuja-40-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Maracujá Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/maracuja-40-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Maracujá Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/maracuja-40-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Maracujá Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "039b9dc8-a141-4a13-9ef5-84a5b5988932": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/maracuja-34-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Maracujá Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/maracuja-34-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Maracujá Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/maracuja-34-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Maracujá Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/maracuja-34-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Maracujá Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "b4e4b549-f6aa-4258-a5ee-fd38e693742e": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/caju-40-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caju Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/caju-40-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caju Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/caju-40-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caju Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/caju-40-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caju Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "6fdbc66d-3447-44fd-8c97-7ac8e5aef429": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/caju-34-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caju Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/caju-34-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caju Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/caju-34-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caju Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/caju-34-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caju Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "fb3a05fd-f3a5-4315-b68a-17169c73dcf0": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/cafe-torra-lenta-40-chocolate-1-costas.webp",
+    "color": "Chocolate",
+    "alt": "Camiseta Café Torra Lenta Chocolate — costas"
+   },
+   {
+    "url": "/products/d001/v1/cafe-torra-lenta-40-chocolate-2-frente.webp",
+    "color": "Chocolate",
+    "alt": "Camiseta Café Torra Lenta Chocolate — frente"
+   },
+   {
+    "url": "/products/d001/v1/cafe-torra-lenta-40-chocolate-3-detalhe-costas.webp",
+    "color": "Chocolate",
+    "alt": "Camiseta Café Torra Lenta Chocolate — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/cafe-torra-lenta-40-chocolate-4-detalhe-frente.webp",
+    "color": "Chocolate",
+    "alt": "Camiseta Café Torra Lenta Chocolate — detalhe da estampa do peito"
+   }
+  ],
+  "colors": {
+   "Chocolate": "#533833"
+  }
+ },
+ "52a174c9-92ed-43c4-8146-3cb47b9bf893": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/cafe-torra-lenta-34-marrom-1-costas.webp",
+    "color": "Marrom",
+    "alt": "Camiseta Café Torra Lenta Marrom — costas"
+   },
+   {
+    "url": "/products/d001/v1/cafe-torra-lenta-34-marrom-2-frente.webp",
+    "color": "Marrom",
+    "alt": "Camiseta Café Torra Lenta Marrom — frente"
+   },
+   {
+    "url": "/products/d001/v1/cafe-torra-lenta-34-marrom-3-detalhe-costas.webp",
+    "color": "Marrom",
+    "alt": "Camiseta Café Torra Lenta Marrom — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/cafe-torra-lenta-34-marrom-4-detalhe-frente.webp",
+    "color": "Marrom",
+    "alt": "Camiseta Café Torra Lenta Marrom — detalhe da estampa do peito"
+   }
+  ],
+  "colors": {
+   "Marrom": "#4D3226"
+  }
+ },
+ "7f9bafd6-6a51-4e8a-8ba9-697bff9f998e": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/mesa-01-reservado-40-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Mesa 01 Reservado Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/mesa-01-reservado-40-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Mesa 01 Reservado Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/mesa-01-reservado-40-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Mesa 01 Reservado Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/mesa-01-reservado-40-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Mesa 01 Reservado Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "36796b2b-6786-448c-9e7a-8fa4b97cd1fa": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/mesa-01-reservado-34-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Mesa 01 Reservado Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/mesa-01-reservado-34-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Mesa 01 Reservado Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/mesa-01-reservado-34-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Mesa 01 Reservado Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/mesa-01-reservado-34-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Mesa 01 Reservado Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "e1716886-ac34-4d7d-b151-37318baf06cf": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/fartura-tropical-40-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fartura Tropical Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/fartura-tropical-40-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fartura Tropical Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/fartura-tropical-40-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fartura Tropical Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/fartura-tropical-40-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fartura Tropical Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "a25ebf2a-e2fb-4a52-bdd4-7b6a97eabe01": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/fartura-tropical-34-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fartura Tropical Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/fartura-tropical-34-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fartura Tropical Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/fartura-tropical-34-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fartura Tropical Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/fartura-tropical-34-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fartura Tropical Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "da0e3258-f839-4638-8b5f-919998ad1537": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/manga-rosa-40-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa da Sombra Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/manga-rosa-40-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa da Sombra Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/manga-rosa-40-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa da Sombra Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/manga-rosa-40-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa da Sombra Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "8d919922-97db-4832-b1b6-f750476dec2b": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/manga-rosa-34-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa da Sombra Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/manga-rosa-34-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa da Sombra Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/manga-rosa-34-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa da Sombra Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/manga-rosa-34-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa da Sombra Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "608433e1-d4a2-4d77-bcae-57af96b499ff": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/interludio-40-preta-1-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta Interlúdio Preta — costas"
+   },
+   {
+    "url": "/products/d001/v1/interludio-40-preta-2-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta Interlúdio Preta — frente"
+   },
+   {
+    "url": "/products/d001/v1/interludio-40-preta-3-detalhe-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta Interlúdio Preta — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/interludio-40-preta-4-detalhe-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta Interlúdio Preta — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "e27e1b59-1dd2-408b-b52a-01a6d4f8c719": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/interludio-34-preto-1-costas.webp",
+    "color": "Preto",
+    "alt": "Camiseta Interlúdio Preto — costas"
+   },
+   {
+    "url": "/products/d001/v1/interludio-34-preto-2-frente.webp",
+    "color": "Preto",
+    "alt": "Camiseta Interlúdio Preto — frente"
+   },
+   {
+    "url": "/products/d001/v1/interludio-34-preto-3-detalhe-costas.webp",
+    "color": "Preto",
+    "alt": "Camiseta Interlúdio Preto — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/interludio-34-preto-4-detalhe-frente.webp",
+    "color": "Preto",
+    "alt": "Camiseta Interlúdio Preto — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "02c4e611-cd50-40fe-89ea-62caf46de506": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/marcha-lenta-40-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Marcha Lenta Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/marcha-lenta-40-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Marcha Lenta Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/marcha-lenta-40-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Marcha Lenta Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/marcha-lenta-40-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Marcha Lenta Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "111f358f-b602-4da8-872f-cbde42fd7d84": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/marcha-lenta-34-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Marcha Lenta Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/marcha-lenta-34-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Marcha Lenta Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/marcha-lenta-34-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Marcha Lenta Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/marcha-lenta-34-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Marcha Lenta Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "34ff029b-adec-4ae1-b8bc-ea03e10d3493": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/classico-members-only-40-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Clássico Members Only Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/classico-members-only-40-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Clássico Members Only Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/classico-members-only-40-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Clássico Members Only Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/classico-members-only-40-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Clássico Members Only Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "1ef83d1b-9b11-49e4-9a91-e93c45bf2b17": {
+  "version": "d001-v1",
+  "images": [
+   {
+    "url": "/products/d001/v1/classico-members-only-34-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Clássico Members Only Off-White — costas"
+   },
+   {
+    "url": "/products/d001/v1/classico-members-only-34-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Clássico Members Only Off-White — frente"
+   },
+   {
+    "url": "/products/d001/v1/classico-members-only-34-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Clássico Members Only Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/d001/v1/classico-members-only-34-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Clássico Members Only Off-White — detalhe da estampa do peito"
+   }
+  ]
+ },
+ "f2747595-8b85-4061-87ec-3090d8f1330e": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-branca-1-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Brasiliano Branca — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-branca-2-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Brasiliano Branca — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-branca-3-detalhe-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Brasiliano Branca — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-branca-4-detalhe-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Brasiliano Branca — detalhe do logo no peito"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Brasiliano Off-White — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Brasiliano Off-White — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Brasiliano Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Brasiliano Off-White — detalhe do logo no peito"
+   }
+  ]
+ },
+ "7da44587-0d66-403c-9d31-c1c6421e9566": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-caramelo-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caramelo Off-White — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-caramelo-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caramelo Off-White — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-caramelo-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caramelo Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-caramelo-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caramelo Off-White — detalhe do logo no peito"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-caramelo-branca-1-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Caramelo Branca — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-caramelo-branca-2-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Caramelo Branca — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-caramelo-branca-3-detalhe-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Caramelo Branca — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-caramelo-branca-4-detalhe-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Caramelo Branca — detalhe do logo no peito"
+   }
+  ]
+ },
+ "7aa083e2-ae0a-4c52-abc6-04478931d086": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Botânica Off-White — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Botânica Off-White — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Botânica Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Botânica Off-White — detalhe do logo no peito"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-branca-1-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Botânica Branca — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-branca-2-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Botânica Branca — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-branca-3-detalhe-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Botânica Branca — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-branca-4-detalhe-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Botânica Branca — detalhe do logo no peito"
+   }
+  ]
+ },
+ "5aa60b59-41dc-40a5-8f41-75a1df41c99d": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E02 Run Club Off-White — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E02 Run Club Off-White — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E02 Run Club Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E02 Run Club Off-White — detalhe do logo no peito"
+   }
+  ]
+ },
+ "90ac7372-5e68-438c-8101-638e83a979bf": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-1-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta E02 Run Club Preta — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-2-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta E02 Run Club Preta — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-3-detalhe-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta E02 Run Club Preta — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-4-detalhe-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta E02 Run Club Preta — detalhe do logo no peito"
+   }
+  ]
+ },
+ "64b055bd-2afc-4bdf-82d7-73eae0ba6e03": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E03 Nothing to Prove Off-White — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E03 Nothing to Prove Off-White — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E03 Nothing to Prove Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E03 Nothing to Prove Off-White — detalhe do logo no peito"
+   }
+  ]
+ },
+ "91e856fd-1945-4a4b-8d2e-9873d52645f3": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-1-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta E03 Nothing to Prove Preta — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-2-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta E03 Nothing to Prove Preta — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-3-detalhe-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta E03 Nothing to Prove Preta — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-4-detalhe-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta E03 Nothing to Prove Preta — detalhe do logo no peito"
+   }
+  ]
+ },
+ "a568cf08-c013-47fd-89ea-28eb75c3d5cf": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-off-white-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E07 Chess Dept. Off-White — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-off-white-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E07 Chess Dept. Off-White — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-off-white-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E07 Chess Dept. Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-off-white-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E07 Chess Dept. Off-White — detalhe do logo no peito"
+   }
+  ]
+ },
+ "fed2085d-05d7-48e2-895e-e4fd64878b9b": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-1-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta E07 Chess Dept. Preta — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-2-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta E07 Chess Dept. Preta — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-3-detalhe-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta E07 Chess Dept. Preta — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-4-detalhe-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta E07 Chess Dept. Preta — detalhe do logo no peito"
+   }
+  ]
+ },
+ "be363105-1bb4-4302-968a-565968b1614b": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-1-costas.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-2-frente.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-3-detalhe-costas.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-4-detalhe-frente.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — detalhe do logo no peito"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-1-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta Torra Lenta Preta — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-2-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta Torra Lenta Preta — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-3-detalhe-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta Torra Lenta Preta — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-4-detalhe-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta Torra Lenta Preta — detalhe do logo no peito"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Torra Lenta Off-White — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Torra Lenta Off-White — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Torra Lenta Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Torra Lenta Off-White — detalhe do logo no peito"
+   }
+  ]
+ }
 }

@@ -1,0 +1,80 @@
+{
+ "MRB": {
+  "name": "Camiseta Manga Rosa Brasiliano",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.553,
+      "y": 0.2367,
+      "width": 0.1032,
+      "height": 0.0473
+     },
+     "back": {
+      "x": 0.2844,
+      "y": 0.155,
+      "width": 0.4312,
+      "height": 0.4041
+     }
+    },
+    "productId": "f2747595-8b85-4061-87ec-3090d8f1330e"
+   }
+  },
+  "artworks": {
+   "front": 77973,
+   "back": 77974
+  }
+ },
+ "CAR": {
+  "name": "Camiseta Caramelo",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.553,
+      "y": 0.2367,
+      "width": 0.1032,
+      "height": 0.0473
+     },
+     "back": {
+      "x": 0.2839,
+      "y": 0.155,
+      "width": 0.4321,
+      "height": 0.5181
+     }
+    },
+    "productId": "7da44587-0d66-403c-9d31-c1c6421e9566"
+   }
+  },
+  "artworks": {
+   "front": 77975,
+   "back": 77976
+  }
+ },
+ "MRV": {
+  "name": "Camiseta Manga Rosa Botânica",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.553,
+      "y": 0.2367,
+      "width": 0.1032,
+      "height": 0.0473
+     },
+     "back": {
+      "x": 0.2958,
+      "y": 0.155,
+      "width": 0.4083,
+      "height": 0.5403
+     }
+    },
+    "productId": "7aa083e2-ae0a-4c52-abc6-04478931d086"
+   }
+  },
+  "artworks": {
+   "front": 77977,
+   "back": 77978
+  }
+ }
+}

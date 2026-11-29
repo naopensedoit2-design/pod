@@ -175,6 +175,19 @@
      "cx": 500,
      "seam": 106
     }
+   },
+   "Off-White": {
+    "hex": "#ecebca",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/t8RyNV6Bavmx4f4pnrQjRs5pvr2CafKvWpusfZbv.png",
+     "cx": 498,
+     "seam": 179
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/6FN3omN5YTqjnHho60iVvmwyWsCvW45oqfg29E4S.png",
+     "cx": 498,
+     "seam": 84
+    }
    }
   }
  }

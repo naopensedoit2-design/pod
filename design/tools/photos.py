@@ -24,7 +24,7 @@ from scipy import ndimage as ndi
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASES = json.load(open(os.path.join(HERE, 'mockups.json')))
-BG = np.array([236, 233, 228], np.float32)  # #ECE9E4, fundo da galeria da loja
+BG = np.array([255, 255, 255], np.float32)  # branco, fundo da galeria da loja (off-white não some no fundo)
 W, H = 1500, 2000
 
 

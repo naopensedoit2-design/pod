@@ -1,5 +1,23 @@
 {
  "art:E02-frente-off.png:40082": "9bba73e7-0708-4ef8-9c7d-7c884460bc5c",
  "art:E02-costas-off.png:632399": "fc82d95c-4116-4df5-836a-572c0cf41583",
- "prod:lento-c01-e02-off-max-40": "95fff7e2-c19f-42de-93a3-9826a370b9e4"
+ "prod:lento-c01-e02-off-max-40": "95fff7e2-c19f-42de-93a3-9826a370b9e4",
+ "art:E02-frente-preta.png:39570": "5baa6282-4df7-4855-8cd7-ad9eacac386c",
+ "art:E02-costas-preta.png:625415": "42644733-48a9-4777-b088-59616512a60d",
+ "prod:lento-c01-e02-preta-max-40": "e96e6ce8-1bfb-4ab2-87f6-d858c2227c26",
+ "art:E03-frente-off.png:45682": "09e74c2f-5844-42f6-b933-2d3d17fdaf4b",
+ "art:E03-costas-off.png:376138": "b797e896-6ec5-41fe-a04e-6fb8f0e86ac4",
+ "prod:lento-c01-e03-off-max-40": "ee636a51-83d7-40d8-b0eb-54bd297c8c83",
+ "art:E03-frente-preta.png:44786": "fc15c3e7-d2a2-4fbf-a644-f9c5a91371c3",
+ "art:E03-costas-preta.png:372140": "3f368c40-04ed-475c-a9da-80a2206b177c",
+ "prod:lento-c01-e03-preta-max-40": "e3b8bc37-793a-4a9a-9bc6-eb285143dec2",
+ "art:E07-frente-off.png:30868": "30eff763-f604-4c10-90cb-40cb29dff7a7",
+ "art:E07-costas-off.png:750518": "49f9f3c4-deba-4643-992d-775d024a57bd",
+ "prod:lento-c01-e07-off-max-40": "411bc87a-a787-477a-9432-cf5569be65f6",
+ "art:E07-frente-preta.png:30084": "a074404b-6048-4ef9-9f13-2dcafff419e9",
+ "art:E07-costas-preta.png:722162": "a3051196-112b-4e22-a13d-8792820311a1",
+ "prod:lento-c01-e07-preta-max-40": "5d68fddb-8507-4e70-ae14-dea7c715c310",
+ "art:TL-frente.png:33564": "011ac7df-33a5-4161-a8a2-41086018fb66",
+ "art:TL-costas.png:4798871": "91fc8f22-5bcd-41d6-b9cb-02501ab844e7",
+ "prod:lento-c01-torra-lenta-max-17": "2597c5a6-b05b-4f43-a944-a493b00fcafb"
 }
