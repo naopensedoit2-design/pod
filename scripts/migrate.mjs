@@ -81,7 +81,7 @@ async function applyStorePatches(sql) {
     const bars = row?.data?.bars;
     if (bars?.benefits) {
       bars.benefits = bars.benefits.map((x) => (/sob demanda/i.test(x.strong ?? "") ? { ...x, strong: "Edição limitada" } : x));
-      await sql`update settings set data = jsonb_set(data, '{bars}', ${sql.json(bars)}) where id = 'store'`;
+      await sql`update settings set data = jsonb_set(data, '{bars}', ${JSON.stringify(bars)}::jsonb) where id = 'store'`;
     }
     await sql`insert into data_patches (id) values (${ben}) on conflict do nothing`;
   }
