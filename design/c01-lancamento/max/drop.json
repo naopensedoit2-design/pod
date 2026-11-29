@@ -133,6 +133,24 @@
    "placement": {
     "backTop": 8
    }
+  },
+  {
+   "id": "TL2",
+   "slug": "torra-lenta-branca-max",
+   "name": "Camiseta Torra Lenta",
+   "front": "TL-frente.png",
+   "back": "TL-costas.png",
+   "colors": {
+    "17": [
+     "Azul Marinho",
+     "Preta",
+     "Branca"
+    ]
+   },
+   "desc": "Edição limitada.\n\nCamiseta oversized em malha de 220 g (96% algodão e 4% elastano), com peso e estrutura sem perder a maciez.\nGola estruturada e caimento oversized moderno.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+   "placement": {
+    "backTop": 8
+   }
   }
  ]
 }

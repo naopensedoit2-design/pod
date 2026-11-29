@@ -188,6 +188,19 @@
      "cx": 498,
      "seam": 84
     }
+   },
+   "Branca": {
+    "hex": "#ffffff",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/6HWXqq9su5btid14Js8pkyR5PyKkx266HpBjCheF.png",
+     "cx": 502,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/2e8o7kt57uFN3zGcboOo0XN7mjefvf8KR5TNx6dS.png",
+     "cx": 498,
+     "seam": 87
+    }
    }
   }
  }

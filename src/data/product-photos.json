@@ -953,5 +953,70 @@
     "alt": "Camiseta Torra Lenta Off-White — detalhe do logo no peito"
    }
   ]
+ },
+ "6945747e-580b-4189-986f-2521ae6a5ad1": {
+  "version": "c02-v1",
+  "images": [
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-1-costas.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-2-frente.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-3-detalhe-costas.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-4-detalhe-frente.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — detalhe do logo no peito"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-1-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta Torra Lenta Preta — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-2-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta Torra Lenta Preta — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-3-detalhe-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta Torra Lenta Preta — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-4-detalhe-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta Torra Lenta Preta — detalhe do logo no peito"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-branca-1-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Torra Lenta Branca — costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-branca-2-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Torra Lenta Branca — frente"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-branca-3-detalhe-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Torra Lenta Branca — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c02/v1/camiseta-torra-lenta-branca-4-detalhe-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Torra Lenta Branca — detalhe do logo no peito"
+   }
+  ]
  }
 }

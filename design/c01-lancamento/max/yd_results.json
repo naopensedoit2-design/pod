@@ -180,5 +180,31 @@
    "front": 75880,
    "back": 77990
   }
+ },
+ "TL2": {
+  "name": "Camiseta Torra Lenta",
+  "bases": {
+   "17": {
+    "placements": {
+     "front": {
+      "x": 0.5545,
+      "y": 0.2631,
+      "width": 0.0964,
+      "height": 0.0165
+     },
+     "back": {
+      "x": 0.3214,
+      "y": 0.1892,
+      "width": 0.3572,
+      "height": 0.4433
+     }
+    },
+    "productId": "6945747e-580b-4189-986f-2521ae6a5ad1"
+   }
+  },
+  "artworks": {
+   "front": 75880,
+   "back": 77990
+  }
  }
 }

@@ -1,0 +1,67 @@
+{
+ "out": "out-tl",
+ "items": [
+  {
+   "name": "camiseta-torra-lenta-branca-1-costas",
+   "base": "17",
+   "color": "Branca",
+   "side": "back",
+   "art": "../c01-lancamento/max/TL-costas.png",
+   "placement": {
+    "x": 0.3214,
+    "y": 0.1892,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-torra-lenta-branca-2-frente",
+   "base": "17",
+   "color": "Branca",
+   "side": "front",
+   "art": "../c01-lancamento/max/TL-frente.png",
+   "placement": {
+    "x": 0.5545,
+    "y": 0.2631,
+    "width": 0.0964,
+    "height": 0.0165
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-torra-lenta-branca-3-detalhe-costas",
+   "base": "17",
+   "color": "Branca",
+   "side": "back",
+   "art": "../c01-lancamento/max/TL-costas.png",
+   "placement": {
+    "x": 0.3214,
+    "y": 0.1892,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "camiseta-torra-lenta-branca-4-detalhe-frente",
+   "base": "17",
+   "color": "Branca",
+   "side": "front",
+   "art": "../c01-lancamento/max/TL-frente.png",
+   "placement": {
+    "x": 0.5545,
+    "y": 0.2631,
+    "width": 0.0964,
+    "height": 0.0165
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.55
+  }
+ ]
+}
