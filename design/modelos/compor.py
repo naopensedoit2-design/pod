@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Aplica a arte REAL de impressão sobre uma foto de modelo vestindo camiseta lisa.
+
+Por que assim: a IA gera bem a pessoa e a camiseta, mas erra texto e detalhe de estampa. A estampa que vai
+na foto é o próprio PNG de impressão, com o sombreado e a trama da foto (a foto mostra o que o cliente recebe).
+
+Uso: python3 design/modelos/compor.py design/modelos/jobs.json [--only=id]
+jobs.json: [ { "id": "e02-off-m1", "foto": "origem/m1-homem-offwhite.png", "arte": "../c01-lancamento/max/E02-costas-off.png",
+               "base": "40", "cor": "Off-White", "placement": {x,y,width,height},   # o enviado à YouDraw (0-1, mockup de 1000 px)
+               "gola": [cx, y_costura], "barra_y": 1760, "mult": 1.0 } ]
+ gola = centro (x) das costas e y da costura da gola na foto (px); barra_y = y da barra; mult ajusta a escala fina.
+Saída: design/modelos/out/<id>.png (mesmo tamanho da foto).
+"""
+import os, sys, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '../tools/.pylib'))
+import numpy as np
+import cv2
+from PIL import Image
+from scipy import ndimage as ndi
+
+Image.MAX_IMAGE_PIXELS = None
+BASES = json.load(open(os.path.join(HERE, '../tools/mockups.json')))
+
+
+def slug(s):
+    import unicodedata, re
+    s = unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def mockup_hem(base, cor):
+    f = os.path.join(HERE, '../tools/.cache/mockups', f'{base}-{slug(cor)}-back.png')
+    a = np.asarray(Image.open(f).convert('RGBA'))[..., 3] > 40
+    if a.shape[0] != 1000:
+        a = np.asarray(Image.open(f).convert('RGBA').resize((1000, 1000)))[..., 3] > 40
+    return np.nonzero(a.any(axis=1))[0].max()
+
+
+def compor(j):
+    foto_u8 = np.asarray(Image.open(os.path.join(HERE, j['foto'])).convert('RGB')).copy()
+    H, W = foto_u8.shape[:2]
+    if j.get('flip'):
+        foto_u8 = foto_u8[:, ::-1].copy()
+        j = {**j, 'gola': [W - j['gola'][0], j['gola'][1]]}
+    # "limpar": caixas [x0,y0,x1,y1] (px da foto ORIGINAL, antes do flip) com defeito da IA (texto torto): pinta com a camiseta ao redor
+    for (x0, y0, x1, y1) in j.get('limpar', []):
+        if j.get('flip'):
+            x0, x1 = W - x1, W - x0
+        box = np.zeros((H, W), np.uint8)
+        box[y0:y1, x0:x1] = 1
+        lum = foto_u8.astype(np.float32).mean(axis=2)
+        ref = np.median(lum[y0:y1, x0:x1])
+        bad = (box > 0) & (np.abs(lum - ref) > j.get('limpar_tol', 28))
+        bad = cv2.dilate(bad.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+        foto_u8 = cv2.inpaint(foto_u8, (bad * 255).astype(np.uint8), 6, cv2.INPAINT_TELEA)
+    foto = foto_u8.astype(np.float32)
+    arte = Image.open(os.path.join(HERE, j['arte'])).convert('RGBA')
+    g = BASES[j['base']]['colors'][j['cor']]['back']
+    seam_m, cx_m = g['seam'], g['cx']
+    hem_m = mockup_hem(j['base'], j['cor'])
+    cx, seam = j['gola']
+    s = (j['barra_y'] - seam) / (hem_m - seam_m) * j.get('mult', 1.0)
+    p = j['placement']
+    aw = p['width'] * 1000 * s
+    ah = aw * arte.height / arte.width
+    x0 = cx + (p['x'] * 1000 + p['width'] * 500 - cx_m) * s - aw / 2
+    y0 = seam + (p['y'] * 1000 - seam_m) * s
+    art = arte.resize((max(1, round(aw * j.get('sx', 1.0))), max(1, round(ah))), Image.LANCZOS)
+    aw = art.width
+    A = np.zeros((H, W, 4), np.float32)
+    xi, yi = round(x0), round(y0)
+    sx0, sy0 = max(0, -xi), max(0, -yi)
+    ex, ey = min(art.width, W - xi), min(art.height, H - yi)
+    A[yi + sy0:yi + ey, xi + sx0:xi + ex] = np.asarray(art)[sy0:ey, sx0:ex].astype(np.float32)
+    alpha = A[..., 3:4] / 255
+    # cabelo (ou qualquer coisa escura) por cima da estampa, em camisetas claras: "oclusao_escura" = limite de luminância
+    if j.get('oclusao_escura'):
+        Lf = foto.mean(axis=2)
+        thr = j['oclusao_escura']
+        occ = np.clip((thr + 25 - Lf) / 50, 0, 1)
+        occ = ndi.gaussian_filter(cv2.dilate(occ, np.ones((3, 3), np.uint8)), 1.0)[..., None]
+        alpha = alpha * (1 - occ)
+    # sombreado e trama da camiseta, vindos da própria foto
+    L = foto.mean(axis=2)
+    base = ndi.gaussian_filter(L, 45)
+    shade = np.clip(L / np.maximum(base, 1), 0.78, 1.18)
+    shade = ndi.gaussian_filter(shade, 1.2)[..., None]
+    hp = (L - ndi.gaussian_filter(L, 1.6))[..., None]
+    ink = np.clip(A[..., :3] * (1 + (shade - 1) * 0.95) + hp * 0.55, 0, 255)
+    out = foto * (1 - alpha) + ink * alpha
+    print(j['id'], f'arte {aw:.0f}x{ah:.0f}px em ({xi},{yi}), escala {s:.3f}')
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
+if __name__ == '__main__':
+    jobs = json.load(open(os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 'jobs.json')))
+    only = next((a.split('=')[1].split(',') for a in sys.argv if a.startswith('--only=')), None)
+    os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+    for j in jobs:
+        if only and j['id'] not in only:
+            continue
+        compor(j).save(os.path.join(HERE, 'out', j['id'] + '.png'))

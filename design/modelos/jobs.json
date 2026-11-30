@@ -1,0 +1,354 @@
+[
+ {
+  "id": "e02-off",
+  "foto": "origem/m1-homem-offwhite.png",
+  "arte": "../c01-lancamento/max/E02-costas-off.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3192,
+   "y": 0.1659,
+   "width": 0.3617,
+   "height": 0.5406
+  },
+  "gola": [
+   775,
+   524
+  ],
+  "barra_y": 1760,
+  "flip": false
+ },
+ {
+  "id": "e02-preta",
+  "foto": "origem/m4-homem-preta.png",
+  "arte": "../c01-lancamento/max/E02-costas-preta.png",
+  "base": "40",
+  "cor": "Preta",
+  "placement": {
+   "x": 0.3182,
+   "y": 0.1609,
+   "width": 0.3617,
+   "height": 0.5406
+  },
+  "gola": [
+   755,
+   476
+  ],
+  "barra_y": 1810,
+  "flip": false
+ },
+ {
+  "id": "e03-off",
+  "foto": "origem/m3-mulher-offwhite.png",
+  "arte": "../c01-lancamento/max/E03-costas-off.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.2838,
+   "y": 0.1659,
+   "width": 0.4325,
+   "height": 0.4459
+  },
+  "gola": [
+   780,
+   254
+  ],
+  "barra_y": 1666,
+  "flip": false
+ },
+ {
+  "id": "e03-preta",
+  "foto": "origem/m6-mulher-preta.png",
+  "arte": "../c01-lancamento/max/E03-costas-preta.png",
+  "base": "40",
+  "cor": "Preta",
+  "placement": {
+   "x": 0.2828,
+   "y": 0.1609,
+   "width": 0.4325,
+   "height": 0.4459
+  },
+  "gola": [
+   790,
+   590
+  ],
+  "barra_y": 1810,
+  "flip": false,
+  "limpar": [
+   [
+    640,
+    850,
+    800,
+    940
+   ]
+  ]
+ },
+ {
+  "id": "e07-off",
+  "foto": "origem/m2-homem-branca.png",
+  "arte": "../c01-lancamento/max/E07-costas-off.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3083,
+   "y": 0.1659,
+   "width": 0.3835,
+   "height": 0.5406
+  },
+  "gola": [
+   775,
+   490
+  ],
+  "barra_y": 1728,
+  "flip": false
+ },
+ {
+  "id": "e07-preta",
+  "foto": "origem/m4-homem-preta.png",
+  "arte": "../c01-lancamento/max/E07-costas-preta.png",
+  "base": "40",
+  "cor": "Preta",
+  "placement": {
+   "x": 0.3073,
+   "y": 0.1609,
+   "width": 0.3835,
+   "height": 0.5406
+  },
+  "gola": [
+   755,
+   476
+  ],
+  "barra_y": 1810,
+  "flip": true
+ },
+ {
+  "id": "e01-classic-off",
+  "foto": "origem/m1-homem-offwhite.png",
+  "arte": "../e01-social-club/E01-costas-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3371,
+   "y": 0.1659,
+   "width": 0.3345,
+   "height": 0.2423
+  },
+  "gola": [
+   775,
+   524
+  ],
+  "barra_y": 1760,
+  "flip": true
+ },
+ {
+  "id": "e01-suedine-off",
+  "foto": "origem/m7-mulher-branca-coque.png",
+  "arte": "../e01-social-club/E01-costas-600dpi.png",
+  "base": "34",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3287,
+   "y": 0.1814,
+   "width": 0.3519,
+   "height": 0.2549
+  },
+  "gola": [
+   760,
+   436
+  ],
+  "barra_y": 1810,
+  "flip": true,
+  "sx": 0.92
+ },
+ {
+  "id": "e01-suedine-preto",
+  "foto": "origem/m6-mulher-preta.png",
+  "arte": "../e01-social-club/E01-creme-costas-600dpi.png",
+  "base": "34",
+  "cor": "Preto",
+  "placement": {
+   "x": 0.3287,
+   "y": 0.1814,
+   "width": 0.3519,
+   "height": 0.2549
+  },
+  "gola": [
+   790,
+   590
+  ],
+  "barra_y": 1810,
+  "flip": true,
+  "limpar": [
+   [
+    640,
+    850,
+    800,
+    940
+   ]
+  ]
+ },
+ {
+  "id": "tl-branca",
+  "foto": "origem/m7-mulher-branca-coque.png",
+  "arte": "../c01-lancamento/max/TL-costas.png",
+  "base": "17",
+  "cor": "Branca",
+  "placement": {
+   "x": 0.3214,
+   "y": 0.1892,
+   "width": 0.3572,
+   "height": 0.4433
+  },
+  "gola": [
+   760,
+   436
+  ],
+  "barra_y": 1810,
+  "flip": false,
+  "sx": 0.92
+ },
+ {
+  "id": "tl-preta",
+  "foto": "origem/m6-mulher-preta.png",
+  "arte": "../c01-lancamento/max/TL-costas.png",
+  "base": "17",
+  "cor": "Preta",
+  "placement": {
+   "x": 0.3214,
+   "y": 0.1892,
+   "width": 0.3572,
+   "height": 0.4433
+  },
+  "gola": [
+   790,
+   590
+  ],
+  "barra_y": 1810,
+  "flip": true,
+  "limpar": [
+   [
+    640,
+    850,
+    800,
+    940
+   ]
+  ]
+ },
+ {
+  "id": "mrb-branca",
+  "foto": "origem/m5-mulher-branca.png",
+  "arte": "../c02-brasiliano/MRB-costas.png",
+  "base": "40",
+  "cor": "Branca",
+  "placement": {
+   "x": 0.2844,
+   "y": 0.155,
+   "width": 0.4312,
+   "height": 0.4041
+  },
+  "gola": [
+   780,
+   556
+  ],
+  "barra_y": 1786,
+  "flip": true,
+  "oclusao_escura": 120
+ },
+ {
+  "id": "mrb-off",
+  "foto": "origem/m2-homem-branca.png",
+  "arte": "../c02-brasiliano/MRB-costas.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.2844,
+   "y": 0.155,
+   "width": 0.4312,
+   "height": 0.4041
+  },
+  "gola": [
+   775,
+   490
+  ],
+  "barra_y": 1728,
+  "flip": true
+ },
+ {
+  "id": "car-off",
+  "foto": "origem/m1-homem-offwhite.png",
+  "arte": "../c02-brasiliano/CAR-costas.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.2839,
+   "y": 0.155,
+   "width": 0.4321,
+   "height": 0.5181
+  },
+  "gola": [
+   775,
+   524
+  ],
+  "barra_y": 1760,
+  "flip": true
+ },
+ {
+  "id": "car-branca",
+  "foto": "origem/m5-mulher-branca.png",
+  "arte": "../c02-brasiliano/CAR-costas.png",
+  "base": "40",
+  "cor": "Branca",
+  "placement": {
+   "x": 0.2839,
+   "y": 0.155,
+   "width": 0.4321,
+   "height": 0.5181
+  },
+  "gola": [
+   780,
+   556
+  ],
+  "barra_y": 1786,
+  "flip": false,
+  "oclusao_escura": 120
+ },
+ {
+  "id": "mrv-off",
+  "foto": "origem/m3-mulher-offwhite.png",
+  "arte": "../c02-brasiliano/MRV-costas.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.2958,
+   "y": 0.155,
+   "width": 0.4083,
+   "height": 0.5403
+  },
+  "gola": [
+   780,
+   254
+  ],
+  "barra_y": 1666,
+  "flip": true
+ },
+ {
+  "id": "mrv-branca",
+  "foto": "origem/m7-mulher-branca-coque.png",
+  "arte": "../c02-brasiliano/MRV-costas.png",
+  "base": "40",
+  "cor": "Branca",
+  "placement": {
+   "x": 0.2958,
+   "y": 0.155,
+   "width": 0.4083,
+   "height": 0.5403
+  },
+  "gola": [
+   760,
+   436
+  ],
+  "barra_y": 1810,
+  "flip": false,
+  "sx": 0.92
+ }
+]
