@@ -1,0 +1,27 @@
+{
+ "_doc": "Catálogo da loja sincronizado no deploy (scripts/migrate.mjs, applyCatalogSync), porque no deploy não há sessão de admin. 'import': produtos da YouDraw a criar na loja (ativos, com preço e 'de' abaixo, fotos de product-photos.json e descrição de product-fixes.json); só entram se estiverem Ativos e com mockup 'ready' na YouDraw, senão ficam para o deploy seguinte. 'retire': produtos antigos arquivados (nunca apagados), somente depois que TODOS os de 'import' já estiverem na loja. Cada passo vale uma única vez (tabela data_patches).",
+ "priceCents": 10990,
+ "compareAtCents": 17990,
+ "import": [
+  "5aa60b59-41dc-40a5-8f41-75a1df41c99d",
+  "90ac7372-5e68-438c-8101-638e83a979bf",
+  "64b055bd-2afc-4bdf-82d7-73eae0ba6e03",
+  "91e856fd-1945-4a4b-8d2e-9873d52645f3",
+  "a568cf08-c013-47fd-89ea-28eb75c3d5cf",
+  "fed2085d-05d7-48e2-895e-e4fd64878b9b",
+  "6945747e-580b-4189-986f-2521ae6a5ad1",
+  "f2747595-8b85-4061-87ec-3090d8f1330e",
+  "7da44587-0d66-403c-9d31-c1c6421e9566",
+  "7aa083e2-ae0a-4c52-abc6-04478931d086"
+ ],
+ "retire": [
+  "d52bf3f0-d98b-4193-ad01-aee246d9c9be",
+  "be363105-1bb4-4302-968a-565968b1614b",
+  "91ee8753-3b01-43f4-a8b1-cc23b0074944",
+  "85dc397e-51d7-4e62-88fd-5d177a84b1fc",
+  "569b7b52-e56a-41bc-908b-94674594f947",
+  "7e4a45fc-74c9-4c96-9259-c9a36fe9bbec",
+  "b1e86dc9-bef2-4582-951b-a50e57824111",
+  "24eebdc7-34b0-4f69-b3b4-12134b27b6d7"
+ ]
+}

@@ -1,8 +1,8 @@
 {
- "_doc": "Correções de dados aplicadas uma única vez por produto da YouDraw (scripts/migrate.mjs). Descrição só com as informações da peça; renameColor ajusta o nome e a bolinha da cor.",
+ "_doc": "Correções de dados aplicadas uma única vez por produto da YouDraw (scripts/migrate.mjs). Descrição: abertura sobre a arte, Tecido, Caimento, Estampa e 'Edição limitada.' (a loja usa whitespace-pre-line); os produtos novos recebem a descrição já na importação do catálogo (src/data/catalog-sync.json). renameColor ajusta o nome e a bolinha da cor.",
  "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7": {
-  "version": "1",
-  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem."
+  "version": "2",
+  "description": "E01 Social Club: as regras do clube estampadas nas costas, com dress code: none, membership: for life, arrive late, leave later.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
  },
  "91ee8753-3b01-43f4-a8b1-cc23b0074944": {
   "version": "1",
@@ -37,8 +37,8 @@
   "description": "Edição limitada.\n\nCamiseta oversized em malha de 220 g (96% algodão e 4% elastano), com peso e estrutura sem perder a maciez.\nGola estruturada e caimento oversized moderno.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem."
  },
  "eb53a898-6868-4f0b-b2ad-5958ef8b6567": {
-  "version": "1",
-  "description": "Edição limitada.\n\nCamiseta oversized em Suedine premium de 220 g, a malha mais encorpada da linha, com toque macio desde a primeira lavagem.\nModelagem oversized, com corte largo que mantém a forma.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+  "version": "2",
+  "description": "E01 Social Club: as regras do clube estampadas nas costas, com dress code: none, membership: for life, arrive late, leave later.\n\nTecido: Suedine premium de 220 g, a malha mais encorpada da linha. Toque macio desde a primeira lavagem.\nCaimento: modelagem oversized, de corte largo que mantém a forma.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada.",
   "renameColor": {
    "from": "Off-White",
    "to": "Branco Gelo",
@@ -46,12 +46,52 @@
   }
  },
  "f92df304-66cf-4aeb-b40d-fd32b007c17f": {
-  "version": "1",
-  "description": "Edição limitada.\n\nCamiseta oversized em Suedine premium de 220 g, a malha mais encorpada da linha, com toque macio desde a primeira lavagem.\nModelagem oversized, com corte largo que mantém a forma.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+  "version": "2",
+  "description": "E01 Social Club: as regras do clube estampadas nas costas, com dress code: none, membership: for life, arrive late, leave later.\n\nTecido: Suedine premium de 220 g, a malha mais encorpada da linha. Toque macio desde a primeira lavagem.\nCaimento: modelagem oversized, de corte largo que mantém a forma.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada.",
   "renameColor": {
    "from": "Off-White",
    "to": "Branco Gelo",
    "hex": "#fdf6ed"
   }
+ },
+ "5aa60b59-41dc-40a5-8f41-75a1df41c99d": {
+  "version": "1",
+  "description": "E02 Run Club: a pista de corrida estampada nas costas, com o lema do clube, “paz: dá pra conversar”.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "90ac7372-5e68-438c-8101-638e83a979bf": {
+  "version": "1",
+  "description": "E02 Run Club: a pista de corrida estampada nas costas, com o lema do clube, “paz: dá pra conversar”.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "64b055bd-2afc-4bdf-82d7-73eae0ba6e03": {
+  "version": "1",
+  "description": "E03: “Nothing to prove. Nowhere to be.” nas costas, ou seja, nada a provar e nenhum lugar para estar.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "91e856fd-1945-4a4b-8d2e-9873d52645f3": {
+  "version": "1",
+  "description": "E03: “Nothing to prove. Nowhere to be.” nas costas, ou seja, nada a provar e nenhum lugar para estar.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "a568cf08-c013-47fd-89ea-28eb75c3d5cf": {
+  "version": "1",
+  "description": "E07 Chess Dept.: “White to move. No rush.” nas costas, as brancas jogam e ninguém tem pressa.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "fed2085d-05d7-48e2-895e-e4fd64878b9b": {
+  "version": "1",
+  "description": "E07 Chess Dept.: “White to move. No rush.” nas costas, as brancas jogam e ninguém tem pressa.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "6945747e-580b-4189-986f-2521ae6a5ad1": {
+  "version": "1",
+  "description": "Torra Lenta: o Café do Clube nº 001, com um ramo de cafeeiro em ilustração botânica.\n\nTecido: Cotton de 220 g, 96% algodão e 4% elastano. Tem peso na mão e o elastano dá um pouco de elasticidade.\nCaimento: oversized moderno, com gola estruturada.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "f2747595-8b85-4061-87ec-3090d8f1330e": {
+  "version": "1",
+  "description": "Manga Rosa Brasiliano: a fruta inteira e a fatia em foto, com o título em azul.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "7da44587-0d66-403c-9d31-c1c6421e9566": {
+  "version": "1",
+  "description": "Caramelo: o vira-lata caramelo dormindo, em ilustração no estilo pintura a óleo.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
+ },
+ "7aa083e2-ae0a-4c52-abc6-04478931d086": {
+  "version": "1",
+  "description": "Manga Rosa Botânica: ilustração botânica de manga rosa, com assinatura em script bordô.\n\nTecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.\nCaimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.\nEstampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).\n\nEdição limitada."
  }
 }

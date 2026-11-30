@@ -6,6 +6,7 @@ import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { seedFreshDatabase } from "./seed-data.mjs";
+import { buildImport, importBlocker, slugify } from "./catalog-sync.mjs";
 
 /**
  * Aplica as fotos (e cores das bolinhas) de src/data/product-photos.json aos produtos importados
@@ -96,6 +97,247 @@ async function applyStorePatches(sql) {
   if (prods.length) console.log(`[migrate] preço de R$ 179,90 por R$ 109,90 aplicado a ${prods.length} produto(s).`);
 }
 
+// ----------------------------------------------------------------------------- sincronização do catálogo
+
+const YD_API_URL = (process.env.YOUDRAW_API_URL ?? "https://api.youdraw.com.br/api/v1").replace(/\/$/, "");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** GET de um produto na YouDraw (mesma API de src/lib/youdraw.ts). Nunca imprime a chave. */
+async function fetchYdProduct(id) {
+  const key = process.env.YOUDRAW_API_KEY;
+  if (!key) throw new Error("YOUDRAW_API_KEY não está disponível neste build");
+  let lastError = "falha desconhecida";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(`${YD_API_URL}/products/${encodeURIComponent(id)}`, {
+        headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (res.ok) return (await res.json()).data;
+      lastError = `HTTP ${res.status}`;
+      if (!(res.status === 408 || res.status === 429 || res.status >= 500)) break; // 401/403/404 etc.: repetir não adianta
+    } catch (err) {
+      lastError = `falha de conexão (${err?.name ?? "erro"})`;
+    }
+    await sleep(800 * 2 ** attempt);
+  }
+  throw new Error(lastError);
+}
+
+/** Mesma regra de uniqueSlug (produtos/actions.ts), dentro da transação. */
+async function uniqueSlug(tx, base) {
+  const root = slugify(base) || "produto";
+  let slug = root;
+  for (let i = 2; i < 50; i++) {
+    const [clash] = await tx`select 1 from products where slug = ${slug}`;
+    if (!clash) return slug;
+    slug = `${root}-${i}`;
+  }
+  return `${root}-${Date.now()}`;
+}
+
+/** Categoria "Camisetas" (a mesma do menu da loja); sem ela, a categoria mais usada pelos produtos da YouDraw; senão nenhuma. */
+async function findTshirtCategoryId(sql) {
+  const [bySlug] = await sql`select id from categories where slug = 'camisetas' and is_active order by id limit 1`;
+  if (bySlug) return bySlug.id;
+  const [byName] = await sql`select id from categories where lower(name) = 'camisetas' and is_active order by id limit 1`;
+  if (byName) return byName.id;
+  const [common] = await sql`
+    select category_id from products where yd_product_id is not null and category_id is not null
+    group by category_id order by count(*) desc limit 1`;
+  return common?.category_id ?? null;
+}
+
+/**
+ * Importa os produtos da YouDraw de src/data/catalog-sync.json que ainda não estão na loja (já ativos, com preço "de/por",
+ * fotos de product-photos.json e descrição de product-fixes.json) e, só depois que TODOS estiverem na loja, arquiva
+ * (nunca apaga) os produtos antigos da lista "retire". Erro em um produto não afeta os outros nem o build:
+ * o que ficou pendente é tentado de novo no próximo deploy.
+ */
+async function applyCatalogSync(sql) {
+  const read = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url), "utf8"));
+  const sync = read("../src/data/catalog-sync.json");
+  const photosManifest = read("../src/data/product-photos.json");
+  const fixes = read("../src/data/product-fixes.json");
+  const toImport = (sync.import ?? []).filter((id) => typeof id === "string" && id);
+  const toRetire = (sync.retire ?? []).filter((id) => typeof id === "string" && id);
+  if (!toImport.length) return;
+  const priceCents = Number(sync.priceCents);
+  const compareAtCents = sync.compareAtCents ? Number(sync.compareAtCents) : null;
+  if (!Number.isInteger(priceCents) || priceCents < 100) throw new Error("catalog-sync.json: priceCents inválido");
+
+  // O que ainda falta importar: nem na loja, nem importado antes e removido de propósito pelo painel.
+  const missing = [];
+  for (const ydId of toImport) {
+    const [done] = await sql`select 1 from data_patches where id = ${`catalog-sync:import:${ydId}:v1`}`;
+    const [exists] = await sql`select 1 from products where yd_product_id = ${ydId} limit 1`;
+    if (!done && !exists) missing.push(ydId);
+  }
+  if (missing.length && !process.env.YOUDRAW_API_KEY) {
+    console.warn(`[catalog-sync] ${missing.length} produto(s) por importar, mas YOUDRAW_API_KEY não está disponível neste build: nada importado.`);
+    missing.length = 0;
+  }
+
+  const categoryId = missing.length ? await findTshirtCategoryId(sql) : null;
+  let created = 0;
+  let fetchFailures = 0; // falhas seguidas na YouDraw: com 3, para de insistir (não atrasa o build)
+  const pending = [];
+
+  for (const ydId of missing) {
+    if (fetchFailures >= 3) {
+      pending.push(ydId);
+      continue;
+    }
+    try {
+      const patchId = `catalog-sync:import:${ydId}:v1`;
+      let yd;
+      try {
+        yd = await fetchYdProduct(ydId);
+        fetchFailures = 0;
+      } catch (err) {
+        fetchFailures++;
+        throw err;
+      }
+      const blocker = importBlocker(yd);
+      if (blocker) {
+        pending.push(ydId);
+        console.warn(`[catalog-sync] ${ydId} pulado: ${blocker}. Tenta de novo no próximo deploy.`);
+        continue;
+      }
+      const fix = fixes[ydId] && !ydId.startsWith("_") ? fixes[ydId] : null;
+      const plan = buildImport(yd, { priceCents, compareAtCents, fix, photosManifest });
+
+      await sql.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtext('lento-catalog-sync'))`; // dois builds ao mesmo tempo não duplicam
+        const [again] = await tx`select 1 from products where yd_product_id = ${ydId} limit 1`;
+        if (again) return;
+        const slug = await uniqueSlug(tx, plan.product.title);
+        const p = plan.product;
+        const [prod] = await tx`
+          insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents,
+                                yd_product_id, yd_synced_at, option1_name, option2_name)
+          values (${p.title}, ${slug}, ${p.description}, ${categoryId}, ${p.status}, ${p.priceCents}, ${p.compareAtCents},
+                  ${p.ydProductId}, now(), ${p.option1Name}, ${p.option2Name})
+          returning id`;
+        for (const v of plan.variants) {
+          await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                   values (${prod.id}, ${v.option1}, ${v.option1Hex}, ${v.option2}, ${v.sku}, ${v.ydSku}, ${v.productionCostCents}, ${v.weightGrams}, ${v.sortOrder})`;
+        }
+        for (const img of plan.images) {
+          await tx`insert into product_images (product_id, url, alt, color, sort_order)
+                   values (${prod.id}, ${img.url}, ${img.alt}, ${img.color}, ${img.sortOrder})`;
+        }
+        // Registros de "já aplicado": fotos e descrição já entraram, o preço também (não repetir nos outros passos).
+        await tx`insert into data_patches (id) values (${patchId}) on conflict do nothing`;
+        await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
+        if (plan.photosPatchId) await tx`insert into data_patches (id) values (${plan.photosPatchId}) on conflict do nothing`;
+        if (fix?.description && fix.version && !fix.renameColor) {
+          await tx`insert into data_patches (id) values (${`product-fix:${ydId}:${fix.version}`}) on conflict do nothing`;
+        }
+        created++;
+        console.log(`[catalog-sync] importado: ${p.title} (${plan.variants.length} variações, ${plan.images.length} fotos) -> /produto/${slug}`);
+      });
+    } catch (err) {
+      pending.push(ydId);
+      console.error(`[catalog-sync] falha ao importar ${ydId} (segue o build): ${err?.message ?? err}`);
+    }
+  }
+
+  if (fetchFailures >= 3) console.warn("[catalog-sync] YouDraw indisponível neste build: o que faltou fica para o próximo deploy.");
+
+  // Aposentar os antigos: só com TODOS os novos já na loja, e uma única vez.
+  const retireId = "catalog-sync:retire:v1";
+  const [retired] = await sql`select 1 from data_patches where id = ${retireId}`;
+  if (retired || !toRetire.length) {
+    if (!created && !pending.length && !missing.length) console.log("[catalog-sync] nada a fazer.");
+    return;
+  }
+  const have = await sql`select distinct yd_product_id from products where yd_product_id = any(${toImport})`;
+  if (have.length < toImport.length) {
+    console.warn(`[catalog-sync] ${have.length}/${toImport.length} produtos novos na loja: os antigos continuam no ar até completar.`);
+    return;
+  }
+  await sql.begin(async (tx) => {
+    await tx`select pg_advisory_xact_lock(hashtext('lento-catalog-sync'))`;
+    const old = await tx`
+      update products set status = 'archived', updated_at = now()
+      where yd_product_id = any(${toRetire}) and status <> 'archived'
+      returning id, slug, title`;
+    // O novo produto herda o endereço do antigo (links e anúncios antigos caem no substituto); o antigo guarda "-antigo".
+    for (const o of old) {
+      const heirs = await tx`
+        select id, slug from products
+        where yd_product_id = any(${toImport}) and slug ~ ${"^" + o.slug.replace(/[^a-z0-9-]/g, "") + "-[0-9]+$"}
+        order by id`;
+      if (heirs.length !== 1) continue;
+      const archivedSlug = `${o.slug}-antigo-${o.id}`;
+      await tx`update products set slug = ${archivedSlug} where id = ${o.id}`;
+      await tx`update products set slug = ${o.slug} where id = ${heirs[0].id}`;
+      console.log(`[catalog-sync] endereço /produto/${o.slug} passou para o produto novo.`);
+    }
+    await tx`insert into data_patches (id) values (${retireId}) on conflict do nothing`;
+    console.log(`[catalog-sync] ${old.length} produto(s) antigo(s) arquivado(s) (lista: ${toRetire.length}).`);
+  });
+}
+
+/**
+ * Black Lento estendida (uma única vez, tabela data_patches): prazo até 07/12/2026, texto da faixa, 15% de desconto no Pix
+ * (a tela e o link de pagamento leem o mesmo valor, sales.pixDiscountPercent) e frete grátis a partir de R$ 219 sobre o
+ * subtotal de lista (duas camisetas de R$ 109,90 = R$ 219,80 qualificam). Ajusta também os textos já salvos nas faixas.
+ */
+async function applyBlackEstendida(sql) {
+  const patchId = "store:black-estendida:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
+  if (done) return;
+  const [row] = await sql`select data from settings where id = 'store'`;
+  if (!row) {
+    console.log("[migrate] sem configurações salvas: valem os padrões do código (já com a Black estendida).");
+    await sql`insert into data_patches (id) values (${patchId}) on conflict do nothing`;
+    return;
+  }
+  const data = row.data && typeof row.data === "object" ? row.data : {};
+  const freeShip = (t) => (typeof t === "string" ? t.replace(/R\$\s*299(?!\d)/g, "R$ 219") : t);
+  const bars = { ...(data.bars ?? {}) };
+  const sales = { ...(data.sales ?? {}) };
+  bars.promoText = "BLACK LENTO ESTENDIDA: 15% OFF NO PIX + ATÉ 39% OFF > Últimos dias";
+  bars.promoEndsAt = "2026-12-07T23:59:00-03:00";
+  if (Array.isArray(bars.messages)) bars.messages = bars.messages.map(freeShip);
+  if (Array.isArray(bars.benefits)) {
+    bars.benefits = bars.benefits.map((b) => ({
+      ...b,
+      strong: typeof b?.strong === "string" ? b.strong.replace(/^(\s*)5(\s*%)/, (_m, pre, post) => `${pre}15${post}`) : b?.strong,
+      text: freeShip(b?.text),
+    }));
+  }
+  sales.pixDiscountPercent = 15;
+  sales.freeShippingThresholdCents = 21900;
+  await sql.begin(async (tx) => {
+    // (…)::text::jsonb: o JSON vai como texto e o servidor converte, qualquer que seja o serializador de jsonb do driver.
+    await tx`update settings
+             set data = jsonb_set(jsonb_set(data, '{bars}', (${JSON.stringify(bars)})::text::jsonb), '{sales}', (${JSON.stringify(sales)})::text::jsonb),
+                 updated_at = now()
+             where id = 'store'`;
+    const [check] = await tx`
+      select data->'bars'->>'promoText' as promo, data->'bars'->>'promoEndsAt' as ends,
+             (data->'sales'->>'pixDiscountPercent')::numeric as pix, (data->'sales'->>'freeShippingThresholdCents')::int as ship
+      from settings where id = 'store'`;
+    if (check.promo !== bars.promoText || check.ends !== bars.promoEndsAt || Number(check.pix) !== 15 || check.ship !== 21900) {
+      throw new Error("a conferência depois do update não bateu (revertido)");
+    }
+    await tx`insert into data_patches (id) values (${patchId}) on conflict do nothing`;
+  });
+  console.log("[migrate] Black Lento estendida aplicada: Pix 15%, frete grátis a partir de R$ 219, prazo 07/12.");
+}
+
+/** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
+async function safeStep(name, fn) {
+  try {
+    await fn();
+  } catch (err) {
+    console.error(`[migrate] etapa "${name}" falhou (o build segue, tenta de novo no próximo deploy):`, err?.message ?? err);
+  }
+}
+
 config({ path: [".env.local", ".env"], quiet: true });
 
 const url = process.env.DATABASE_URL;
@@ -121,6 +363,8 @@ try {
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);
+  await safeStep("catalog-sync", () => applyCatalogSync(sql));
+  await safeStep("black-estendida", () => applyBlackEstendida(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
