@@ -1,13 +1,8 @@
 {
  "_sobre": "Fotos de produto em alta resolução (3:4), geradas a partir das artes de impressão, e cores das bolinhas (swatches) quando a cor informada pela YouDraw não bate com a foto. A chave é o ID do produto na YouDraw. Ao publicar, scripts/migrate.mjs aplica cada versão uma única vez; a importação pela YouDraw também usa estes dados.",
  "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7": {
-  "version": "e01-v2-branco-m1",
+  "version": "e01-v2-branco-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e01-classic-off.webp",
-    "color": "Off-White",
-    "alt": "Camiseta E01 Social Club Off-White, vestida por modelo, costas"
-   },
    {
     "url": "/products/e01/v2/e01-classic-offwhite-1-costas.webp",
     "color": "Off-White",
@@ -31,13 +26,8 @@
   ]
  },
  "eb53a898-6868-4f0b-b2ad-5958ef8b6567": {
-  "version": "e01-v2-branco-m1",
+  "version": "e01-v2-branco-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e01-suedine-off.webp",
-    "color": "Branco Gelo",
-    "alt": "Camiseta E01 Social Club Branco Gelo, vestida por modelo, costas"
-   },
    {
     "url": "/products/e01/v2/e01-suedine-offwhite-1-costas.webp",
     "color": "Branco Gelo",
@@ -61,13 +51,8 @@
   ]
  },
  "f92df304-66cf-4aeb-b40d-fd32b007c17f": {
-  "version": "e01-v2-branco-m1",
+  "version": "e01-v2-branco-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e01-suedine-preto.webp",
-    "color": "Preto",
-    "alt": "Camiseta E01 Social Club Preto, vestida por modelo, costas"
-   },
    {
     "url": "/products/e01/v2/e01-suedine-preto-1-costas.webp",
     "color": "Preto",
@@ -620,13 +605,8 @@
   ]
  },
  "f2747595-8b85-4061-87ec-3090d8f1330e": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-mrb-off.webp",
-    "color": "Off-White",
-    "alt": "Camiseta Manga Rosa Brasiliano Off-White, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-manga-rosa-brasiliano-branca-1-costas.webp",
     "color": "Branca",
@@ -670,13 +650,8 @@
   ]
  },
  "7da44587-0d66-403c-9d31-c1c6421e9566": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-car-off.webp",
-    "color": "Off-White",
-    "alt": "Camiseta Caramelo Off-White, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-caramelo-off-white-1-costas.webp",
     "color": "Off-White",
@@ -720,18 +695,8 @@
   ]
  },
  "7aa083e2-ae0a-4c52-abc6-04478931d086": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-mrv-off.webp",
-    "color": "Off-White",
-    "alt": "Camiseta Manga Rosa Botânica Off-White, vestida por modelo, costas"
-   },
-   {
-    "url": "/products/modelos/v1/modelo-mrv-branca.webp",
-    "color": "Branca",
-    "alt": "Camiseta Manga Rosa Botânica Branca, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-1-costas.webp",
     "color": "Off-White",
@@ -775,13 +740,8 @@
   ]
  },
  "5aa60b59-41dc-40a5-8f41-75a1df41c99d": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e02-off.webp",
-    "color": "Off-White",
-    "alt": "Camiseta E02 Run Club Off-White, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-1-costas.webp",
     "color": "Off-White",
@@ -805,13 +765,8 @@
   ]
  },
  "90ac7372-5e68-438c-8101-638e83a979bf": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e02-preta.webp",
-    "color": "Preta",
-    "alt": "Camiseta E02 Run Club Preta, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-1-costas.webp",
     "color": "Preta",
@@ -835,13 +790,8 @@
   ]
  },
  "64b055bd-2afc-4bdf-82d7-73eae0ba6e03": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e03-off.webp",
-    "color": "Off-White",
-    "alt": "Camiseta E03 Nothing to Prove Off-White, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-1-costas.webp",
     "color": "Off-White",
@@ -865,13 +815,8 @@
   ]
  },
  "91e856fd-1945-4a4b-8d2e-9873d52645f3": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e03-preta.webp",
-    "color": "Preta",
-    "alt": "Camiseta E03 Nothing to Prove Preta, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-1-costas.webp",
     "color": "Preta",
@@ -895,13 +840,8 @@
   ]
  },
  "a568cf08-c013-47fd-89ea-28eb75c3d5cf": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e07-off.webp",
-    "color": "Off-White",
-    "alt": "Camiseta E07 Chess Dept. Off-White, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-e07-chess-dept-off-white-off-white-1-costas.webp",
     "color": "Off-White",
@@ -925,13 +865,8 @@
   ]
  },
  "fed2085d-05d7-48e2-895e-e4fd64878b9b": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-e07-preta.webp",
-    "color": "Preta",
-    "alt": "Camiseta E07 Chess Dept. Preta, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-1-costas.webp",
     "color": "Preta",
@@ -1020,18 +955,8 @@
   ]
  },
  "6945747e-580b-4189-986f-2521ae6a5ad1": {
-  "version": "c02-v1-m1",
+  "version": "c02-v1-sem-modelo",
   "images": [
-   {
-    "url": "/products/modelos/v1/modelo-tl-preta.webp",
-    "color": "Preta",
-    "alt": "Camiseta Torra Lenta Preta, vestida por modelo, costas"
-   },
-   {
-    "url": "/products/modelos/v1/modelo-tl-branca.webp",
-    "color": "Branca",
-    "alt": "Camiseta Torra Lenta Branca, vestida por modelo, costas"
-   },
    {
     "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-1-costas.webp",
     "color": "Azul Marinho",
