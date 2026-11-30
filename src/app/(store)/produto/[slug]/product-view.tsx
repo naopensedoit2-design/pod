@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useCart } from "@/components/store/cart-store";
 import { ProductBadges } from "@/components/store/product-card";
 import { ProductImage } from "@/components/store/product-image";
@@ -9,6 +9,8 @@ import { installmentsFor, priceLines, type PricingConfig } from "@/components/st
 import { track } from "@/components/store/tracking";
 import type { ProductDetail } from "@/lib/catalog";
 import { cn, formatBRL, formatCep, variantLabel } from "@/lib/format";
+
+const SIZE_ERROR = "Selecione um tamanho.";
 
 type Props = {
   product: ProductDetail;
@@ -32,11 +34,16 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
   const [zoomAt, setZoomAt] = useState<number | null>(null);
   const [modal, setModal] = useState<null | "sizes" | "payments">(null);
   const add = useCart((s) => s.add);
+  const buyRef = useRef<HTMLDivElement>(null);
+  const sizeRef = useRef<HTMLDivElement>(null);
+  const [buyVisible, setBuyVisible] = useState(true);
+  const [footerVisible, setFooterVisible] = useState(false);
 
   const selected = hasSize && !size ? undefined : find(color, size);
   const price = selected?.priceCents ?? product.priceCents;
   const p = priceLines(price, pricing);
   const soldOut = !product.variants.some(isAvailable);
+  const needSize = error === SIZE_ERROR;
 
   const images = useMemo(() => {
     const own = product.images.filter((i) => !i.color || i.color === color);
@@ -47,9 +54,45 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
     track("ViewContent", { value: product.priceCents, contentIds: [product.id], contentName: product.title });
   }, [product.id, product.priceCents, product.title]);
 
+  // Barra "Comprar" fixa no celular: aparece quando o botão principal sai da tela e some junto do rodapé.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const watch: [Element | null, (v: boolean) => void][] = [
+      [buyRef.current, setBuyVisible],
+      [document.querySelector("footer"), setFooterVisible],
+    ];
+    const observers = watch.flatMap(([el, set]) => {
+      if (!el) return [];
+      const io = new IntersectionObserver(([e]) => set(e.isIntersecting));
+      io.observe(el);
+      return [io];
+    });
+    return () => observers.forEach((io) => io.disconnect());
+  }, []);
+  const stickyOn = !buyVisible && !footerVisible;
+
+  // Avisa o botão "Ajuda" (flutuante, no layout) para subir acima da barra.
+  useEffect(() => {
+    if (!stickyOn) return;
+    document.body.dataset.stickyBuy = "on";
+    return () => {
+      delete document.body.dataset.stickyBuy;
+    };
+  }, [stickyOn]);
+
+  function buyFromBar() {
+    if (hasSize && !size) {
+      setError(SIZE_ERROR);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      sizeRef.current?.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      return;
+    }
+    buy();
+  }
+
   function buy() {
     if (hasSize && !size) {
-      setError("Selecione um tamanho.");
+      setError(SIZE_ERROR);
       return;
     }
     const v = find(color, size);
@@ -89,7 +132,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
         <div className="hidden grid-cols-2 gap-1.5 lg:grid">
           {images.map((img, i) => (
             <div key={img.id} className="relative aspect-[3/4] w-full cursor-zoom-in bg-white" onClick={() => setZoomAt(i)}>
-              <ProductImage src={img.url} alt={img.alt || product.title} sizes="(min-width: 1024px) 32vw, 100vw" quality={90} eager={i < 2} />
+              <ProductImage src={img.url} alt={img.alt || product.title} sizes="(min-width: 1024px) 32vw, 100vw" quality={90} eager={i === 0} />
             </div>
           ))}
         </div>
@@ -152,7 +195,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
           )}
 
           {hasSize && (
-            <div>
+            <div ref={sizeRef} className="scroll-mt-24">
               <p className="text-[13px] text-neutral-700">
                 {product.option2Name}: {size && <span className="font-semibold text-black">{size}</span>}
               </p>
@@ -172,7 +215,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
                       }}
                       className={cn(
                         "h-11 min-w-12 border px-3 text-sm font-medium transition",
-                        s === size ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black",
+                        s === size ? "border-black bg-black text-white" : needSize ? "border-red-500 hover:border-black" : "border-neutral-300 hover:border-black",
                         !ok && "cursor-not-allowed text-neutral-300 line-through hover:border-neutral-300",
                       )}
                     >
@@ -181,6 +224,11 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
                   );
                 })}
               </div>
+              {needSize && (
+                <p className="mt-2 text-sm font-medium text-red-600" role="alert">
+                  {SIZE_ERROR}
+                </p>
+              )}
             </div>
           )}
 
@@ -194,36 +242,22 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
             </button>
           )}
 
-          <div>
+          <div ref={buyRef}>
             <button
               type="button"
               onClick={buy}
               disabled={soldOut}
-              className="font-wide h-[46px] w-full bg-btn text-[17px] tracking-[0.18em] text-btn-ink uppercase transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="font-wide h-[52px] w-full bg-btn text-[17px] tracking-[0.18em] text-btn-ink uppercase transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {soldOut ? "Esgotado" : "Comprar"}
             </button>
-            {error && (
+            {error && !needSize && (
               <p className="mt-2 text-sm font-medium text-red-600" role="alert">
                 {error}
               </p>
             )}
+            <TrustLine pricing={pricing} price={price} />
           </div>
-
-          <ul className="grid grid-cols-3 gap-2 py-1 text-center">
-            {[
-              { label: "Sob demanda", icon: <path d="M4 8l8-4 8 4v8l-8 4-8-4V8zm0 0l8 4 8-4M12 12v8" /> },
-              { label: "Troca grátis", icon: <path d="M4 9h12l-3-3M20 15H8l3 3" /> },
-              { label: "Compra segura", icon: <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3zm-3 9l2 2 4-4" /> },
-            ].map((t) => (
-              <li key={t.label} className="flex flex-col items-center gap-1.5 sm:flex-row sm:justify-center">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  {t.icon}
-                </svg>
-                <span className="font-wide text-[10px] tracking-[0.12em] uppercase">{t.label}</span>
-              </li>
-            ))}
-          </ul>
 
           <button type="button" onClick={() => setModal("payments")} className="text-[11px] tracking-[0.12em] uppercase underline underline-offset-4">
             Mais formas de pagamento
@@ -233,16 +267,39 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
 
           {product.description && (
             <details open className="border-t pt-4">
-              <summary className="font-wide cursor-pointer text-[12px] font-bold tracking-[0.14em] uppercase">Descrição</summary>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-neutral-700">
-                {product.description.split(/\n{2,}/).map((para, i) => (
-                  <p key={i} className="whitespace-pre-line">
-                    {para}
-                  </p>
-                ))}
-              </div>
+              <summary className="font-wide cursor-pointer text-[12px] font-bold tracking-[0.14em] uppercase">Tecido e cuidados</summary>
+              <ScannableText text={product.description} />
             </details>
           )}
+        </div>
+      </div>
+
+      <div
+        role="region"
+        aria-label="Comprar"
+        aria-hidden={!stickyOn}
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-40 border-t bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_18px_-14px_rgba(0,0,0,0.35)] transition-transform duration-200 lg:hidden",
+          stickyOn ? "translate-y-0" : "invisible translate-y-full",
+        )}
+      >
+        <div className="mx-auto flex max-w-[640px] items-center gap-3">
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="text-[17px] font-bold">
+              {formatBRL(p.hasPix ? p.pix : price)}
+              {p.hasPix && <span className="text-[13px] font-semibold"> no pix</span>}
+            </p>
+            <p className="truncate text-[12px] text-neutral-600">{p.installmentLabel}</p>
+          </div>
+          <button
+            type="button"
+            onClick={buyFromBar}
+            disabled={soldOut}
+            tabIndex={stickyOn ? 0 : -1}
+            className="font-wide h-12 shrink-0 bg-btn px-8 text-[15px] font-bold tracking-[0.18em] text-btn-ink uppercase transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {soldOut ? "Esgotado" : "Comprar"}
+          </button>
         </div>
       </div>
 
@@ -250,6 +307,70 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
         <Modal title={modal === "sizes" ? "Tabela de medidas" : "Formas de pagamento"} onClose={() => setModal(null)}>
           {modal === "sizes" ? <SizeTable text={sizeChart} /> : <Payments price={price} pricing={pricing} />}
         </Modal>
+      )}
+    </div>
+  );
+}
+
+/** Linha de confiança sob o botão: tudo vem da configuração da loja (Pix e parcelas) ou do que a marca já promete. */
+function TrustLine({ pricing, price }: { pricing: PricingConfig; price: number }) {
+  const n = installmentsFor(price, pricing);
+  const items = [
+    pricing.pixDiscountPercent > 0 && `Pix com ${pricing.pixDiscountPercent}% off`,
+    n > 1 && `Parcele em ${n}x sem juros`,
+    "Troca grátis",
+    "Edição limitada",
+  ].filter((t): t is string => Boolean(t));
+  return (
+    <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
+      {items.map((t) => (
+        <li key={t} className="flex items-center gap-2 text-[12px] leading-tight font-medium">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden>
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Mostra a descrição do produto do jeito que foi escrita, só que fácil de varrer com o olho:
+ * linha curta sozinha vira destaque e parágrafos de várias linhas viram lista.
+ */
+function ScannableText({ text }: { text: string }) {
+  const blocks = text
+    .split(/\n{2,}/)
+    .map((b) => b.split("\n").map((l) => l.trim()).filter(Boolean))
+    .filter((b) => b.length);
+  const withLabel = (line: string) => {
+    const m = /^([^:]{2,28}):\s+(.+)$/.exec(line);
+    return m ? (
+      <>
+        <strong className="font-semibold text-black">{m[1]}:</strong> {m[2]}
+      </>
+    ) : (
+      line
+    );
+  };
+  return (
+    <div className="mt-3 space-y-3 text-sm leading-relaxed text-neutral-700">
+      {blocks.map((lines, i) =>
+        lines.length > 1 ? (
+          <ul key={i} className="space-y-2">
+            {lines.map((l, j) => (
+              <li key={j} className="flex gap-2.5">
+                <span aria-hidden className="mt-[0.62em] h-1 w-1 shrink-0 rounded-full bg-black" />
+                <span>{withLabel(l)}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i} className={lines[0].length <= 40 ? "font-semibold text-black" : undefined}>
+            {withLabel(lines[0])}
+          </p>
+        ),
       )}
     </div>
   );

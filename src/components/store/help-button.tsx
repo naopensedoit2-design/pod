@@ -11,7 +11,7 @@ export function HelpButton({ whatsapp, storeName }: { whatsapp: string; storeNam
       href={`https://wa.me/${number}?text=${text}`}
       target="_blank"
       rel="noreferrer"
-      className="fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[15px] font-bold shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition hover:scale-105"
+      className="fixed right-4 bottom-4 z-50 flex [body[data-sticky-buy=on]_&]:bottom-24 items-center gap-2 rounded-full bg-white px-5 py-3 text-[15px] font-bold shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition-all hover:scale-105"
     >
       Ajuda
     </a>
