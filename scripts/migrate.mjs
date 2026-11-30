@@ -329,6 +329,20 @@ async function applyBlackEstendida(sql) {
   console.log("[migrate] Black Lento estendida aplicada: Pix 15%, frete grátis a partir de R$ 219, prazo 07/12.");
 }
 
+/** Texto curto da faixa da Black: no celular o texto longo era cortado ("…NO P"). Uma única vez; só troca o texto. */
+async function applyPromoTextoCurto(sql) {
+  const patchId = "store:promo-texto-curto:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
+  if (done) return;
+  const [row] = await sql`select data from settings where id = 'store'`;
+  if (row?.data?.bars) {
+    const bars = { ...row.data.bars, promoText: "BLACK ESTENDIDA: 15% OFF NO PIX" };
+    await sql`update settings set data = jsonb_set(data, '{bars}', (${JSON.stringify(bars)})::text::jsonb), updated_at = now() where id = 'store'`;
+  }
+  await sql`insert into data_patches (id) values (${patchId}) on conflict do nothing`;
+  console.log("[migrate] texto da faixa da Black encurtado.");
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -365,6 +379,7 @@ try {
   await applyStorePatches(sql);
   await safeStep("catalog-sync", () => applyCatalogSync(sql));
   await safeStep("black-estendida", () => applyBlackEstendida(sql));
+  await safeStep("promo-texto-curto", () => applyPromoTextoCurto(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

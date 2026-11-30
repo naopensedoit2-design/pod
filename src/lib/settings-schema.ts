@@ -56,7 +56,7 @@ export const settingsSchema = z.object({
           { label: "Seja membro", href: "/#membros" },
         ]),
       promoEnabled: z.boolean().default(true),
-      promoText: z.string().default("BLACK LENTO ESTENDIDA: 15% OFF NO PIX + ATÉ 39% OFF > Últimos dias"),
+      promoText: z.string().default("BLACK ESTENDIDA: 15% OFF NO PIX"),
       promoHref: z.string().default("/produtos?ofertas=1"),
       promoEndsAt: z.string().default("2026-12-07T23:59:00-03:00"),
       messages: z
