@@ -3,30 +3,29 @@
 Objetivo: loja pronta para vender e anunciar (carrossel patrocinado), com experiência de compra profissional.
 Legenda: `[ ]` aberto · `[x]` feito · `(dono)` só o dono faz · `(ok)` precisa de aprovação antes.
 
-## Plano do dono
-> Cole aqui o seu plano de ação. O gerente transforma em itens abaixo, com prioridade e responsável.
-
 ## Agora (P0)
-- [ ] (dono) Apagar produtos antigos na loja e na YouDraw (lista em `STATUS.md`).
-- [ ] (dono) Importar os 10 novos com "Importar todos".
-- [ ] Conferir a vitrine depois da importação: capa nas costas, 4 fotos por cor, zoom, preço, tamanhos. → `operador-loja`
-- [ ] (dono) Decidir o banner Black Lento (acaba 30/11 23:59): prorrogar ou trocar.
-- [ ] Teste de compra de ponta a ponta com um produto novo (modo de teste de pagamento). → `operador-loja`
+- [ ] (dono) **Primeiro pedido real: E02 Off-White para ele.** Teste de ponta a ponta (checkout, Pix, pedido na YouDraw). → `operador-loja` acompanha e confere.
+- [ ] (dono) Responder as perguntas curtas (regime tributário, conta de anúncio, etc.).
+- [ ] Conferir o **pixel de compra** da Meta (precisa da conta de anúncio certa). → gerente
+- [ ] (dono) Apagar na YouDraw as 8 versões antigas (ver `STATUS.md`).
 
 ## Em seguida (P1)
-- [ ] (ok) 5 fotos com modelo na Higgsfield (Caramelo, Manga Rosa Botânica, Torra Lenta, E01, E02). Em espera por pedido do dono.
-- [ ] (ok) E01 no tamanho máximo (hoje 30 cm de largura; limite 40). → `operador-youdraw`
-- [ ] Torra Lenta: versão com letras escuras para as camisetas claras (Branca). → skill `estampas-lento`
-- [ ] Confirmar o nome da cor "Branco Gelo" (Suedine) com o dono.
-- [ ] Pixels (Meta, GA4, TikTok) configurados e disparando? Conferir antes de anunciar.
+- [ ] (ok) Fotos com modelo que faltam (Torra Lenta Azul Marinho, Caramelo e Manga Rosa na Branca, Branco Gelo do E01): precisa liberar a geração na Higgsfield. → gerente
+- [ ] (ok) Refazer E02, E03, E07 a partir do PDF vetorial (300 DPI reais) e recriar os produtos. → `operador-youdraw`
+- [ ] (ok) Melhorar a resolução das 3 artes de IA (gerar em 4K). → skill `estampas-lento`
+- [ ] Carrinho abandonado (e-mail ou WhatsApp). → `operador-loja`
+- [ ] (ok) Campanha de vendas: montar e disparar com o orçamento aprovado; relatório de 3 dias. → gerente
 
 ## Depois (P2)
-- [ ] Plano do carrossel patrocinado: público, orçamento, criativos, objetivo. → gerente (pedir aprovação de gasto).
-- [ ] Páginas institucionais, trocas e prazos revisadas com texto final.
-- [ ] Tabela de medidas por base (a YouDraw não informa; medir com peça física).
+- [ ] Mais tecidos e cores por estampa (Cotton, Suedine), com a descrição de cada tecido.
+- [ ] Teste do Pix 20% (só durante a Black) com a margem de `PRECOS-MARGENS.md`.
+- [ ] Prova social: avaliações e fotos de clientes na página.
+- [ ] Tabela de medidas por base (medir peça física).
 - [ ] Segunda coleção (C03): briefing → skill `estampas-lento`.
 
 ## Feito
-- [x] 10 produtos novos criados na YouDraw, em tamanho máximo, com fotos prontas.
-- [x] Preço de/por, faixa "Edição limitada", fundo branco, zoom, capa nas costas, importação em massa.
+- [x] 10 produtos novos na YouDraw e na loja; 7 antigos arquivados; Black estendida; Pix 15%; frete grátis a partir de 2.
+- [x] Capa com modelo em todos os produtos; fundo branco; zoom; carrinho e página de produto com foco em conversão.
+- [x] Descrições novas (tecido, caimento, estampa, edição limitada).
+- [x] Margens, imposto e CAC de equilíbrio (`PRECOS-MARGENS.md`); estratégia (`ESTRATEGIA-VENDAS.md`); índice de arquivos de impressão.
 - [x] Estrutura de gestão (esta pasta, skill `gerente-lento`, agentes `operador-youdraw` e `operador-loja`).

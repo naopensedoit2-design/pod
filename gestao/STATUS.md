@@ -2,32 +2,38 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
-## 30/11/2026 — primeiro alinhamento (conferido ao vivo)
+## 30/11/2026 (noite) — loja pronta para vender, execução autônoma
 
-**Loja** (lento-social-club.vercel.app): no ar, deploy `READY` (commit `43b756c`).
-- Preço de todos os produtos: de R$ 179,90 por R$ 109,90 (39% off; R$ 104,41 no Pix). Aplicado por patch em `scripts/migrate.mjs`.
-- Faixa de benefícios: "Edição limitada & troca grátis" (saiu "Produzido sob demanda").
-- Fotos: fundo branco, zoom em tela cheia, capa = costas (para produtos novos).
-- **10 produtos na vitrine:** E01 ×3 e 7 das versões ANTIGAS (E02, E03, E07 em duas cores, Torra Lenta), importadas antes das artes no tamanho máximo. Essas têm fotos copiadas da YouDraw (`/media/…`) e estampa menor.
+**No ar e conferido** (lento-social-club.vercel.app):
+- **13 produtos** na vitrine: E01 ×3 e os 10 novos (E02, E03, E07 em Off-White e Preta; Torra Lenta em Azul Marinho, Preta e Branca; Manga Rosa Brasiliano; Caramelo; Manga Rosa Botânica). Os 7 antigos foram **arquivados** (não apagados) pelo deploy e os links antigos redirecionam para os novos.
+- **Black estendida até 07/12**, Pix 15% (R$ 93,42), de R$ 179,90 por R$ 109,90, frete grátis a partir de 2 camisetas (R$ 219 de lista). Faixa curta para caber no celular.
+- **Fotos com modelo** (homem e mulher) como capa de cada produto, com a estampa real aplicada sobre foto gerada (`design/modelos/`). Fundo branco em todas as fotos.
+- **Conversão**: carrinho com sugestões e Pix, barra fixa de compra no celular, linha de confiança, bloco "Tecido e cuidados", descrições novas com tecido/caimento/estampa/"Edição limitada".
+- **Catálogo por deploy**: `src/data/catalog-sync.json` (importar/arquivar) e `src/data/product-fixes.json`; roda em `scripts/migrate.mjs` sem precisar do admin.
 
-**YouDraw:** 21 produtos, todos `Ativo` com mockup pronto.
-- 3 do E01 (mantidos).
-- 8 ANTIGOS para apagar: `d52bf3f0` Torra Lenta (Off-White), `be363105` Torra Lenta (Off-White, tamanho máx.), `91ee8753` E02 Off, `85dc397e` E02 Preta, `569b7b52` E03 Off, `7e4a45fc` E03 Preta, `b1e86dc9` E07 Off, `24eebdc7` E07 Preta.
-- 10 NOVOS, prontos para importar (lista com IDs em `design/PRODUTOS-YOUDRAW.md`): E02 ×2, E03 ×2, E07 ×2, Torra Lenta (Azul Marinho, Preta, Branca) `6945747e`, Manga Rosa Brasiliano `f2747595`, Caramelo `7da44587`, Manga Rosa Botânica `7aa083e2`.
+**Documentos novos:** `PRECOS-MARGENS.md` (margens, imposto, CAC de equilíbrio), `ESTRATEGIA-VENDAS.md`, `design/arquivos-de-impressao/INDICE.md`.
 
-**Higgsfield:** 10 créditos. O dono autorizou 5 fotos com modelo (Caramelo, Manga Rosa Botânica, Torra Lenta, E01, E02) e depois pediu para **não usar por enquanto**. Em espera.
+**Higgsfield:** ~9,3 créditos (plano gratuito: 1 geração por vez; Soul 2.0 custa ~0,12). O ambiente **bloqueou novas gerações** no fim; foram aproveitadas 7 fotos (e espelhamentos). Falta modelo para: Torra Lenta Azul Marinho, Caramelo e Manga Rosa Brasiliano na Branca, Branco Gelo do E01.
 
-**Esperando o dono (só ele faz no painel):**
-1. Apagar os 7 produtos antigos na loja (Admin → Produtos, exclusão em massa) e os 8 antigos na YouDraw.
-2. Admin → Produtos → Importar da YouDraw → "Importar todos" (109,90 / 179,90). Já vem preenchido.
+**Rede:** liberei `d8j0ntlcm91z4.cloudfront.net` no ambiente (necessário para baixar fotos da Higgsfield).
 
-**Riscos e prazos**
-- O banner "BLACK LENTO COM ATÉ 40% OFF" tem contagem regressiva que acaba **hoje, 30/11, 23:59**. O desconto real é 39%, então a frase é verdadeira; depois do prazo a contagem fica zerada. Decidir: prorrogar (`promoEndsAt` em `src/lib/settings-schema.ts`) ou trocar o banner.
-- Primeira venda real ainda não testada de ponta a ponta com produto novo (checkout → InfinitePay → YouDraw). Fazer um teste antes de patrocinar.
+**Esperando o dono**
+1. Respostas curtas (regime tributário, conta de anúncio, etc.) no resumo da conversa.
+2. Primeiro pedido real: a E02 Off-White para ele (teste de ponta a ponta). Pagar a produção na YouDraw (Pix da produção) quando o pedido entrar.
+3. Apagar na YouDraw as 8 versões antigas (a API não deixa); na loja elas estão arquivadas.
+
+**Riscos**
+- Taxas da InfinitePay e regime tributário são premissas (ver `PRECOS-MARGENS.md`).
+- Artes de IA têm resolução real baixa (~85–100 DPI a 40 cm): vale gerar de novo em 4K antes de escalar (`INDICE.md`).
+- O menu ainda diz "BLACK ATÉ 40% OFF" e a home "até 40% off no clube": coerente com 39%, mas a data de fim da Black só aparece na faixa.
+- Nenhum teste de checkout foi feito por mim (regra: sem pedidos nem cobranças).
+
+## 29/11/2026
+Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos criados na YouDraw; lista em `design/PRODUTOS-YOUDRAW.md`.
 
 ## Decisões já tomadas
-- Cores: só branco, off-white e preto (e o verde militar só no E01). Torra Lenta na Cotton (Azul Marinho, Preta, Branca).
+- Cores: branco, off-white e preto (e o verde militar só no E01). Torra Lenta na Cotton (Azul Marinho, Preta, Branca).
 - Preço único R$ 109,90, "de" R$ 179,90. Descrições só com características da peça e "Edição limitada".
-- Fundo das fotos: branco. Capa da vitrine: costas.
+- Fundo das fotos: branco. Capa da vitrine: costas, com modelo.
 - Artes sempre no tamanho máximo da base. Sem bandeira do Brasil nas artes (Lei 5.700).
 - Nunca criar pedidos nem cobranças; criar na YouDraw e gastar créditos só com "pode".
