@@ -22,3 +22,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Qualquer trabalho de estampa (criar, refazer, avaliar, produzir) segue a skill `.claude/skills/estampas-lento/SKILL.md`: briefing, leitura precisa das referências, conceitos, direção de arte, crítica do agente `diretor-de-arte` (`.claude/agents/`) e produção.
 - Ferramentas em `design/tools/` (rode `bash design/tools/setup.sh` no início da sessão). Cada projeto fica em `design/<projeto>/`.
 - Na YouDraw: criar arte e produto só com aprovação do usuário; nunca criar pedidos ou cobranças. A chave é injetada pelo proxy (`Bearer proxy-injected`).
+
+## Gestão da marca (leia primeiro)
+
+- Em qualquer conversa sobre a loja ou a marca, comece lendo `gestao/STATUS.md` e `gestao/PLANO.md` e siga a skill `.claude/skills/gerente-lento/SKILL.md` (o chat atua como gerente: organiza, delega, confere, pede aprovação e atualiza esses arquivos no fim).
+- Especialistas (subagentes): `diretor-de-arte` (crítica de estampas), `operador-youdraw` (produtos na YouDraw), `operador-loja` (código, deploy e conferência da loja no ar).
+- Aprovação do dono antes de criar/apagar na YouDraw ou na loja, gastar créditos ou dinheiro, publicar ou mudar preço. Nunca criar pedidos nem cobranças.
