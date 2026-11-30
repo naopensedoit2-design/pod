@@ -51,7 +51,7 @@
   ]
  },
  "f92df304-66cf-4aeb-b40d-fd32b007c17f": {
-  "version": "e01-v2-branco-sem-modelo",
+  "version": "e01-v2-branco-sem-modelo-liso",
   "images": [
    {
     "url": "/products/e01/v2/e01-suedine-preto-1-costas.webp",
@@ -69,7 +69,7 @@
     "alt": "Camiseta E01 Social Club Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/e01/v2/e01-suedine-preto-4-detalhe-frente.webp",
+    "url": "/products/e01/v2/e01-suedine-preto-4-detalhe-frente-liso.webp",
     "color": "Preto",
     "alt": "Camiseta E01 Social Club Preta — detalhe do logo do peito"
    },
@@ -455,7 +455,7 @@
   ]
  },
  "608433e1-d4a2-4d77-bcae-57af96b499ff": {
-  "version": "d001-v1",
+  "version": "d001-v1-liso",
   "images": [
    {
     "url": "/products/d001/v1/interludio-40-preta-1-costas.webp",
@@ -473,14 +473,14 @@
     "alt": "Camiseta Interlúdio Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/d001/v1/interludio-40-preta-4-detalhe-frente.webp",
+    "url": "/products/d001/v1/interludio-40-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta Interlúdio Preta — detalhe da estampa do peito"
    }
   ]
  },
  "e27e1b59-1dd2-408b-b52a-01a6d4f8c719": {
-  "version": "d001-v1",
+  "version": "d001-v1-liso",
   "images": [
    {
     "url": "/products/d001/v1/interludio-34-preto-1-costas.webp",
@@ -498,7 +498,7 @@
     "alt": "Camiseta Interlúdio Preto — detalhe da estampa das costas"
    },
    {
-    "url": "/products/d001/v1/interludio-34-preto-4-detalhe-frente.webp",
+    "url": "/products/d001/v1/interludio-34-preto-4-detalhe-frente-liso.webp",
     "color": "Preto",
     "alt": "Camiseta Interlúdio Preto — detalhe da estampa do peito"
    }
@@ -765,7 +765,7 @@
   ]
  },
  "90ac7372-5e68-438c-8101-638e83a979bf": {
-  "version": "c02-v1-sem-modelo",
+  "version": "c02-v1-sem-modelo-liso",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-1-costas.webp",
@@ -783,7 +783,7 @@
     "alt": "Camiseta E02 Run Club Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-4-detalhe-frente.webp",
+    "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta E02 Run Club Preta — detalhe do logo no peito"
    }
@@ -815,7 +815,7 @@
   ]
  },
  "91e856fd-1945-4a4b-8d2e-9873d52645f3": {
-  "version": "c02-v1-sem-modelo",
+  "version": "c02-v1-sem-modelo-liso",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-1-costas.webp",
@@ -833,7 +833,7 @@
     "alt": "Camiseta E03 Nothing to Prove Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-4-detalhe-frente.webp",
+    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta E03 Nothing to Prove Preta — detalhe do logo no peito"
    }
@@ -865,7 +865,7 @@
   ]
  },
  "fed2085d-05d7-48e2-895e-e4fd64878b9b": {
-  "version": "c02-v1-sem-modelo",
+  "version": "c02-v1-sem-modelo-liso",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-1-costas.webp",
@@ -883,14 +883,14 @@
     "alt": "Camiseta E07 Chess Dept. Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-4-detalhe-frente.webp",
+    "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta E07 Chess Dept. Preta — detalhe do logo no peito"
    }
   ]
  },
  "be363105-1bb4-4302-968a-565968b1614b": {
-  "version": "c02-v1",
+  "version": "c02-v1-liso",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-1-costas.webp",
@@ -908,7 +908,7 @@
     "alt": "Camiseta Torra Lenta Azul Marinho — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-4-detalhe-frente.webp",
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-4-detalhe-frente-liso.webp",
     "color": "Azul Marinho",
     "alt": "Camiseta Torra Lenta Azul Marinho — detalhe do logo no peito"
    },
@@ -928,7 +928,7 @@
     "alt": "Camiseta Torra Lenta Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-torra-lenta-preta-4-detalhe-frente.webp",
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta Torra Lenta Preta — detalhe do logo no peito"
    },
@@ -955,7 +955,7 @@
   ]
  },
  "6945747e-580b-4189-986f-2521ae6a5ad1": {
-  "version": "c02-v1-sem-modelo",
+  "version": "c02-v1-sem-modelo-liso",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-1-costas.webp",
@@ -973,7 +973,7 @@
     "alt": "Camiseta Torra Lenta Azul Marinho — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-4-detalhe-frente.webp",
+    "url": "/products/c02/v1/camiseta-torra-lenta-azul-marinho-4-detalhe-frente-liso.webp",
     "color": "Azul Marinho",
     "alt": "Camiseta Torra Lenta Azul Marinho — detalhe do logo no peito"
    },
@@ -993,7 +993,7 @@
     "alt": "Camiseta Torra Lenta Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-torra-lenta-preta-4-detalhe-frente.webp",
+    "url": "/products/c02/v1/camiseta-torra-lenta-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta Torra Lenta Preta — detalhe do logo no peito"
    },

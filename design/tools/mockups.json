@@ -201,6 +201,19 @@
      "cx": 498,
      "seam": 87
     }
+   },
+   "Bege": {
+    "hex": "#d9c6af",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/auto-0159e9dc-10e5-4a49-90bd-0a9272e3647d.png",
+     "cx": 502,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/auto-83e3e0cc-84bf-437e-bea9-722a34dc96e3.png",
+     "cx": 498,
+     "seam": 87
+    }
    }
   }
  }

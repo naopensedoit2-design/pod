@@ -1,0 +1,76 @@
+{
+ "prefix": "LENTO C03",
+ "ref_prefix": "lento-c03",
+ "suffix": {},
+ "designs": [
+  {
+   "id": "CAR2",
+   "slug": "caramelo-v2",
+   "name": "Camiseta Caramelo",
+   "front": "CAR2-frente.png",
+   "back": "CAR2-costas.png",
+   "colors": {
+    "40": [
+     "Off-White",
+     "Branca"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO. Edição limitada.",
+   "placement": {
+    "backTop": 7
+   }
+  },
+  {
+   "id": "MRB2",
+   "slug": "manga-rosa-brasiliano-v2",
+   "name": "Camiseta Manga Rosa Brasiliano",
+   "front": "MRB2-frente.png",
+   "back": "MRB2-costas.png",
+   "colors": {
+    "40": [
+     "Branca",
+     "Off-White"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO. Edição limitada.",
+   "placement": {
+    "backTop": 7
+   }
+  },
+  {
+   "id": "TLD",
+   "slug": "torra-lenta-escura",
+   "name": "Camiseta Torra Lenta",
+   "front": "TLD-frente.png",
+   "back": "TLD-costas.png",
+   "colors": {
+    "17": [
+     "Azul Marinho",
+     "Preta"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO. Edição limitada.",
+   "placement": {
+    "backTop": 8
+   }
+  },
+  {
+   "id": "TLC",
+   "slug": "torra-lenta-clara",
+   "name": "Camiseta Torra Lenta",
+   "front": "TLC-frente.png",
+   "back": "TLC-costas.png",
+   "colors": {
+    "17": [
+     "Branca",
+     "Off-White",
+     "Bege"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO. Edição limitada.",
+   "placement": {
+    "backTop": 8
+   }
+  }
+ ]
+}
