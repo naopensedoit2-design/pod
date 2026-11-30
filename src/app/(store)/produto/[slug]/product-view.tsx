@@ -289,14 +289,14 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
               {formatBRL(p.hasPix ? p.pix : price)}
               {p.hasPix && <span className="text-[13px] font-semibold"> no pix</span>}
             </p>
-            <p className="truncate text-[12px] text-neutral-600">{p.installmentLabel}</p>
+            <p className="text-[12px] text-neutral-600">{p.installmentLabel.replace(/^ou /, "")}</p>
           </div>
           <button
             type="button"
             onClick={buyFromBar}
             disabled={soldOut}
             tabIndex={stickyOn ? 0 : -1}
-            className="font-wide h-12 shrink-0 bg-btn px-8 text-[15px] font-bold tracking-[0.18em] text-btn-ink uppercase transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="font-wide h-12 shrink-0 bg-btn px-6 text-[15px] font-bold tracking-[0.16em] text-btn-ink uppercase transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {soldOut ? "Esgotado" : "Comprar"}
           </button>
