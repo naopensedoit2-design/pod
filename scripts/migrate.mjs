@@ -343,6 +343,36 @@ async function applyPromoTextoCurto(sql) {
   console.log("[migrate] texto da faixa da Black encurtado.");
 }
 
+/**
+ * Pix a 20% durante a Black (decisão do dono em 30/11): uma única vez. Troca o percentual (a tela e o pagamento leem o
+ * mesmo valor, sales.pixDiscountPercent), o texto da faixa e o "15% OFF" do benefício. Para voltar atrás, edite no painel.
+ */
+async function applyPix20(sql) {
+  const patchId = "store:pix-20:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
+  if (done) return;
+  const [row] = await sql`select data from settings where id = 'store'`;
+  if (row?.data) {
+    const bars = { ...(row.data.bars ?? {}), promoText: "BLACK ESTENDIDA: 20% OFF NO PIX" };
+    if (Array.isArray(bars.benefits)) {
+      bars.benefits = bars.benefits.map((b) => ({ ...b, strong: typeof b?.strong === "string" ? b.strong.replace(/^(\s*)15(\s*%)/, (_m, pre, post) => `${pre}20${post}`) : b?.strong }));
+    }
+    const sales = { ...(row.data.sales ?? {}), pixDiscountPercent: 20 };
+    await sql.begin(async (tx) => {
+      await tx`update settings
+               set data = jsonb_set(jsonb_set(data, '{bars}', (${JSON.stringify(bars)})::text::jsonb), '{sales}', (${JSON.stringify(sales)})::text::jsonb),
+                   updated_at = now()
+               where id = 'store'`;
+      const [c] = await tx`select (data->'sales'->>'pixDiscountPercent')::numeric as pix from settings where id = 'store'`;
+      if (Number(c.pix) !== 20) throw new Error("conferência do Pix 20% não bateu (revertido)");
+      await tx`insert into data_patches (id) values (${patchId}) on conflict do nothing`;
+    });
+  } else {
+    await sql`insert into data_patches (id) values (${patchId}) on conflict do nothing`;
+  }
+  console.log("[migrate] Pix a 20% aplicado.");
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -380,6 +410,7 @@ try {
   await safeStep("catalog-sync", () => applyCatalogSync(sql));
   await safeStep("black-estendida", () => applyBlackEstendida(sql));
   await safeStep("promo-texto-curto", () => applyPromoTextoCurto(sql));
+  await safeStep("pix-20", () => applyPix20(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
