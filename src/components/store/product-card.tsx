@@ -51,13 +51,14 @@ export function ProductCard({ product, pricing, priority = false }: { product: C
             className="transition duration-500 group-hover:scale-[1.02]"
           />
         )}
+        {/* Segunda foto só em telas com mouse (hover): no toque a capa (costas) fica fixa e a foto nem é baixada. */}
         {product.image2 && (
           <ProductImage
             src={product.image2}
             alt=""
             decorative
             sizes={CARD_SIZES}
-            className="bg-white opacity-0 transition duration-500 group-hover:opacity-100"
+            className="hidden bg-white opacity-0 transition duration-500 group-hover:opacity-100 [@media(hover:hover)]:block"
           />
         )}
         <div className="absolute top-3 left-3">
@@ -68,7 +69,10 @@ export function ProductCard({ product, pricing, priority = false }: { product: C
         <h3 className="text-[14px] font-medium sm:text-[15px]">{product.title}</h3>
         <p className="mt-0.5 text-[13px] sm:text-[14px]">
           {product.compareAtCents && product.compareAtCents > product.priceCents && (
-            <s className="mr-1.5 text-neutral-500">{formatBRL(product.compareAtCents)}</s>
+            <>
+              <span className="sr-only">de </span>
+              <s className="mr-1.5 text-neutral-500">{formatBRL(product.compareAtCents)}</s>
+            </>
           )}
           <strong>
             {formatBRL(p.hasPix ? p.pix : product.priceCents)}
