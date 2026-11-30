@@ -1,13 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { cn, formatBRL } from "@/lib/format";
 import { cartCount, cartSubtotal, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
+import { ProductImage } from "./product-image";
 
-export function CartDrawer({ pricing }: { pricing: PricingConfig }) {
+/** Produto sugerido no carrinho (só o que a gaveta mostra: foto de capa = costas, nome e preço). */
+export type CartSuggestion = {
+  id: number;
+  slug: string;
+  title: string;
+  priceCents: number;
+  compareAtCents: number | null;
+  image: string;
+};
+
+const SUGGESTIONS_SHOWN = 2;
+
+export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConfig; suggestions?: CartSuggestion[] }) {
   const { lines, open, setOpen, setQuantity, remove, hydrated } = useCart();
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     void useCart.persist.rehydrate();
@@ -15,12 +29,15 @@ export function CartDrawer({ pricing }: { pricing: PricingConfig }) {
 
   useEffect(() => {
     if (!open) return;
+    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      before?.focus?.({ preventScroll: true });
     };
   }, [open, setOpen]);
 
@@ -30,28 +47,32 @@ export function CartDrawer({ pricing }: { pricing: PricingConfig }) {
   const missing = Math.max(0, threshold - subtotal);
   const progress = threshold > 0 ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 0;
   const p = priceLines(subtotal, pricing);
+  const pixSavings = p.hasPix ? Math.max(0, subtotal - p.pix) : 0;
+
+  const picks = suggestions.filter((s) => !lines.some((l) => l.productId === s.id)).slice(0, SUGGESTIONS_SHOWN);
 
   return (
     <div className={cn("fixed inset-0 z-[70]", open ? "visible" : "invisible")} aria-hidden={!open}>
       <div className={cn("absolute inset-0 bg-black/40 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")} onClick={() => setOpen(false)} />
       <aside
         role="dialog"
+        aria-modal="true"
         aria-label="Carrinho"
         className={cn(
-          "absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col bg-white shadow-2xl transition-transform duration-300",
+          "absolute inset-y-0 right-0 flex h-dvh w-full max-w-[440px] flex-col bg-white shadow-2xl transition-transform duration-300",
           open ? "translate-x-0" : "translate-x-full",
         )}
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b px-5">
           <h2 className="font-wide text-sm font-bold tracking-[0.18em] uppercase">Carrinho ({hydrated ? count : 0})</h2>
-          <button type="button" onClick={() => setOpen(false)} className="p-1 text-3xl leading-none" aria-label="Fechar carrinho">
+          <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="p-1 text-3xl leading-none" aria-label="Fechar carrinho">
             ×
           </button>
         </div>
 
         {threshold > 0 && lines.length > 0 && (
           <div className="shrink-0 border-b bg-neutral-50 px-5 py-3">
-            <p className="text-[13px]">
+            <p className="text-[14px]">
               {missing > 0 ? (
                 <>
                   Faltam <strong>{formatBRL(missing)}</strong> para <strong>FRETE GRÁTIS</strong>
@@ -62,14 +83,21 @@ export function CartDrawer({ pricing }: { pricing: PricingConfig }) {
                 </>
               )}
             </p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-200">
+            <div
+              className="mt-2 h-2 overflow-hidden rounded-full bg-neutral-200"
+              role="progressbar"
+              aria-label="Progresso para o frete grátis"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
+            >
               <div className="h-full rounded-full bg-brand transition-all duration-500" style={{ width: `${progress}%` }} />
             </div>
           </div>
         )}
 
         {lines.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-5 px-8 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center gap-5 overflow-y-auto px-5 py-6 text-center">
             <p className="font-wide text-sm tracking-[0.14em] uppercase">Seu carrinho está vazio</p>
             <Link
               href="/produtos?novidades=1"
@@ -78,76 +106,141 @@ export function CartDrawer({ pricing }: { pricing: PricingConfig }) {
             >
               Ver lançamentos
             </Link>
+            {picks.length > 0 && (
+              <Suggestions title="Mais vendidos" picks={picks} pricing={pricing} open={open} missing={0} onNavigate={() => setOpen(false)} className="w-full text-left" />
+            )}
           </div>
         ) : (
-          <ul className="flex-1 divide-y overflow-y-auto px-5">
-            {lines.map((l) => (
-              <li key={l.variantId} className="flex gap-4 py-4">
-                <Link href={`/produto/${l.slug}`} onClick={() => setOpen(false)} className="w-[84px] shrink-0 bg-neutral-100">
-                  {l.image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={l.image} alt={l.title} className="aspect-[3/4] w-full bg-white object-contain" />
-                  )}
-                </Link>
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <div className="flex justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{l.title}</p>
-                      <p className="text-xs text-neutral-500">{l.variantLabel}</p>
-                    </div>
-                    <button type="button" onClick={() => remove(l.variantId)} className="h-fit text-xs text-neutral-400 underline hover:text-black">
-                      Remover
-                    </button>
-                  </div>
-                  <div className="mt-auto flex items-center justify-between pt-3">
-                    <div className="flex items-center border">
-                      <button type="button" className="h-8 w-8 text-lg" onClick={() => setQuantity(l.variantId, l.quantity - 1)} aria-label="Diminuir">
-                        −
-                      </button>
-                      <span className="w-8 text-center text-sm tabular-nums">{l.quantity}</span>
-                      <button
-                        type="button"
-                        className="h-8 w-8 text-lg disabled:opacity-30"
-                        disabled={l.maxQuantity != null && l.quantity >= l.maxQuantity}
-                        onClick={() => setQuantity(l.variantId, l.quantity + 1)}
-                        aria-label="Aumentar"
-                      >
-                        +
+          <div className="flex-1 overflow-y-auto px-5">
+            <ul className="divide-y">
+              {lines.map((l) => (
+                <li key={l.variantId} className="flex gap-4 py-4">
+                  <Link href={`/produto/${l.slug}`} onClick={() => setOpen(false)} className="relative aspect-[3/4] w-[84px] shrink-0 bg-white">
+                    {l.image && <ProductImage src={l.image} alt={l.title} sizes="84px" />}
+                  </Link>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium">{l.title}</p>
+                        <p className="text-xs text-neutral-500">{l.variantLabel}</p>
+                      </div>
+                      <button type="button" onClick={() => remove(l.variantId)} className="h-fit text-xs text-neutral-500 underline hover:text-black">
+                        Remover
                       </button>
                     </div>
-                    <span className="text-sm font-semibold">{formatBRL(l.unitPriceCents * l.quantity)}</span>
+                    <div className="mt-auto flex items-center justify-between pt-3">
+                      <div className="flex items-center border">
+                        <button type="button" className="h-8 w-8 text-lg" onClick={() => setQuantity(l.variantId, l.quantity - 1)} aria-label="Diminuir">
+                          −
+                        </button>
+                        <span className="w-8 text-center text-sm tabular-nums">{l.quantity}</span>
+                        <button
+                          type="button"
+                          className="h-8 w-8 text-lg disabled:opacity-30"
+                          disabled={l.maxQuantity != null && l.quantity >= l.maxQuantity}
+                          onClick={() => setQuantity(l.variantId, l.quantity + 1)}
+                          aria-label="Aumentar"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <span className="text-sm font-semibold">{formatBRL(l.unitPriceCents * l.quantity)}</span>
+                    </div>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+            {picks.length > 0 && (
+              <Suggestions title="Complete o pedido" picks={picks} pricing={pricing} open={open} missing={missing} onNavigate={() => setOpen(false)} className="border-t py-5" />
+            )}
+          </div>
         )}
 
         {lines.length > 0 && (
-          <div className="shrink-0 border-t px-5 pt-4 pb-5">
+          <div className="shrink-0 border-t bg-white px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-10px_18px_-14px_rgba(0,0,0,0.35)]">
             <div className="flex items-baseline justify-between">
               <span className="text-sm text-neutral-600">Subtotal</span>
               <span className="text-lg font-bold">{formatBRL(subtotal)}</span>
             </div>
             {p.hasPix && (
-              <p className="text-right text-sm">
-                <strong>{formatBRL(p.pix)}</strong> no Pix ({pricing.pixDiscountPercent}% off)
-              </p>
+              <>
+                <p className="text-right text-sm">
+                  <strong>{formatBRL(p.pix)}</strong> no Pix ({pricing.pixDiscountPercent}% off)
+                </p>
+                {pixSavings > 0 && (
+                  <p className="mt-1.5 bg-emerald-50 px-3 py-1.5 text-center text-[13px] font-semibold text-emerald-800">
+                    Pagando no Pix você economiza {formatBRL(pixSavings)}
+                  </p>
+                )}
+              </>
             )}
-            <p className="text-right text-xs text-neutral-500">{p.installmentLabel}</p>
+            <p className="mt-1 text-right text-xs text-neutral-600">{p.installmentLabel}</p>
             <Link
               href="/checkout"
               onClick={() => setOpen(false)}
-              className="font-wide mt-4 flex h-12 items-center justify-center bg-btn text-sm font-bold tracking-[0.22em] text-btn-ink uppercase transition hover:opacity-90"
+              className="font-wide mt-3 flex h-14 items-center justify-center bg-btn text-[15px] font-bold tracking-[0.22em] text-btn-ink uppercase transition hover:opacity-90"
             >
               Finalizar compra
             </Link>
-            <button type="button" onClick={() => setOpen(false)} className="mt-3 w-full text-center text-xs tracking-wide text-neutral-500 underline">
+            <button type="button" onClick={() => setOpen(false)} className="mt-2 w-full py-1.5 text-center text-xs tracking-wide text-neutral-600 underline">
               Continuar comprando
             </button>
           </div>
         )}
       </aside>
     </div>
+  );
+}
+
+/** "Complete o pedido": produtos da loja que ainda não estão no carrinho. Fotos só carregam com a gaveta aberta. */
+function Suggestions({
+  title,
+  picks,
+  pricing,
+  open,
+  missing,
+  onNavigate,
+  className,
+}: {
+  title: string;
+  picks: CartSuggestion[];
+  pricing: PricingConfig;
+  open: boolean;
+  /** Quanto falta (em centavos) para o frete grátis; 0 quando já ganhou ou não há limite. */
+  missing: number;
+  onNavigate: () => void;
+  className?: string;
+}) {
+  return (
+    <section className={className} aria-label={title}>
+      <h3 className="font-wide mb-3 text-[12px] font-bold tracking-[0.16em] uppercase">{title}</h3>
+      <ul className="space-y-3">
+        {picks.map((s) => {
+          const sp = priceLines(s.priceCents, pricing);
+          const completesShipping = missing > 0 && s.priceCents >= missing;
+          return (
+            <li key={s.id}>
+              <Link href={`/produto/${s.slug}`} onClick={onNavigate} className="flex items-center gap-3 border p-2 transition hover:border-black">
+                <span className="relative block aspect-[3/4] w-[64px] shrink-0 bg-white">
+                  {open && <ProductImage src={s.image} alt="" decorative sizes="64px" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[13px] leading-snug font-medium">{s.title}</span>
+                  <span className="mt-0.5 block text-[13px]">
+                    {s.compareAtCents && s.compareAtCents > s.priceCents && <s className="mr-1.5 text-neutral-500">{formatBRL(s.compareAtCents)}</s>}
+                    <strong>
+                      {formatBRL(sp.hasPix ? sp.pix : s.priceCents)}
+                      {sp.hasPix && " no pix"}
+                    </strong>
+                  </span>
+                  {completesShipping && <span className="mt-0.5 block text-[12px] font-semibold text-emerald-800">Com este, frete grátis</span>}
+                </span>
+                <span className="font-wide shrink-0 pr-1 text-[11px] font-bold tracking-[0.14em] uppercase underline underline-offset-4">Ver</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

@@ -1,21 +1,31 @@
 import { StoreHeader } from "@/components/store/header";
 import { StoreFooter } from "@/components/store/footer";
-import { CartDrawer } from "@/components/store/cart-drawer";
+import { CartDrawer, type CartSuggestion } from "@/components/store/cart-drawer";
 import { HelpButton } from "@/components/store/help-button";
 import { TrackingScripts } from "@/components/store/tracking";
-import { getCategories, getFooterPages } from "@/lib/catalog";
+import { getCategories, getFooterPages, listProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
 
 export default async function StoreLayout({ children }: LayoutProps<"/">) {
-  const [settings, pages, categories] = await Promise.all([getSettings(), getFooterPages(), getCategories()]);
+  const [settings, pages, categories, topSellers] = await Promise.all([
+    getSettings(),
+    getFooterPages(),
+    getCategories(),
+    // Mesma consulta (em cache) da seção "Mais vendidos" da home: alimenta o "Complete o pedido" do carrinho.
+    listProducts({ sort: "mais-vendidos", limit: 8 }),
+  ]);
   const pricing = getPricing(settings);
+  const suggestions: CartSuggestion[] = topSellers
+    .filter((p) => p.image && !p.soldOut)
+    .slice(0, 6)
+    .map((p) => ({ id: p.id, slug: p.slug, title: p.title, priceCents: p.priceCents, compareAtCents: p.compareAtCents, image: p.image! }));
   return (
     <>
       <StoreHeader settings={settings} />
       <main className="min-h-[50vh]">{children}</main>
       <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
-      <CartDrawer pricing={pricing} />
+      <CartDrawer pricing={pricing} suggestions={suggestions} />
       <HelpButton whatsapp={settings.company.whatsapp} storeName={settings.brand.name} />
       <TrackingScripts {...settings.tracking} />
     </>
