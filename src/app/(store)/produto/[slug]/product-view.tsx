@@ -27,7 +27,15 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
   const find = (c: string, s: string) =>
     product.variants.find((v) => (!hasColor || v.option1 === c) && (!hasSize || v.option2 === s));
 
-  const firstColor = colors.find((c) => product.variants.some((v) => v.option1 === c.name && isAvailable(v)))?.name ?? colors[0]?.name ?? "";
+  // abre na cor da foto de capa (a mesma do card da vitrine), se ela estiver disponível
+  const coverColor = product.images[0]?.color ?? "";
+  const firstColor =
+    (coverColor && colors.some((c) => c.name === coverColor) && product.variants.some((v) => v.option1 === coverColor && isAvailable(v))
+      ? coverColor
+      : null) ??
+    colors.find((c) => product.variants.some((v) => v.option1 === c.name && isAvailable(v)))?.name ??
+    colors[0]?.name ??
+    "";
   const [color, setColor] = useState(firstColor);
   const [size, setSize] = useState(sizes.length === 1 ? sizes[0] : "");
   const [error, setError] = useState("");

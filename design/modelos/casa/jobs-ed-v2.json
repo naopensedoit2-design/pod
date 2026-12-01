@@ -1,0 +1,24 @@
+[
+ {
+  "id": "ed-estudio-e01-costas-v2",
+  "foto": "casa/base/h4-ed-estudio-costas.png",
+  "arte": "../e01-social-club/E01-costas-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3371,
+   "y": 0.1659,
+   "width": 0.3345,
+   "height": 0.2423
+  },
+  "gola": [
+   850,
+   368
+  ],
+  "barra_y": 1305,
+  "ombros": [
+   612,
+   1095
+  ]
+ }
+]

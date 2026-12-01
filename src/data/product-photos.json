@@ -1,8 +1,18 @@
 {
  "_sobre": "Fotos de produto em alta resolução (3:4), geradas a partir das artes de impressão, e cores das bolinhas (swatches) quando a cor informada pela YouDraw não bate com a foto. A chave é o ID do produto na YouDraw. Ao publicar, scripts/migrate.mjs aplica cada versão uma única vez; a importação pela YouDraw também usa estes dados.",
  "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7": {
-  "version": "e01-v2-branco-sem-modelo",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/e01-classic-off-white-modelo-1.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E01 Social Club Off-White — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/e01-classic-off-white-modelo-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E01 Social Club Off-White — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/e01/v2/e01-classic-offwhite-1-costas.webp",
     "color": "Off-White",
@@ -51,8 +61,18 @@
   ]
  },
  "f92df304-66cf-4aeb-b40d-fd32b007c17f": {
-  "version": "e01-v2-branco-sem-modelo-liso",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/e01-suedine-verde-militar-modelo-1.webp",
+    "color": "Verde Militar",
+    "alt": "Camiseta E01 Social Club Suedine Verde Militar — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/e01-suedine-verde-militar-modelo-2-detalhe.webp",
+    "color": "Verde Militar",
+    "alt": "Camiseta E01 Social Club Suedine Verde Militar — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/e01/v2/e01-suedine-preto-1-costas.webp",
     "color": "Preto",
@@ -695,8 +715,18 @@
   ]
  },
  "7aa083e2-ae0a-4c52-abc6-04478931d086": {
-  "version": "c02-v1-sem-modelo",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/manga-rosa-botanica-off-white-modelo-1.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Botânica Off-White — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/manga-rosa-botanica-off-white-modelo-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Botânica Off-White — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-1-costas.webp",
     "color": "Off-White",
@@ -740,8 +770,18 @@
   ]
  },
  "5aa60b59-41dc-40a5-8f41-75a1df41c99d": {
-  "version": "c02-v1-sem-modelo",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/e02-run-club-off-white-modelo-1.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E02 Run Club Off-White — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/e02-run-club-off-white-modelo-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E02 Run Club Off-White — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-1-costas.webp",
     "color": "Off-White",
@@ -765,8 +805,18 @@
   ]
  },
  "90ac7372-5e68-438c-8101-638e83a979bf": {
-  "version": "c02-v1-sem-modelo-liso",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/e02-run-club-preta-modelo-1.webp",
+    "color": "Preta",
+    "alt": "Camiseta E02 Run Club Preta — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/e02-run-club-preta-modelo-2-detalhe.webp",
+    "color": "Preta",
+    "alt": "Camiseta E02 Run Club Preta — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-1-costas.webp",
     "color": "Preta",
@@ -790,8 +840,18 @@
   ]
  },
  "64b055bd-2afc-4bdf-82d7-73eae0ba6e03": {
-  "version": "c02-v1-sem-modelo",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/e03-nothing-to-prove-off-white-modelo-1.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E03 Nothing to Prove Off-White — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/e03-nothing-to-prove-off-white-modelo-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E03 Nothing to Prove Off-White — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-1-costas.webp",
     "color": "Off-White",
@@ -865,8 +925,18 @@
   ]
  },
  "fed2085d-05d7-48e2-895e-e4fd64878b9b": {
-  "version": "c02-v1-sem-modelo-liso",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/e07-chess-dept-preta-modelo-1.webp",
+    "color": "Preta",
+    "alt": "Camiseta E07 Chess Dept. Preta — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/e07-chess-dept-preta-modelo-2-detalhe.webp",
+    "color": "Preta",
+    "alt": "Camiseta E07 Chess Dept. Preta — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-1-costas.webp",
     "color": "Preta",
@@ -1020,8 +1090,18 @@
   ]
  },
  "73557114-1df4-4e66-be0e-2b44cdf1da58": {
-  "version": "c03-v1",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/caramelo-off-white-modelo-1.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caramelo Off-White — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/caramelo-off-white-modelo-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caramelo Off-White — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/c03/v1/camiseta-caramelo-car2-off-white-1-costas.webp",
     "color": "Off-White",
@@ -1065,8 +1145,18 @@
   ]
  },
  "11b06553-146e-4277-8266-03c6c606b5ca": {
-  "version": "c03-v1",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/manga-rosa-brasiliano-branca-modelo-1.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Brasiliano Branca — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/manga-rosa-brasiliano-branca-modelo-2-detalhe.webp",
+    "color": "Branca",
+    "alt": "Camiseta Manga Rosa Brasiliano Branca — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-branca-1-costas.webp",
     "color": "Branca",
@@ -1220,8 +1310,18 @@
   ]
  },
  "04c11fbb-01fb-4cca-b894-f271e20e2316": {
-  "version": "c04-v1",
+  "version": "modelos-v2",
   "images": [
+   {
+    "url": "/products/modelos/v2/torra-lenta-azul-marinho-modelo-1.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — com modelo, costas"
+   },
+   {
+    "url": "/products/modelos/v2/torra-lenta-azul-marinho-modelo-2-detalhe.webp",
+    "color": "Azul Marinho",
+    "alt": "Camiseta Torra Lenta Azul Marinho — detalhe da estampa no corpo"
+   },
    {
     "url": "/products/c04/v1/torra-lenta-tld3-azul-marinho-1-costas.webp",
     "color": "Azul Marinho",
@@ -1261,6 +1361,66 @@
     "url": "/products/c04/v1/torra-lenta-tld3-preta-4-detalhe-frente.webp",
     "color": "Preta",
     "alt": "Camiseta Torra Lenta Preta — detalhe do peito"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-branca-1-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Torra Lenta Branca — costas"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-branca-2-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Torra Lenta Branca — frente"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-branca-3-detalhe-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Torra Lenta Branca — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-branca-4-detalhe-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Torra Lenta Branca — detalhe do peito"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Torra Lenta Off-White — costas"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Torra Lenta Off-White — frente"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Torra Lenta Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Torra Lenta Off-White — detalhe do peito"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-bege-1-costas.webp",
+    "color": "Bege",
+    "alt": "Camiseta Torra Lenta Bege — costas"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-bege-2-frente.webp",
+    "color": "Bege",
+    "alt": "Camiseta Torra Lenta Bege — frente"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-bege-3-detalhe-costas.webp",
+    "color": "Bege",
+    "alt": "Camiseta Torra Lenta Bege — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c04/v1/torra-lenta-tlc3-bege-4-detalhe-frente.webp",
+    "color": "Bege",
+    "alt": "Camiseta Torra Lenta Bege — detalhe do peito"
    }
   ]
  },
