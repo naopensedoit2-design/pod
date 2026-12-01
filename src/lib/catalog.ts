@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { and, asc, desc, eq, gt, ilike, isNotNull, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gt, ilike, isNotNull, ne, or, sql, type SQL, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { banners, categories, pages, productImages, products, variants } from "@/db/schema";
 
@@ -119,7 +119,8 @@ export async function getProductBySlug(slug: string) {
   cacheLife("max");
 
   const p = await db.query.products.findFirst({
-    where: and(eq(products.slug, slug), eq(products.status, "active")),
+    // "unlisted" (oculto): abre e vende pelo link, mas fica fora da vitrine, da busca e das listas
+    where: and(eq(products.slug, slug), inArray(products.status, ["active", "unlisted"])),
     with: {
       category: true,
       images: { orderBy: [asc(productImages.sortOrder), asc(productImages.id)] },

@@ -40,7 +40,7 @@ const productSchema = z.object({
   slug: z.string().trim().default(""),
   description: z.string().default(""),
   categoryId: z.number().int().nullable().default(null),
-  status: z.enum(["draft", "active", "archived"]),
+  status: z.enum(["draft", "active", "unlisted", "archived"]),
   priceCents: z.number().int().min(100, "Preço mínimo R$ 1,00."),
   compareAtCents: z.number().int().min(0).nullable().default(null),
   tags: z.array(z.string().trim().min(1)).default([]),
@@ -194,10 +194,10 @@ export async function duplicateProductAction(id: number) {
 export type BulkResult = { ok: boolean; message: string };
 
 const idsSchema = z.array(z.number().int().positive()).min(1, "Selecione pelo menos um produto.").max(1000);
-const statusSchema = z.enum(["active", "draft", "archived"]);
+const statusSchema = z.enum(["active", "unlisted", "draft", "archived"]);
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-export async function bulkSetProductStatusAction(ids: number[], status: "active" | "draft" | "archived"): Promise<BulkResult> {
+export async function bulkSetProductStatusAction(ids: number[], status: "active" | "unlisted" | "draft" | "archived"): Promise<BulkResult> {
   await requireAdmin();
   const parsedIds = idsSchema.safeParse(ids);
   const parsedStatus = statusSchema.safeParse(status);
@@ -209,7 +209,7 @@ export async function bulkSetProductStatusAction(ids: number[], status: "active"
     .returning({ id: products.id });
   updateTag("products");
   refresh();
-  const verb = { active: ["ativado", "ativados"], draft: ["movido para rascunho", "movidos para rascunho"], archived: ["arquivado", "arquivados"] }[parsedStatus.data];
+  const verb = { active: ["ativado", "ativados"], unlisted: ["ocultado (só pelo link)", "ocultados (só pelo link)"], draft: ["movido para rascunho", "movidos para rascunho"], archived: ["arquivado", "arquivados"] }[parsedStatus.data];
   return { ok: true, message: `${plural(rows.length, "produto", "produtos")} ${rows.length === 1 ? verb[0] : verb[1]}.` };
 }
 
@@ -245,7 +245,7 @@ const bulkEditSchema = z.object({
   removeTags: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
   isNew: z.enum(["keep", "yes", "no"]).default("keep"),
   isFeatured: z.enum(["keep", "yes", "no"]).default("keep"),
-  status: z.enum(["keep", "active", "draft", "archived"]).default("keep"),
+  status: z.enum(["keep", "active", "unlisted", "draft", "archived"]).default("keep"),
 });
 
 export type BulkEditInput = z.input<typeof bulkEditSchema>;

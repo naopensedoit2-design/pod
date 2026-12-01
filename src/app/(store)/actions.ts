@@ -101,7 +101,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   let subtotal = 0;
   for (const [variantId, quantity] of merged) {
     const v = rows.find((r) => r.id === variantId);
-    if (!v || v.product.status !== "active") return { ok: false, error: "Um dos produtos do carrinho não está mais disponível. Atualize o carrinho." };
+    if (!v || (v.product.status !== "active" && v.product.status !== "unlisted")) return { ok: false, error: "Um dos produtos do carrinho não está mais disponível. Atualize o carrinho." };
     if (v.stock !== null && v.stock < quantity)
       return { ok: false, error: `Só temos ${v.stock} unidade(s) de ${v.product.title} (${variantLabel(v.option1, v.option2)}).` };
     const unit = v.priceCents ?? v.product.priceCents;

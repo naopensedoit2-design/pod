@@ -216,5 +216,75 @@
     }
    }
   }
+ },
+ "81": {
+  "label": "Oversized Texture",
+  "catalog_name": "Camiseta Oversized Texture",
+  "cm_per_px": 0.09915,
+  "front_offset_cm": 10.0,
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G2",
+   "G3"
+  ],
+  "colors": {
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/hA98c6W289kyMcfXzmm6g6A2EMONw9NyzcM0ccKw.png",
+     "cx": 500,
+     "seam": 152
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/VdnuWsoMtv2zD4tPOZJdbodNFUSKEjtgZYfaznVY.png",
+     "cx": 500,
+     "seam": 159
+    }
+   },
+   "Azul Mediterrâneo": {
+    "hex": "#2e5e8c",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/1IEMlPIvfOOXmOEhBs4M5AXjgr2o2OmTdOssD096.png",
+     "cx": 500,
+     "seam": 152
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/kOtcUD1s03cDyE2ldFgVHcsrlreabp50S14hvHLT.png",
+     "cx": 500,
+     "seam": 161
+    }
+   }
+  }
+ },
+ "43": {
+  "label": "Oversized Heavy Boxy",
+  "catalog_name": "Camiseta Oversized Heavy Boxy",
+  "cm_per_px": 0.0896,
+  "front_offset_cm": 10.0,
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG"
+  ],
+  "colors": {
+   "Preta": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/4etUr8R3jYNr8LgK0rkUTaxAvt013llF7Crk3aAS.png",
+     "cx": 503,
+     "seam": 230
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/YzM2ukDLcThAe2wyVOSa1zRLkE4Sw7LcZHJjdTwz.png",
+     "cx": 500,
+     "seam": 154
+    }
+   }
+  }
  }
 }

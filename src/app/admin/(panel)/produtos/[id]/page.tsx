@@ -45,7 +45,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
           slug: p.slug,
           description: p.description,
           categoryId: p.categoryId,
-          status: p.status as "draft" | "active" | "archived",
+          status: p.status as "draft" | "active" | "unlisted" | "archived",
           priceCents: p.priceCents,
           compareAtCents: p.compareAtCents,
           tags: p.tags,

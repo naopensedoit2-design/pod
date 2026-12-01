@@ -1,0 +1,80 @@
+{
+ "E01T": {
+  "name": "Camiseta E01 Social Club Texture Off White",
+  "bases": {
+   "81": {
+    "placements": {
+     "front": {
+      "x": 0.5512,
+      "y": 0.2307,
+      "width": 0.0992,
+      "height": 0.0424
+     },
+     "back": {
+      "x": 0.3447,
+      "y": 0.2397,
+      "width": 0.3107,
+      "height": 0.2251
+     }
+    },
+    "productId": "f426c38e-25eb-4889-b97a-7db22115de61"
+   }
+  },
+  "artworks": {
+   "front": 72911,
+   "back": 72912
+  }
+ },
+ "E01TB": {
+  "name": "Camiseta E01 Social Club Texture Azul Mediterrâneo",
+  "bases": {
+   "81": {
+    "placements": {
+     "front": {
+      "x": 0.5512,
+      "y": 0.2307,
+      "width": 0.0992,
+      "height": 0.0424
+     },
+     "back": {
+      "x": 0.3447,
+      "y": 0.2417,
+      "width": 0.3107,
+      "height": 0.2251
+     }
+    },
+    "productId": "fa8cb536-2206-4c10-88d3-5b0cfb6b842d"
+   }
+  },
+  "artworks": {
+   "front": 80678,
+   "back": 80679
+  }
+ },
+ "TLH": {
+  "name": "Camiseta Torra Lenta Heavy Boxy Preta",
+  "bases": {
+   "43": {
+    "placements": {
+     "front": {
+      "x": 0.5616,
+      "y": 0.3171,
+      "width": 0.106,
+      "height": 0.0748
+     },
+     "back": {
+      "x": 0.3213,
+      "y": 0.2433,
+      "width": 0.3574,
+      "height": 0.4436
+     }
+    },
+    "productId": "0e170cdd-f1b8-491f-811b-821dd12d3a92"
+   }
+  },
+  "artworks": {
+   "front": 80657,
+   "back": 80680
+  }
+ }
+}

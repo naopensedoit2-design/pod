@@ -1,0 +1,55 @@
+{
+ "prefix": "LENTO PILOTO",
+ "ref_prefix": "lento-piloto",
+ "suffix": {},
+ "designs": [
+  {
+   "id": "E01T",
+   "slug": "e01-texture-off",
+   "name": "Camiseta E01 Social Club Texture Off White",
+   "front": "E01-frente.png",
+   "back": "E01-costas.png",
+   "colors": {
+    "81": [
+     "Off White"
+    ]
+   },
+   "desc": "Piloto LENTO.",
+   "placement": {
+    "backTop": 8
+   }
+  },
+  {
+   "id": "E01TB",
+   "slug": "e01-texture-azul",
+   "name": "Camiseta E01 Social Club Texture Azul Mediterrâneo",
+   "front": "E01M-frente.png",
+   "back": "E01M-costas.png",
+   "colors": {
+    "81": [
+     "Azul Mediterrâneo"
+    ]
+   },
+   "desc": "Piloto LENTO.",
+   "placement": {
+    "backTop": 8
+   }
+  },
+  {
+   "id": "TLH",
+   "slug": "torra-lenta-heavy-preta",
+   "name": "Camiseta Torra Lenta Heavy Boxy Preta",
+   "front": "TLH-frente.png",
+   "back": "TLH-costas.png",
+   "colors": {
+    "43": [
+     "Preta"
+    ]
+   },
+   "desc": "Piloto LENTO.",
+   "placement": {
+    "backTop": 8
+   }
+  }
+ ]
+}

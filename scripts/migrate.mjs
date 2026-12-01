@@ -205,7 +205,9 @@ async function applyCatalogSync(sql) {
         continue;
       }
       const fix = fixes[ydId] && !ydId.startsWith("_") ? fixes[ydId] : null;
-      const plan = buildImport(yd, { priceCents, compareAtCents, fix, photosManifest });
+      const ov = sync.overrides?.[ydId] ?? null; // piloto: preço próprio, sem "de", e status (ex.: "unlisted" = só pelo link)
+      const plan = buildImport(yd, { priceCents: ov?.priceCents ?? priceCents, compareAtCents: ov ? (ov.compareAtCents ?? null) : compareAtCents, fix, photosManifest });
+      if (ov?.status) plan.product.status = ov.status;
 
       await sql.begin(async (tx) => {
         await tx`select pg_advisory_xact_lock(hashtext('lento-catalog-sync'))`; // dois builds ao mesmo tempo não duplicam
