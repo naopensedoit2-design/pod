@@ -1,0 +1,48 @@
+[
+ {
+  "id": "ed-estudio-e01-costas",
+  "foto": "casa/base/h4-ed-estudio-costas.png",
+  "arte": "../e01-social-club/E01-costas-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3371,
+   "y": 0.1659,
+   "width": 0.3345,
+   "height": 0.2423
+  },
+  "gola": [
+   872,
+   368
+  ],
+  "barra_y": 1305,
+  "mult": 1.1,
+  "sx": 0.94
+ },
+ {
+  "id": "ed-lounge-e01-frente",
+  "foto": "casa/base/h4-ed-lounge-frente.png",
+  "arte": "../e01-social-club/E01-frente-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "lado": "front",
+  "placement": {
+   "x": 0.553,
+   "y": 0.2367,
+   "width": 0.1068,
+   "height": 0.0456
+  },
+  "gola": [
+   1060,
+   776
+  ],
+  "barra_y": 1700,
+  "mult": 1.0,
+  "manual": {
+   "cx": 1212,
+   "top": 893,
+   "w": 149,
+   "rot": 8
+  }
+ }
+]

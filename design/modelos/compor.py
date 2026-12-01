@@ -69,6 +69,15 @@ def compor(j):
     y0 = seam + (p['y'] * 1000 - seam_m) * s
     art = arte.resize((max(1, round(aw * j.get('sx', 1.0))), max(1, round(ah))), Image.LANCZOS)
     aw = art.width
+    # "manual": {"cx": centro x, "top": topo y, "w": largura px, "rot": graus (+ = horário)} para poses fora do eixo (sentado, inclinado)
+    if j.get('manual'):
+        m = j['manual']
+        aw = m['w']; ah = aw * arte.height / arte.width
+        art = arte.resize((round(aw), round(ah)), Image.LANCZOS)
+        if m.get('rot'):
+            art = art.rotate(-m['rot'], resample=Image.BICUBIC, expand=True)
+        x0 = m['cx'] - art.width / 2
+        y0 = m['top'] - (art.height - ah) / 2
     A = np.zeros((H, W, 4), np.float32)
     xi, yi = round(x0), round(y0)
     sx0, sy0 = max(0, -xi), max(0, -yi)
