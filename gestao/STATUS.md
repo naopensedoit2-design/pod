@@ -2,6 +2,12 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 01/12/2026 (tarde) — fase 2 começou
+- Higgsfield **Lite anual** assinado: 109 créditos (100/mês).
+- Página do Facebook criada. Conta de anúncio: dono teve erro, vai tentar de novo.
+- Dono arquiva os produtos antigos pelo painel da loja e depois apaga na YouDraw (nunca os pilotos `f426c38e`, `fa8cb536`, `0e170cdd`).
+- InfinitePay fica na conta pessoa física por enquanto.
+
 ## 01/12/2026 — piloto de produção (compra do dono)
 - 3 produtos novos na YouDraw e na loja, **ocultos** (status "unlisted": abrem e vendem só pelo link, fora da vitrine e da busca), preço de custo + taxas, sem "de":
   - E01 Texture Off White `f426c38e` e Azul Mediterrâneo (arte toda creme) `fa8cb536`: R$ 139,90 (Pix R$ 111,92); custo R$ 104,25.
