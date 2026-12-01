@@ -2,6 +2,10 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 02/12/2026 — fotos de modelo retiradas
+- Dono reprovou as montagens com modelo (proporção irreal; ex.: Manga Rosa Brasiliano com estampa "colada" no corpo girado). Voltou a foto plana em 9 produtos; só a **Torra Lenta** mantém modelo. Criativos refeitos com fotos planas + lounge + Torra Lenta.
+- Lição: montagem de estampa em foto de IA só funciona com as costas retas para a câmera e estampa média. Para foto de modelo de verdade: sessão com a peça real do piloto (chega 07–09/12).
+
 ## 01/12/2026 (madrugada) — fotos com modelo no ar + criativos
 - **10 produtos com foto de modelo** (estúdio editorial: fundo verde-acinzentado, jeans claro, tênis branco, boné vermelho/marinho): capa de corpo inteiro + detalhe da estampa. Homem 4, mulheres 5 e 6. Sem modelo: E01 Suedine Branco Gelo, E03 Preta, E07 Off-White.
 - Estampa agora dimensionada pela largura entre as costuras do ombro (`compor.py`, `ombros`), com luz da foto aplicada. Corrige a falha que o dono viu (estampa grande demais, quase na costura).
