@@ -11,9 +11,9 @@ Nada foi publicado nem gasto. O dono define orçamento, datas e oferta; o gerent
 | Arquivo | Formato | Uso |
 |---|---|---|
 | `feed-4x5-lounge.jpg` | 1080×1350 | Imagem única no feed. Clima da marca: "Arrive late. Leave later." |
-| `feed-4x5-grade.jpg` | 1080×1350 | Imagem única: 4 estampas no corpo + logo. Mostra variedade. |
-| `story-9x16-e02.jpg` | 1080×1920 | Stories e Reels (área de texto do Instagram respeitada). |
-| `carrossel-00-abertura.jpg` + `carrossel-01…10` | 1080×1080 | Carrossel no feed: abertura vermelha + 10 estampas no corpo, cada cartão com link para o produto. |
+| `feed-4x5-grade.jpg` | 1080×1350 | Imagem única: 3 estampas em foto plana + Torra Lenta com modelo + logo. Mostra variedade. |
+| `story-9x16-torra-lenta.jpg` | 1080×1920 | Stories e Reels (área de texto do Instagram respeitada). |
+| `carrossel-00-abertura.jpg` + `carrossel-01…10` | 1080×1080 | Carrossel no feed: abertura vermelha + 10 estampas em foto plana (Torra Lenta com modelo), cada cartão com link para o produto. |
 
 ## Manga Rosa Brasiliano (02/12) — melhores candidatos para o 1º anúncio
 `manga-rosa-feed-4x5-mercado.jpg` (principal), `manga-rosa-feed-4x5-estudio.jpg`, `manga-rosa-story-9x16.jpg`, carrossel `manga-rosa-carrossel-1…4`. Texto sugerido: "Manga Rosa. Coleção Brasiliano. Oversized com estampa grande nas costas — edição limitada."
