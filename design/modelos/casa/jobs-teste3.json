@@ -1,0 +1,21 @@
+[
+ {
+  "id": "teste3-jeansclaro-costas",
+  "foto": "casa/base/h4-off-jeansclaro-costas.png",
+  "arte": "../e01-social-club/E01-costas-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3371,
+   "y": 0.1659,
+   "width": 0.3345,
+   "height": 0.2423
+  },
+  "gola": [
+   895,
+   379
+  ],
+  "barra_y": 1394,
+  "mult": 1.1
+ }
+]
