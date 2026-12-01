@@ -157,7 +157,10 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
             {formatBRL(p.hasPix ? p.pix : price)}
             {p.hasPix && <span> no pix</span>}
           </p>
-          <p className="mt-1 text-[13px] text-neutral-500">{p.installmentLabel}</p>
+          <p className="mt-1 text-[13px] text-neutral-500">
+            {p.hasPix && <>{formatBRL(price)} no cartão · </>}
+            {p.installmentLabel}
+          </p>
         </div>
 
         <div className="mt-5 space-y-5 border-t pt-5">

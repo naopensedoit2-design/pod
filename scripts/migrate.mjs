@@ -409,6 +409,18 @@ async function applyPromoTextoCurto(sql) {
  * Pix a 20% durante a Black (decisão do dono em 30/11): uma única vez. Troca o percentual (a tela e o pagamento leem o
  * mesmo valor, sales.pixDiscountPercent), o texto da faixa e o "15% OFF" do benefício. Para voltar atrás, edite no painel.
  */
+/** Produtos sem categoria (ex.: E01 Classic antigo) entram em Camisetas, para o trilho de navegação. Uma vez. */
+async function applyCategoryFix(sql) {
+  const id = "fix-category-null:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const cat = await findTshirtCategoryId(sql);
+  if (!cat) return;
+  const r = await sql`update products set category_id = ${cat}, updated_at = now() where category_id is null and status <> 'archived' returning id`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(`[migrate] categoria corrigida em ${r.length} produto(s).`);
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -473,6 +485,7 @@ try {
   await safeStep("black-estendida", () => applyBlackEstendida(sql));
   await safeStep("promo-texto-curto", () => applyPromoTextoCurto(sql));
   await safeStep("pix-20", () => applyPix20(sql));
+  await safeStep("category-fix", () => applyCategoryFix(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
