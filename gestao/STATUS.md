@@ -7,7 +7,9 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
   - E01 Texture Off White `f426c38e` e Azul Mediterrâneo (arte toda creme) `fa8cb536`: R$ 139,90 (Pix R$ 111,92); custo R$ 104,25.
   - Torra Lenta Heavy Boxy Preta `0e170cdd`: R$ 129,90 (Pix R$ 103,92); custo R$ 94,24.
 - Importação agora não espera o mockup da YouDraw quando o produto tem fotos próprias.
-- Próximo: dono compra (P) → acompanhar pedido, pagar produção na YouDraw, medir prazos de produção e entrega.
+- Dono fez o pedido na loja e pagou a produção na YouDraw (01/12). Medir prazos de produção e entrega.
+- Pix: a conta InfinitePay estava sem chave Pix cadastrada (QR não gerava). Desconto do Pix agora incide só nos produtos (antes pegava o frete).
+- A chave da YouDraw não tem o escopo `orders:read`: não consigo acompanhar pedidos pela API.
 
 ## 01/12/2026 — correções do dono (C03)
 - Capas voltaram para foto plana (as fotos com modelo ficaram inconsistentes entre si; refazer numa sessão única).
