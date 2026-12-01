@@ -1,7 +1,7 @@
 {
  "_doc": "Catálogo da loja sincronizado no deploy (scripts/migrate.mjs, applyCatalogSync), porque no deploy não há sessão de admin. 'import': produtos da YouDraw a criar na loja (ativos, com preço e 'de' abaixo, fotos de product-photos.json e descrição de product-fixes.json); só entram se estiverem Ativos e com mockup 'ready' na YouDraw, senão ficam para o deploy seguinte. 'retire': produtos antigos arquivados (nunca apagados), somente depois que TODOS os de 'import' já estiverem na loja. Cada passo vale uma única vez (tabela data_patches).",
  "priceCents": 10990,
- "compareAtCents": 17990,
+ "compareAtCents": null,
  "import": [
   "5aa60b59-41dc-40a5-8f41-75a1df41c99d",
   "90ac7372-5e68-438c-8101-638e83a979bf",

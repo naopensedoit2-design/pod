@@ -421,6 +421,43 @@ async function applyCategoryFix(sql) {
   console.log(`[migrate] categoria corrigida em ${r.length} produto(s).`);
 }
 
+/**
+ * Preço por tecido (estudo de 01/12/2026, gestao/PRECOS-MARGENS.md), sem preço "de" (só valeria se já vendido por aquele valor).
+ * O tecido sai do maior custo de produção das variações. Pilotos ("unlisted") ficam como estão. Uma vez.
+ */
+async function applyPrecoPorTecido(sql) {
+  const id = "pricing:por-tecido:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const tiers = [
+    [3600, 11990], // Classic (R$ 30,63)
+    [4600, 13990], // Suedine (R$ 41,57)
+    [6000, 14990], // Cotton (R$ 48,91)
+    [9800, 22990], // Heavy Boxy (R$ 94,24)
+    [11000, 24990], // Texture (R$ 104,25)
+  ];
+  await sql.begin(async (tx) => {
+    const rows = await tx`select p.id, p.title, max(v.production_cost_cents) as cost from products p
+                          join variants v on v.product_id = p.id
+                          where p.status = 'active' group by p.id, p.title`;
+    for (const r of rows) {
+      const cost = Number(r.cost) || 0;
+      const tier = tiers.find(([max]) => cost > 0 && cost <= max);
+      if (!tier) { console.warn(`[migrate] preço: ${r.title} sem faixa (custo ${cost}), mantido.`); continue; }
+      await tx`update products set price_cents = ${tier[1]}, compare_at_cents = null, updated_at = now() where id = ${r.id}`;
+      await tx`update variants set price_cents = null where product_id = ${r.id}`;
+      console.log(`[migrate] preço: ${r.title} -> ${tier[1]}`);
+    }
+    const [row] = await tx`select data from settings where id = 'store'`;
+    if (row?.data?.menu) {
+      const menu = row.data.menu.map((m) => (/40%/.test(m.label ?? "") ? { ...m, label: "Black: 20% off no Pix", href: "/produtos" } : m));
+      await tx`update settings set data = ${JSON.stringify({ ...row.data, menu })}::text::jsonb where id = 'store'`;
+    }
+    await tx`update banners set title = replace(title, 'até 40% off', '20% off no Pix') where title ilike '%40% off%'`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -486,6 +523,7 @@ try {
   await safeStep("promo-texto-curto", () => applyPromoTextoCurto(sql));
   await safeStep("pix-20", () => applyPix20(sql));
   await safeStep("category-fix", () => applyCategoryFix(sql));
+  await safeStep("preco-por-tecido", () => applyPrecoPorTecido(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
