@@ -2,6 +2,14 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 01/12/2026 (madrugada) — fotos com modelo no ar + criativos
+- **10 produtos com foto de modelo** (estúdio editorial: fundo verde-acinzentado, jeans claro, tênis branco, boné vermelho/marinho): capa de corpo inteiro + detalhe da estampa. Homem 4, mulheres 5 e 6. Sem modelo: E01 Suedine Branco Gelo, E03 Preta, E07 Off-White.
+- Estampa agora dimensionada pela largura entre as costuras do ombro (`compor.py`, `ombros`), com luz da foto aplicada. Corrige a falha que o dono viu (estampa grande demais, quase na costura).
+- Página do produto abre na cor da foto de capa.
+- **Criativos do 1º anúncio** prontos em `design/ads/v1/` (feed 4:5 ×2, story 9:16, carrossel 1:1 com 11 cartões). Textos e proposta em `ADS-CRIATIVOS.md`. Nada publicado.
+- Higgsfield: ~74 créditos.
+- Esperando o dono: orçamento, datas e se o anúncio fala de oferta (Black acaba 07/12).
+
 ## 01/12/2026 (noite) — preços novos e revisão das páginas
 - Preço por tecido no ar (cartão / Pix 20% / "de"): Classic 119,90 / 95,92 / 179,90 · Suedine 139,90 / 111,92 / 199,90 · Cotton 149,90 / 119,92 / 219,90 · Heavy Boxy 229,90 / 183,92 / 329,90 · Texture 249,90 / 199,92 / 349,90. Estudo em `PRECOS-MARGENS.md` (lucro ≥ 20% já pagando ~R$ 30 de anúncio por peça).
 - Dono quer o preço "de" (ancoragem). Risco aceito: Meta pode recusar anúncio com desconto irreal; mantemos ~33%.
