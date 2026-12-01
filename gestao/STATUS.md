@@ -9,6 +9,9 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 - E01 Texture Azul Mediterrâneo: base de um drop futuro (não vai à vitrine agora). Off White corrigida pelo dono na YouDraw.
 - Modelos fixos escolhidos: homem 4, mulheres 5 e 6 (`design/modelos/casa/`).
 
+- **Anúncio:** sem conta nova. Usamos a conta "C01 090124" (portfólio BM Leonardo) e o pixel "CD02 - Limpo" `401002402350096`, já instalado no site (visita, produto, carrinho, checkout e compra). Página LENTO Social Club `1458534154017273` liberada para anúncio. O Gerenciador travava no Brave: desligar o Shields ou usar Chrome/Edge anônimo.
+- **Fotos com modelo:** teste aprovado no formato (homem 4, E01 Off-White). Dono achou a calça bege apagada: testando calça preta x jeans escuro (`design/modelos/casa/teste/`). Créditos Higgsfield: ~99.
+
 ## 01/12/2026 (tarde) — fase 2 começou
 - Higgsfield **Lite anual** assinado: 109 créditos (100/mês).
 - Página do Facebook criada. Conta de anúncio: dono teve erro, vai tentar de novo.
