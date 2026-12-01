@@ -29,8 +29,8 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 
-def mockup_hem(base, cor):
-    f = os.path.join(HERE, '../tools/.cache/mockups', f'{base}-{slug(cor)}-back.png')
+def mockup_hem(base, cor, lado='back'):
+    f = os.path.join(HERE, '../tools/.cache/mockups', f'{base}-{slug(cor)}-{lado}.png')
     a = np.asarray(Image.open(f).convert('RGBA'))[..., 3] > 40
     if a.shape[0] != 1000:
         a = np.asarray(Image.open(f).convert('RGBA').resize((1000, 1000)))[..., 3] > 40
@@ -56,9 +56,10 @@ def compor(j):
         foto_u8 = cv2.inpaint(foto_u8, (bad * 255).astype(np.uint8), 6, cv2.INPAINT_TELEA)
     foto = foto_u8.astype(np.float32)
     arte = Image.open(os.path.join(HERE, j['arte'])).convert('RGBA')
-    g = BASES[j['base']]['colors'][j['cor']]['back']
+    lado = j.get('lado', 'back')  # 'back' (costas) ou 'front' (frente, logo do peito)
+    g = BASES[j['base']]['colors'][j['cor']][lado]
     seam_m, cx_m = g['seam'], g['cx']
-    hem_m = mockup_hem(j['base'], j['cor'])
+    hem_m = mockup_hem(j['base'], j['cor'], lado)
     cx, seam = j['gola']
     s = (j['barra_y'] - seam) / (hem_m - seam_m) * j.get('mult', 1.0)
     p = j['placement']
