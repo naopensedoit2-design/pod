@@ -8,6 +8,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
   - Torra Lenta Heavy Boxy Preta `0e170cdd`: R$ 129,90 (Pix R$ 103,92); custo R$ 94,24.
 - Importação agora não espera o mockup da YouDraw quando o produto tem fotos próprias.
 - Dono fez o pedido na loja e pagou a produção na YouDraw (01/12). Medir prazos de produção e entrega.
+  - Pagamento confirmado 01/12 01:57, em produção; previsão de entrega 07/12 a 09/12 (6 a 8 dias).
 - Pix: a conta InfinitePay estava sem chave Pix cadastrada (QR não gerava). Desconto do Pix agora incide só nos produtos (antes pegava o frete).
 - A chave da YouDraw não tem o escopo `orders:read`: não consigo acompanhar pedidos pela API.
 
