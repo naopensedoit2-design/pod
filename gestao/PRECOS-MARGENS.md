@@ -1,3 +1,17 @@
+# Proposta de 01/12/2026 — preço por tecido, com o anúncio na conta
+
+Premissas por camiseta: imposto 6%, taxa Pix 1% / cartão 3x 6%, frete grátis absorvido ~R$ 5 em média, **anúncio R$ 30 por camiseta vendida** (CAC ~R$ 40 por pedido de 1,3 peça). Meta: ≥ 20% de lucro **depois do anúncio** mesmo no Pix da Black (20% off).
+
+| Tecido | Custo | Cheio (cartão) | Pix 20% | Lucro Pix c/ anúncio | Lucro cartão c/ anúncio |
+|---|---|---|---|---|---|
+| Classic | 30,63 | 119,90 | 95,92 | 23,58 (25%) | 39,88 (33%) |
+| Suedine | 41,57 | 139,90 | 111,92 | 27,52 (25%) | 46,54 (33%) |
+| Cotton | 48,91 | 149,90 | 119,92 | 27,62 (23%) | 48,00 (32%) |
+| Heavy Boxy | 94,24 | 229,90 | 183,92 | 41,81 (23%) | 73,07 (32%) |
+| Texture | 104,25 | 249,90 | 199,92 | 46,68 (23%) | 80,66 (32%) |
+
+Preço "de": não inventar. Só usar se a peça foi vendida antes por aquele valor (CDC e regras da Meta).
+
 # Preços, margens e imposto — LENTO (atualizado em 30/11/2026)
 
 Tudo calculado por camiseta vendida, **antes do custo do anúncio e do frete**. Os custos de produção são os reais da YouDraw (frente + costas, qualquer tamanho). Preço de lista R$ 109,90, "de" R$ 179,90.
