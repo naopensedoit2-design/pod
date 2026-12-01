@@ -2,6 +2,11 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 02/12/2026 — Manga Rosa Brasiliano com modelo (método novo, aprovado para testar)
+- 4 fotos (GPT Image 2.6, 1 crédito cada): estúdio branco (camiseta Branca, frente e costas) e feira (Off-White, frente e costas), nas referências do dono. A IA desenha a estampa a partir da **foto real do produto** (importada da loja) — sem colagem: proporção, dobra e orientação corretas; texto conferido letra a letra. Prompts e checklist em `design/modelos/manga-rosa/prompts.md`.
+- Capa da página = feira (Off-White). Criativos `design/ads/v1/manga-rosa-*` (feed 4:5 ×2, story 9:16, carrossel 1:1 ×4).
+- Higgsfield: ~70 créditos.
+
 ## 02/12/2026 — fotos de modelo retiradas
 - Dono reprovou as montagens com modelo (proporção irreal; ex.: Manga Rosa Brasiliano com estampa "colada" no corpo girado). Voltou a foto plana em 9 produtos; só a **Torra Lenta** mantém modelo. Criativos refeitos com fotos planas + lounge + Torra Lenta.
 - Lição: montagem de estampa em foto de IA só funciona com as costas retas para a câmera e estampa média. Para foto de modelo de verdade: sessão com a peça real do piloto (chega 07–09/12).

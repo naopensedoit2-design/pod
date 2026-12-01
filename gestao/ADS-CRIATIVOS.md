@@ -15,6 +15,9 @@ Nada foi publicado nem gasto. O dono define orçamento, datas e oferta; o gerent
 | `story-9x16-e02.jpg` | 1080×1920 | Stories e Reels (área de texto do Instagram respeitada). |
 | `carrossel-00-abertura.jpg` + `carrossel-01…10` | 1080×1080 | Carrossel no feed: abertura vermelha + 10 estampas no corpo, cada cartão com link para o produto. |
 
+## Manga Rosa Brasiliano (02/12) — melhores candidatos para o 1º anúncio
+`manga-rosa-feed-4x5-mercado.jpg` (principal), `manga-rosa-feed-4x5-estudio.jpg`, `manga-rosa-story-9x16.jpg`, carrossel `manga-rosa-carrossel-1…4`. Texto sugerido: "Manga Rosa. Coleção Brasiliano. Oversized com estampa grande nas costas — edição limitada."
+
 ## Textos (escolher 1 principal + 1 alternativo; a Meta testa os dois)
 **Texto principal A (marca):**
 > Lento Social Club. Members only. Camisetas oversized com estampa grande nas costas, feitas pra quem chega tarde e sai mais tarde. Drop 001 no ar.
