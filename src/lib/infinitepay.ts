@@ -84,13 +84,23 @@ export async function createCheckoutLink(
     body.options = options;
   }
 
-  const res = await fetch(`${API_URL}/links`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(body),
-    cache: "no-store",
-    signal: AbortSignal.timeout(20_000),
-  });
+  const post = () =>
+    fetch(`${API_URL}/links`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+      cache: "no-store",
+      signal: AbortSignal.timeout(20_000),
+    });
+  let res = await post();
+  // se a InfinitePay não aceitar % com casas decimais, tenta de novo com o inteiro abaixo (nunca dá desconto a mais)
+  const opts = body.options as { discounts?: { pix: number } } | undefined;
+  if (!res.ok && res.status < 500 && opts?.discounts && !Number.isInteger(opts.discounts.pix)) {
+    console.warn("[infinitepay] desconto Pix decimal recusado; usando inteiro:", (await res.text()).slice(0, 200));
+    opts.discounts.pix = Math.floor(opts.discounts.pix);
+    if (opts.discounts.pix <= 0) delete opts.discounts;
+    res = await post();
+  }
   const text = await res.text();
   let json: Record<string, unknown> | null = null;
   try {

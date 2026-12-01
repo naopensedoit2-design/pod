@@ -203,7 +203,8 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
         state: data.state,
         complement: data.complement,
       },
-      pixDiscountPercent: effectivePixDiscount(settings),
+      // a InfinitePay aplica o % sobre o total do link (frete incluso): ajusta para o desconto cair só nos produtos
+      pixDiscountPercent: pixPercentOnProductsOnly(effectivePixDiscount(settings), total - shipping, total),
       installmentsNoInterest: settings.sales.installmentsNoInterest,
     });
     await db.update(orders).set({ checkoutUrl: link.url }).where(eq(orders.id, order.id));
@@ -214,6 +215,12 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     await addEvent(order.id, "checkout_error", `Falha ao criar link de pagamento: ${(err as Error).message}`);
     return { ok: false, error: "Não conseguimos abrir o pagamento agora. Tente novamente em instantes." };
   }
+}
+
+/** % equivalente sobre o total do link para que o desconto do Pix incida só nos produtos (nunca no frete). Arredonda para baixo. */
+function pixPercentOnProductsOnly(percent: number, productsCents: number, totalCents: number): number {
+  if (percent <= 0 || totalCents <= 0 || productsCents <= 0) return 0;
+  return Math.floor((percent * productsCents * 100) / totalCents) / 100;
 }
 
 // ----------------------------------------------------------------------------- pagamento simulado (modo teste)
