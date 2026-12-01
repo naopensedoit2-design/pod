@@ -3,6 +3,15 @@
 Objetivo: loja pronta para vender e anunciar (carrossel patrocinado), com experiência de compra profissional.
 Legenda: `[ ]` aberto · `[x]` feito · `(dono)` só o dono faz · `(ok)` precisa de aprovação antes.
 
+## Fase 2 — vender por anúncio (plano de 01/12/2026)
+Sem redes sociais por enquanto: venda por anúncio (Facebook e Instagram via Página, catálogo e carrossel), site como vitrine principal.
+1. [ ] Limpeza do catálogo: arquivar na loja tudo menos os pilotos; recriar a grade aprovada com nomes e SKUs padronizados. → `operador-youdraw` + `operador-loja` (ok)
+2. [ ] Fotos profissionais: um "modelo da casa" fixo (mesma pessoa, luz e fundo), arte real aplicada por cima (`design/modelos/compor.py`). Higgsfield Lite anual. (ok)
+3. [ ] Site no celular 100%: auditoria de compra completa (produto → carrinho → checkout → Pix) em 3 tamanhos de tela. → `operador-loja`
+4. [ ] Base de anúncio: Página do Facebook, conta de anúncio da LENTO, pixel + API de conversões (compra), feed de catálogo (`/feed`). → gerente + `operador-loja`
+5. [ ] Campanha teste: catálogo (Advantage+) + carrossel no feed, R$ 20/dia por 5 dias, relatório no 3º dia. (ok)
+6. [ ] Depois: Pinterest (conta comercial + catálogo), redes orgânicas quando houver estrutura.
+
 ## Agora (P0)
 - [ ] (dono) **Primeiro pedido real: E02 Off-White para ele.** Teste de ponta a ponta (checkout, Pix, pedido na YouDraw). → `operador-loja` acompanha e confere.
 - [ ] (dono) Responder as perguntas curtas (regime tributário, conta de anúncio, etc.).
