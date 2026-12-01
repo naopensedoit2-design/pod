@@ -81,7 +81,9 @@ for nome in ('TL-costas.png', 'TL-frente.png'):
         m = int((ys.max() - ys.min()) * 0.15)
         faixa = np.zeros_like(op)
         faixa[0:ys.max() + m, :] = True  # do topo até o pé do título: a laçada do "L" sobe mais que o "T"
-        comp_texto |= faixa & op & creme
+        # só o creme quente das letras (vermelho >= verde); o brilho das folhas é esverdeado e fica como está
+        quente = (rgbf[..., 0] >= rgbf[..., 1]) & (rgbf[..., 0] - rgbf[..., 2] > 8)
+        comp_texto |= faixa & op & creme & quente
     cafe = np.array([59, 38, 25], np.uint8)  # #3B2619
     a[comp_texto, :3] = cafe
     Image.fromarray(a, 'RGBA').save(W + nome.replace('.png', '-clara.png'), dpi=dpi)
