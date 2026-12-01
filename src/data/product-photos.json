@@ -1065,7 +1065,7 @@
   ]
  },
  "11b06553-146e-4277-8266-03c6c606b5ca": {
-  "version": "modelos-v3",
+  "version": "modelos-v3b",
   "images": [
    {
     "url": "/products/modelos/v3/manga-rosa-brasiliano-b-costas.webp",
@@ -1096,11 +1096,6 @@
     "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — detalhe do peito"
-   },
-   {
-    "url": "/products/modelos/v3/manga-rosa-brasiliano-a-costas.webp",
-    "color": "Branca",
-    "alt": "Camiseta Manga Rosa Brasiliano Branca — com modelo, costas"
    },
    {
     "url": "/products/modelos/v3/manga-rosa-brasiliano-a-frente.webp",
