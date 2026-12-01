@@ -2,6 +2,16 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 01/12/2026 — correções do dono (C03)
+- Capas voltaram para foto plana (as fotos com modelo ficaram inconsistentes entre si; refazer numa sessão única).
+- Pix 20% durante a Black (R$ 87,92). Faixa curta: "BLACK ESTENDIDA: 20% OFF NO PIX".
+- Detalhe do peito em camiseta escura: tecido suavizado (sem manchas).
+- Caramelo: palavra reta e vazada; "PATRIMÔNIO NACIONAL BRASILEIRO" e "COLEÇÃO “BRASILIANO” · DROP 001". Manga Rosa: "COLEÇÃO “BRASILIANO”".
+- Torra Lenta: versão escura (Azul Marinho, Preta) e clara com letras café (Branca, Off-White, Bege), juntas num produto só na loja.
+- Novos na YouDraw: Caramelo `73557114`, Manga Rosa `11b06553`, Torra Lenta escura `01b5ece7`, clara `c6034b71`. Antigos arquivados na loja pelo deploy: `7da44587`, `f2747595`, `6945747e` (apagar na YouDraw).
+- Dono tem holding patrimonial: confirmar com contador CNAE/objeto e regime antes de escalar vendas.
+- Anúncios: sem conta da LENTO; R$ 20/dia por 5 dias aprovado quando houver conta e criativos.
+
 ## 30/11/2026 (noite) — loja pronta para vender, execução autônoma
 
 **No ar e conferido** (lento-social-club.vercel.app):
