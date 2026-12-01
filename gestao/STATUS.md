@@ -2,6 +2,13 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 01/12/2026 (noite) — preços novos e revisão das páginas
+- Preço por tecido no ar (cartão / Pix 20% / "de"): Classic 119,90 / 95,92 / 179,90 · Suedine 139,90 / 111,92 / 199,90 · Cotton 149,90 / 119,92 / 219,90 · Heavy Boxy 229,90 / 183,92 / 329,90 · Texture 249,90 / 199,92 / 349,90. Estudo em `PRECOS-MARGENS.md` (lucro ≥ 20% já pagando ~R$ 30 de anúncio por peça).
+- Dono quer o preço "de" (ancoragem). Risco aceito: Meta pode recusar anúncio com desconto irreal; mantemos ~33%.
+- Revisão de 16 páginas: corrigidos textos (E02 "pace", Suedine), preço do cartão visível, botão Ajuda, categoria do E01 Classic. Pendente: sombra na foto de costas do E01 Classic.
+- E01 Texture Azul Mediterrâneo: base de um drop futuro (não vai à vitrine agora). Off White corrigida pelo dono na YouDraw.
+- Modelos fixos escolhidos: homem 4, mulheres 5 e 6 (`design/modelos/casa/`).
+
 ## 01/12/2026 (tarde) — fase 2 começou
 - Higgsfield **Lite anual** assinado: 109 créditos (100/mês).
 - Página do Facebook criada. Conta de anúncio: dono teve erro, vai tentar de novo.
