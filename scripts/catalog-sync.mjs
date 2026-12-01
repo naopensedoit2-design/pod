@@ -41,10 +41,11 @@ export function productPhotosFor(photosManifest, ydProductId) {
  * Produto da YouDraw pronto para entrar na loja? (status Ativo e mockup pronto).
  * Devolve o motivo quando não está, para o log do deploy.
  */
-export function importBlocker(yd) {
+export function importBlocker(yd, { hasOwnPhotos = false } = {}) {
   if (!yd || typeof yd !== "object" || !yd.id) return "resposta inesperada da YouDraw";
   if (String(yd.status ?? "").toLowerCase() !== "ativo") return `status "${yd.status}" na YouDraw (precisa ser Ativo)`;
-  if (yd.media?.status !== "ready") return `mockup "${yd.media?.status ?? "ausente"}" (precisa ser ready)`;
+  // com fotos próprias (product-photos.json) o mockup da YouDraw não é usado na loja
+  if (!hasOwnPhotos && yd.media?.status !== "ready") return `mockup "${yd.media?.status ?? "ausente"}" (precisa ser ready)`;
   if (!variantsFromYd(yd).length) return "sem variações com SKU na YouDraw";
   return null;
 }

@@ -6,7 +6,7 @@ import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { seedFreshDatabase } from "./seed-data.mjs";
-import { buildImport, importBlocker, slugify } from "./catalog-sync.mjs";
+import { buildImport, importBlocker, productPhotosFor, slugify } from "./catalog-sync.mjs";
 
 /**
  * Aplica as fotos (e cores das bolinhas) de src/data/product-photos.json aos produtos importados
@@ -198,7 +198,7 @@ async function applyCatalogSync(sql) {
         fetchFailures++;
         throw err;
       }
-      const blocker = importBlocker(yd);
+      const blocker = importBlocker(yd, { hasOwnPhotos: !!productPhotosFor(photosManifest, yd?.id ?? "") });
       if (blocker) {
         pending.push(ydId);
         console.warn(`[catalog-sync] ${ydId} pulado: ${blocker}. Tenta de novo no próximo deploy.`);
@@ -256,7 +256,7 @@ async function applyCatalogSync(sql) {
       const [target] = await sql`select id from products where yd_product_id = ${dst} order by id limit 1`;
       if (!target) { console.warn(`[catalog-sync] junção ${src} -> ${dst}: destino ainda não está na loja.`); continue; }
       const yd = await fetchYdProduct(src);
-      const blocker = importBlocker(yd);
+      const blocker = importBlocker(yd, { hasOwnPhotos: !!productPhotosFor(photosManifest, yd?.id ?? "") });
       if (blocker) { console.warn(`[catalog-sync] junção ${src} adiada: ${blocker}.`); continue; }
       const plan = buildImport(yd, { priceCents, compareAtCents, fix: null, photosManifest });
       await sql.begin(async (tx) => {
