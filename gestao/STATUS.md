@@ -2,6 +2,13 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 01/12/2026 — piloto de produção (compra do dono)
+- 3 produtos novos na YouDraw e na loja, **ocultos** (status "unlisted": abrem e vendem só pelo link, fora da vitrine e da busca), preço de custo + taxas, sem "de":
+  - E01 Texture Off White `f426c38e` e Azul Mediterrâneo (arte toda creme) `fa8cb536`: R$ 139,90 (Pix R$ 111,92); custo R$ 104,25.
+  - Torra Lenta Heavy Boxy Preta `0e170cdd`: R$ 129,90 (Pix R$ 103,92); custo R$ 94,24.
+- Importação agora não espera o mockup da YouDraw quando o produto tem fotos próprias.
+- Próximo: dono compra (P) → acompanhar pedido, pagar produção na YouDraw, medir prazos de produção e entrega.
+
 ## 01/12/2026 — correções do dono (C03)
 - Capas voltaram para foto plana (as fotos com modelo ficaram inconsistentes entre si; refazer numa sessão única).
 - Pix 20% durante a Black (R$ 87,92). Faixa curta: "BLACK ESTENDIDA: 20% OFF NO PIX".
