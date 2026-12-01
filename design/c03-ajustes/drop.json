@@ -71,6 +71,41 @@
    "placement": {
     "backTop": 8
    }
+  },
+  {
+   "id": "TLD3",
+   "slug": "torra-lenta-escura-v3",
+   "name": "Camiseta Torra Lenta",
+   "front": "TLD3-frente.png",
+   "back": "TLD3-costas.png",
+   "colors": {
+    "17": [
+     "Azul Marinho",
+     "Preta"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO. Edição limitada.",
+   "placement": {
+    "backTop": 8
+   }
+  },
+  {
+   "id": "TLC3",
+   "slug": "torra-lenta-clara-v3",
+   "name": "Camiseta Torra Lenta",
+   "front": "TLC3-frente.png",
+   "back": "TLC3-costas.png",
+   "colors": {
+    "17": [
+     "Branca",
+     "Off-White",
+     "Bege"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO. Edição limitada.",
+   "placement": {
+    "backTop": 8
+   }
   }
  ]
 }

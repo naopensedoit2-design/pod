@@ -1,0 +1,315 @@
+{
+ "out": "out-c04",
+ "items": [
+  {
+   "name": "torra-lenta-tld3-azul-marinho-1-costas",
+   "base": "17",
+   "color": "Azul Marinho",
+   "side": "back",
+   "art": "../c03-ajustes/TLD3-costas.png",
+   "placement": {
+    "x": 0.3214,
+    "y": 0.1892,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "torra-lenta-tld3-azul-marinho-2-frente",
+   "base": "17",
+   "color": "Azul Marinho",
+   "side": "front",
+   "art": "../c03-ajustes/TLD3-frente.png",
+   "placement": {
+    "x": 0.554,
+    "y": 0.2631,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "torra-lenta-tld3-azul-marinho-3-detalhe-costas",
+   "base": "17",
+   "color": "Azul Marinho",
+   "side": "back",
+   "art": "../c03-ajustes/TLD3-costas.png",
+   "placement": {
+    "x": 0.3214,
+    "y": 0.1892,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "torra-lenta-tld3-azul-marinho-4-detalhe-frente",
+   "base": "17",
+   "color": "Azul Marinho",
+   "side": "front",
+   "art": "../c03-ajustes/TLD3-frente.png",
+   "placement": {
+    "x": 0.554,
+    "y": 0.2631,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.45
+  },
+  {
+   "name": "torra-lenta-tld3-preta-1-costas",
+   "base": "17",
+   "color": "Preta",
+   "side": "back",
+   "art": "../c03-ajustes/TLD3-costas.png",
+   "placement": {
+    "x": 0.3214,
+    "y": 0.1892,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "torra-lenta-tld3-preta-2-frente",
+   "base": "17",
+   "color": "Preta",
+   "side": "front",
+   "art": "../c03-ajustes/TLD3-frente.png",
+   "placement": {
+    "x": 0.554,
+    "y": 0.2631,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "torra-lenta-tld3-preta-3-detalhe-costas",
+   "base": "17",
+   "color": "Preta",
+   "side": "back",
+   "art": "../c03-ajustes/TLD3-costas.png",
+   "placement": {
+    "x": 0.3214,
+    "y": 0.1892,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "torra-lenta-tld3-preta-4-detalhe-frente",
+   "base": "17",
+   "color": "Preta",
+   "side": "front",
+   "art": "../c03-ajustes/TLD3-frente.png",
+   "placement": {
+    "x": 0.554,
+    "y": 0.2631,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.45
+  },
+  {
+   "name": "torra-lenta-tlc3-branca-1-costas",
+   "base": "17",
+   "color": "Branca",
+   "side": "back",
+   "art": "../c03-ajustes/TLC3-costas.png",
+   "placement": {
+    "x": 0.3194,
+    "y": 0.1692,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "torra-lenta-tlc3-branca-2-frente",
+   "base": "17",
+   "color": "Branca",
+   "side": "front",
+   "art": "../c03-ajustes/TLC3-frente.png",
+   "placement": {
+    "x": 0.556,
+    "y": 0.2681,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "torra-lenta-tlc3-branca-3-detalhe-costas",
+   "base": "17",
+   "color": "Branca",
+   "side": "back",
+   "art": "../c03-ajustes/TLC3-costas.png",
+   "placement": {
+    "x": 0.3194,
+    "y": 0.1692,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "torra-lenta-tlc3-branca-4-detalhe-frente",
+   "base": "17",
+   "color": "Branca",
+   "side": "front",
+   "art": "../c03-ajustes/TLC3-frente.png",
+   "placement": {
+    "x": 0.556,
+    "y": 0.2681,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.45
+  },
+  {
+   "name": "torra-lenta-tlc3-off-white-1-costas",
+   "base": "17",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../c03-ajustes/TLC3-costas.png",
+   "placement": {
+    "x": 0.3194,
+    "y": 0.1692,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "torra-lenta-tlc3-off-white-2-frente",
+   "base": "17",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../c03-ajustes/TLC3-frente.png",
+   "placement": {
+    "x": 0.556,
+    "y": 0.2681,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "torra-lenta-tlc3-off-white-3-detalhe-costas",
+   "base": "17",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../c03-ajustes/TLC3-costas.png",
+   "placement": {
+    "x": 0.3194,
+    "y": 0.1692,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "torra-lenta-tlc3-off-white-4-detalhe-frente",
+   "base": "17",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../c03-ajustes/TLC3-frente.png",
+   "placement": {
+    "x": 0.556,
+    "y": 0.2681,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.45
+  },
+  {
+   "name": "torra-lenta-tlc3-bege-1-costas",
+   "base": "17",
+   "color": "Bege",
+   "side": "back",
+   "art": "../c03-ajustes/TLC3-costas.png",
+   "placement": {
+    "x": 0.3194,
+    "y": 0.1692,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "torra-lenta-tlc3-bege-2-frente",
+   "base": "17",
+   "color": "Bege",
+   "side": "front",
+   "art": "../c03-ajustes/TLC3-frente.png",
+   "placement": {
+    "x": 0.556,
+    "y": 0.2681,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "torra-lenta-tlc3-bege-3-detalhe-costas",
+   "base": "17",
+   "color": "Bege",
+   "side": "back",
+   "art": "../c03-ajustes/TLC3-costas.png",
+   "placement": {
+    "x": 0.3194,
+    "y": 0.1692,
+    "width": 0.3572,
+    "height": 0.4433
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "torra-lenta-tlc3-bege-4-detalhe-frente",
+   "base": "17",
+   "color": "Bege",
+   "side": "front",
+   "art": "../c03-ajustes/TLC3-frente.png",
+   "placement": {
+    "x": 0.556,
+    "y": 0.2681,
+    "width": 0.0975,
+    "height": 0.0689
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.45
+  }
+ ]
+}

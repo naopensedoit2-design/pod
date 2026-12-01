@@ -280,9 +280,10 @@ async function applyCatalogSync(sql) {
   }
 
   // Segunda leva de aposentadoria (uma vez): só quando os substitutos já estão na loja.
-  const retire2 = (sync.retire_v2 ?? []).filter((id) => typeof id === "string" && id);
+  for (const wave of ["v2", "v3"]) {
+  const retire2 = (sync[`retire_${wave}`] ?? []).filter((id) => typeof id === "string" && id);
   if (retire2.length) {
-    const r2 = "catalog-sync:retire:v2";
+    const r2 = `catalog-sync:retire:${wave}`;
     const [done2] = await sql`select 1 from data_patches where id = ${r2}`;
     const have2 = await sql`select distinct yd_product_id from products where yd_product_id = any(${toImport})`;
     if (!done2 && have2.length === toImport.length) {
@@ -298,9 +299,10 @@ async function applyCatalogSync(sql) {
           await tx`update products set slug = ${o.slug} where id = ${heirs[0].id}`;
         }
         await tx`insert into data_patches (id) values (${r2}) on conflict do nothing`;
-        console.log(`[catalog-sync] 2ª leva: ${old.length} produto(s) arquivado(s).`);
+        console.log(`[catalog-sync] leva ${wave}: ${old.length} produto(s) arquivado(s).`);
       });
     }
+  }
   }
 
   // Aposentar os antigos: só com TODOS os novos já na loja, e uma única vez.

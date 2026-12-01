@@ -102,5 +102,57 @@
    "front": 80384,
    "back": 80385
   }
+ },
+ "TLD3": {
+  "name": "Camiseta Torra Lenta",
+  "bases": {
+   "17": {
+    "placements": {
+     "front": {
+      "x": 0.554,
+      "y": 0.2631,
+      "width": 0.0975,
+      "height": 0.0689
+     },
+     "back": {
+      "x": 0.3214,
+      "y": 0.1892,
+      "width": 0.3572,
+      "height": 0.4433
+     }
+    },
+    "productId": "04c11fbb-01fb-4cca-b894-f271e20e2316"
+   }
+  },
+  "artworks": {
+   "front": 80657,
+   "back": 77990
+  }
+ },
+ "TLC3": {
+  "name": "Camiseta Torra Lenta",
+  "bases": {
+   "17": {
+    "placements": {
+     "front": {
+      "x": 0.556,
+      "y": 0.2681,
+      "width": 0.0975,
+      "height": 0.0689
+     },
+     "back": {
+      "x": 0.3194,
+      "y": 0.1692,
+      "width": 0.3572,
+      "height": 0.4433
+     }
+    },
+    "productId": "2a3b66e3-6b60-4caa-8044-584ef10fa640"
+   }
+  },
+  "artworks": {
+   "front": 80658,
+   "back": 80385
+  }
  }
 }
