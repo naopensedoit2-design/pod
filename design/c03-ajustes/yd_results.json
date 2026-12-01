@@ -1,0 +1,106 @@
+{
+ "CAR2": {
+  "name": "Camiseta Caramelo",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.553,
+      "y": 0.2367,
+      "width": 0.1032,
+      "height": 0.0473
+     },
+     "back": {
+      "x": 0.2842,
+      "y": 0.155,
+      "width": 0.4315,
+      "height": 0.499
+     }
+    },
+    "productId": "73557114-1df4-4e66-be0e-2b44cdf1da58"
+   }
+  },
+  "artworks": {
+   "front": 77975,
+   "back": 80381
+  }
+ },
+ "MRB2": {
+  "name": "Camiseta Manga Rosa Brasiliano",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.553,
+      "y": 0.2367,
+      "width": 0.1032,
+      "height": 0.0473
+     },
+     "back": {
+      "x": 0.285,
+      "y": 0.155,
+      "width": 0.43,
+      "height": 0.4043
+     }
+    },
+    "productId": "11b06553-146e-4277-8266-03c6c606b5ca"
+   }
+  },
+  "artworks": {
+   "front": 77973,
+   "back": 80382
+  }
+ },
+ "TLD": {
+  "name": "Camiseta Torra Lenta",
+  "bases": {
+   "17": {
+    "placements": {
+     "front": {
+      "x": 0.5545,
+      "y": 0.2631,
+      "width": 0.0964,
+      "height": 0.0165
+     },
+     "back": {
+      "x": 0.3214,
+      "y": 0.1892,
+      "width": 0.3572,
+      "height": 0.4433
+     }
+    },
+    "productId": "01b5ece7-8844-4213-b3ee-42f0dac827bf"
+   }
+  },
+  "artworks": {
+   "front": 75880,
+   "back": 77990
+  }
+ },
+ "TLC": {
+  "name": "Camiseta Torra Lenta",
+  "bases": {
+   "17": {
+    "placements": {
+     "front": {
+      "x": 0.5565,
+      "y": 0.2681,
+      "width": 0.0964,
+      "height": 0.0165
+     },
+     "back": {
+      "x": 0.3194,
+      "y": 0.1692,
+      "width": 0.3572,
+      "height": 0.4433
+     }
+    },
+    "productId": "c6034b71-dc8d-4b18-964b-5bd7fadac3d9"
+   }
+  },
+  "artworks": {
+   "front": 80384,
+   "back": 80385
+  }
+ }
+}

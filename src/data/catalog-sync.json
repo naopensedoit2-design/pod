@@ -12,7 +12,10 @@
   "6945747e-580b-4189-986f-2521ae6a5ad1",
   "f2747595-8b85-4061-87ec-3090d8f1330e",
   "7da44587-0d66-403c-9d31-c1c6421e9566",
-  "7aa083e2-ae0a-4c52-abc6-04478931d086"
+  "7aa083e2-ae0a-4c52-abc6-04478931d086",
+  "73557114-1df4-4e66-be0e-2b44cdf1da58",
+  "11b06553-146e-4277-8266-03c6c606b5ca",
+  "01b5ece7-8844-4213-b3ee-42f0dac827bf"
  ],
  "retire": [
   "d52bf3f0-d98b-4193-ad01-aee246d9c9be",
@@ -23,5 +26,14 @@
   "7e4a45fc-74c9-4c96-9259-c9a36fe9bbec",
   "b1e86dc9-bef2-4582-951b-a50e57824111",
   "24eebdc7-34b0-4f69-b3b4-12134b27b6d7"
+ ],
+ "merge": {
+  "c6034b71-dc8d-4b18-964b-5bd7fadac3d9": "01b5ece7-8844-4213-b3ee-42f0dac827bf"
+ },
+ "_merge": "'merge': {origem: destino} — as cores e fotos do produto de origem (YouDraw) entram como variações do produto de destino na loja (ex.: Torra Lenta clara + escura num produto só, com 5 cores). O pedido vai à YouDraw pelo SKU de cada variação.",
+ "retire_v2": [
+  "7da44587-0d66-403c-9d31-c1c6421e9566",
+  "f2747595-8b85-4061-87ec-3090d8f1330e",
+  "6945747e-580b-4189-986f-2521ae6a5ad1"
  ]
 }

@@ -245,6 +245,64 @@ async function applyCatalogSync(sql) {
 
   if (fetchFailures >= 3) console.warn("[catalog-sync] YouDraw indisponível neste build: o que faltou fica para o próximo deploy.");
 
+  // Juntar produtos: as variações e fotos da origem entram no produto de destino (uma vez por origem).
+  for (const [src, dst] of Object.entries(sync.merge ?? {})) {
+    const mergeId = `catalog-sync:merge:${src}:v1`;
+    try {
+      const [done] = await sql`select 1 from data_patches where id = ${mergeId}`;
+      if (done || !process.env.YOUDRAW_API_KEY) continue;
+      const [target] = await sql`select id from products where yd_product_id = ${dst} order by id limit 1`;
+      if (!target) { console.warn(`[catalog-sync] junção ${src} -> ${dst}: destino ainda não está na loja.`); continue; }
+      const yd = await fetchYdProduct(src);
+      const blocker = importBlocker(yd);
+      if (blocker) { console.warn(`[catalog-sync] junção ${src} adiada: ${blocker}.`); continue; }
+      const plan = buildImport(yd, { priceCents, compareAtCents, fix: null, photosManifest });
+      await sql.begin(async (tx) => {
+        const [again] = await tx`select 1 from data_patches where id = ${mergeId}`;
+        if (again) return;
+        const [mx] = await tx`select coalesce(max(sort_order), 0) as s from variants where product_id = ${target.id}`;
+        const [mi] = await tx`select coalesce(max(sort_order), 0) as s from product_images where product_id = ${target.id}`;
+        for (const v of plan.variants) {
+          await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                   values (${target.id}, ${v.option1}, ${v.option1Hex}, ${v.option2}, ${v.sku}, ${v.ydSku}, ${v.productionCostCents}, ${v.weightGrams}, ${Number(mx.s) + 1 + v.sortOrder})`;
+        }
+        for (const img of plan.images) {
+          await tx`insert into product_images (product_id, url, alt, color, sort_order)
+                   values (${target.id}, ${img.url}, ${img.alt}, ${img.color}, ${Number(mi.s) + 1 + img.sortOrder})`;
+        }
+        await tx`update products set updated_at = now() where id = ${target.id}`;
+        await tx`insert into data_patches (id) values (${mergeId}) on conflict do nothing`;
+      });
+      console.log(`[catalog-sync] junção: ${plan.variants.length} variações e ${plan.images.length} fotos de ${src} entraram no produto ${target.id}.`);
+    } catch (err) {
+      console.error(`[catalog-sync] falha na junção ${src} (segue o build): ${err?.message ?? err}`);
+    }
+  }
+
+  // Segunda leva de aposentadoria (uma vez): só quando os substitutos já estão na loja.
+  const retire2 = (sync.retire_v2 ?? []).filter((id) => typeof id === "string" && id);
+  if (retire2.length) {
+    const r2 = "catalog-sync:retire:v2";
+    const [done2] = await sql`select 1 from data_patches where id = ${r2}`;
+    const have2 = await sql`select distinct yd_product_id from products where yd_product_id = any(${toImport})`;
+    if (!done2 && have2.length === toImport.length) {
+      const novos = toImport.filter((id) => !retire2.includes(id));
+      await sql.begin(async (tx) => {
+        const old = await tx`update products set status = 'archived', updated_at = now()
+                             where yd_product_id = any(${retire2}) and status <> 'archived' returning id, slug`;
+        for (const o of old) {
+          const heirs = await tx`select id from products where yd_product_id = any(${novos}) and status = 'active'
+                                 and slug ~ ${"^" + o.slug.replace(/[^a-z0-9-]/g, "") + "-[0-9]+$"} order by id`;
+          if (heirs.length !== 1) continue;
+          await tx`update products set slug = ${`${o.slug}-antigo-${o.id}`} where id = ${o.id}`;
+          await tx`update products set slug = ${o.slug} where id = ${heirs[0].id}`;
+        }
+        await tx`insert into data_patches (id) values (${r2}) on conflict do nothing`;
+        console.log(`[catalog-sync] 2ª leva: ${old.length} produto(s) arquivado(s).`);
+      });
+    }
+  }
+
   // Aposentar os antigos: só com TODOS os novos já na loja, e uma única vez.
   const retireId = "catalog-sync:retire:v1";
   const [retired] = await sql`select 1 from data_patches where id = ${retireId}`;
