@@ -80,7 +80,7 @@ for nome in ('TL-costas.png', 'TL-frente.png'):
         ys = np.nonzero((lab == t_id).any(axis=1))[0]
         m = int((ys.max() - ys.min()) * 0.15)
         faixa = np.zeros_like(op)
-        faixa[max(0, ys.min() - m):ys.max() + m, :] = True
+        faixa[0:ys.max() + m, :] = True  # do topo até o pé do título: a laçada do "L" sobe mais que o "T"
         comp_texto |= faixa & op & creme
     cafe = np.array([59, 38, 25], np.uint8)  # #3B2619
     a[comp_texto, :3] = cafe
