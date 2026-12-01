@@ -458,6 +458,18 @@ async function applyPrecoPorTecido(sql) {
   });
 }
 
+/** Preço "de" (ancoragem) de volta, ~30-35% acima do preço por tecido. Decisão do dono em 01/12/2026. Uma vez. */
+async function applyPrecoDe(sql) {
+  const id = "pricing:de-por-tecido:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const de = { 11990: 17990, 13990: 19990, 14990: 21990, 22990: 32990, 24990: 34990 };
+  for (const [por, ant] of Object.entries(de)) {
+    await sql`update products set compare_at_cents = ${ant}, updated_at = now() where status = 'active' and price_cents = ${Number(por)}`;
+  }
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -524,6 +536,7 @@ try {
   await safeStep("pix-20", () => applyPix20(sql));
   await safeStep("category-fix", () => applyCategoryFix(sql));
   await safeStep("preco-por-tecido", () => applyPrecoPorTecido(sql));
+  await safeStep("preco-de", () => applyPrecoDe(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
