@@ -6,7 +6,7 @@ Legenda: `[ ]` aberto · `[x]` feito · `(dono)` só o dono faz · `(ok)` precis
 ## Fase 2 — vender por anúncio (plano de 01/12/2026)
 Sem redes sociais por enquanto: venda por anúncio (Facebook e Instagram via Página, catálogo e carrossel), site como vitrine principal.
 1. [ ] Limpeza do catálogo: arquivar na loja tudo menos os pilotos; recriar a grade aprovada com nomes e SKUs padronizados. → `operador-youdraw` + `operador-loja` (ok)
-2. [ ] Fotos profissionais: um "modelo da casa" fixo (mesma pessoa, luz e fundo), arte real aplicada por cima (`design/modelos/compor.py`). Higgsfield Lite anual. (ok)
+2. [~] Fotos profissionais: pack editorial de 16 fotos pronto (`design/modelos/editorial-luxo/`), IA veste a peça a partir da foto real. Falta o dono escolher e o `operador-loja` publicar. (ok)
 3. [ ] Site no celular 100%: auditoria de compra completa (produto → carrinho → checkout → Pix) em 3 tamanhos de tela. → `operador-loja`
 4. [ ] Base de anúncio: Página do Facebook, conta de anúncio da LENTO, pixel + API de conversões (compra), feed de catálogo (`/feed`). → gerente + `operador-loja`
 5. [ ] Campanha teste: catálogo (Advantage+) + carrossel no feed, R$ 20/dia por 5 dias, relatório no 3º dia. (ok)

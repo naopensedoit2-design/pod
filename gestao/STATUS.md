@@ -2,6 +2,13 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 02/12/2026 — pack editorial "streetwear de luxo" (19 créditos)
+- 16 fotos com modelo em `design/modelos/editorial-luxo/out/` (prévia: `pack-editorial.jpg`; prompts, jobs e lições: `prompts.md`). Mesmo método da Manga Rosa (foto real do produto como referência, sem colagem). Dois cenários: concreto brutalista ao sol baixo e galeria de travertino.
+- Frente + costas (mesma pessoa): E01 Off-White, E02 Preta, Torra Lenta Preta, Caramelo. Só costas: E01 Preto, E01 Verde, E02 Off, E03 Off e Preta, E07 Off e Preta, Manga Rosa Botânica.
+- Crítica do `diretor-de-arte`: nenhuma colagem, proporção ok, roupa coerente nos pares. 3 refeitas (logo do E01 em 2 cores e menor; estampa do E01 nas costas no tamanho real; texto do anel do E02 Off). Ressalva: texto miúdo embaralhado ao ampliar (regras do E01, ano "2030/2036", "Notan" no Torra, linha "COLEÇÃO…" do Caramelo). Na vitrine quase não se lê.
+- **Nada publicado.** Esperando o dono escolher quais vão para a loja (capa/2ª foto) e para os anúncios.
+- Higgsfield: ~51 créditos.
+
 ## 02/12/2026 — Manga Rosa Brasiliano com modelo (método novo, aprovado para testar)
 - 4 fotos (GPT Image 2.6, 1 crédito cada): estúdio branco (camiseta Branca, frente e costas) e feira (Off-White, frente e costas), nas referências do dono. A IA desenha a estampa a partir da **foto real do produto** (importada da loja) — sem colagem: proporção, dobra e orientação corretas; texto conferido letra a letra. Prompts e checklist em `design/modelos/manga-rosa/prompts.md`.
 - Capa da página = feira (Off-White). Criativos `design/ads/v1/manga-rosa-*` (feed 4:5 ×2, story 9:16, carrossel 1:1 ×4).

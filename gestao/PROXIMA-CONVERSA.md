@@ -1,5 +1,8 @@
 # Para começar a próxima conversa (02/12/2026)
 
+> Pack editorial FEITO (16 fotos, ver `STATUS.md`). Próximo: dono escolhe as fotos → `operador-loja` coloca nas páginas (capa = costas) → criativos de anúncio com as novas fotos.
+
+
 Cole isto na nova conversa: "Leia gestao/STATUS.md, gestao/PLANO.md e gestao/PROXIMA-CONVERSA.md e siga."
 
 ## Tarefa: pack de fotos editoriais streetwear de luxo (até 20 créditos Higgsfield)
