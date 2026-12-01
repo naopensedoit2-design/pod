@@ -470,6 +470,23 @@ async function applyPrecoDe(sql) {
   await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
 }
 
+/** Pixel da Meta da LENTO: "CD02 - Limpo" (conta C01 090124, portfólio do dono), aprovado em 01/12/2026. Só preenche se estiver vazio. */
+async function applyMetaPixel(sql) {
+  const id = "tracking:meta-pixel:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const [row] = await sql`select data from settings where id = 'store'`;
+  if (row?.data) {
+    const tracking = { ...(row.data.tracking ?? {}) };
+    if (!String(tracking.metaPixelId ?? "").trim()) {
+      tracking.metaPixelId = "401002402350096";
+      await sql`update settings set data = ${JSON.stringify({ ...row.data, tracking })}::text::jsonb where id = 'store'`;
+      console.log("[migrate] pixel da Meta configurado.");
+    }
+  }
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -537,6 +554,7 @@ try {
   await safeStep("category-fix", () => applyCategoryFix(sql));
   await safeStep("preco-por-tecido", () => applyPrecoPorTecido(sql));
   await safeStep("preco-de", () => applyPrecoDe(sql));
+  await safeStep("meta-pixel", () => applyMetaPixel(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
