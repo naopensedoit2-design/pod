@@ -1,0 +1,80 @@
+[
+ {
+  "id": "teste2-calcapreta-costas",
+  "foto": "casa/base/h4-off-calcapreta-costas.png",
+  "arte": "../e01-social-club/E01-costas-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3371,
+   "y": 0.1659,
+   "width": 0.3345,
+   "height": 0.2423
+  },
+  "gola": [
+   895,
+   379
+  ],
+  "barra_y": 1394,
+  "mult": 1.1
+ },
+ {
+  "id": "teste2-calcapreta-frente",
+  "foto": "casa/base/h4-off-calcapreta-frente.png",
+  "arte": "../e01-social-club/E01-frente-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "lado": "front",
+  "placement": {
+   "x": 0.553,
+   "y": 0.2367,
+   "width": 0.1068,
+   "height": 0.0456
+  },
+  "gola": [
+   919,
+   530
+  ],
+  "barra_y": 1564,
+  "mult": 1.1
+ },
+ {
+  "id": "teste2-jeans-costas",
+  "foto": "casa/base/h4-off-jeans-costas.png",
+  "arte": "../e01-social-club/E01-costas-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "placement": {
+   "x": 0.3371,
+   "y": 0.1659,
+   "width": 0.3345,
+   "height": 0.2423
+  },
+  "gola": [
+   895,
+   379
+  ],
+  "barra_y": 1394,
+  "mult": 1.1
+ },
+ {
+  "id": "teste2-jeans-frente",
+  "foto": "casa/base/h4-off-jeans-frente.png",
+  "arte": "../e01-social-club/E01-frente-600dpi.png",
+  "base": "40",
+  "cor": "Off-White",
+  "lado": "front",
+  "placement": {
+   "x": 0.553,
+   "y": 0.2367,
+   "width": 0.1068,
+   "height": 0.0456
+  },
+  "gola": [
+   919,
+   530
+  ],
+  "barra_y": 1564,
+  "mult": 1.1
+ }
+]
