@@ -2,6 +2,7 @@
 // Roda automaticamente antes do `next build` (inclusive na Vercel).
 import { readFileSync } from "node:fs";
 import { config } from "dotenv";
+import bcrypt from "bcryptjs";
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
@@ -487,6 +488,20 @@ async function applyMetaPixel(sql) {
   await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
 }
 
+/**
+ * Redefinir a senha do admin sem o painel: com ADMIN_RESET_PASSWORD (e ADMIN_EMAIL) nas variáveis de ambiente da Vercel,
+ * o próximo deploy grava a nova senha (cria a conta se não existir). Depois, apague ADMIN_RESET_PASSWORD da Vercel.
+ */
+async function applyAdminReset(sql) {
+  const pass = process.env.ADMIN_RESET_PASSWORD;
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (!pass || !email) return;
+  const hash = await bcrypt.hash(pass, 11);
+  const r = await sql`update admin_users set password_hash = ${hash} where lower(email) = ${email} returning id`;
+  if (!r.length) await sql`insert into admin_users (email, name, password_hash) values (${email}, ${"Administrador"}, ${hash})`;
+  console.log("[migrate] senha do admin redefinida. Apague ADMIN_RESET_PASSWORD da Vercel.");
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -555,6 +570,7 @@ try {
   await safeStep("preco-por-tecido", () => applyPrecoPorTecido(sql));
   await safeStep("preco-de", () => applyPrecoDe(sql));
   await safeStep("meta-pixel", () => applyMetaPixel(sql));
+  await safeStep("admin-reset", () => applyAdminReset(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
