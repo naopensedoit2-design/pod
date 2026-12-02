@@ -168,7 +168,7 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
     setSubmitting(true);
     setFormError("");
     setErrors({});
-    track("InitiateCheckout", { value: total, contentIds: lines.map((l) => l.productId) });
+    track("InitiateCheckout", { value: total, contentIds: lines.map((l) => l.slug), contentType: "product_group" });
     try {
       const res = await createOrderAction({
         ...form,

@@ -12,12 +12,12 @@ type Win = Window & {
 /** Dispara eventos de conversão nos pixels configurados (Meta, GA4, TikTok). */
 export function track(
   event: "AddToCart" | "InitiateCheckout" | "Purchase" | "ViewContent" | "Lead",
-  data: { value?: number; currency?: string; contentIds?: (string | number)[]; contentName?: string } = {},
+  data: { value?: number; currency?: string; contentIds?: (string | number)[]; contentName?: string; contentType?: "product" | "product_group" } = {},
 ) {
   if (typeof window === "undefined") return;
   const w = window as Win;
   const value = data.value != null ? Number((data.value / 100).toFixed(2)) : undefined;
-  const payload = { value, currency: "BRL", content_ids: data.contentIds?.map(String), content_name: data.contentName, content_type: "product" };
+  const payload = { value, currency: "BRL", content_ids: data.contentIds?.map(String), content_name: data.contentName, content_type: data.contentType ?? "product" };
   try {
     w.fbq?.("track", event, payload);
     const ga: Record<string, string> = {

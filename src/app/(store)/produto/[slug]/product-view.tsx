@@ -59,7 +59,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
   }, [product.images, color]);
 
   useEffect(() => {
-    track("ViewContent", { value: product.priceCents, contentIds: [product.id], contentName: product.title });
+    track("ViewContent", { value: product.priceCents, contentIds: [product.slug], contentType: "product_group", contentName: product.title }); // slug = item_group_id do catálogo da Meta
   }, [product.id, product.priceCents, product.title]);
 
   // Barra "Comprar" fixa no celular: aparece quando o botão principal sai da tela e some junto do rodapé.
@@ -120,7 +120,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
       quantity: 1,
       maxQuantity: v.stock,
     });
-    track("AddToCart", { value: v.priceCents, contentIds: [product.id], contentName: product.title });
+    track("AddToCart", { value: v.priceCents, contentIds: [product.slug], contentType: "product_group", contentName: product.title });
   }
 
   return (
