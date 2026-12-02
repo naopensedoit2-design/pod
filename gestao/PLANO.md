@@ -9,7 +9,7 @@ Sem redes sociais por enquanto: venda por anúncio (Facebook e Instagram via Pá
 2. [~] Fotos profissionais: pack editorial de 16 fotos pronto (`design/modelos/editorial-luxo/`), IA veste a peça a partir da foto real. Falta o dono escolher e o `operador-loja` publicar. (ok)
 3. [ ] Site no celular 100%: auditoria de compra completa (produto → carrinho → checkout → Pix) em 3 tamanhos de tela. → `operador-loja`
 4. [ ] Base de anúncio: Página do Facebook, conta de anúncio da LENTO, pixel + API de conversões (compra), feed de catálogo (`/feed`). → gerente + `operador-loja`
-5. [ ] Campanha teste: catálogo (Advantage+) + carrossel no feed, R$ 20/dia por 5 dias, relatório no 3º dia. (ok)
+5. [~] Campanha teste no ar desde 02/12: vídeo + 2 carrosséis, R$ 30/dia, R$ 90 (3 dias). Relatório no 2º dia; dia 3 só o vencedor. (ok)
 6. [ ] Depois: Pinterest (conta comercial + catálogo), redes orgânicas quando houver estrutura.
 
 ## Agora (P0)

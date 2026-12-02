@@ -2,6 +2,13 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 02/12/2026 (madrugada) — loja com hover e 1ª campanha v2 publicada
+- **Loja:** capa de todo produto = foto plana das costas; foto com modelo aparece no hover (desktop) e alterna sozinha no celular. 17 fotos editoriais na loja (`public/products/modelos/v4/`), inclusive a do sofá no E01 Classic. Pendente do dono: Torra Lenta ainda abre na cor Azul Marinho (hover mostra a montagem antiga); trocar capa para Preta?
+- **Anúncios v2** (`design/ads/v2/`, mídia pública em `/ads/v2/`): vídeo "Brasil devagar" (8 camisetas recortadas sobre cenas do Brasil desfocadas: xadrez na praça, Copacabana, skate, café, feira, caramelo, boteco; story/feed/pin; versões oferta e marca), carrossel só camisetas (fundo vermelho/creme), carrossel com modelo, cartaz. Dono pediu **sem frases**: só produto, logo e oferta; a música faz a emoção (escolher na biblioteca da Meta, sem direitos autorais).
+- **Campanha Meta publicada** (conta C01 090124, campanha `120257061461780321`): Vendas/compra no pixel, R$ 30/dia CBO, Brasil 18+ amplo, posicionamentos automáticos. Anúncios: A vídeo, B carrossel camisetas, C carrossel modelos (todos com texto de oferta). Dono pondo R$ 90 por Pix. Sem aviso de IA (decisão do dono). Sem Instagram da marca (sai com a Página).
+- **Plano:** dias 1–2 os três; dia 3 corta os 2 piores e testa oferta × marca no vencedor. Relatório em 02/12 à noite e 03/12.
+- Higgsfield: ~44 créditos (pack 19 + cenas 7).
+
 ## 02/12/2026 — pack editorial "streetwear de luxo" (19 créditos)
 - 16 fotos com modelo em `design/modelos/editorial-luxo/out/` (prévia: `pack-editorial.jpg`; prompts, jobs e lições: `prompts.md`). Mesmo método da Manga Rosa (foto real do produto como referência, sem colagem). Dois cenários: concreto brutalista ao sol baixo e galeria de travertino.
 - Frente + costas (mesma pessoa): E01 Off-White, E02 Preta, Torra Lenta Preta, Caramelo. Só costas: E01 Preto, E01 Verde, E02 Off, E03 Off e Preta, E07 Off e Preta, Manga Rosa Botânica.
