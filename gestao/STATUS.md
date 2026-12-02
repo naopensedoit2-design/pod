@@ -7,7 +7,8 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 - Pixel CD02 ligado ao catálogo; eventos de produto/carrinho/checkout enviam o slug (= item_group_id do feed).
 - Menu do celular corrigido (abria transparente); banner da Black com foto na home (trocar/desligar depois de 07/12).
 - Estratégia combinada: orçamento fixo moderado + 2 a 4 peças novas por semana (variações baratas + 1 estampa nova), cada uma com 2 fotos de modelo pelo método da Manga Rosa; cortar o que não vende em 2–3 semanas.
-- Falta: orçamento/dia e lista das 4 primeiras peças novas (aprovar).
+- Falta: lista das 4 primeiras peças novas (aprovar).
+- **Campanha a montar (dono autorizou montar PAUSADA; ativar só com o "pode" dele, hoje à noite ou amanhã):** conta `3765004703782009`, catálogo `2544741019354301`, conjunto de produtos "Todas as camisetas" `2586457551852239`, Página `1458534154017273`, pixel `401002402350096`. Estrutura: campanha OUTCOME_SALES com promoted_object do catálogo, CBO R$ 15/dia (1500), 10 dias; conjunto Brasil 18+, Advantage+ público e posicionamentos, otimização compra (product_set_id + pixel PURCHASE); anúncio Advantage+ catálogo carrossel com texto "Lento Social Club. Oversized com estampa nas costas — edição limitada." e link /produtos?utm_source=meta. Em 02/12 00h a criação falhou só porque a Meta ainda estava baixando as fotos do catálogo (precisa de ≥3 produtos com foto): tentar de novo.
 
 ## 02/12/2026 — pack editorial "streetwear de luxo" (19 créditos)
 - 16 fotos com modelo em `design/modelos/editorial-luxo/out/` (prévia: `pack-editorial.jpg`; prompts, jobs e lições: `prompts.md`). Mesmo método da Manga Rosa (foto real do produto como referência, sem colagem). Dois cenários: concreto brutalista ao sol baixo e galeria de travertino.
