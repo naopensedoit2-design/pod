@@ -21,3 +21,9 @@
 
 ## Processo
 Seguir a skill `estampas-lento` (briefing, leitura das refs, ≥8 conceitos por vaga, direção de arte, crítica do `diretor-de-arte`, QA letra a letra) e só então produzir na YouDraw com aprovação.
+
+## Ecobag (pedido do dono, 02/12)
+- Base real na YouDraw: **Ecobag Classic** (id 28), cor única **Bege** (#DDD4CB), tamanho único, custo a partir de **R$ 30,03**.
+- Design neutro (agrada público masculino e feminino), na mesma linha da coleção; refs 04 e 05.
+- Uso: **brinde acima de R$ 300** (≈ 2 a 3 camisetas; custo ~10% do pedido, cabe na margem) e também **à venda por ~R$ 59,90** (lucro ~R$ 20 depois de taxa e imposto).
+- Na loja: regra "ganhe a ecobag" no carrinho (barra de progresso, como a do frete grátis) e o item entra no pedido da YouDraw com preço zero.
