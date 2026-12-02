@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ProductCard as Card } from "@/lib/catalog";
 import { discountPercent, formatBRL } from "@/lib/format";
 import { priceLines, type PricingConfig } from "./pricing";
-import { ProductImage } from "./product-image";
+import { CardPhoto } from "./card-photo";
 
 /** Grades de produto: 2 colunas no celular, 4 a partir de 1024px. */
 const CARD_SIZES = "(min-width: 1024px) 25vw, 50vw";
@@ -43,22 +43,13 @@ export function ProductCard({ product, pricing, priority = false }: { product: C
     <Link href={`/produto/${product.slug}`} className="group block">
       <div className="relative aspect-[3/4] overflow-hidden bg-white">
         {product.image && (
-          <ProductImage
+          <CardPhoto
             src={product.image}
             alt={product.title}
+            modelSrc={product.modelImage}
             sizes={CARD_SIZES}
             eager={priority}
             className="transition duration-500 group-hover:scale-[1.02]"
-          />
-        )}
-        {/* Segunda foto só em telas com mouse (hover): no toque a capa (costas) fica fixa e a foto nem é baixada. */}
-        {product.image2 && (
-          <ProductImage
-            src={product.image2}
-            alt=""
-            decorative
-            sizes={CARD_SIZES}
-            className="hidden bg-white opacity-0 transition duration-500 group-hover:opacity-100 [@media(hover:hover)]:block"
           />
         )}
         <div className="absolute top-3 left-3">

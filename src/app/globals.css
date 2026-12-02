@@ -90,3 +90,23 @@ body {
 .label {
   @apply mb-1 block text-[11px] font-semibold tracking-[0.12em] text-neutral-600 uppercase;
 }
+
+/* Card da vitrine: foto com modelo sobre a plana (costas). Mouse: aparece no hover. Toque: o
+   CardPhoto liga data-on sozinho enquanto o card está visível. */
+.card-model {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.card-model[data-on] {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .card-model {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-model {
+    transition: none;
+  }
+}

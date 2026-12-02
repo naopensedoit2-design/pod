@@ -19,7 +19,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
   const suggestions: CartSuggestion[] = topSellers
     .filter((p) => p.image && !p.soldOut)
     .slice(0, 6)
-    .map((p) => ({ id: p.id, slug: p.slug, title: p.title, priceCents: p.priceCents, compareAtCents: p.compareAtCents, image: p.image! }));
+    .map((p) => ({ id: p.id, slug: p.slug, title: p.title, priceCents: p.priceCents, compareAtCents: p.compareAtCents, image: p.image!, modelImage: p.modelImage }));
   return (
     <>
       <StoreHeader settings={settings} />

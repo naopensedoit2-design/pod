@@ -13,7 +13,8 @@ export type ProductCard = {
   tags: string[];
   isNew: boolean;
   image: string | null;
-  image2: string | null;
+  /** Foto com modelo, de costas, na mesma cor da capa: aparece no hover (desktop) ou alterna sozinha (toque). */
+  modelImage: string | null;
   colors: { name: string; hex: string | null }[];
   soldOut: boolean;
 };
@@ -32,9 +33,16 @@ export type ListOptions = {
 export { sortSizes } from "./sizes";
 
 type CardRow = typeof products.$inferSelect & {
-  images: { url: string }[];
+  images: { url: string; alt: string; color: string }[];
   variants: { option1: string; option1Hex: string | null; stock: number | null }[];
 };
+
+/** Foto com modelo (pasta /modelos/ ou alt "com modelo") de costas, sem ser detalhe. */
+function isModelBack(img: { url: string; alt: string }) {
+  const text = `${img.url} ${img.alt}`.toLowerCase();
+  const isModel = img.url.includes("/modelos/") || text.includes("com modelo");
+  return isModel && text.includes("costas") && !text.includes("detalhe");
+}
 
 function toCard(p: CardRow): ProductCard {
   const colors: ProductCard["colors"] = [];
@@ -42,6 +50,7 @@ function toCard(p: CardRow): ProductCard {
     if (v.option1 && !colors.some((c) => c.name === v.option1)) colors.push({ name: v.option1, hex: v.option1Hex });
   }
   const soldOut = p.variants.length > 0 && p.variants.every((v) => v.stock !== null && v.stock <= 0);
+  const cover = p.images[0];
   return {
     id: p.id,
     slug: p.slug,
@@ -50,8 +59,8 @@ function toCard(p: CardRow): ProductCard {
     compareAtCents: p.compareAtCents,
     tags: p.tags,
     isNew: p.isNew,
-    image: p.images[0]?.url ?? null,
-    image2: p.images[1]?.url ?? null,
+    image: cover?.url ?? null,
+    modelImage: cover ? (p.images.find((i) => i !== cover && (i.color ?? "") === (cover.color ?? "") && isModelBack(i))?.url ?? null) : null,
     colors,
     soldOut,
   };
@@ -100,7 +109,7 @@ export async function listProducts(opts: ListOptions = {}): Promise<ProductCard[
     orderBy,
     limit: opts.limit ?? 120,
     with: {
-      images: { columns: { url: true }, orderBy: [asc(productImages.sortOrder), asc(productImages.id)], limit: 2 },
+      images: { columns: { url: true, alt: true, color: true }, orderBy: [asc(productImages.sortOrder), asc(productImages.id)], limit: 40 },
       variants: {
         columns: { option1: true, option1Hex: true, stock: true },
         where: eq(variants.isActive, true),

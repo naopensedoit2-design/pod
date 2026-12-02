@@ -13,13 +13,15 @@ type Props = {
   eager?: boolean;
   className?: string;
   decorative?: boolean;
+  /** Só em Client Components (função não atravessa a fronteira do servidor). */
+  onLoad?: () => void;
 };
 
 /**
  * Foto de produto: ocupa o quadro inteiro sem cortar (contain sobre o fundo da galeria) e é
  * entregue no tamanho e densidade de cada tela (inclusive celulares com tela 3x).
  */
-export function ProductImage({ src, alt, sizes, quality = 75, eager = false, className, decorative = false }: Props) {
+export function ProductImage({ src, alt, sizes, quality = 75, eager = false, className, decorative = false, onLoad }: Props) {
   return (
     <Image
       src={src}
@@ -32,6 +34,7 @@ export function ProductImage({ src, alt, sizes, quality = 75, eager = false, cla
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
       className={cn("object-contain", className)}
+      onLoad={onLoad}
     />
   );
 }

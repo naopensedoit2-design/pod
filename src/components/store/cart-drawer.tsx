@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { cn, formatBRL } from "@/lib/format";
 import { cartCount, cartSubtotal, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
+import { CardPhoto } from "./card-photo";
 import { ProductImage } from "./product-image";
 
 /** Produto sugerido no carrinho (só o que a gaveta mostra: foto de capa = costas, nome e preço). */
@@ -15,6 +16,8 @@ export type CartSuggestion = {
   priceCents: number;
   compareAtCents: number | null;
   image: string;
+  /** Foto com modelo (costas, mesma cor): troca no hover ou alterna sozinha no toque. */
+  modelImage: string | null;
 };
 
 const SUGGESTIONS_SHOWN = 2;
@@ -220,9 +223,9 @@ function Suggestions({
           const completesShipping = missing > 0 && s.priceCents >= missing;
           return (
             <li key={s.id}>
-              <Link href={`/produto/${s.slug}`} onClick={onNavigate} className="flex items-center gap-3 border p-2 transition hover:border-black">
+              <Link href={`/produto/${s.slug}`} onClick={onNavigate} className="group flex items-center gap-3 border p-2 transition hover:border-black">
                 <span className="relative block aspect-[3/4] w-[64px] shrink-0 bg-white">
-                  {open && <ProductImage src={s.image} alt="" decorative sizes="64px" />}
+                  {open && <CardPhoto src={s.image} alt="" modelSrc={s.modelImage} sizes="64px" />}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13px] leading-snug font-medium">{s.title}</span>
