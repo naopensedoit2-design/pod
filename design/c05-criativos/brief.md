@@ -27,3 +27,36 @@ Seguir a skill `estampas-lento` (briefing, leitura das refs, ≥8 conceitos por 
 - Design neutro (agrada público masculino e feminino), na mesma linha da coleção; refs 04 e 05.
 - Uso: **brinde acima de R$ 300** (≈ 2 a 3 camisetas; custo ~10% do pedido, cabe na margem) e também **à venda por ~R$ 59,90** (lucro ~R$ 20 depois de taxa e imposto).
 - Na loja: regra "ganhe a ecobag" no carrinho (barra de progresso, como a do frete grátis) e o item entra no pedido da YouDraw com preço zero.
+
+---
+
+# Briefing de trabalho (skill `estampas-lento`, etapa 1) — 02/12/2026
+
+**Para quê:** variedade no catálogo com caixa baixo · 10 estampas de costas + 1 ecobag · fase 1 sem créditos (arte própria, domínio público e prévia no mockup plano da YouDraw). Fotos com modelo e ambientação ficam para a fase 2, depois da aprovação.
+**Para quem (hipótese):** 20–35 anos, capitais (SP, Rio, BH, Curitiba), homens e mulheres, que trabalham ou querem trabalhar com algo criativo (design, música, foto, social media, arquitetura, cozinha) ou só gostam de "fazer coisas". Seguem streetwear e marcas de clube/estúdio no Instagram. Usam no fim de semana, no café, na loja de discos, no trabalho de sexta. Compram pelo anúncio (miniatura de feed): a peça precisa ler a 3 m e no celular.
+**Território:** *a criatividade como o vício bom de quem vive devagar* — a "dopamina" de criar contada com humor seco e vernacular brasileiro, sem perder o ócio que é a cara da LENTO.
+
+## Peças e bases (catálogo YouDraw consultado em 02/12/2026)
+| Base (ID) | Custo produção | Cores reais | Área máx. | Preço de tabela da loja |
+| --- | --- | --- | --- | --- |
+| Oversized Classic (40) | R$ 34,03 | Preta, Branca, Off-White, Chocolate | 40 × 50 cm | 119,90 |
+| Oversized Suedine 220g (34) | R$ 46,19 | Preto, Off-White, Marrom, Verde Militar | 40 × 50 cm | 139,90 |
+| Oversized Cotton (17) | R$ 54,34 | Azul Marinho, Bege, Chocolate, Preta, Branca, Off-White | 35 × 50 cm | 149,90 |
+| Streetwear 30.1 (75) | R$ 61,35 | Amarelo Provençal, Areia, Azul Royal, Branca, Chumbo, Marinho Profundo, Marrom, Mescla, Off White, Preto, Vermelho Carmine | 40 × 50 cm | **sem preço ainda** (sugestão: 149,90 como a Cotton) |
+| Ecobag Classic (28) | R$ 30,03 | Bege | 26 × 26 cm (DTG) | brinde > R$ 300 / 59,90 |
+
+Obs.: o custo da Classic subiu de R$ 30,63 para R$ 34,03 no catálogo (conferir margens em `PRECOS-MARGENS.md`). A Streetwear 30.1 é a única com amarelo, vermelho, azul royal e mescla: usar só onde a cor é parte da ideia.
+
+## Histórico e gosto do dono
+- Aprovou: Brasiliano (Manga Rosa, Caramelo), Torra Lenta; método de foto com a peça real; capa = costas.
+- Criticou: Drop 001 com ideias boas e execução genérica; montagens de modelo com estampa "colada"; texto miúdo embaralhado.
+- Pediu agora: linha **mais divertida** ("criatividade é minha nova dopamina", "criar é minha dopamina", "Creative Minds"), PT com EN/IT quando fluir, sempre streetwear; frente variando (não sempre o logo).
+- Já existe na loja/arquivo: E07 *Chess Dept.* (linguagem "departamento") e a *Bula do maracujá* (documento de farmácia, fórmula química) — **não repetir** esses esqueletos.
+
+## Limites
+- Imagens: domínio público (Wikimedia, NARA) ou desenho em vetor de sistema/objeto gráfico. Nada de IA nesta fase.
+- Sem marcas registradas (nada de Pantone, Bic, Bombril, AA), sem pessoa real, sem bandeira.
+- YouDraw: criar arte e produto só depois do "pode" do dono; nunca pedidos.
+
+## Hipóteses a confirmar
+1. Público acima. 2. Streetwear 30.1 entra com preço de Cotton (149,90). 3. Uma cor por estampa na fase 1 (a segunda cor entra se vender). 4. Ecobag com arte só na frente.

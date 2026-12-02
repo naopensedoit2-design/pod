@@ -148,58 +148,18 @@
    "G",
    "GG"
   ],
-  "_nota": "Costura da gola estimada: topo da camiseta + a distância medida na Classic (4,97 cm costas, 12,25 cm frente). Conferir se a YouDraw mostrar posição diferente.",
   "colors": {
    "Azul Marinho": {
     "hex": "#05327a",
     "front": {
      "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/S1EYAotr7ciKN6WuZvOhUzfaquHs5UKVCYrT9vid.png",
      "cx": 500,
-     "seam": 183
+     "seam": 168
     },
     "back": {
      "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/qaVbVo0T9451kJCOnsGqBVRXeSzi0aZlw1jGXKzB.png",
-     "cx": 500,
-     "seam": 107
-    }
-   },
-   "Preta": {
-    "hex": "#000000",
-    "front": {
-     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/IBf4pMvishf3yRzOy1FrOJFmCRobfsiWojuD46BN.png",
-     "cx": 500,
-     "seam": 186
-    },
-    "back": {
-     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/jCnQCHtO1HFqvsplomFczpt3xmDq7q2njUOAS1SH.png",
-     "cx": 500,
-     "seam": 106
-    }
-   },
-   "Off-White": {
-    "hex": "#ecebca",
-    "front": {
-     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/t8RyNV6Bavmx4f4pnrQjRs5pvr2CafKvWpusfZbv.png",
-     "cx": 498,
-     "seam": 179
-    },
-    "back": {
-     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/6FN3omN5YTqjnHho60iVvmwyWsCvW45oqfg29E4S.png",
-     "cx": 498,
-     "seam": 84
-    }
-   },
-   "Branca": {
-    "hex": "#ffffff",
-    "front": {
-     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/6HWXqq9su5btid14Js8pkyR5PyKkx266HpBjCheF.png",
-     "cx": 502,
-     "seam": 188
-    },
-    "back": {
-     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/2e8o7kt57uFN3zGcboOo0XN7mjefvf8KR5TNx6dS.png",
-     "cx": 498,
-     "seam": 87
+     "cx": 499,
+     "seam": 112
     }
    },
    "Bege": {
@@ -207,15 +167,68 @@
     "front": {
      "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/auto-0159e9dc-10e5-4a49-90bd-0a9272e3647d.png",
      "cx": 502,
-     "seam": 188
+     "seam": 200
     },
     "back": {
      "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/auto-83e3e0cc-84bf-437e-bea9-722a34dc96e3.png",
+     "cx": 497,
+     "seam": 99
+    }
+   },
+   "Chocolate": {
+    "hex": "#50300c",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/HDYoU6BuKTE8uwyYdxm0bpFDqhQvTTsnsW5Dstpp.png",
+     "cx": 500,
+     "seam": 168
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/sWZdkoQS6gE4FB8yBXsPh4F4Cf1CPMdhz866omxR.png",
+     "cx": 499,
+     "seam": 112
+    }
+   },
+   "Preta": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/IBf4pMvishf3yRzOy1FrOJFmCRobfsiWojuD46BN.png",
+     "cx": 500,
+     "seam": 192
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/jCnQCHtO1HFqvsplomFczpt3xmDq7q2njUOAS1SH.png",
+     "cx": 499,
+     "seam": 112
+    }
+   },
+   "Branca": {
+    "hex": "#ffffff",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/6HWXqq9su5btid14Js8pkyR5PyKkx266HpBjCheF.png",
+     "cx": 502,
+     "seam": 200
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/2e8o7kt57uFN3zGcboOo0XN7mjefvf8KR5TNx6dS.png",
+     "cx": 497,
+     "seam": 99
+    }
+   },
+   "Off-White": {
+    "hex": "#ecebca",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/t8RyNV6Bavmx4f4pnrQjRs5pvr2CafKvWpusfZbv.png",
      "cx": 498,
-     "seam": 87
+     "seam": 190
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/6FN3omN5YTqjnHho60iVvmwyWsCvW45oqfg29E4S.png",
+     "cx": 498,
+     "seam": 83
     }
    }
-  }
+  },
+  "_measured": "c05 (02/12/2026): mockups redimensionados para 1000 px; seam medido na costura abaixo da ribana"
  },
  "81": {
   "label": "Oversized Texture",
@@ -286,5 +299,197 @@
     }
    }
   }
+ },
+ "75": {
+  "label": "Streetwear 30.1",
+  "catalog_name": "Camiseta Streetwear 30.1",
+  "cm_per_px": 0.08975,
+  "front_offset_cm": 10.0,
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7",
+   "PP"
+  ],
+  "colors": {
+   "Amarelo Provençal": {
+    "hex": "#e8c547",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/T5RCqAbiz3cxopKCAjNTwIH8vyVxRc71BGuGEocj.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/aZuUj60gThMZCOSqFa3KD672CjyNyalSgGEct9ME.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Areia Saint Tropez": {
+    "hex": "#d9c9a3",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/tiZjzQK5GcLUxq0hQ3CfGwdy5w8KxIoQSRPslUXA.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/XdQkYUwobdJXURKSnwDmCB45ZKMgSMzquO1PkLPX.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Azul Royal": {
+    "hex": "#2851a3",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/Iq5M5tYk0xmubL1fBcbQUNSIACjiKrSN47WdTZyq.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/JvLIWfQ4BOVOx6LX4MTZUvcijLlbD4Lxl6JCEOV7.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Branca": {
+    "hex": "#ffffff",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/peqZda2e9qLQufaH8QnB9P1j0g77UVgppbcuPwWH.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/qUI87rhVIXctlKGZu8pC3l2fP3xSC7TKl3UI7UnK.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Chumbo Cannes": {
+    "hex": "#4a4f55",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/DekhGSUZ3NP2s8PiHX3ueaHHCojoKB7VJNtPqvgi.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/UUkfTIXEtX432AQueHasmh3s840Tgcf81swez5ox.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Marinho Profundo": {
+    "hex": "#1b2a4a",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/OVUu7mTgk9BfHKEyGEEMtyqeK5zLiwJv02zwgFdh.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/2opVk5C1dIbl4MIS3EkzkYfZ9MFi7gJaWaTs3szn.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Marrom Monte Carlo": {
+    "hex": "#5c4033",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/Wdn3gSbaJhVm6MZvvy05T6xqg90IG65gQlmouMZU.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/9qw2QO977EzyiLQ76YE42ClssLv38p9Cl59RFN0T.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Mescla": {
+    "hex": "#a9a9a9",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/5HsVhQ4AhANXLoH1lxLbtta05AWEyo1kRLXlb1EB.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/OIOQz8t9q0lOM4fUINEy4gFtfSJS8PlpI2RxlNeo.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/T08JY38x6EtfBW90wk62jAhaJxupPFC1ljZ0gQ9a.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/04N0CKfkUUrP3IzaNtAR2LoIIGNOAuxD7Kx12nhD.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/vpv3VaXtNWvfwn97h4KdYsUD6ylE1mCHMF9TawRH.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/VZC0wXiSMYwOPUGRdERnKZ2m83Xtl36MoIHMH9TO.png",
+     "cx": 499,
+     "seam": 113
+    }
+   },
+   "Vermelho Carmine": {
+    "hex": "#960018",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/7GhjPn9k0VQnLlZHv0pVhzKeCBDkbtNJoRcuHmmu.png",
+     "cx": 499,
+     "seam": 177
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/HGSbxdNhjo0hDdRzVm39sYwUSxq5Wfyrosqzj98R.png",
+     "cx": 499,
+     "seam": 113
+    }
+   }
+  },
+  "_measured": "c05 (02/12/2026): mockups redimensionados para 1000 px; seam medido na costura abaixo da ribana"
+ },
+ "28": {
+  "label": "Ecobag Classic",
+  "catalog_name": "Ecobag Classic",
+  "cm_per_px": 0.05215,
+  "front_offset_cm": 10.0,
+  "sizes": [
+   "Único"
+  ],
+  "colors": {
+   "Bege": {
+    "hex": "#DDD4CB",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/bubble-files/7d9cf427b5ebf66f8b06cfc047cba453664a1d0f5b50dcef4fa3c3a19e4a1875",
+     "cx": 489,
+     "seam": 333
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/bubble-files/7b782137bd3a151986bbd7c355ca0a91b1b58baa2819bb01651e5160ba722bf2",
+     "cx": 489,
+     "seam": 333
+    }
+   }
+  },
+  "_measured": "c05 (02/12/2026): mockups redimensionados para 1000 px; seam medido na costura abaixo da ribana",
+  "_doc": "Ecobag: seam = topo do corpo da sacola (abaixo das alças); área máx. 26 x 26 cm; técnica DTG"
  }
 }

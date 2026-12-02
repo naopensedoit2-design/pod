@@ -23,6 +23,8 @@ function mockupFile(base, color, side) {
   if (!fs.existsSync(file)) {
     fs.mkdirSync(CACHE, { recursive: true });
     execFileSync("curl", ["-sSfL", "--retry", "3", "-o", file, g.url]);
+    // alguns mockups da YouDraw vêm em 1254 ou 2000 px: a geometria é medida em 1000 px
+    execFileSync("python3", ["-c", "import sys;from PIL import Image;im=Image.open(sys.argv[1]);im.size!=(1000,1000) and im.resize((1000,1000),Image.LANCZOS).save(sys.argv[1])", file]);
   }
   return file;
 }
