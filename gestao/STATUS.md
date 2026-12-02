@@ -2,6 +2,13 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 02/12/2026 — engrenagem do catálogo ligada
+- **Catálogo Meta "LENTO Social Club"** `2544741019354301` (portfólio BM Leonardo), alimentado sozinho de hora em hora pelo feed `https://lento-social-club.vercel.app/api/feed/meta` (116 itens, 13 produtos, todos aptos). Produto novo/ativo na loja entra no anúncio sem trabalho manual; arquivado sai.
+- Pixel CD02 ligado ao catálogo; eventos de produto/carrinho/checkout enviam o slug (= item_group_id do feed).
+- Menu do celular corrigido (abria transparente); banner da Black com foto na home (trocar/desligar depois de 07/12).
+- Estratégia combinada: orçamento fixo moderado + 2 a 4 peças novas por semana (variações baratas + 1 estampa nova), cada uma com 2 fotos de modelo pelo método da Manga Rosa; cortar o que não vende em 2–3 semanas.
+- Falta: orçamento/dia e lista das 4 primeiras peças novas (aprovar).
+
 ## 02/12/2026 — pack editorial "streetwear de luxo" (19 créditos)
 - 16 fotos com modelo em `design/modelos/editorial-luxo/out/` (prévia: `pack-editorial.jpg`; prompts, jobs e lições: `prompts.md`). Mesmo método da Manga Rosa (foto real do produto como referência, sem colagem). Dois cenários: concreto brutalista ao sol baixo e galeria de travertino.
 - Frente + costas (mesma pessoa): E01 Off-White, E02 Preta, Torra Lenta Preta, Caramelo. Só costas: E01 Preto, E01 Verde, E02 Off, E03 Off e Preta, E07 Off e Preta, Manga Rosa Botânica.
