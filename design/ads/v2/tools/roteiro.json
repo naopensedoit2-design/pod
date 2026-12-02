@@ -1,0 +1,16 @@
+{
+  "_doc": "Roteiro do vídeo 'Brasil devagar' (anúncio v2). Cada cena: fundo (design/ads/v2/fundos), camiseta recortada (design/ads/v2/cut) e textos. Duração por cena em batidas de 100 BPM (0,6 s).",
+  "bpm": 100,
+  "batidas_por_cena": 3,
+  "batidas_final": 4,
+  "cenas": [
+    { "id": "01-xadrez", "fundo": "1-xadrez.png", "camiseta": "e07-off.png", "kicker": "E07 · Chess Dept.", "frase": "Xadrez na praça, sem pressa." },
+    { "id": "02-copacabana", "fundo": "2-copacabana.png", "camiseta": "e02-preta.png", "kicker": "E02 · Run Club", "frase": "Pace: dá pra conversar." },
+    { "id": "03-skate", "fundo": "3-skate.png", "camiseta": "e03-off.png", "kicker": "E03 · Nothing to prove", "frase": "Nada a provar." },
+    { "id": "04-cafe", "fundo": "4-cafe.png", "camiseta": "torra-preta.png", "kicker": "Torra Lenta", "frase": "Torrado devagar." },
+    { "id": "05-feira", "fundo": "5-feira.png", "camiseta": "mrb-off.png", "kicker": "Manga Rosa · Brasiliano", "frase": "Da feira pro corpo." },
+    { "id": "06-feira", "fundo": "5-feira.png", "camiseta": "mrbot-off.png", "kicker": "Manga Rosa · Botânica", "frase": "Madura no pé." },
+    { "id": "07-caramelo", "fundo": "6-caramelo.png", "camiseta": "caramelo-off.png", "kicker": "Caramelo", "frase": "Patrimônio nacional." },
+    { "id": "08-boteco", "fundo": "7-boteco.png", "camiseta": "e01-preto.png", "kicker": "E01 · Social Club", "frase": "Arrive late. Leave later." }
+  ]
+}
