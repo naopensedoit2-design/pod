@@ -14,27 +14,55 @@ const wide = 'font-family:Archivo;font-stretch:125%;font-weight:800;text-transfo
 const V4 = (n) => f(`public/products/modelos/v4/${n}.webp`);
 const SOFA = f('design/modelos/casa/teste/editorial-B-lounge-frente.jpg');
 
+const CUT = (n) => f(`design/ads/v2/cut/${n}.png`);
+const RED = '#c4252f';
+// [recorte, slug do produto, kicker, frase, fundo]
 const CARDS = [
-  ['e02-run-club-preta-modelo-costas', 'E02 · Run Club', 'Pace: dá pra conversar.'],
-  ['e07-chess-dept-preta-modelo-costas', 'E07 · Chess Dept.', 'White to move. No rush.'],
-  ['caramelo-off-white-modelo-costas', 'Caramelo', 'Patrimônio nacional.'],
-  ['torra-lenta-preta-modelo-costas', 'Torra Lenta', 'Torrado devagar.'],
-  ['e03-nothing-to-prove-preta-modelo-costas', 'E03 · Nothing to prove', 'Nowhere to be.'],
-  ['manga-rosa-botanica-off-white-modelo-costas', 'Manga Rosa · Botânica', 'Madura no pé.'],
-  ['e01-classic-off-white-modelo-costas', 'E01 · Social Club', 'Arrive late. Leave later.'],
-  ['e07-chess-dept-off-white-modelo-costas', 'E07 · Chess Dept.', 'Xadrez na praça.'],
+  ['e02-preta', 'e02-run-club-preta', 'E02 · Run Club', 'Pace: dá pra conversar.', CREAM],
+  ['e07-off', 'e07-chess-dept-off-white', 'E07 · Chess Dept.', 'White to move. No rush.', RED],
+  ['caramelo-off', 'caramelo-off-white', 'Caramelo', 'Patrimônio nacional.', RED],
+  ['torra-preta', 'torra-lenta-preta', 'Torra Lenta', 'Torrado devagar.', CREAM],
+  ['e03-off', 'e03-nothing-to-prove-off-white', 'E03 · Nothing to prove', 'Nowhere to be.', RED],
+  ['e01-preto', 'e01-social-club-preto', 'E01 · Social Club', 'Arrive late. Leave later.', CREAM],
+  ['mrbot-off', 'manga-rosa-botanica-off-white', 'Manga Rosa · Botânica', 'Madura no pé.', RED],
+  ['mrb-off', 'manga-rosa-brasiliano-off-white', 'Manga Rosa · Brasiliano', 'Da feira pro corpo.', RED],
 ];
-
 const scrim = (h) => `<div style="position:absolute;left:0;right:0;bottom:0;height:${h}px;background:linear-gradient(transparent,rgba(20,14,8,.78))"></div>`;
 const faixa = (oferta) => oferta ? `<div style="position:absolute;top:40px;right:40px;background:#c4252f;color:${CREAM};${wide};letter-spacing:.16em;font-size:20px;padding:12px 18px">20% off no Pix</div>` : '';
 
-function card(img, kicker, frase, oferta) {
+function card(cut, bg, kicker, frase, oferta) {
+  const ink = bg === RED ? CREAM : '#1b1612';
+  const chip = oferta ? `<div style="position:absolute;top:44px;right:44px;background:${bg === RED ? CREAM : RED};color:${bg === RED ? RED : CREAM};${wide};letter-spacing:.16em;font-size:20px;padding:12px 18px">20% off no Pix</div>` : '';
+  const logo = bg === RED ? LOGO : f('public/brand/lento-logo.svg');
+  return `<div style="position:relative;width:1080px;height:1350px;overflow:hidden;background:${bg};color:${ink}">
+    ${chip}<img src="${logo}" style="position:absolute;left:52px;top:44px;width:180px">
+    <img src="${CUT(cut)}" style="position:absolute;left:90px;top:215px;width:900px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.28))">
+  </div>`;
+}
+const MODELOS = [
+  ['e02-run-club-preta-modelo-costas', 'e02-run-club-preta'],
+  ['e07-chess-dept-preta-modelo-costas', 'e07-chess-dept-preta'],
+  ['caramelo-off-white-modelo-costas', 'caramelo-off-white'],
+  ['torra-lenta-preta-modelo-costas', 'torra-lenta-preta'],
+  ['e03-nothing-to-prove-preta-modelo-costas', 'e03-nothing-to-prove-preta'],
+  ['manga-rosa-botanica-off-white-modelo-costas', 'manga-rosa-botanica-off-white'],
+  ['e01-classic-off-white-modelo-costas', 'e01-classic-off-white'],
+  ['e07-chess-dept-off-white-modelo-costas', 'e07-chess-dept-off-white'],
+];
+function cardModelo(img, oferta) {
   return `<div style="position:relative;width:1080px;height:1350px;overflow:hidden;background:url(${V4(img)}) center 30%/cover">
-    ${scrim(460)}${faixa(oferta)}
-    <img src="${LOGO}" style="position:absolute;left:48px;top:40px;width:170px">
-    <div style="position:absolute;left:60px;right:60px;bottom:70px;color:${CREAM}">
-      <div style="${wide};letter-spacing:.24em;font-size:22px;opacity:.9">${kicker}</div>
-      <div style="font-family:Instrument;font-style:italic;font-size:76px;line-height:1;margin-top:12px">${frase}</div></div></div>`;
+    ${faixa(oferta)}<img src="${LOGO}" style="position:absolute;left:48px;top:40px;width:170px"></div>`;
+}
+function cartaz(W, H, oferta) {
+  const s = W / 1080, story = H > 1400;
+  const cuts = ['e07-off', 'e02-preta', 'caramelo-off', 'torra-preta'];
+  const cell = 470 * s;
+  const grid = cuts.map((c) => `<img src="${CUT(c)}" style="width:${cell}px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.3))">`).join('');
+  return `<div style="position:relative;width:${W}px;height:${H}px;background:${RED};color:${CREAM};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${(story ? 40 : 18) * s}px">
+    <img src="${LOGO}" style="width:${(story ? 380 : 300) * s}px">
+    <div style="display:grid;grid-template-columns:repeat(2,${cell}px);gap:${18 * s}px ${30 * s}px">${grid}</div>
+    ${oferta ? `<div style="${wide};letter-spacing:.16em;font-size:${(story ? 44 : 38) * s}px">20% off no Pix</div>` : ''}
+    <div style="${wide};letter-spacing:.22em;font-size:${22 * s}px;opacity:.9">${oferta ? 'Black Lento · até 07/12' : 'Drop 001 · Brasil'}</div></div>`;
 }
 function capa(oferta) {
   return `<div style="position:relative;width:1080px;height:1350px;background:#c4252f;color:${CREAM};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
@@ -58,9 +86,10 @@ const pages = {};
 for (const v of ['oferta', 'marca']) {
   const o = v === 'oferta';
   pages[`${v}/carrossel-00-capa`] = [1080, 1350, capa(o)];
-  CARDS.forEach(([img, k, fr], i) => { pages[`${v}/carrossel-${String(i + 1).padStart(2, '0')}-${img.replace('-modelo-costas', '')}`] = [1080, 1350, card(img, k, fr, o)]; });
-  pages[`${v}/sofa-feed-4x5`] = [1080, 1350, sofa(1080, 1350, o)];
-  pages[`${v}/sofa-story-9x16`] = [1080, 1920, sofa(1080, 1920, o)];
+  CARDS.forEach(([cut, slug, k, fr, bg], i) => { pages[`${v}/carrossel-${String(i + 1).padStart(2, '0')}-${slug}`] = [1080, 1350, card(cut, bg, k, fr, o)]; });
+  MODELOS.forEach(([img, slug], i) => { pages[`${v}/modelo-${String(i + 1).padStart(2, '0')}-${slug}`] = [1080, 1350, cardModelo(img, o)]; });
+  pages[`${v}/cartaz-feed-4x5`] = [1080, 1350, cartaz(1080, 1350, o)];
+  pages[`${v}/cartaz-story-9x16`] = [1080, 1920, cartaz(1080, 1920, o)];
 }
 
 (async () => {

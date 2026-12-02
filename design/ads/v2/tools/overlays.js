@@ -26,24 +26,20 @@ function cena(F, c, oferta) {
   const tag = oferta ? `<div style="margin-top:${18 * s}px;${wide};letter-spacing:.22em;font-size:${19 * s}px;color:${CREAM};opacity:.9">Black · 20% off no Pix</div>` : '';
   return `<div style="position:relative;width:${F.W}px;height:${F.H}px;color:${CREAM}">
     <div style="position:absolute;top:${F.top}px;left:0;right:0;display:flex;flex-direction:column;align-items:center">
-      <img src="${LOGO}" style="width:${F.logo * s}px">${tag}</div>
-    <div style="position:absolute;bottom:${F.bottom}px;left:${70 * s}px;right:${70 * s}px;text-align:center">
-      <div style="${wide};letter-spacing:.24em;font-size:${20 * s}px;opacity:.85">${c.kicker}</div>
-      <div style="font-family:Instrument;font-style:italic;font-size:${66 * s}px;line-height:1.02;margin-top:${12 * s}px">${c.frase}</div></div></div>`;
+      <img src="${LOGO}" style="width:${F.logo * s}px">${tag}</div></div>`;
 }
 
 function final(F, oferta) {
   const s = F.W / 1080;
   const linhas = oferta
     ? `<div style="${wide};letter-spacing:.2em;font-size:${30 * s}px;margin-top:${54 * s}px">Black · 20% off no Pix</div>
-       <div style="font-family:Instrument;font-style:italic;font-size:${58 * s}px;margin-top:${14 * s}px">até 07/12. Sem pressa.</div>`
-    : `<div style="font-family:Instrument;font-style:italic;font-size:${64 * s}px;margin-top:${54 * s}px">Sem pressa.</div>
-       <div style="${wide};letter-spacing:.2em;font-size:${24 * s}px;margin-top:${18 * s}px">Edição limitada</div>`;
+       <div style="${wide};letter-spacing:.2em;font-size:${22 * s}px;margin-top:${14 * s}px;opacity:.85">até 07/12</div>`
+    : '';
   return `<div style="position:relative;width:${F.W}px;height:${F.H}px;color:${CREAM};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
     <img src="${LOGO}" style="width:${520 * s}px">
     <div style="${wide};letter-spacing:.3em;font-size:${20 * s}px;margin-top:${26 * s}px;opacity:.85">Brasil</div>
     ${linhas}
-    <div style="font-family:Archivo;font-weight:500;font-size:${24 * s}px;margin-top:${48 * s}px;opacity:.8">Oversized · estampa nas costas · lento-social-club.vercel.app</div></div>`;
+    <div style="font-family:Archivo;font-weight:500;font-size:${24 * s}px;margin-top:${48 * s}px;opacity:.8">lento-social-club.vercel.app</div></div>`;
 }
 
 (async () => {
