@@ -1,8 +1,12 @@
 "use client";
 
+import { createPortal } from "react-dom";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const noop = () => () => {};
 import type { MenuItem } from "@/lib/settings-schema";
 import { cn } from "@/lib/format";
 import { cartCount, useCart } from "./cart-store";
@@ -88,6 +92,8 @@ export function SearchButton() {
 
 export function MobileMenu({ menu, utilityLinks }: { menu: MenuItem[]; utilityLinks: { label: string; href: string }[] }) {
   const [open, setOpen] = useState(false);
+  // só no navegador: o menu vai direto no <body> (o cabeçalho fixo prende elementos "fixed" dentro dele)
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -101,6 +107,7 @@ export function MobileMenu({ menu, utilityLinks }: { menu: MenuItem[]; utilityLi
           <path d="M3 7h18M3 12h18M3 17h18" strokeLinecap="round" />
         </svg>
       </button>
+      {mounted && createPortal(
       <div className={cn("fixed inset-0 z-[60] transition", open ? "visible" : "invisible")}>
         <div className={cn("absolute inset-0 bg-black/40 transition-opacity", open ? "opacity-100" : "opacity-0")} onClick={() => setOpen(false)} />
         <nav
@@ -140,7 +147,9 @@ export function MobileMenu({ menu, utilityLinks }: { menu: MenuItem[]; utilityLi
             ))}
           </div>
         </nav>
-      </div>
+      </div>,
+      document.body,
+      )}
     </>
   );
 }

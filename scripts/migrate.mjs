@@ -502,6 +502,18 @@ async function applyAdminReset(sql) {
   console.log("[migrate] senha do admin redefinida. Apague ADMIN_RESET_PASSWORD da Vercel.");
 }
 
+/** Banner com foto (Black Lento) como 1º slide da home. Uma vez. */
+async function applyBannerBlack(sql) {
+  const id = "banner:black-foto:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql`insert into banners (eyebrow, title, subtitle, cta_label, href, image_desktop, image_mobile, bg_color, text_color, is_active, sort_order)
+            values ('Black Lento', 'Black Lento: 20% off no Pix', 'Frete grátis a partir de 2 camisetas', 'Ver a coleção', '/produtos',
+                    '/banners/banner-black-desktop.jpg', '/banners/banner-black-mobile.jpg', '#C4252F', '#F1E9D8', true, -10)`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] banner da Black com foto criado.");
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -571,6 +583,7 @@ try {
   await safeStep("preco-de", () => applyPrecoDe(sql));
   await safeStep("meta-pixel", () => applyMetaPixel(sql));
   await safeStep("admin-reset", () => applyAdminReset(sql));
+  await safeStep("banner-black", () => applyBannerBlack(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
