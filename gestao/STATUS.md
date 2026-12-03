@@ -2,6 +2,10 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 03/12/2026 — domínio próprio
+- **lentoclub.com.br** no ar (Registro.br → Vercel; www redireciona). `NEXT_PUBLIC_SITE_URL=https://lentoclub.com.br`: links, e-mails, retorno do pagamento e feed da Meta usam o domínio novo. O `.vercel.app` continua funcionando (webhooks da YouDraw e anúncios atuais apontam para ele) — não redirecionar.
+- Painel → Despesas criado; páginas sem notas internas e sem "sob demanda"; Sobre o clube reescrito.
+
 ## 02/12/2026 — engrenagem do catálogo ligada
 - **Catálogo Meta "LENTO Social Club"** `2544741019354301` (portfólio BM Leonardo), alimentado sozinho de hora em hora pelo feed `https://lento-social-club.vercel.app/api/feed/meta` (116 itens, 13 produtos, todos aptos). Produto novo/ativo na loja entra no anúncio sem trabalho manual; arquivado sai.
 - Pixel CD02 ligado ao catálogo; eventos de produto/carrinho/checkout enviam o slug (= item_group_id do feed).
