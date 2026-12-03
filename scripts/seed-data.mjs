@@ -92,9 +92,7 @@ Defeito de fabricação
 Se a peça chegar com defeito, fale com a gente em até 90 dias. Enviamos uma nova sem custo.
 
 Como solicitar
-Envie um e-mail ou WhatsApp com o número do pedido e o motivo. Respondemos em até 1 dia útil.
-
-(Revise este texto com as regras da sua operação antes de publicar.)`,
+Envie um e-mail ou WhatsApp com o número do pedido e o motivo. Respondemos em até 1 dia útil.`,
   },
   {
     slug: "prazos-e-entregas",
@@ -115,18 +113,14 @@ Acompanhe seu pedido a qualquer momento na página Rastreie seu pedido.`,
 
 Seus dados são compartilhados somente com os parceiros que tornam a compra possível: o meio de pagamento, a empresa de produção e a transportadora.
 
-Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo nosso e-mail, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).
-
-(Revise este texto antes de publicar.)`,
+Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo nosso e-mail, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).`,
   },
   {
     slug: "termos-de-uso",
     title: "Termos de uso",
     body: `Ao comprar na loja você concorda com as condições de pagamento, produção, entrega, trocas e devoluções descritas neste site.
 
-Os preços e promoções podem mudar sem aviso, mas o valor do seu pedido é o confirmado no momento do pagamento.
-
-(Revise este texto antes de publicar.)`,
+Os preços e promoções podem mudar sem aviso, mas o valor do seu pedido é o confirmado no momento do pagamento.`,
   },
   {
     slug: "sobre",

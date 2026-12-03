@@ -530,6 +530,34 @@ async function applyDespesasIniciais(sql) {
   console.log("[migrate] despesas iniciais lançadas.");
 }
 
+/** Tira as notas internas "(Revise este texto…)" das páginas e escreve o "Sobre o clube". Uma vez. */
+async function applyPaginasRevisadas(sql) {
+  const id = "paginas:revisadas:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const nota = String.raw`\s*\(Revise este texto[^)]*\)\s*$`;
+  await sql`update pages set body = regexp_replace(body, ${nota}, '') where body like ${"%(Revise este texto%"}`;
+  const sobre = `Lento Social Club. Members only. Est. 2026, Brasil.
+
+A Lento nasceu de uma ideia simples: no meio da pressa, desacelerar é um luxo — e um jeito de viver. O clube é para quem chega tarde, fica até o fim e não pede licença para ser quem é.
+
+O que fazemos
+Camisetas oversized com estampa grande nas costas, desenhadas no Brasil. Cada coleção conta uma história — o café torrado devagar, a manga rosa do pé, o domingo de corrida que termina no pão de queijo — com humor, referência e cuidado no desenho.
+
+Como fazemos
+Cada peça é produzida sob demanda, depois da sua compra, em algodão de gramatura alta e estampa em DTF de alta definição. Isso evita estoque parado e desperdício, e garante que a sua chega nova. As edições são limitadas: quando uma estampa sai do catálogo, ela não volta igual.
+
+As regras do clube
+01. Dress code: none.
+02. Membership: for life.
+03. Arrive late, leave later.
+
+Bem-vindo ao clube.`;
+  await sql`update pages set body = ${sobre} where slug = 'sobre'`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] páginas revisadas (sem notas internas) e Sobre o clube reescrito.");
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -601,6 +629,7 @@ try {
   await safeStep("admin-reset", () => applyAdminReset(sql));
   await safeStep("banner-black", () => applyBannerBlack(sql));
   await safeStep("despesas-iniciais", () => applyDespesasIniciais(sql));
+  await safeStep("paginas-revisadas", () => applyPaginasRevisadas(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
