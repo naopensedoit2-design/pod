@@ -359,3 +359,27 @@ export type OrderEvent = typeof orderEvents.$inferSelect;
 export type Coupon = typeof coupons.$inferSelect;
 export type Banner = typeof banners.$inferSelect;
 export type Page = typeof pages.$inferSelect;
+
+/** Despesas do negócio (anúncio, domínio, ferramentas, amostras…). Fonte "meta" = gasto diário de anúncio importado sozinho. */
+export const expenses = pgTable(
+  "expenses",
+  {
+    id: serial("id").primaryKey(),
+    /** Dia da despesa (meio-dia de Brasília, para não pular de dia). */
+    date: timestamp("date", { withTimezone: true }).notNull(),
+    /** anuncios | ferramentas | dominio | amostras | frete | impostos | outros */
+    category: text("category").notNull().default("outros"),
+    description: text("description").notNull().default(""),
+    amountCents: integer("amount_cents").notNull(),
+    /** unica | mensal | anual — só informativo (a despesa entra no mês da data). */
+    recurrence: text("recurrence").notNull().default("unica"),
+    /** manual | meta */
+    source: text("source").notNull().default("manual"),
+    /** Chave de importação (ex.: meta:3765004703782009:2026-12-02) para não duplicar. */
+    externalRef: text("external_ref").unique(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("expenses_date_idx").on(t.date)],
+);
+
+export type Expense = typeof expenses.$inferSelect;

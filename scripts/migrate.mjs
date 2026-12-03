@@ -514,6 +514,22 @@ async function applyBannerBlack(sql) {
   console.log("[migrate] banner da Black com foto criado.");
 }
 
+/** Despesas já conhecidas (dono, 03/12/2026). Uma vez; depois o painel é a fonte. */
+async function applyDespesasIniciais(sql) {
+  const id = "despesas:iniciais:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const add = (day, category, description, cents, recurrence, ref = null, source = "manual") =>
+    sql`insert into expenses (date, category, description, amount_cents, recurrence, source, external_ref)
+        values (${`${day}T12:00:00-03:00`}, ${category}, ${description}, ${cents}, ${recurrence}, ${source}, ${ref})
+        on conflict (external_ref) do nothing`;
+  await add("2026-12-01", "ferramentas", "Higgsfield — plano Lite anual (fotos com IA) · confirmar valor", 7000, "anual");
+  await add("2026-12-03", "dominio", "Domínio lentoclub.com.br (Registro.br)", 4000, "anual");
+  await add("2026-12-02", "anuncios", "Anúncios Meta (campanhas LENTO)", 3597, "unica", "meta:3765004703782009:2026-12-02", "meta");
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] despesas iniciais lançadas.");
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -584,6 +600,7 @@ try {
   await safeStep("meta-pixel", () => applyMetaPixel(sql));
   await safeStep("admin-reset", () => applyAdminReset(sql));
   await safeStep("banner-black", () => applyBannerBlack(sql));
+  await safeStep("despesas-iniciais", () => applyDespesasIniciais(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
