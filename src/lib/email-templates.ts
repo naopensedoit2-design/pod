@@ -55,7 +55,7 @@ function address(order: Order) {
 export function orderPaidEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[]) {
   const first = order.name.split(" ")[0];
   const body = `<h1 style="font-size:22px;margin:8px 0 12px">Pagamento aprovado, ${esc(first)}!</h1>
-<p>Seu pedido <strong>#${order.number}</strong> foi confirmado. Cada peça é produzida sob demanda, então ela entra em produção agora e você recebe o código de rastreio assim que for enviada.</p>
+<p>Seu pedido <strong>#${order.number}</strong> foi confirmado. Sua peça já está sendo preparada com cuidado e você recebe o código de rastreio assim que for enviada.</p>
 ${itemsTable(items, order)}
 ${address(order)}
 ${button(`${baseUrl}/pedido/${order.token}`, "Acompanhar pedido", settings.theme.button)}

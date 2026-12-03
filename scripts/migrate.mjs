@@ -558,6 +558,27 @@ Bem-vindo ao clube.`;
   console.log("[migrate] páginas revisadas (sem notas internas) e Sobre o clube reescrito.");
 }
 
+/** Tira "sob demanda" das páginas (dono, 03/12): fala de cuidado e edição limitada, não do processo. Uma vez. */
+async function applyPaginasSemSobDemanda(sql) {
+  const id = "paginas:sem-sob-demanda:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const como = `Como fazemos
+Cada peça é preparada com cuidado para o seu pedido, em algodão de gramatura alta e estampa de alta definição. As edições são limitadas: quando uma estampa sai do catálogo, ela não volta igual.`;
+  await sql`update pages set body = regexp_replace(body, ${String.raw`Como fazemos\n[^\n]*`}, ${como}) where slug = 'sobre'`;
+  const prazos = `Preparo do pedido
+Cada peça é preparada para você depois da confirmação do pagamento. O preparo leva até 5 dias úteis.
+
+Entrega
+O prazo de entrega aparece no carrinho ao informar o CEP e é somado ao prazo de preparo. Assim que o pedido é enviado, você recebe o código de rastreio por e-mail.
+
+Rastreio
+Acompanhe seu pedido a qualquer momento na página Rastreie seu pedido.`;
+  await sql`update pages set body = ${prazos} where slug = 'prazos-e-entregas' and body like ${"%sob demanda%"}`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] páginas sem 'sob demanda'.");
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -630,6 +651,7 @@ try {
   await safeStep("banner-black", () => applyBannerBlack(sql));
   await safeStep("despesas-iniciais", () => applyDespesasIniciais(sql));
   await safeStep("paginas-revisadas", () => applyPaginasRevisadas(sql));
+  await safeStep("paginas-sem-sob-demanda", () => applyPaginasSemSobDemanda(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
