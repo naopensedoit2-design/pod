@@ -1,0 +1,253 @@
+{
+ "out": "out-manga-rosa-v2",
+ "items": [
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../c03-ajustes/MRB2-costas.png",
+   "placement": {
+    "x": 0.312,
+    "y": 0.199,
+    "width": 0.363,
+    "height": 0.3413
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../c03-ajustes/MRB2-frente.png",
+   "placement": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-off-white-3-detalhe-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../c03-ajustes/MRB2-costas.png",
+   "placement": {
+    "x": 0.312,
+    "y": 0.199,
+    "width": 0.363,
+    "height": 0.3413
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-off-white-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../c03-ajustes/MRB2-frente.png",
+   "placement": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.4
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-branca-1-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../c03-ajustes/MRB2-costas.png",
+   "placement": {
+    "x": 0.312,
+    "y": 0.199,
+    "width": 0.363,
+    "height": 0.3413
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-branca-2-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../c03-ajustes/MRB2-frente.png",
+   "placement": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-branca-3-detalhe-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../c03-ajustes/MRB2-costas.png",
+   "placement": {
+    "x": 0.312,
+    "y": 0.199,
+    "width": 0.363,
+    "height": 0.3413
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-branca-4-detalhe-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../c03-ajustes/MRB2-frente.png",
+   "placement": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.4
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../c02-brasiliano/MRV-costas.png",
+   "placement": {
+    "x": 0.2958,
+    "y": 0.155,
+    "width": 0.4083,
+    "height": 0.5403
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-off-white-3-detalhe-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../c02-brasiliano/MRV-costas.png",
+   "placement": {
+    "x": 0.2958,
+    "y": 0.155,
+    "width": 0.4083,
+    "height": 0.5403
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-off-white-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.55
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-branca-1-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../c02-brasiliano/MRV-costas.png",
+   "placement": {
+    "x": 0.2958,
+    "y": 0.155,
+    "width": 0.4083,
+    "height": 0.5403
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-branca-2-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-branca-3-detalhe-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../c02-brasiliano/MRV-costas.png",
+   "placement": {
+    "x": 0.2958,
+    "y": 0.155,
+    "width": 0.4083,
+    "height": 0.5403
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-branca-4-detalhe-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.55
+  }
+ ]
+}

@@ -720,10 +720,10 @@
   ]
  },
  "7aa083e2-ae0a-4c52-abc6-04478931d086": {
-  "version": "modelos-v4",
+  "version": "c02-v2-silhueta-lisa",
   "images": [
    {
-    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-1-costas.webp",
+    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Botânica Off-White — costas"
    },
@@ -733,37 +733,37 @@
     "alt": "Camiseta Manga Rosa Botânica Off-White — com modelo, costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-2-frente.webp",
+    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Botânica Off-White — frente"
    },
    {
-    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-3-detalhe-costas.webp",
+    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-off-white-3-detalhe-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Botânica Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-off-white-4-detalhe-frente.webp",
+    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Botânica Off-White — detalhe do logo no peito"
    },
    {
-    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-branca-1-costas.webp",
+    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-branca-1-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Botânica Branca — costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-branca-2-frente.webp",
+    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-branca-2-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Botânica Branca — frente"
    },
    {
-    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-branca-3-detalhe-costas.webp",
+    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-branca-3-detalhe-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Botânica Branca — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-manga-rosa-botanica-branca-4-detalhe-frente.webp",
+    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-branca-4-detalhe-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Botânica Branca — detalhe do logo no peito"
    }
@@ -1140,60 +1140,45 @@
   ]
  },
  "11b06553-146e-4277-8266-03c6c606b5ca": {
-  "version": "modelos-v4",
+  "version": "c03-v2-costas-menor",
   "images": [
    {
-    "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-off-white-1-costas.webp",
+    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — costas"
    },
    {
-    "url": "/products/modelos/v3/manga-rosa-brasiliano-b-costas.webp",
-    "color": "Off-White",
-    "alt": "Camiseta Manga Rosa Brasiliano Off-White — com modelo, costas"
-   },
-   {
-    "url": "/products/modelos/v3/manga-rosa-brasiliano-b-frente.webp",
-    "color": "Off-White",
-    "alt": "Camiseta Manga Rosa Brasiliano Off-White — com modelo, frente"
-   },
-   {
-    "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-off-white-2-frente.webp",
+    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — frente"
    },
    {
-    "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-off-white-3-detalhe-costas.webp",
+    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-3-detalhe-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-off-white-4-detalhe-frente.webp",
+    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — detalhe do peito"
    },
    {
-    "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-branca-1-costas.webp",
+    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-branca-1-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Brasiliano Branca — costas"
    },
    {
-    "url": "/products/modelos/v3/manga-rosa-brasiliano-a-frente.webp",
-    "color": "Branca",
-    "alt": "Camiseta Manga Rosa Brasiliano Branca — com modelo, frente"
-   },
-   {
-    "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-branca-2-frente.webp",
+    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-branca-2-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Brasiliano Branca — frente"
    },
    {
-    "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-branca-3-detalhe-costas.webp",
+    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-branca-3-detalhe-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Brasiliano Branca — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c03/v1/camiseta-manga-rosa-brasiliano-mrb2-branca-4-detalhe-frente.webp",
+    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-branca-4-detalhe-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Brasiliano Branca — detalhe do peito"
    }
