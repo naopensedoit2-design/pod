@@ -26,7 +26,7 @@ export function StoreReviews({ data }: { data: ProductReviews }) {
             ★ {fmt(data.average)} · {data.count} avaliações
           </span>
         </p>
-        <p className="mt-1 text-[12px] text-neutral-500">Clientes atendidos pelo WhatsApp, antes do site novo · identidades preservadas</p>
+        <p className="mt-1 text-[11px] text-black/55">Clientes atendidos pelo WhatsApp, antes do site novo · identidades preservadas</p>
       </div>
       <ul className="mx-auto mt-5 flex max-w-[1600px] snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 lg:px-12">
         {data.items.map((r) => (
