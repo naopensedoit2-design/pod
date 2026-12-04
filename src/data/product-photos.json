@@ -1140,7 +1140,7 @@
   ]
  },
  "11b06553-146e-4277-8266-03c6c606b5ca": {
-  "version": "c03-v2-costas-menor",
+  "version": "c03-v2-costas-menor-ed2",
   "images": [
    {
     "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-1-costas.webp",
@@ -1181,6 +1181,11 @@
     "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-branca-4-detalhe-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Brasiliano Branca — detalhe do peito"
+   },
+   {
+    "url": "/products/modelos/manga-rosa/editorial-off-white.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Manga Rosa Brasiliano Off-White — com modelo, costas, foto editorial em estúdio"
    }
   ]
  },
@@ -1505,7 +1510,7 @@
   ]
  },
  "fa8cb536-2206-4c10-88d3-5b0cfb6b842d": {
-  "version": "texture-4cores-v3-editorial",
+  "version": "texture-4cores-v3-editorial-ed2",
   "images": [
    {
     "url": "/products/piloto/v3/e01-texture-azul-1-costas.webp",
@@ -1571,6 +1576,11 @@
     "url": "/products/modelos/texture/editorial-azul-costas.webp",
     "color": "Azul Mediterrâneo",
     "alt": "Camiseta E01 Social Club Oversized Texture Azul Mediterrâneo — com modelo, costas, foto editorial em estúdio"
+   },
+   {
+    "url": "/products/modelos/texture/editorial-bege-vinho.webp",
+    "color": "Bege Costeiro",
+    "alt": "Camiseta E01 Social Club Oversized Texture Bege Costeiro — com modelo, costas, foto editorial em estúdio"
    }
   ]
  },

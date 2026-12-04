@@ -22,6 +22,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Qualquer trabalho de estampa (criar, refazer, avaliar, produzir) segue a skill `.claude/skills/estampas-lento/SKILL.md`: briefing, leitura precisa das referências, conceitos, direção de arte, crítica do agente `diretor-de-arte` (`.claude/agents/`) e produção.
 - Ferramentas em `design/tools/` (rode `bash design/tools/setup.sh` no início da sessão). Cada projeto fica em `design/<projeto>/`.
 - Na YouDraw: criar arte e produto só com aprovação do usuário; nunca criar pedidos ou cobranças. A chave é injetada pelo proxy (`Bearer proxy-injected`).
+- Higgsfield (créditos pagos): SEMPRE perguntar ao dono e esperar confirmação explícita antes de gastar qualquer crédito, mesmo quando ele pedir uma imagem. Modelo oficial: `design/modelos/MODELO-OFICIAL.md`.
 
 ## Gestão da marca (leia primeiro)
 
