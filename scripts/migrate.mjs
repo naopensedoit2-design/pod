@@ -621,6 +621,24 @@ async function applyReviewsLegado(sql) {
   console.log(`[migrate] ${list.length} avaliações de antes do site inseridas.`);
 }
 
+/**
+ * Nomes dos depoimentos legados trocados pelos nomes abreviados enviados pelo dono (o v1 já rodou com os nomes antigos).
+ * Casa pela data de criação (única por depoimento, na mesma ordem do arquivo). Uma vez.
+ */
+async function applyReviewsLegadoNomes(sql) {
+  const id = "reviews:legado-nomes:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const list = JSON.parse(readFileSync(new URL("../src/data/reviews-legado.json", import.meta.url), "utf8"));
+  await sql.begin(async (tx) => {
+    for (const r of list) {
+      await tx`update reviews set name = ${r.name} where source = 'legado' and product_id is null and created_at = ${r.createdAt}`;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+  console.log("[migrate] nomes dos depoimentos legados atualizados.");
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -669,6 +687,7 @@ try {
   await safeStep("paginas-revisadas", () => applyPaginasRevisadas(sql));
   await safeStep("paginas-sem-sob-demanda", () => applyPaginasSemSobDemanda(sql));
   await safeStep("reviews-legado", () => applyReviewsLegado(sql));
+  await safeStep("reviews-legado-nomes", () => applyReviewsLegadoNomes(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
