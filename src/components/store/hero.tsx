@@ -84,7 +84,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
               type="button"
               onClick={() => go(i)}
               aria-label={`Ir para o banner ${i + 1}`}
-              className={cn("h-2.5 w-2.5 border border-white/80 transition", i === index ? "bg-white" : "bg-white/30")}
+              className={cn("h-2.5 w-2.5 border border-white/80 shadow-[0_0_0_1px_rgba(0,0,0,0.35)] transition", i === index ? "bg-white" : "bg-black/25")}
             />
           ))}
         </div>
