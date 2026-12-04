@@ -28,7 +28,7 @@ export async function notifySettingsChanged(before: StoreSettings, after: StoreS
   const when = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
   console.warn(`[settings] alteradas por ${actorEmail} em ${when}: ${fields.join(", ") || "(nenhum campo)"}${extraNote ? ` | ${extraNote}` : ""}`);
 
-  const to = [...new Set([process.env.ADMIN_NOTIFY_EMAIL, process.env.ADMIN_EMAIL, before.company.email, actorEmail].map((e) => e?.trim().toLowerCase()))].filter(deliverable);
+  const to = [...new Set([...(process.env.ADMIN_NOTIFY_EMAIL ?? "").split(/[,;\s]+/), process.env.ADMIN_EMAIL, before.company.email, actorEmail].map((e) => e?.trim().toLowerCase()))].filter(deliverable);
   if (!to.length) {
     console.warn("[settings] alerta sem destinatário válido (defina ADMIN_NOTIFY_EMAIL na Vercel).");
     return;
