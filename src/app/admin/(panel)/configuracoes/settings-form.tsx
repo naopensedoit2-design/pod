@@ -303,9 +303,15 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
         <div className="space-y-6">
           <Card title="InfinitePay (pagamentos)">
             <div className="space-y-4">
-              <Field label="InfiniteTag (handle, sem o $)" hint={env.infinitepayHandleEnv ? `Também definida por variável de ambiente: ${env.infinitepayHandleEnv}` : "Encontre no app InfinitePay. Ative “Checkout integrado” nas configurações do checkout."}>
-                <input value={s.integrations.infinitepayHandle} onChange={(e) => patch("integrations", { infinitepayHandle: e.target.value.replace(/^\$/, "").trim() })} className={inputClass} />
-              </Field>
+              {env.infinitepayHandleEnv ? (
+                <Field label="InfiniteTag (handle, sem o $)" hint="Definida na Vercel por segurança (INFINITEPAY_HANDLE). Para trocar a conta de recebimento, altere a variável na Vercel.">
+                  <input readOnly disabled value={env.infinitepayHandleEnv} className={cn(inputClass, "cursor-not-allowed bg-neutral-100 text-neutral-500")} />
+                </Field>
+              ) : (
+                <Field label="InfiniteTag (handle, sem o $)" hint="Encontre no app InfinitePay. Ative “Checkout integrado” nas configurações do checkout. Recomendado: definir INFINITEPAY_HANDLE na Vercel para travar a conta de recebimento.">
+                  <input value={s.integrations.infinitepayHandle} onChange={(e) => patch("integrations", { infinitepayHandle: e.target.value.replace(/^\$/, "").trim() })} className={inputClass} />
+                </Field>
+              )}
               <ul className="space-y-1 text-sm">
                 <li>{env.infinitepayApiKey ? "✅" : "⚪"} API Key (INFINITEPAY_API_KEY) — habilita desconto no Pix, parcelas sem juros e link de uso único.</li>
                 {env.testMode && <li>🧪 Modo de teste ligado (PAYMENTS_TEST_MODE): sem InfinitePay configurada, os pagamentos são simulados.</li>}

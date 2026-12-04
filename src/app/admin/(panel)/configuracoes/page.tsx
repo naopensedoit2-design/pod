@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/admin/ui";
 import { isEmailConfigured } from "@/lib/email";
+import { infinitePayHandleFromEnv } from "@/lib/infinitepay";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 import { isYouDrawConfigured } from "@/lib/youdraw";
@@ -17,7 +18,7 @@ export default async function SettingsPage() {
         initial={settings}
         env={{
           infinitepayApiKey: Boolean(process.env.INFINITEPAY_API_KEY),
-          infinitepayHandleEnv: process.env.INFINITEPAY_HANDLE ?? "",
+          infinitepayHandleEnv: infinitePayHandleFromEnv(),
           youdraw: isYouDrawConfigured(),
           youdrawWebhook: Boolean(process.env.YOUDRAW_WEBHOOK_SECRET),
           email: isEmailConfigured(),

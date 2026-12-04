@@ -1,23 +1,40 @@
 "use server";
 
 import { refresh, updateTag } from "next/cache";
+import { after } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { adminNotifyEmail, isEmailConfigured, sendEmail } from "@/lib/email";
+import { infinitePayHandleFromEnv } from "@/lib/infinitepay";
 import { getSettingsFresh, saveSettings } from "@/lib/settings";
+import { notifySettingsChanged } from "@/lib/settings-alert";
 import { settingsSchema, type StoreSettings } from "@/lib/settings-schema";
 import { isYouDrawConfigured, youdraw, YouDrawError } from "@/lib/youdraw";
 
 export async function saveSettingsAction(data: StoreSettings): Promise<{ ok: boolean; message: string }> {
-  await requireAdmin();
+  const admin = await requireAdmin();
   const parsed = settingsSchema.safeParse(data);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
     return { ok: false, message: `Campo inválido (${issue.path.join(" › ")}): ${issue.message}` };
   }
-  await saveSettings(parsed.data);
+  const before = await getSettingsFresh();
+  const next = parsed.data;
+  // Conta de recebimento travada pela env: o painel não troca a InfiniteTag.
+  let blocked = "";
+  if (infinitePayHandleFromEnv() && next.integrations.infinitepayHandle !== before.integrations.infinitepayHandle) {
+    next.integrations.infinitepayHandle = before.integrations.infinitepayHandle;
+    blocked = "Tentativa de trocar a InfiniteTag pelo painel foi ignorada (definida na Vercel).";
+  }
+  await saveSettings(next);
   updateTag("settings");
   refresh();
-  return { ok: true, message: "Configurações salvas. A loja já está atualizada." };
+  after(() => notifySettingsChanged(before, next, admin.email, blocked).catch((err) => console.error("[settings] falha no alerta", err)));
+  return {
+    ok: true,
+    message: blocked
+      ? "Configurações salvas, exceto a InfiniteTag: ela é definida na Vercel por segurança."
+      : "Configurações salvas. A loja já está atualizada.",
+  };
 }
 
 export async function testYouDrawAction(): Promise<{ ok: boolean; message: string }> {

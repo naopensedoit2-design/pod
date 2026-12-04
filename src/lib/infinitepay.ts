@@ -3,7 +3,8 @@ import type { StoreSettings } from "./settings-schema";
 
 /**
  * Checkout Integrado da InfinitePay (https://www.infinitepay.io/checkout-documentacao).
- * - Handle (InfiniteTag sem "$") identifica a conta; pode ficar no painel.
+ * - Handle (InfiniteTag sem "$") identifica a conta que recebe. Com INFINITEPAY_HANDLE definida (Vercel),
+ *   vale SOMENTE a env e o painel não consegue trocar a conta; o valor do painel é só fallback.
  * - API Key (inchk_...) é opcional e fica só no servidor (INFINITEPAY_API_KEY). Com ela dá para
  *   aplicar desconto no Pix, parcelas sem juros, link de pagamento único e validade.
  */
@@ -11,9 +12,14 @@ const API_URL = "https://api.checkout.infinitepay.io";
 
 export type InfinitePayConfig = { handle: string; apiKey: string };
 
+/** InfiniteTag travada pela env (Vercel). Quando existe, o painel não altera a conta de recebimento. */
+export function infinitePayHandleFromEnv(): string {
+  return (process.env.INFINITEPAY_HANDLE ?? "").replace(/^\$/, "").trim();
+}
+
 export function getInfinitePayConfig(settings: StoreSettings): InfinitePayConfig {
   return {
-    handle: (settings.integrations.infinitepayHandle || process.env.INFINITEPAY_HANDLE || "").replace(/^\$/, "").trim(),
+    handle: (infinitePayHandleFromEnv() || settings.integrations.infinitepayHandle || "").replace(/^\$/, "").trim(),
     apiKey: process.env.INFINITEPAY_API_KEY ?? "",
   };
 }
