@@ -48,7 +48,7 @@ export function BlackBar({ children }: { children?: ReactNode }) {
   if (left === null) return null;
   if (left === 0) return <>{children}</>;
   return (
-    <div className="flex min-h-7 flex-wrap items-center justify-center gap-x-2 bg-black px-3 py-1 text-center text-[11px] font-bold tracking-wide text-white sm:text-[12px]">
+    <div className="flex min-h-7 flex-wrap items-center justify-center gap-x-2 bg-black px-3 py-0.5 text-center text-[10px] leading-tight font-bold text-white sm:text-[12px] sm:tracking-wide">
       <span>BLACK LENTO · 20% OFF NO PIX + FRETE GRÁTIS · TERMINA 07/12</span>
       <span className="tabular-nums text-brand">{formatLeft(left)}</span>
     </div>
