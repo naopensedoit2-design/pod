@@ -245,16 +245,6 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart, rating
                   );
                 })}
               </div>
-              <p className="mt-3 text-[13px] leading-snug text-neutral-600">
-                Modelagem oversized. Prefere mais soltinha? Pegue um tamanho acima.{" "}
-                {sizeChart.trim() ? (
-                  <button type="button" onClick={() => setModal("sizes")} className="underline underline-offset-2 hover:text-black">
-                    Veja a tabela de medidas.
-                  </button>
-                ) : (
-                  "Veja a tabela de medidas."
-                )}
-              </p>
               {needSize && (
                 <p className="mt-2 text-sm font-medium text-red-600" role="alert">
                   {SIZE_ERROR}
