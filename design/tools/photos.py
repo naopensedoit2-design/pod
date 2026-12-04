@@ -46,6 +46,24 @@ def resize_rgba(im, size):
     return im.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
 
 
+def smooth_shirt(pad, size, scale):
+    """Silhueta lisa: o alfa do mockup é binário a 1000 px e, ampliado, vira escadinha (serrilhado).
+    A cor é estendida para fora da peça (sem franja escura), o alfa é ampliado, desfocado na escala da
+    escadinha e reafiado numa rampa de ~1,5 px de saída (antialias)."""
+    p = np.asarray(pad).astype(np.float32)
+    inside = p[..., 3] > 127
+    if inside.any() and not inside.all():
+        _, (iy, ix) = ndi.distance_transform_edt(~inside, return_indices=True)
+        p[..., :3] = p[iy, ix, :3]
+    rgb = np.asarray(Image.fromarray(np.clip(p[..., :3] + 0.5, 0, 255).astype(np.uint8)).resize(size, Image.LANCZOS)).astype(np.float32)
+    m = Image.fromarray(inside.astype(np.float32)).resize(size, Image.BICUBIC)
+    sig = max(1.0, 0.9 * scale)
+    m = ndi.gaussian_filter(np.asarray(m, np.float32), sig)
+    a = np.clip((m - 0.5) * sig * 2.5066 / 1.5 + 0.5, 0, 1)  # rampa de ~1,5 px na borda
+    a = a * a * (3 - 2 * a)
+    return rgb, a[..., None]
+
+
 def unsharp(rgb, sigma=1.0, amount=0.5):
     return np.clip(rgb + amount * (rgb - ndi.gaussian_filter(rgb, sigma=(sigma, sigma, 0))), 0, 255)
 
@@ -58,8 +76,7 @@ def render(mockup, art_path, pl, crop_src, out_size, dark, shadow=True):
     shirt = Image.open(mockup).convert('RGBA')
     pad = Image.new('RGBA', (int(round(x1 - x0)), int(round(y1 - y0))), (0, 0, 0, 0))
     pad.paste(shirt.crop((max(0, int(x0)), max(0, int(y0)), min(1000, int(x1)), min(1000, int(y1)))), (max(0, -int(x0)), max(0, -int(y0))))
-    big = np.asarray(resize_rgba(pad, (ow, oh))).astype(np.float32)
-    rgb, a = big[..., :3], big[..., 3:4] / 255.0
+    rgb, a = smooth_shirt(pad, (ow, oh), scale)
     rgb = unsharp(rgb, sigma=1.2 * max(1, scale / 1.5), amount=0.45)
     L = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     art = Image.open(art_path).convert('RGBA')

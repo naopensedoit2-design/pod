@@ -76,5 +76,31 @@
    "front": 80657,
    "back": 80680
   }
+ },
+ "E01TV": {
+  "name": "Camiseta E01 Social Club Texture Bege Costeiro (arte vinho)",
+  "bases": {
+   "81": {
+    "placements": {
+     "front": {
+      "x": 0.5512,
+      "y": 0.2307,
+      "width": 0.0992,
+      "height": 0.0424
+     },
+     "back": {
+      "x": 0.3447,
+      "y": 0.2417,
+      "width": 0.3107,
+      "height": 0.2251
+     }
+    },
+    "productId": "e65b33f9-e034-4388-b2b3-aabbb514009c"
+   }
+  },
+  "artworks": {
+   "front": 85772,
+   "back": 85773
+  }
  }
 }

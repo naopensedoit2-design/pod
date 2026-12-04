@@ -710,6 +710,35 @@ async function applyE01Texture(sql) {
   });
 }
 
+/** Bege Costeiro do E01 Texture: a arte creme sumia no bege. Os SKUs Bege passam ao produto irmão na YouDraw
+ *  (e65b33f9, mesma base e placement, arte vinho #6B1E2B). Pedidos vão à YouDraw só pelo SKU. */
+async function applyE01TextureBegeVinho(sql) {
+  const id = "product:e01-texture-bege-vinho:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const ydId = "fa8cb536-2206-4c10-88d3-5b0cfb6b842d";
+  const map = [
+    ["hXfNpuhW", "ECucSgoQ"], // P
+    ["RT0e4Rcu", "ej5lGEVP"], // M
+    ["MwA3381s", "MwUNo1gM"], // G
+    ["ggxci4qp", "NyhE3Ll2"], // GG
+    ["hsy5bMqM", "2DRvR11Z"], // G2
+    ["ZRQxiVpM", "gBZ0PGVA"], // G3
+  ];
+  await sql.begin(async (tx) => {
+    const [prod] = await tx`select id from products where yd_product_id = ${ydId} order by id limit 1`;
+    if (!prod) return;
+    let n = 0;
+    for (const [from, to] of map) {
+      const r = await tx`update variants set yd_sku = ${to}, sku = ${to}, production_cost_cents = 10425
+                         where product_id = ${prod.id} and yd_sku = ${from}`;
+      n += r.count;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] E01 Texture Bege Costeiro com arte vinho: ${n} SKU(s) religados.`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -742,6 +771,7 @@ try {
     console.log(`[migrate] banco novo: dados iniciais criados${withDemo ? " (com produtos de demonstração)" : ""}.`);
   }
   await safeStep("e01-texture", () => applyE01Texture(sql));
+  await safeStep("e01-texture-bege-vinho", () => applyE01TextureBegeVinho(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

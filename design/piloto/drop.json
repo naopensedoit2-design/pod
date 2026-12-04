@@ -50,6 +50,22 @@
    "placement": {
     "backTop": 8
    }
+  },
+  {
+   "id": "E01TV",
+   "slug": "e01-texture-bege-vinho",
+   "name": "Camiseta E01 Social Club Texture Bege Costeiro (arte vinho)",
+   "front": "E01V-frente.png",
+   "back": "E01V-costas.png",
+   "colors": {
+    "81": [
+     "Bege Costeiro"
+    ]
+   },
+   "desc": "Piloto LENTO.",
+   "placement": {
+    "backTop": 8
+   }
   }
  ]
 }

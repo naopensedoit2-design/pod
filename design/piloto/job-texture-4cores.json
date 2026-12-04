@@ -144,7 +144,7 @@
    "base": "81",
    "color": "Bege Costeiro",
    "side": "back",
-   "art": "E01M-costas.png",
+   "art": "E01V-costas.png",
    "placement": {
     "x": 0.3447,
     "y": 0.2417,
@@ -159,7 +159,7 @@
    "base": "81",
    "color": "Bege Costeiro",
    "side": "front",
-   "art": "E01M-frente.png",
+   "art": "E01V-frente.png",
    "placement": {
     "x": 0.5512,
     "y": 0.314,
@@ -174,7 +174,7 @@
    "base": "81",
    "color": "Bege Costeiro",
    "side": "back",
-   "art": "E01M-costas.png",
+   "art": "E01V-costas.png",
    "placement": {
     "x": 0.3447,
     "y": 0.2417,
