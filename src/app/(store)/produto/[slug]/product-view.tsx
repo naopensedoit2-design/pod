@@ -8,6 +8,7 @@ import { ZoomGallery } from "@/components/store/zoom-gallery";
 import { installmentsFor, priceLines, type PricingConfig } from "@/components/store/pricing";
 import { track } from "@/components/store/tracking";
 import type { ProductDetail } from "@/lib/catalog";
+import { RatingSummary } from "@/components/store/reviews";
 import { cn, formatBRL, formatCep, variantLabel } from "@/lib/format";
 
 const SIZE_ERROR = "Selecione um tamanho.";
@@ -18,9 +19,10 @@ type Props = {
   sizes: string[];
   pricing: PricingConfig;
   sizeChart: string;
+  rating?: { average: number; count: number };
 };
 
-export function ProductView({ product, colors, sizes, pricing, sizeChart }: Props) {
+export function ProductView({ product, colors, sizes, pricing, sizeChart, rating }: Props) {
   const hasColor = colors.length > 0;
   const hasSize = sizes.length > 0;
   const isAvailable = (v?: ProductDetail["variants"][number]) => Boolean(v && (v.stock === null || v.stock > 0));
@@ -169,6 +171,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart }: Prop
             {p.hasPix && <>{formatBRL(price)} no cartão · </>}
             {p.installmentLabel}
           </p>
+          {rating && <RatingSummary average={rating.average} count={rating.count} />}
         </div>
 
         <div className="mt-5 space-y-5 border-t pt-5">

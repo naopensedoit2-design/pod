@@ -1,0 +1,146 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { asc, desc, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { products, reviews } from "@/db/schema";
+import { ActionButton } from "@/components/admin/action-button";
+import { ActionForm } from "@/components/admin/form-state";
+import { Card, EmptyState, Field, PageHeader, Pill, inputClass } from "@/components/admin/ui";
+import { cn, formatDate } from "@/lib/format";
+import { addWhatsappReviewAction, deleteReviewAction, setReviewStatusAction } from "./actions";
+
+export const metadata: Metadata = { title: "Avaliações" };
+
+const FILTERS = [
+  { key: "pending", label: "Pendentes" },
+  { key: "approved", label: "Aprovadas" },
+  { key: "rejected", label: "Rejeitadas" },
+  { key: "all", label: "Todas" },
+] as const;
+
+const STATUS_LABEL: Record<string, string> = { pending: "pendente", approved: "aprovada", rejected: "rejeitada" };
+const STATUS_TONE = { pending: "yellow", approved: "green", rejected: "red" } as const;
+
+export default async function ReviewsPage({ searchParams }: PageProps<"/admin/avaliacoes">) {
+  const sp = await searchParams;
+  const status = FILTERS.some((f) => f.key === sp.status) ? (sp.status as string) : "pending";
+  const [rows, prods] = await Promise.all([
+    db
+      .select({ r: reviews, productTitle: products.title, productSlug: products.slug })
+      .from(reviews)
+      .leftJoin(products, eq(reviews.productId, products.id))
+      .where(status === "all" ? undefined : eq(reviews.status, status))
+      .orderBy(desc(reviews.createdAt))
+      .limit(200),
+    db.select({ id: products.id, title: products.title }).from(products).orderBy(asc(products.title)),
+  ]);
+
+  return (
+    <>
+      <PageHeader
+        title="Avaliações"
+        description="Avaliações enviadas na página do produto chegam como pendentes e só aparecem na loja depois de aprovadas."
+      />
+      <div className="mb-4 flex flex-wrap gap-2">
+        {FILTERS.map((f) => (
+          <Link
+            key={f.key}
+            href={`/admin/avaliacoes?status=${f.key}`}
+            className={cn(
+              "rounded-full px-3 py-1 text-sm ring-1",
+              status === f.key ? "bg-neutral-900 text-white ring-neutral-900" : "text-neutral-700 ring-neutral-200 hover:bg-neutral-100",
+            )}
+          >
+            {f.label}
+          </Link>
+        ))}
+      </div>
+
+      <div className="space-y-4">
+        {rows.length === 0 && <EmptyState title="Nenhuma avaliação aqui." />}
+        {rows.map(({ r, productTitle, productSlug }) => (
+          <Card
+            key={r.id}
+            title={
+              <span className="flex flex-wrap items-center gap-2">
+                {"★".repeat(r.rating)}
+                <span className="text-neutral-300">{"★".repeat(5 - r.rating)}</span>
+                <Pill tone={STATUS_TONE[r.status as keyof typeof STATUS_TONE] ?? "gray"}>{STATUS_LABEL[r.status] ?? r.status}</Pill>
+                {r.source === "whatsapp" && <Pill tone="blue">WhatsApp</Pill>}
+              </span>
+            }
+          >
+            <p className="text-sm">
+              <strong>{r.name}</strong>
+              {r.city && <span className="text-neutral-500"> · {r.city}</span>}
+              <span className="text-neutral-500"> · {formatDate(r.createdAt)}</span>
+            </p>
+            <p className="mt-1 text-xs text-neutral-500">
+              {productSlug ? (
+                <a href={`/produto/${productSlug}`} target="_blank" className="underline">
+                  {productTitle}
+                </a>
+              ) : (
+                "Loja em geral"
+              )}
+            </p>
+            <p className="mt-3 text-sm whitespace-pre-line text-neutral-800">{r.body}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {r.status !== "approved" && (
+                <ActionButton action={setReviewStatusAction.bind(null, r.id, "approved")} variant="primary">
+                  Aprovar
+                </ActionButton>
+              )}
+              {r.status !== "rejected" && (
+                <ActionButton action={setReviewStatusAction.bind(null, r.id, "rejected")} variant="secondary">
+                  Rejeitar
+                </ActionButton>
+              )}
+              <ActionButton action={deleteReviewAction.bind(null, r.id)} variant="danger" confirm="Excluir esta avaliação?">
+                Excluir
+              </ActionButton>
+            </div>
+          </Card>
+        ))}
+
+        <Card title="Adicionar avaliação de cliente (compra pelo WhatsApp)">
+          <ActionForm action={addWhatsappReviewAction} submitLabel="Adicionar e publicar" resetOnSuccess>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field label="Produto">
+                <select name="productId" defaultValue="" className={inputClass}>
+                  <option value="">Loja em geral</option>
+                  {prods.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.title}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Estrelas">
+                <select name="rating" defaultValue="5" className={inputClass}>
+                  {[5, 4, 3, 2, 1].map((n) => (
+                    <option key={n} value={n}>
+                      {n} {n === 1 ? "estrela" : "estrelas"}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Nome do cliente" hint="Na loja aparece o primeiro nome e a inicial do sobrenome.">
+                <input name="name" required className={inputClass} />
+              </Field>
+              <Field label="Cidade" hint="Opcional">
+                <input name="city" className={inputClass} />
+              </Field>
+              <Field label="Data">
+                <input name="date" type="date" className={inputClass} />
+              </Field>
+              <Field label="Texto da avaliação" className="sm:col-span-2">
+                <textarea name="body" required rows={4} className={inputClass} />
+              </Field>
+            </div>
+          </ActionForm>
+        </Card>
+      </div>
+    </>
+  );
+}

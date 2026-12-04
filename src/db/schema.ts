@@ -318,6 +318,27 @@ export const dataPatches = pgTable("data_patches", {
   appliedAt: timestamp("applied_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** Avaliações de produto (productId nulo = avaliação da loja em geral). Só aparecem na loja depois de aprovadas. */
+export const reviews = pgTable(
+  "reviews",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    productId: integer("product_id").references(() => products.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    city: text("city"),
+    rating: integer("rating").notNull(),
+    body: text("body").notNull(),
+    /** "site" | "whatsapp" */
+    source: text("source").notNull().default("site"),
+    /** "pending" | "approved" | "rejected" */
+    status: text("status").notNull().default("pending"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("reviews_product_idx").on(t.productId), index("reviews_status_idx").on(t.status)],
+);
+
+export type Review = typeof reviews.$inferSelect;
+
 export const categoriesRelations = relations(categories, ({ many }) => ({
   products: many(products),
 }));
