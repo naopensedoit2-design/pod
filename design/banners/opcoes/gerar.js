@@ -43,7 +43,7 @@ const black = {
       </div>
       <div style="${rule(CREAM, .35)}"></div>
       <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:22px">
-        <div style="${inter(22)};opacity:.85">Frete grátis a partir de 2 camisetas.</div>
+        <div style="${inter(22)};opacity:.85">Frete grátis pra todo o Brasil.</div>
         <div style="${wide(16, 800)};border-bottom:2px solid ${CREAM};padding-bottom:6px">Ver a coleção →</div>
       </div>
     </div>
@@ -69,7 +69,7 @@ const black = {
       </div>
       <div style="${rule(CREAM, .35)}"></div>
       <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:24px">
-        <div style="${inter(28)};opacity:.85;line-height:1.3">Frete grátis a partir<br>de 2 camisetas.</div>
+        <div style="${inter(28)};opacity:.85;line-height:1.3">Frete grátis pra<br>todo o Brasil.</div>
         <img src="${LOGO_CREAM}" style="width:170px">
       </div>
     </div></div>`,
