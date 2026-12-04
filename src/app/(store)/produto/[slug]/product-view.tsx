@@ -9,6 +9,8 @@ import { installmentsFor, priceLines, type PricingConfig } from "@/components/st
 import { track } from "@/components/store/tracking";
 import type { ProductDetail } from "@/lib/catalog";
 import { RatingSummary } from "@/components/store/reviews";
+import { StoreRatingLink } from "@/components/store/store-reviews";
+import { BlackLine } from "@/components/store/black-countdown";
 import { cn, formatBRL, formatCep, variantLabel } from "@/lib/format";
 
 const SIZE_ERROR = "Selecione um tamanho.";
@@ -20,9 +22,10 @@ type Props = {
   pricing: PricingConfig;
   sizeChart: string;
   rating?: { average: number; count: number };
+  storeRating?: { average: number; count: number };
 };
 
-export function ProductView({ product, colors, sizes, pricing, sizeChart, rating }: Props) {
+export function ProductView({ product, colors, sizes, pricing, sizeChart, rating, storeRating }: Props) {
   const hasColor = colors.length > 0;
   const hasSize = sizes.length > 0;
   const isAvailable = (v?: ProductDetail["variants"][number]) => Boolean(v && (v.stock === null || v.stock > 0));
@@ -171,7 +174,11 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart, rating
             {p.hasPix && <>{formatBRL(price)} no cartão · </>}
             {p.installmentLabel}
           </p>
-          {rating && <RatingSummary average={rating.average} count={rating.count} />}
+          {rating && rating.count > 0 ? (
+            <RatingSummary average={rating.average} count={rating.count} />
+          ) : (
+            storeRating && <StoreRatingLink average={storeRating.average} count={storeRating.count} />
+          )}
         </div>
 
         <div className="mt-5 space-y-5 border-t pt-5">
@@ -238,6 +245,16 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart, rating
                   );
                 })}
               </div>
+              <p className="mt-3 text-[13px] leading-snug text-neutral-600">
+                Modelagem oversized. Prefere mais soltinha? Pegue um tamanho acima.{" "}
+                {sizeChart.trim() ? (
+                  <button type="button" onClick={() => setModal("sizes")} className="underline underline-offset-2 hover:text-black">
+                    Veja a tabela de medidas.
+                  </button>
+                ) : (
+                  "Veja a tabela de medidas."
+                )}
+              </p>
               {needSize && (
                 <p className="mt-2 text-sm font-medium text-red-600" role="alert">
                   {SIZE_ERROR}
@@ -270,6 +287,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart, rating
                 {error}
               </p>
             )}
+            {!soldOut && <BlackLine className="mt-2" />}
             <TrustLine pricing={pricing} price={price} />
           </div>
 

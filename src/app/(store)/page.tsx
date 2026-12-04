@@ -6,6 +6,8 @@ import type { PricingConfig } from "@/components/store/pricing";
 import { getBanners, listProducts, type ProductCard } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
+import { getStoreReviews } from "@/lib/reviews";
+import { StoreReviews } from "@/components/store/store-reviews";
 
 function Section({ title, href, products, pricing, priority = 0 }: { title: string; href: string; products: ProductCard[]; pricing: PricingConfig; priority?: number }) {
   if (!products.length) return null;
@@ -25,13 +27,14 @@ function Section({ title, href, products, pricing, priority = 0 }: { title: stri
 }
 
 export default async function HomePage() {
-  const [settings, banners, flaggedNew, newest, ofertas, maisVendidos] = await Promise.all([
+  const [settings, banners, flaggedNew, newest, ofertas, maisVendidos, storeReviews] = await Promise.all([
     getSettings(),
     getBanners(),
     listProducts({ novidades: true, limit: 8 }),
     listProducts({ sort: "novidades", limit: 8 }),
     listProducts({ ofertas: true, limit: 8 }),
     listProducts({ sort: "mais-vendidos", limit: 8 }),
+    getStoreReviews(),
   ]);
   // Lançamentos: os marcados como novidade primeiro, completando com os mais recentes.
   const novidades = [...flaggedNew, ...newest.filter((p) => !flaggedNew.some((f) => f.id === p.id))].slice(0, flaggedNew.length > 4 ? 8 : 4);
@@ -73,6 +76,7 @@ export default async function HomePage() {
 
       <Section title={home.saleTitle} href="/produtos?ofertas=1" products={ofertas} pricing={pricing} />
       <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} />
+      <StoreReviews data={storeReviews} />
     </>
   );
 }

@@ -605,6 +605,22 @@ async function applyPix20(sql) {
   console.log("[migrate] Pix a 20% aplicado.");
 }
 
+/** Depoimentos de clientes de antes do site (avaliações da loja, sem produto, source "legado"). Aprovado pelo dono. Uma vez. */
+async function applyReviewsLegado(sql) {
+  const id = "reviews:legado:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const list = JSON.parse(readFileSync(new URL("../src/data/reviews-legado.json", import.meta.url), "utf8"));
+  await sql.begin(async (tx) => {
+    for (const r of list) {
+      await tx`insert into reviews (product_id, name, city, rating, body, source, status, created_at)
+               values (null, ${r.name}, ${r.city}, ${r.rating}, ${r.body}, 'legado', 'approved', ${r.createdAt})`;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+  console.log(`[migrate] ${list.length} avaliações de antes do site inseridas.`);
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -652,6 +668,7 @@ try {
   await safeStep("despesas-iniciais", () => applyDespesasIniciais(sql));
   await safeStep("paginas-revisadas", () => applyPaginasRevisadas(sql));
   await safeStep("paginas-sem-sob-demanda", () => applyPaginasSemSobDemanda(sql));
+  await safeStep("reviews-legado", () => applyReviewsLegado(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

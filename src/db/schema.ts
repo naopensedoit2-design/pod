@@ -328,7 +328,7 @@ export const reviews = pgTable(
     city: text("city"),
     rating: integer("rating").notNull(),
     body: text("body").notNull(),
-    /** "site" | "whatsapp" */
+    /** "site" | "whatsapp" | "legado" (clientes de antes do site) */
     source: text("source").notNull().default("site"),
     /** "pending" | "approved" | "rejected" */
     status: text("status").notNull().default("pending"),

@@ -3,6 +3,7 @@ import type { StoreSettings } from "@/lib/settings-schema";
 import { cn } from "@/lib/format";
 import { CartButton, MobileMenu, SearchButton } from "./header-client";
 import { MessageBar, PromoBar } from "./top-bars";
+import { BlackBar } from "./black-countdown";
 
 export function StoreHeader({ settings }: { settings: StoreSettings }) {
   const { bars, brand, menu } = settings;
@@ -19,7 +20,7 @@ export function StoreHeader({ settings }: { settings: StoreSettings }) {
           </div>
         </div>
       )}
-      {bars.promoEnabled && <PromoBar text={bars.promoText} href={bars.promoHref} endsAt={bars.promoEndsAt} />}
+      <BlackBar>{bars.promoEnabled && <PromoBar text={bars.promoText} href={bars.promoHref} endsAt={bars.promoEndsAt} />}</BlackBar>
       <MessageBar messages={bars.messages} />
 
       <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/90">

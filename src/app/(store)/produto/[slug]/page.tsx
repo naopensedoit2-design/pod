@@ -7,7 +7,8 @@ import { ProductGrid } from "@/components/store/product-card";
 import { getActiveProductSlugs, getProductBySlug, listProducts, sortSizes } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
-import { getProductReviews } from "@/lib/reviews";
+import { getProductReviews, getStoreReviews } from "@/lib/reviews";
+import { StoreReviews } from "@/components/store/store-reviews";
 import { ReviewsSection } from "@/components/store/reviews";
 import { ProductView } from "./product-view";
 
@@ -49,7 +50,7 @@ async function ProductContent({ params }: { params: PageProps<"/produto/[slug]">
   const [product, settings] = await Promise.all([getProductBySlug(slug), getSettings()]);
   if (!product) notFound();
   const pricing = getPricing(settings);
-  const reviewData = await getProductReviews(product.id);
+  const [reviewData, storeReviews] = await Promise.all([getProductReviews(product.id), getStoreReviews()]);
 
   let related = product.category ? await listProducts({ category: product.category.slug, excludeId: product.id, limit: 4 }) : [];
   if (related.length < 4) {
@@ -99,8 +100,10 @@ async function ProductContent({ params }: { params: PageProps<"/produto/[slug]">
         pricing={pricing}
         sizeChart={product.sizeChart || settings.sizeChartDefault}
         rating={{ average: reviewData.average, count: reviewData.count }}
+        storeRating={{ average: storeReviews.average, count: storeReviews.count }}
       />
       <ReviewsSection productId={product.id} data={reviewData} />
+      <StoreReviews data={storeReviews} />
       {related.length > 0 && (
         <section className="mt-16">
           <h2 className="font-wide mx-auto mb-6 max-w-[1600px] px-4 text-lg font-extrabold tracking-[0.12em] uppercase lg:px-12">

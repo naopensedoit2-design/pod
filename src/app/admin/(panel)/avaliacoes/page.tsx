@@ -67,6 +67,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
                 <span className="text-neutral-300">{"★".repeat(5 - r.rating)}</span>
                 <Pill tone={STATUS_TONE[r.status as keyof typeof STATUS_TONE] ?? "gray"}>{STATUS_LABEL[r.status] ?? r.status}</Pill>
                 {r.source === "whatsapp" && <Pill tone="blue">WhatsApp</Pill>}
+                {r.source === "legado" && <Pill tone="gray">Antes do site</Pill>}
               </span>
             }
           >

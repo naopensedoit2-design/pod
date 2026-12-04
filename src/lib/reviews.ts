@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { and, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { reviews } from "@/db/schema";
 
@@ -34,6 +34,38 @@ export async function getProductReviews(productId: number): Promise<ProductRevie
       .from(reviews)
       .where(and(eq(reviews.productId, productId), eq(reviews.status, "approved")))
       .orderBy(desc(reviews.createdAt))
+      .limit(100);
+    const count = rows.length;
+    const average = count ? rows.reduce((s, r) => s + r.rating, 0) / count : 0;
+    return {
+      average,
+      count,
+      items: rows.map((r) => ({
+        id: r.id,
+        name: shortName(r.name),
+        city: r.city,
+        rating: r.rating,
+        body: r.body,
+        source: r.source,
+        createdAt: r.createdAt.toISOString(),
+      })),
+    };
+  } catch {
+    return { average: 0, count: 0, items: [] };
+  }
+}
+
+/** Avaliações da loja (sem produto): depoimentos de antes do site. Nunca entram no aggregateRating de produto. */
+export async function getStoreReviews(): Promise<ProductReviews> {
+  "use cache";
+  cacheTag("reviews");
+  cacheLife("max");
+  try {
+    const rows = await db
+      .select()
+      .from(reviews)
+      .where(and(isNull(reviews.productId), eq(reviews.status, "approved")))
+      .orderBy(desc(reviews.createdAt), asc(reviews.id))
       .limit(100);
     const count = rows.length;
     const average = count ? rows.reduce((s, r) => s + r.rating, 0) / count : 0;

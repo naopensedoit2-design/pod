@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { cn, formatBRL } from "@/lib/format";
+import { BlackLine } from "./black-countdown";
 import { cartCount, cartSubtotal, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
 import { CardPhoto } from "./card-photo";
@@ -185,6 +186,7 @@ export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConf
             >
               Finalizar compra
             </Link>
+            <BlackLine className="mt-2 text-center" />
             <button type="button" onClick={() => setOpen(false)} className="mt-2 w-full py-1.5 text-center text-xs tracking-wide text-neutral-600 underline">
               Continuar comprando
             </button>
