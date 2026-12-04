@@ -113,43 +113,60 @@ const texture = {
     </div></div>`,
 };
 
-// ---------- 3. Clube: Members only ----------
+// ---------- 3. Clube: Members only (foto editorial E01 Texture Azul, estúdio branco) ----------
+// A foto sangra no fundo (mesma cor do estúdio, bordas em degradê): sem moldura, muito respiro.
+// Foto pré-escalada no sharp (lanczos3): desktop 0,62x (reduz), mobile 1,23x (amplia + leve sharpen), nunca > 1,6x.
+const EDIT_SRC = path.join(R, 'design/modelos/texture/editorial-azul-costas.png');
+const EDIT_D = path.join(OUT, '.tmp-editorial-desktop.png');
+const EDIT_M = path.join(OUT, '.tmp-editorial-mobile.png');
+const STUDIO = '#F0EEF0'; // cor do fundo do estúdio na foto
+const fadeX = 'mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)';
+const caption = (size, align = 'right') => `${wide(size, 700, '.18em')};color:#555;text-align:${align};line-height:1.9`;
 const clube = {
-  desktop: `<div style="position:relative;width:1920px;height:720px;background:${CREAM};color:${INK}">
-    <div style="position:absolute;left:110px;top:72px;bottom:76px;width:1100px;display:flex;flex-direction:column">
+  desktop: `<div style="position:relative;width:1920px;height:720px;background:${STUDIO};color:${INK};overflow:hidden">
+    <div style="position:absolute;left:110px;top:72px;bottom:76px;width:1000px;display:flex;flex-direction:column">
       <div style="${wide(14, 700)};color:${BLUE}">Lento Social Club · Est. 2026 · Brasil</div>
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-        <img src="${LOGO}" style="width:250px;margin-left:-6px">
-        <div style="${wide(60, 800, '.06em')};line-height:1.1;margin-top:34px;white-space:nowrap">Members only.<br><span style="color:${RED}">Dress code: none.</span></div>
+        <img src="${LOGO}" style="width:230px;margin-left:-6px">
+        <div style="${wide(56, 800, '.06em')};line-height:1.12;margin-top:34px;white-space:nowrap">Members only.<br><span style="color:${RED}">Dress code: none.</span></div>
       </div>
       <div style="display:flex;gap:48px;align-items:flex-end">
         <div style="${inter(20)};color:#444;font-style:italic">Arrive late, leave later.</div>
         <div style="${wide(16, 800)};border-bottom:2px solid ${INK};padding-bottom:6px">Entrar no clube →</div>
       </div>
     </div>
-    <div style="position:absolute;right:110px;top:56px;width:470px;height:560px;background:url(${MANGA}) center 34%/cover"></div>
-    <div style="position:absolute;right:110px;top:630px;width:470px;display:flex;justify-content:space-between;${wide(12, 700, '.16em')};color:#555">
-      <span>Manga Rosa</span><span>Coleção Brasiliano</span></div>
+    <img src="file://${EDIT_D}" style="position:absolute;top:0;left:1250px;height:720px;${fadeX}">
+    <div style="position:absolute;left:1110px;width:220px;bottom:76px">
+      <div style="${rule(INK, .25)};margin-bottom:10px"></div>
+      <div style="${caption(12, 'left')}">E01 Texture<br>Azul Mediterrâneo</div></div>
   </div>`,
-  mobile: `<div style="width:1080px;height:1350px;background:${CREAM};color:${INK};display:flex;flex-direction:column;padding:64px 80px 120px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <img src="${LOGO}" style="width:190px">
-      <div style="${wide(17, 700)};color:${BLUE};text-align:right;line-height:1.6">Est. 2026<br>Brasil</div>
+  mobile: `<div style="position:relative;width:1080px;height:1350px;background:${STUDIO};color:${INK};overflow:hidden">
+    <img src="file://${EDIT_M}" style="position:absolute;top:0;left:0;width:1080px;mask-image:linear-gradient(180deg,#000 0,#000 760px,transparent 900px)">
+    <div style="position:absolute;left:72px;right:72px;top:64px;display:flex;justify-content:space-between;align-items:flex-start">
+      <img src="${LOGO}" style="width:180px">
+      <div style="${wide(16, 700)};color:${BLUE};text-align:right;line-height:1.7">Est. 2026<br>Brasil</div>
     </div>
-    <div style="margin-top:44px;height:720px;background:url(${MANGA}) center 30%/cover"></div>
-    <div style="display:flex;justify-content:space-between;margin-top:14px;${wide(15, 700, '.16em')};color:#555">
-      <span>Manga Rosa</span><span>Coleção Brasiliano</span></div>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-      <div style="${wide(60, 800, '.05em')};line-height:1.1">Members only.<br><span style="color:${RED}">Dress code: none.</span></div>
-      <div style="${inter(28)};color:#444;font-style:italic;margin-top:22px">Arrive late, leave later.</div>
+    <div style="position:absolute;right:72px;top:770px;width:330px">
+      <div style="${rule(INK, .25)};margin-bottom:10px"></div>
+      <div style="${caption(15)}">E01 Texture<br>Azul Mediterrâneo</div></div>
+    <div style="position:absolute;left:72px;right:72px;top:930px;bottom:130px;display:flex;flex-direction:column;justify-content:center">
+      <div style="${wide(58, 800, '.05em')};line-height:1.12">Members only.<br><span style="color:${RED}">Dress code: none.</span></div>
+      <div style="${inter(28)};color:#444;font-style:italic;margin-top:24px">Arrive late, leave later.</div>
     </div>
   </div>`,
 };
+
+async function prepEditorial() {
+  const sharp = require('sharp');
+  await sharp(EDIT_SRC).resize({ height: 720, kernel: 'lanczos3' }).png().toFile(EDIT_D);
+  await sharp(EDIT_SRC).resize({ width: 1080, kernel: 'lanczos3' }).sharpen({ sigma: 0.6, m1: 0.6, m2: 1.5 }).png().toFile(EDIT_M);
+}
 
 const sets = { '1-black': black, '2-texture': texture, '3-clube': clube };
 const only = process.argv[2];
 
 (async () => {
+  await prepEditorial();
   const b = await chromium.launch();
   for (const [name, s] of Object.entries(sets)) {
     if (only && !name.startsWith(only)) continue;
@@ -184,4 +201,5 @@ const only = process.argv[2];
     fs.unlinkSync(t);
   }
   await b.close();
+  for (const t of [EDIT_D, EDIT_M]) fs.rmSync(t, { force: true });
 })();

@@ -764,6 +764,31 @@ async function applyBlackForaDaVitrine(sql) {
   });
 }
 
+/**
+ * Hero da home com os 3 banners aprovados pelo dono (04/12/2026), na ordem: 1 Black (última chamada), 2 E01 Texture,
+ * 3 Clube (foto editorial). Desativa os banners antigos (sem apagar). O título vira o alt da imagem. Uma vez.
+ * A tabela banners não tem data de fim: o Black (termina 07/12) precisa ser desligado no painel depois.
+ */
+async function applyHeroTresBanners(sql) {
+  const id = "banner:hero-3-opcoes:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const slides = [
+    ["Black Lento", "Black Lento, última chamada: 20% off no Pix e frete grátis para todo o Brasil, até 07/12. Duas pessoas de costas vestindo a camiseta E01 Social Club, off-white e preta", "Frete grátis pra todo o Brasil", "Ver a coleção", "/produtos", "hero-1-black", "#0D0D0D", "#F1E9D8"],
+    ["Lançamento", "Lançamento E01 Texture: camiseta oversized de malha Texture 300 g/m² em quatro cores, Azul Mediterrâneo, Chumbo Cassino, Preto e Bege Costeiro", "Quatro cores. Malha Texture 300 g/m².", "Conhecer as cores", "/produto/camiseta-e01-social-club-oversized-texture", "hero-2-texture", "#F4EFE6", "#111111"],
+    ["Lento Social Club", "Lento Social Club: Members only. Dress code: none. Modelo de costas em estúdio branco vestindo a camiseta E01 Texture Azul Mediterrâneo", "Arrive late, leave later.", "Entrar no clube", "/produtos", "hero-3-clube", "#F0EEF0", "#111111"],
+  ];
+  await sql.begin(async (tx) => {
+    const off = await tx`update banners set is_active = false where is_active returning id`;
+    for (const [i, [eyebrow, title, subtitle, cta, href, file, bg, fg]] of slides.entries()) {
+      await tx`insert into banners (eyebrow, title, subtitle, cta_label, href, image_desktop, image_mobile, bg_color, text_color, is_active, sort_order)
+               values (${eyebrow}, ${title}, ${subtitle}, ${cta}, ${href}, ${`/banners/${file}-desktop.jpg`}, ${`/banners/${file}-mobile.jpg`}, ${bg}, ${fg}, true, ${i + 1})`;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] hero: ${off.length} banner(s) antigo(s) desativado(s), 3 novos ativos (Black, Texture, Clube).`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -816,6 +841,7 @@ try {
   await safeStep("reviews-legado", () => applyReviewsLegado(sql));
   await safeStep("reviews-legado-nomes", () => applyReviewsLegadoNomes(sql));
   await safeStep("black-fora-da-vitrine", () => applyBlackForaDaVitrine(sql));
+  await safeStep("hero-tres-banners", () => applyHeroTresBanners(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
