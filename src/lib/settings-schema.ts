@@ -40,7 +40,6 @@ export const settingsSchema = z.object({
   menu: z
     .array(menuItemSchema)
     .default([
-      { label: "Black: 20% off no Pix", href: "/produtos", highlight: true },
       { label: "Mais vendidos", href: "/produtos?ordem=mais-vendidos", highlight: false },
       { label: "Camisetas", href: "/colecao/camisetas", highlight: false },
       { label: "Acessórios", href: "/colecao/acessorios", highlight: false },

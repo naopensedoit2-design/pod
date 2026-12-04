@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
   },
   serverExternalPackages: ["sharp"],
   poweredByHeader: false,
+  // A coleção/categoria da Black saiu da loja (04/12/2026): links antigos vão para todos os produtos.
+  redirects() {
+    return [{ source: "/colecao/:slug(black.*)", destination: "/produtos", permanent: false }];
+  },
   images: {
     // Fotos de produto: 75 nas grades, 90 na página do produto.
     qualities: [75, 90],

@@ -27,12 +27,11 @@ function Section({ title, href, products, pricing, priority = 0 }: { title: stri
 }
 
 export default async function HomePage() {
-  const [settings, banners, flaggedNew, newest, ofertas, maisVendidos, storeReviews] = await Promise.all([
+  const [settings, banners, flaggedNew, newest, maisVendidos, storeReviews] = await Promise.all([
     getSettings(),
     getBanners(),
     listProducts({ novidades: true, limit: 8 }),
     listProducts({ sort: "novidades", limit: 8 }),
-    listProducts({ ofertas: true, limit: 8 }),
     listProducts({ sort: "mais-vendidos", limit: 8 }),
     getStoreReviews(),
   ]);
@@ -74,7 +73,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Section title={home.saleTitle} href="/produtos?ofertas=1" products={ofertas} pricing={pricing} />
       <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} />
       <StoreReviews data={storeReviews} />
     </>

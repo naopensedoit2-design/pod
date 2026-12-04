@@ -186,7 +186,7 @@ export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConf
             >
               Finalizar compra
             </Link>
-            <BlackLine className="mt-2 text-center" />
+            <BlackLine className="mt-2.5 justify-center" />
             <button type="button" onClick={() => setOpen(false)} className="mt-2 w-full py-1.5 text-center text-xs tracking-wide text-neutral-600 underline">
               Continuar comprando
             </button>

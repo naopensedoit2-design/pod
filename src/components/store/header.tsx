@@ -20,8 +20,11 @@ export function StoreHeader({ settings }: { settings: StoreSettings }) {
           </div>
         </div>
       )}
-      <BlackBar>{bars.promoEnabled && <PromoBar text={bars.promoText} href={bars.promoHref} endsAt={bars.promoEndsAt} />}</BlackBar>
-      <MessageBar messages={bars.messages} />
+      {/* Durante a Black só a faixa dela; depois do fim voltam as faixas configuradas no painel. */}
+      <BlackBar>
+        {bars.promoEnabled && <PromoBar text={bars.promoText} href={bars.promoHref} endsAt={bars.promoEndsAt} />}
+        <MessageBar messages={bars.messages} />
+      </BlackBar>
 
       <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/90">
         <div className="mx-auto grid h-[68px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 lg:flex lg:h-[82px] lg:px-12">

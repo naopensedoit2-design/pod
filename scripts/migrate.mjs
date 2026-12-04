@@ -739,6 +739,31 @@ async function applyE01TextureBegeVinho(sql) {
   });
 }
 
+/**
+ * Black fora da vitrine (aprovado pelo dono em 04/12/2026): tira do menu salvo o item "Black: 20% off no Pix" (desktop e
+ * celular leem o mesmo menu) e desativa categorias da Black, se existirem, sem apagar nem mover produtos. A URL antiga
+ * /colecao/black* redireciona para /produtos (next.config.ts). A faixa do topo com o contador continua (código). Uma vez.
+ */
+async function applyBlackForaDaVitrine(sql) {
+  const id = "store:black-fora-da-vitrine:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql.begin(async (tx) => {
+    const [row] = await tx`select data from settings where id = 'store'`;
+    if (Array.isArray(row?.data?.menu)) {
+      const menu = row.data.menu.filter((m) => !/black/i.test(m?.label ?? ""));
+      if (menu.length !== row.data.menu.length) {
+        await tx`update settings set data = jsonb_set(data, '{menu}', (${JSON.stringify(menu)})::text::jsonb), updated_at = now() where id = 'store'`;
+        console.log(`[migrate] menu: ${row.data.menu.length - menu.length} item(ns) da Black removido(s).`);
+      }
+    }
+    const cats = await tx`update categories set is_active = false
+                          where is_active and (slug ilike 'black%' or name ilike 'black%') returning slug`;
+    if (cats.length) console.log(`[migrate] categoria(s) da Black ocultada(s): ${cats.map((c) => c.slug).join(", ")}.`);
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -790,6 +815,7 @@ try {
   await safeStep("paginas-sem-sob-demanda", () => applyPaginasSemSobDemanda(sql));
   await safeStep("reviews-legado", () => applyReviewsLegado(sql));
   await safeStep("reviews-legado-nomes", () => applyReviewsLegadoNomes(sql));
+  await safeStep("black-fora-da-vitrine", () => applyBlackForaDaVitrine(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

@@ -80,6 +80,61 @@ body {
   }
 }
 
+/* Faixa da Black: algarismo desliza ao trocar, ponto "ao vivo", brilho lento no nome. */
+@keyframes black-tick {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.black-tick {
+  animation: black-tick 200ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes black-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.black-ping {
+  animation: black-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes black-sweep {
+  0%,
+  50% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+.black-sweep {
+  background: linear-gradient(100deg, var(--brand-accent) 42%, #fff 50%, var(--brand-accent) 58%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: black-sweep 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .black-tick,
+  .black-ping,
+  .black-sweep {
+    animation: none;
+  }
+  .black-ping {
+    display: none;
+  }
+}
+
 /* Campos do painel e do checkout */
 .field {
   @apply block w-full rounded-none border border-neutral-300 bg-white px-3 py-2.5 text-[15px] text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-900;

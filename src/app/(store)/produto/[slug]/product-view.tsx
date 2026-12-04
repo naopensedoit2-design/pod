@@ -287,7 +287,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart, rating
                 {error}
               </p>
             )}
-            {!soldOut && <BlackLine className="mt-2" />}
+            {!soldOut && <BlackLine className="mt-2.5" />}
             <TrustLine pricing={pricing} price={price} />
           </div>
 
