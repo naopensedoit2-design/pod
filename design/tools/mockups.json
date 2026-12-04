@@ -256,6 +256,48 @@
      "cx": 500,
      "seam": 161
     }
+   },
+   "Bege Costeiro": {
+    "hex": "#d8c3a5",
+    "geometry_from": "Azul Mediterrâneo",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/U8dybb9zftqAtcFfNvlmycn6VlkE89rfVkJqOdhf.png",
+     "cx": 500,
+     "seam": 152
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/9HeUyPMUenXNWW4nqJWR8ViMZCJZ4FWuw2Xecg7G.png",
+     "cx": 500,
+     "seam": 161
+    }
+   },
+   "Chumbo Cassino": {
+    "hex": "#3e4247",
+    "geometry_from": "Azul Mediterrâneo",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/J9JmXTHSP5mn4yl65E5HTxD7qljA2F1gDQV1eWrF.png",
+     "cx": 500,
+     "seam": 152
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/l3FklYkDhutgYJTWMchHDh1Ht9Zb0L3k5RptIK5C.png",
+     "cx": 500,
+     "seam": 161
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "geometry_from": "Azul Mediterrâneo",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/ijLbww7AMf4gVdodhCR2dFJkE7Qbct8pH9RWEuCK.png",
+     "cx": 500,
+     "seam": 152
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/Cit8CGosQYGnHM0agoIuJl0JQzEF2L6SbI15CaGr.png",
+     "cx": 500,
+     "seam": 161
+    }
    }
   }
  },

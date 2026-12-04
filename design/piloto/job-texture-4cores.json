@@ -1,0 +1,189 @@
+{
+ "out": "out-4cores",
+ "items": [
+  {
+   "name": "e01-texture-azul-1-costas",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "side": "back",
+   "art": "E01M-costas.png",
+   "placement": {
+    "x": 0.3447,
+    "y": 0.2417,
+    "width": 0.3107,
+    "height": 0.2251
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "e01-texture-azul-2-frente",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "side": "front",
+   "art": "E01M-frente.png",
+   "placement": {
+    "x": 0.5512,
+    "y": 0.314,
+    "width": 0.0992,
+    "height": 0.0424
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "e01-texture-azul-3-detalhe-costas",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "side": "back",
+   "art": "E01M-costas.png",
+   "placement": {
+    "x": 0.3447,
+    "y": 0.2417,
+    "width": 0.3107,
+    "height": 0.2251
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "e01-texture-chumbo-1-costas",
+   "base": "81",
+   "color": "Chumbo Cassino",
+   "side": "back",
+   "art": "E01M-costas.png",
+   "placement": {
+    "x": 0.3447,
+    "y": 0.2417,
+    "width": 0.3107,
+    "height": 0.2251
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "e01-texture-chumbo-2-frente",
+   "base": "81",
+   "color": "Chumbo Cassino",
+   "side": "front",
+   "art": "E01M-frente.png",
+   "placement": {
+    "x": 0.5512,
+    "y": 0.314,
+    "width": 0.0992,
+    "height": 0.0424
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "e01-texture-chumbo-3-detalhe-costas",
+   "base": "81",
+   "color": "Chumbo Cassino",
+   "side": "back",
+   "art": "E01M-costas.png",
+   "placement": {
+    "x": 0.3447,
+    "y": 0.2417,
+    "width": 0.3107,
+    "height": 0.2251
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "e01-texture-preto-1-costas",
+   "base": "81",
+   "color": "Preto",
+   "side": "back",
+   "art": "E01M-costas.png",
+   "placement": {
+    "x": 0.3447,
+    "y": 0.2417,
+    "width": 0.3107,
+    "height": 0.2251
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "e01-texture-preto-2-frente",
+   "base": "81",
+   "color": "Preto",
+   "side": "front",
+   "art": "E01M-frente.png",
+   "placement": {
+    "x": 0.5512,
+    "y": 0.314,
+    "width": 0.0992,
+    "height": 0.0424
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "e01-texture-preto-3-detalhe-costas",
+   "base": "81",
+   "color": "Preto",
+   "side": "back",
+   "art": "E01M-costas.png",
+   "placement": {
+    "x": 0.3447,
+    "y": 0.2417,
+    "width": 0.3107,
+    "height": 0.2251
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "e01-texture-bege-1-costas",
+   "base": "81",
+   "color": "Bege Costeiro",
+   "side": "back",
+   "art": "E01M-costas.png",
+   "placement": {
+    "x": 0.3447,
+    "y": 0.2417,
+    "width": 0.3107,
+    "height": 0.2251
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "e01-texture-bege-2-frente",
+   "base": "81",
+   "color": "Bege Costeiro",
+   "side": "front",
+   "art": "E01M-frente.png",
+   "placement": {
+    "x": 0.5512,
+    "y": 0.314,
+    "width": 0.0992,
+    "height": 0.0424
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "e01-texture-bege-3-detalhe-costas",
+   "base": "81",
+   "color": "Bege Costeiro",
+   "side": "back",
+   "art": "E01M-costas.png",
+   "placement": {
+    "x": 0.3447,
+    "y": 0.2417,
+    "width": 0.3107,
+    "height": 0.2251
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  }
+ ]
+}

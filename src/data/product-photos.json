@@ -1520,22 +1520,67 @@
   ]
  },
  "fa8cb536-2206-4c10-88d3-5b0cfb6b842d": {
-  "version": "piloto-v2",
+  "version": "texture-4cores-v1",
   "images": [
    {
-    "url": "/products/piloto/v1/e01-texture-azul-1-costas.webp",
+    "url": "/products/piloto/v2/e01-texture-azul-1-costas.webp",
     "color": "Azul Mediterrâneo",
-    "alt": "Camiseta E01 Social Club Texture Azul Mediterrâneo — costas"
+    "alt": "Camiseta E01 Social Club Oversized Texture Azul Mediterrâneo — costas"
    },
    {
-    "url": "/products/piloto/v1/e01-texture-azul-2-frente.webp",
+    "url": "/products/piloto/v2/e01-texture-azul-2-frente.webp",
     "color": "Azul Mediterrâneo",
-    "alt": "Camiseta E01 Social Club Texture Azul Mediterrâneo — frente"
+    "alt": "Camiseta E01 Social Club Oversized Texture Azul Mediterrâneo — frente"
    },
    {
-    "url": "/products/piloto/v1/e01-texture-azul-3-detalhe-costas.webp",
+    "url": "/products/piloto/v2/e01-texture-azul-3-detalhe-costas.webp",
     "color": "Azul Mediterrâneo",
-    "alt": "Camiseta E01 Social Club Texture Azul Mediterrâneo — detalhe das costas"
+    "alt": "Camiseta E01 Social Club Oversized Texture Azul Mediterrâneo — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-chumbo-1-costas.webp",
+    "color": "Chumbo Cassino",
+    "alt": "Camiseta E01 Social Club Oversized Texture Chumbo Cassino — costas"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-chumbo-2-frente.webp",
+    "color": "Chumbo Cassino",
+    "alt": "Camiseta E01 Social Club Oversized Texture Chumbo Cassino — frente"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-chumbo-3-detalhe-costas.webp",
+    "color": "Chumbo Cassino",
+    "alt": "Camiseta E01 Social Club Oversized Texture Chumbo Cassino — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-preto-1-costas.webp",
+    "color": "Preto",
+    "alt": "Camiseta E01 Social Club Oversized Texture Preto — costas"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-preto-2-frente.webp",
+    "color": "Preto",
+    "alt": "Camiseta E01 Social Club Oversized Texture Preto — frente"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-preto-3-detalhe-costas.webp",
+    "color": "Preto",
+    "alt": "Camiseta E01 Social Club Oversized Texture Preto — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-bege-1-costas.webp",
+    "color": "Bege Costeiro",
+    "alt": "Camiseta E01 Social Club Oversized Texture Bege Costeiro — costas"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-bege-2-frente.webp",
+    "color": "Bege Costeiro",
+    "alt": "Camiseta E01 Social Club Oversized Texture Bege Costeiro — frente"
+   },
+   {
+    "url": "/products/piloto/v2/e01-texture-bege-3-detalhe-costas.webp",
+    "color": "Bege Costeiro",
+    "alt": "Camiseta E01 Social Club Oversized Texture Bege Costeiro — detalhe da estampa das costas"
    }
   ]
  },

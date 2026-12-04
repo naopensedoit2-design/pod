@@ -639,6 +639,77 @@ async function applyReviewsLegadoNomes(sql) {
   console.log("[migrate] nomes dos depoimentos legados atualizados.");
 }
 
+/**
+ * E01 Social Club Oversized Texture na vitrine (aprovado pelo dono em 04/12/2026: "deixa já ela funcionando no site").
+ * O produto da YouDraw fa8cb536 (antes o piloto Azul, oculto) agora tem 4 cores x 6 tamanhos: vira UM produto ativo,
+ * com as variações ligadas aos SKUs da YouDraw, R$ 186,25 no cartão (Pix 20% = R$ 149,00) e "de" R$ 249,90.
+ * Roda antes das fotos/descrição (product-photos.json e product-fixes.json), que entram em seguida. Uma vez.
+ */
+async function applyE01Texture(sql) {
+  const id = "product:e01-texture-4cores:v1";
+  const ydId = "fa8cb536-2206-4c10-88d3-5b0cfb6b842d";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const title = "Camiseta E01 Social Club — Oversized Texture";
+  const cost = 10425;
+  const rows = [
+    ["Azul Mediterrâneo", "#2e5e8c", "P", "VNGR30ms"],
+    ["Azul Mediterrâneo", "#2e5e8c", "M", "sIiT7LMa"],
+    ["Azul Mediterrâneo", "#2e5e8c", "G", "9YjUITQs"],
+    ["Azul Mediterrâneo", "#2e5e8c", "GG", "uERGvKyo"],
+    ["Azul Mediterrâneo", "#2e5e8c", "G2", "OtDAGsQu"],
+    ["Azul Mediterrâneo", "#2e5e8c", "G3", "0Xmt9PEq"],
+    ["Chumbo Cassino", "#3e4247", "P", "kUrkoNfK"],
+    ["Chumbo Cassino", "#3e4247", "M", "xRRDZdBo"],
+    ["Chumbo Cassino", "#3e4247", "G", "PVPtqHGu"],
+    ["Chumbo Cassino", "#3e4247", "GG", "dEzP9MZk"],
+    ["Chumbo Cassino", "#3e4247", "G2", "W7WAEzMx"],
+    ["Chumbo Cassino", "#3e4247", "G3", "JFmpGgNL"],
+    ["Preto", "#000000", "P", "p8o4eUB1"],
+    ["Preto", "#000000", "M", "6nNDEPNZ"],
+    ["Preto", "#000000", "G", "J4Q29pL4"],
+    ["Preto", "#000000", "GG", "dPXKiCpq"],
+    ["Preto", "#000000", "G2", "Pje2s3Sv"],
+    ["Preto", "#000000", "G3", "MJh1psgh"],
+    ["Bege Costeiro", "#d8c3a5", "P", "hXfNpuhW"],
+    ["Bege Costeiro", "#d8c3a5", "M", "RT0e4Rcu"],
+    ["Bege Costeiro", "#d8c3a5", "G", "MwA3381s"],
+    ["Bege Costeiro", "#d8c3a5", "GG", "ggxci4qp"],
+    ["Bege Costeiro", "#d8c3a5", "G2", "hsy5bMqM"],
+    ["Bege Costeiro", "#d8c3a5", "G3", "ZRQxiVpM"],
+  ];
+  await sql.begin(async (tx) => {
+    const categoryId = await findTshirtCategoryId(tx);
+    let [prod] = await tx`select id, slug from products where yd_product_id = ${ydId} order by id limit 1`;
+    if (!prod) {
+      const slug = await uniqueSlug(tx, title);
+      [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, yd_product_id, yd_synced_at, option1_name, option2_name)
+                        values (${title}, ${slug}, '', ${categoryId}, 'active', 18625, ${ydId}, now(), 'Cor', 'Tamanho') returning id, slug`;
+    }
+    const wanted = slugify(title);
+    const [taken] = await tx`select 1 from products where slug = ${wanted} and id <> ${prod.id}`;
+    const slug = taken ? prod.slug : wanted;
+    await tx`update products set title = ${title}, slug = ${slug}, status = 'active', price_cents = 18625, compare_at_cents = 24990,
+             category_id = coalesce(${categoryId}, category_id), option1_name = 'Cor', option2_name = 'Tamanho', updated_at = now()
+             where id = ${prod.id}`;
+    for (const [i, [color, hex, size, sku]] of rows.entries()) {
+      const [v] = await tx`select id from variants where product_id = ${prod.id} and yd_sku = ${sku} limit 1`;
+      if (v) {
+        await tx`update variants set option1 = ${color}, option1_hex = ${hex}, option2 = ${size}, sku = ${sku}, price_cents = null,
+                 production_cost_cents = ${cost}, is_active = true, sort_order = ${i} where id = ${v.id}`;
+      } else {
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      }
+    }
+    const skus = rows.map((r) => r[3]);
+    await tx`update variants set is_active = false where product_id = ${prod.id} and (yd_sku is null or not (yd_sku = any(${skus})))`;
+    await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] E01 Oversized Texture ativo: /produto/${slug} (${rows.length} variações).`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -670,6 +741,7 @@ try {
     await seedFreshDatabase(sql, { withDemo });
     console.log(`[migrate] banco novo: dados iniciais criados${withDemo ? " (com produtos de demonstração)" : ""}.`);
   }
+  await safeStep("e01-texture", () => applyE01Texture(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);
