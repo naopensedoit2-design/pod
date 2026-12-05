@@ -109,3 +109,12 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - Fundo das fotos: branco. Capa da vitrine: costas, com modelo.
 - Artes sempre no tamanho máximo da base. Sem bandeira do Brasil nas artes (Lei 5.700).
 - Nunca criar pedidos nem cobranças; criar na YouDraw e gastar créditos só com "pode".
+
+## 05/12/2026 — primeira venda e ajustes
+- 1ª venda: pedido #1004 (Pix R$ 95,92; YouDraw R$ 47,40; margem R$ 48,52). Meta não atribuiu a nenhum anúncio.
+- Ads até 05/12: ~R$ 116,60 gastos. Conjunto prospecção: Brasil, idade sugerida 18–38, só IG/FB feed/stories/reels; B2 pausado. Remarketing (visitantes 30d, R$ 10/dia) até 07/12 23:59.
+- Domínio lentoclub.com.br verificado no BM Leonardo (metatag no layout).
+- Loja: avaliações (32 depoimentos "Antes do site"), faixa Black com contador, 3 banners (Black/Texture/Clube), E01 Texture 4 cores (Bege com estampa vinho), Manga Rosa com estampa menor, fotos editoriais da modelo oficial, carrinho/checkout com Pix em destaque + selos, card "Origem" nos pedidos.
+- Segurança: INFINITEPAY_HANDLE=lentoclub fixo na Vercel; alertas de configuração para 2 e-mails (ADMIN_NOTIFY_EMAIL). SMTP Gmail com senha de app funcionando.
+- Pendências: "pode" para anúncio novo com fotos editoriais (com utm_campaign); desligar banner Black e remarketing em 08/12; dono vai migrar e-mail para Resend/@lentoclub.com.br; música dos ads só da Coleção de Sons da Meta (isaintjames sem licença).
+- Higgsfield: ~7 créditos; SEMPRE confirmar com o dono antes de gastar.
