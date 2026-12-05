@@ -1,0 +1,36 @@
+{
+  "_doc": "Roteiro do vídeo de anúncio v3 (Reels/Stories 9:16 e Feed 4:5). Só fotos reais das peças (public/products). Cada cena começa num ataque medido na música (ritmo.py): 160 BPM, groove de 80 BPM, compasso de 3 s; bateria entra em 0:24,00 (4,00 s do vídeo). Em cada compasso: bumbo no 1, caixa no 2 (+0,746 s), bumbo sincopado (+1,33 s), caixa no 4 (+2,242 s). Na introdução (sem bateria), os acentos de 0:21,03 e 0:22,93. 'de' = segundos do vídeo; o corte entra no quadro que contém o ataque (vídeo nunca atrasa o som).",
+  "fps": 30,
+  "fim": 15.27,
+  "musica": {
+    "arquivo": "../audio/alge-make-the-visible-invisible.mp3",
+    "titulo": "make the visible invisible — Alge (YouTube Audio Library)",
+    "inicio": 20.0,
+    "fade_in": 0.2,
+    "fade_out": 1.0,
+    "ganho_db": -3.0
+  },
+  "cenas": [
+    { "id": "abertura", "tipo": "abertura", "de": 0 },
+    { "id": "e02", "tipo": "peca", "de": 1.03, "batida": "acento da introdução", "foto": "public/products/c02/v1/camiseta-e02-run-club-off-white-off-white-1-costas.webp", "nome": "E02 Run Club", "cor": "Off-White" },
+    { "id": "e02-detalhe", "tipo": "detalhe", "de": 2.93, "batida": "acento antes da bateria", "foto": "public/products/c02/v1/camiseta-e02-run-club-off-white-off-white-3-detalhe-costas.webp" },
+    { "id": "texture-azul", "tipo": "peca", "de": 4.001, "batida": "bumbo: entra a bateria", "zoom": "texture", "foto": "public/products/piloto/v3/e01-texture-azul-1-costas.webp", "nome": "E01 Texture", "cor": "Azul Mediterrâneo" },
+    { "id": "texture-chumbo", "tipo": "peca", "de": 4.747, "batida": "caixa", "zoom": "texture", "foto": "public/products/piloto/v3/e01-texture-chumbo-1-costas.webp", "nome": "E01 Texture", "cor": "Chumbo Cassino" },
+    { "id": "texture-preto", "tipo": "peca", "de": 5.33, "batida": "bumbo", "zoom": "texture", "foto": "public/products/piloto/v3/e01-texture-preto-1-costas.webp", "nome": "E01 Texture", "cor": "Preto" },
+    { "id": "texture-bege", "tipo": "peca", "de": 6.243, "batida": "caixa", "zoom": "texture", "foto": "public/products/piloto/v3/e01-texture-bege-1-costas.webp", "nome": "E01 Texture", "cor": "Bege Costeiro" },
+    { "id": "manga-rosa", "tipo": "peca", "de": 7.001, "batida": "bumbo", "foto": "public/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-1-costas.webp", "nome": "Manga Rosa Brasiliano", "cor": "Off-White" },
+    { "id": "manga-rosa-detalhe", "tipo": "detalhe", "de": 7.744, "batida": "caixa", "foto": "public/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-3-detalhe-costas.webp" },
+    { "id": "torra-lenta", "tipo": "peca", "de": 8.33, "batida": "bumbo", "foto": "public/products/c04/v1/torra-lenta-tld3-azul-marinho-1-costas.webp", "nome": "Torra Lenta", "cor": "Azul Marinho" },
+    { "id": "torra-lenta-detalhe", "tipo": "detalhe", "de": 9.243, "batida": "caixa", "foto": "public/products/c04/v1/torra-lenta-tld3-azul-marinho-3-detalhe-costas.webp" },
+    { "id": "e03", "tipo": "peca", "de": 10.002, "batida": "bumbo", "foto": "public/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-1-costas.webp", "nome": "E03 Nothing to Prove", "cor": "Off-White" },
+    { "id": "e03-detalhe", "tipo": "detalhe", "de": 10.747, "batida": "caixa", "foto": "public/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-3-detalhe-costas.webp" },
+    { "id": "e07", "tipo": "peca", "de": 11.33, "batida": "bumbo", "foto": "public/products/c02/v1/camiseta-e07-chess-dept-preta-preta-1-costas.webp", "nome": "E07 Chess Dept.", "cor": "Preta" },
+    { "id": "e07-detalhe", "tipo": "detalhe", "de": 12.243, "batida": "caixa", "foto": "public/products/c02/v1/camiseta-e07-chess-dept-preta-preta-3-detalhe-costas.webp" },
+    { "id": "fecho", "tipo": "fecho", "de": 13.001, "batida": "bumbo" }
+  ],
+  "fecho": {
+    "linha1": "Oversized com estampa nas costas",
+    "linha2": "Frete grátis pra todo o Brasil",
+    "url": "lentoclub.com.br"
+  }
+}
