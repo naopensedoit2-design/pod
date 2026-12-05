@@ -8,6 +8,7 @@ import { ActionButton, CopyButton } from "@/components/admin/action-button";
 import { Card, LinkButton, Notice, PageHeader, Pill, STATUS_TONE } from "@/components/admin/ui";
 import { formatBRL, formatCep, formatCpf, formatDateTime, formatPhone, onlyDigits, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
 import { isYouDrawConfigured } from "@/lib/youdraw";
+import { getOrderOrigin } from "@/lib/order-origin";
 import {
   generatePixAction,
   markPaidManuallyAction,
@@ -37,6 +38,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
   const wa = phone ? `https://wa.me/${phone.startsWith("55") ? phone : `55${phone}`}?text=${encodeURIComponent(`Olá ${order.name.split(" ")[0]}! Aqui é da loja, sobre o seu pedido #${order.number}.`)}` : null;
   const revenue = order.paidAmountCents ?? order.totalCents;
   const margin = order.ydCostCents != null ? revenue - order.ydCostCents : null;
+  const origin = getOrderOrigin(order.utm);
 
   return (
     <>
@@ -45,7 +47,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
         description={
           <span className="flex flex-wrap items-center gap-2">
             {formatDateTime(order.createdAt)} · <Pill tone={STATUS_TONE[order.status]}>{ORDER_STATUS_LABEL[order.status] ?? order.status}</Pill>
-            {order.utm?.utm_source && <Pill tone="blue">origem: {order.utm.utm_source}</Pill>}
+            <Pill tone={origin.tone}>origem: {origin.short}</Pill>
           </span>
         }
         actions={
@@ -287,6 +289,26 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
               )}
               {paid && <ActionButton action={resendConfirmationAction.bind(null, order.id)}>Reenviar confirmação</ActionButton>}
             </div>
+          </Card>
+
+          <Card title="Origem">
+            <p className="text-sm font-medium">{origin.label}</p>
+            {origin.details.length > 0 && (
+              <dl className="mt-2 space-y-1 text-xs">
+                {origin.details.map((d) => (
+                  <div key={d.label} className="flex justify-between gap-3">
+                    <dt className="text-neutral-500">{d.label}</dt>
+                    <dd className="truncate text-right" title={d.value}>{d.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {origin.kind === "meta" && order.utm?.fbclid && !order.utm?.utm_campaign && (
+              <p className="mt-2 text-xs text-neutral-500">Clique de anúncio (fbclid) sem nome de campanha: adicione utm_campaign nos links dos anúncios.</p>
+            )}
+            <p className="mt-2 text-xs text-neutral-500">
+              {origin.firstVisit ? `Visita rastreada em ${formatDateTime(origin.firstVisit)}` : "Sem data de visita registrada"}
+            </p>
           </Card>
 
           <Card title="Status">

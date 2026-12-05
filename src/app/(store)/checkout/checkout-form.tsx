@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cartSubtotal, useCart } from "@/components/store/cart-store";
 import { priceLines, type PricingConfig } from "@/components/store/pricing";
 import { readUtm, track } from "@/components/store/tracking";
+import { BlackLine } from "@/components/store/black-countdown";
+import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
 import { cn, formatBRL, formatCep, formatCpf, formatPhone, onlyDigits } from "@/lib/format";
 import { checkCouponAction, createOrderAction } from "../actions";
 
@@ -223,6 +225,7 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
         <div>
           <h1 className="font-wide text-2xl font-extrabold tracking-[0.1em] uppercase">Finalizar compra</h1>
           <p className="mt-1 text-sm text-neutral-500">Compra 100% segura. Você paga no ambiente protegido da InfinitePay.</p>
+          <BlackLine className="mt-3" />
         </div>
 
         {formError && (
@@ -389,21 +392,26 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
               <dt>Total</dt>
               <dd>{formatBRL(total)}</dd>
             </div>
-            {p.hasPix && (
-              <p className="text-right text-sm">
-                ou <strong>{formatBRL(p.pix)}</strong> no Pix
-              </p>
-            )}
             <p className="text-right text-xs text-neutral-500">{p.installmentLabel}</p>
           </dl>
 
+          {p.hasPix && <PixHighlight pixCents={p.pix} savingsCents={Math.max(0, total - p.pix)} percent={pricing.pixDiscountPercent} className="mt-4" />}
+          {quote?.days && cepDigits.length === 8 && <p className="mt-3 text-center text-[13px] font-semibold">Chega em até {quote.days} dias úteis</p>}
           <button
             type="submit"
             disabled={submitting || !hydrated || !lines.length}
-            className="font-wide mt-5 flex h-[52px] w-full items-center justify-center bg-btn text-sm font-bold tracking-[0.2em] text-btn-ink uppercase transition hover:opacity-90 disabled:opacity-50"
+            className={cn(
+              "font-wide flex h-[52px] w-full items-center justify-center bg-btn text-sm font-bold tracking-[0.2em] text-btn-ink uppercase transition hover:opacity-90 disabled:opacity-50",
+              quote?.days && cepDigits.length === 8 ? "mt-2" : "mt-3",
+            )}
           >
             {submitting ? "Abrindo pagamento…" : "Ir para o pagamento"}
           </button>
+          <TrustSeals
+            freeShipping={Boolean(coupon?.freeShipping) || (pricing.freeShippingThresholdCents > 0 && subtotal >= pricing.freeShippingThresholdCents) || (quote != null && shipping === 0)}
+            freeShippingFromCents={pricing.freeShippingThresholdCents}
+            className="mt-3"
+          />
           <p className="mt-3 text-center text-[11px] text-neutral-500">
             Ao finalizar você concorda com nossos{" "}
             <Link href="/p/termos-de-uso" className="underline">

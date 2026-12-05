@@ -8,6 +8,7 @@ import { cartCount, cartSubtotal, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
 import { CardPhoto } from "./card-photo";
 import { ProductImage } from "./product-image";
+import { PixHighlight, TrustSeals } from "./trust-seals";
 
 /** Produto sugerido no carrinho (só o que a gaveta mostra: foto de capa = costas, nome e preço). */
 export type CartSuggestion = {
@@ -164,29 +165,21 @@ export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConf
           <div className="shrink-0 border-t bg-white px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-10px_18px_-14px_rgba(0,0,0,0.35)]">
             <div className="flex items-baseline justify-between">
               <span className="text-sm text-neutral-600">Subtotal</span>
-              <span className="text-lg font-bold">{formatBRL(subtotal)}</span>
+              <span className="text-right">
+                <span className="text-lg font-bold">{formatBRL(subtotal)}</span>
+                <span className="block text-xs text-neutral-600">{p.installmentLabel}</span>
+              </span>
             </div>
-            {p.hasPix && (
-              <>
-                <p className="text-right text-sm">
-                  <strong>{formatBRL(p.pix)}</strong> no Pix ({pricing.pixDiscountPercent}% off)
-                </p>
-                {pixSavings > 0 && (
-                  <p className="mt-1.5 bg-emerald-50 px-3 py-1.5 text-center text-[13px] font-semibold text-emerald-800">
-                    Pagando no Pix você economiza {formatBRL(pixSavings)}
-                  </p>
-                )}
-              </>
-            )}
-            <p className="mt-1 text-right text-xs text-neutral-600">{p.installmentLabel}</p>
+            {p.hasPix && <PixHighlight pixCents={p.pix} savingsCents={pixSavings} percent={pricing.pixDiscountPercent} className="mt-2" />}
             <Link
               href="/checkout"
               onClick={() => setOpen(false)}
-              className="font-wide mt-3 flex h-14 items-center justify-center bg-btn text-[15px] font-bold tracking-[0.22em] text-btn-ink uppercase transition hover:opacity-90"
+              className="font-wide mt-2.5 flex h-14 items-center justify-center bg-btn text-[15px] font-bold tracking-[0.22em] text-btn-ink uppercase transition hover:opacity-90"
             >
               Finalizar compra
             </Link>
-            <BlackLine className="mt-2.5 justify-center" />
+            <TrustSeals freeShipping={missing === 0} freeShippingFromCents={threshold} className="mt-2.5" />
+            <BlackLine className="mt-2 justify-center" />
             <button type="button" onClick={() => setOpen(false)} className="mt-2 w-full py-1.5 text-center text-xs tracking-wide text-neutral-600 underline">
               Continuar comprando
             </button>

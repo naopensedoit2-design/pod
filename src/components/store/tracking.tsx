@@ -48,7 +48,7 @@ export function readUtm(): Record<string, string> | undefined {
     if (!raw) return undefined;
     const parsed = JSON.parse(raw) as { at: number; data: Record<string, string> };
     if (Date.now() - parsed.at > 30 * 24 * 3600_000) return undefined;
-    return parsed.data;
+    return { ...parsed.data, at: String(parsed.at) };
   } catch {
     return undefined;
   }

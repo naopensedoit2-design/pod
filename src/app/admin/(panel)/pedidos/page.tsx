@@ -4,6 +4,7 @@ import { and, count, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { EmptyState, PageHeader, Pill, STATUS_TONE, inputClass } from "@/components/admin/ui";
+import { getOrderOrigin } from "@/lib/order-origin";
 import { cn, formatBRL, formatDateTime, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Pedidos" };
@@ -86,6 +87,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
                 <th className="px-3 py-2.5 font-medium">Cliente</th>
                 <th className="px-3 py-2.5 font-medium">Total</th>
                 <th className="px-3 py-2.5 font-medium">Status</th>
+                <th className="px-3 py-2.5 font-medium">Origem</th>
                 <th className="px-4 py-2.5 font-medium">Produção</th>
               </tr>
             </thead>
@@ -108,6 +110,12 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
                   </td>
                   <td className="px-3 py-3">
                     <Pill tone={STATUS_TONE[o.status]}>{ORDER_STATUS_LABEL[o.status] ?? o.status}</Pill>
+                  </td>
+                  <td className="px-3 py-3">
+                    {(() => {
+                      const origin = getOrderOrigin(o.utm);
+                      return <Pill tone={origin.tone}>{origin.short}</Pill>;
+                    })()}
                   </td>
                   <td className="px-4 py-3 text-xs">
                     {o.ydError && !o.ydOrderId ? (
