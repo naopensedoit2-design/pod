@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   return {
     metadataBase: new URL(siteUrl()),
+    other: { "facebook-domain-verification": "yxk6eh7alfg02wncnuz2rtwt3ab2e8" },
     title: { default: s.seo.title, template: `%s | ${s.brand.name}` },
     description: s.seo.description,
     icons: { icon: s.brand.faviconUrl },
