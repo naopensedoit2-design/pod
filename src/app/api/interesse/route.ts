@@ -1,0 +1,73 @@
+import { sql } from "drizzle-orm";
+import { z } from "zod";
+import { db } from "@/db";
+import { productEvents } from "@/db/schema";
+
+// Interesse por produto (/admin/interesse): recebe view, add_to_cart e checkout da loja via sendBeacon.
+// Sem dados pessoais: só ids de produto, a sessão anônima do navegador e as utm da visita.
+
+const MAX_BYTES = 4096;
+// "[^u]bot" deixa passar celulares Cubot
+const BOT_UA = /(^|[^u])bot|crawl|spider|slurp|headless|lighthouse|facebookexternalhit|python|curl|wget|axios|node-fetch|go-http|java\//i;
+
+const utm = z.string().trim().max(200).optional();
+const bodySchema = z.object({
+  type: z.enum(["view", "add_to_cart", "checkout"]),
+  sid: z.uuid(),
+  items: z
+    .array(z.object({ productId: z.number().int().positive(), variantId: z.number().int().positive().optional() }))
+    .min(1)
+    .max(30),
+  utmSource: utm,
+  utmCampaign: utm,
+  utmContent: utm,
+});
+
+const reply = (status: number) => new Response(null, { status });
+
+export async function POST(req: Request) {
+  const ua = req.headers.get("user-agent") ?? "";
+  if (!ua || BOT_UA.test(ua)) return reply(204); // robô: ignora sem erro
+  if (req.headers.get("sec-fetch-site") === "cross-site") return reply(403);
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES) return reply(413);
+  const text = await req.text();
+  if (text.length > MAX_BYTES) return reply(413);
+
+  let json: unknown = null;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    // corpo inválido: cai na validação abaixo
+  }
+  const parsed = bodySchema.safeParse(json);
+  if (!parsed.success) return reply(400);
+  const { type, sid, items } = parsed.data;
+  const utmSource = parsed.data.utmSource || null;
+  const utmCampaign = parsed.data.utmCampaign || null;
+  const utmContent = parsed.data.utmContent || null;
+
+  try {
+    if (type === "view") {
+      // uma visualização por sessão + produto + dia (horário de Brasília)
+      const productId = items[0].productId;
+      await db.execute(sql`
+        insert into product_events (product_id, type, session_id, utm_source, utm_campaign, utm_content)
+        select ${productId}::int, 'view', ${sid}::uuid, ${utmSource}::text, ${utmCampaign}::text, ${utmContent}::text
+        where not exists (
+          select 1 from product_events
+          where type = 'view' and session_id = ${sid}::uuid and product_id = ${productId}::int
+            and created_at >= date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo')`);
+    } else {
+      const unique = [...new Map(items.map((i) => [`${i.productId}:${i.variantId ?? ""}`, i])).values()];
+      await db.insert(productEvents).values(
+        unique.map((i) => ({ productId: i.productId, variantId: i.variantId ?? null, type, sessionId: sid, utmSource, utmCampaign, utmContent })),
+      );
+    }
+  } catch (err) {
+    // produto ou variação inexistente (chave estrangeira) é erro de quem enviou; o resto vai para o log
+    if ((err as { cause?: { code?: string } }).cause?.code === "23503") return reply(400);
+    console.error("[interesse] evento não gravado:", err);
+    return reply(500);
+  }
+  return reply(204);
+}

@@ -170,7 +170,12 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
     setSubmitting(true);
     setFormError("");
     setErrors({});
-    track("InitiateCheckout", { value: total, contentIds: lines.map((l) => l.slug), contentType: "product_group" });
+    track("InitiateCheckout", {
+      value: total,
+      contentIds: lines.map((l) => l.slug),
+      contentType: "product_group",
+      items: lines.map((l) => ({ productId: l.productId, variantId: l.variantId })),
+    });
     try {
       const res = await createOrderAction({
         ...form,

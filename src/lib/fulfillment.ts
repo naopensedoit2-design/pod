@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, ne, sql } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
 import { db } from "@/db";
-import { coupons, orderEvents, orderItems, orders, products, variants, type Order } from "@/db/schema";
+import { coupons, orderEvents, orderItems, orders, productEvents, products, variants, type Order } from "@/db/schema";
 import { getSettingsFresh } from "./settings";
 import { adminNotifyEmail, sendEmail } from "./email";
 import * as tpl from "./email-templates";
@@ -60,7 +60,7 @@ export async function markOrderPaid(orderId: number, info: PaymentInfo): Promise
       updatedAt: now,
     })
     .where(and(eq(orders.id, orderId), ne(orders.paymentStatus, "paid")))
-    .returning({ id: orders.id, couponCode: orders.couponCode });
+    .returning({ id: orders.id, couponCode: orders.couponCode, utm: orders.utm, provider: orders.paymentProvider });
   if (updated.length === 0) return false;
 
   if (updated[0].couponCode) {
@@ -83,6 +83,27 @@ export async function markOrderPaid(orderId: number, info: PaymentInfo): Promise
         .set({ salesCount: sql`${products.salesCount} + ${it.quantity}` })
         .where(eq(products.id, it.productId));
     }
+  }
+  // Interesse por produto: uma compra por produto do pedido, com um uuid novo (sem ligação com o cliente). Pedido de teste não conta.
+  const bought = new Map<number, number | null>();
+  for (const it of items) if (it.productId && !bought.has(it.productId)) bought.set(it.productId, it.variantId);
+  if (bought.size && updated[0].provider !== "teste") {
+    const utm = updated[0].utm ?? {};
+    const sessionId = randomUUID();
+    await db
+      .insert(productEvents)
+      .values(
+        [...bought].map(([productId, variantId]) => ({
+          productId,
+          variantId,
+          type: "purchase",
+          sessionId,
+          utmSource: utm.utm_source || null,
+          utmCampaign: utm.utm_campaign || null,
+          utmContent: utm.utm_content || null,
+        })),
+      )
+      .catch((err) => console.error("[interesse] compra não registrada:", err));
   }
   const method = info.captureMethod === "pix" ? "Pix" : info.captureMethod === "credit_card" ? "cartão" : info.captureMethod ?? "—";
   await addEvent(

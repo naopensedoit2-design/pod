@@ -339,6 +339,29 @@ export const reviews = pgTable(
 
 export type Review = typeof reviews.$inferSelect;
 
+/**
+ * Interesse por produto (rastreio próprio, sem dados pessoais). sessionId é um uuid aleatório do navegador
+ * (localStorage "loja-sid"); nas compras, um uuid novo por pedido, sem ligação com o cliente.
+ */
+export const productEvents = pgTable(
+  "product_events",
+  {
+    id: serial("id").primaryKey(),
+    productId: integer("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    variantId: integer("variant_id").references(() => variants.id, { onDelete: "set null" }),
+    /** view | add_to_cart | checkout | purchase */
+    type: text("type").notNull(),
+    sessionId: uuid("session_id").notNull(),
+    utmSource: text("utm_source"),
+    utmCampaign: text("utm_campaign"),
+    utmContent: text("utm_content"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("product_events_created_idx").on(t.createdAt), index("product_events_product_idx").on(t.productId, t.createdAt)],
+);
+
 export const categoriesRelations = relations(categories, ({ many }) => ({
   products: many(products),
 }));

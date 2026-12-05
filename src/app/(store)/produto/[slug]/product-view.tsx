@@ -64,8 +64,8 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart, rating
   }, [product.images, color]);
 
   useEffect(() => {
-    track("ViewContent", { value: product.priceCents, contentIds: [product.slug], contentType: "product_group", contentName: product.title }); // slug = item_group_id do catálogo da Meta
-  }, [product.id, product.priceCents, product.title]);
+    track("ViewContent", { value: product.priceCents, contentIds: [product.slug], contentType: "product_group", contentName: product.title, items: [{ productId: product.id }] }); // slug = item_group_id do catálogo da Meta
+  }, [product.id, product.slug, product.priceCents, product.title]);
 
   // Barra "Comprar" fixa no celular: aparece quando o botão principal sai da tela e some junto do rodapé.
   useEffect(() => {
@@ -125,7 +125,13 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart, rating
       quantity: 1,
       maxQuantity: v.stock,
     });
-    track("AddToCart", { value: v.priceCents, contentIds: [product.slug], contentType: "product_group", contentName: product.title });
+    track("AddToCart", {
+      value: v.priceCents,
+      contentIds: [product.slug],
+      contentType: "product_group",
+      contentName: product.title,
+      items: [{ productId: product.id, variantId: v.id }],
+    });
   }
 
   return (

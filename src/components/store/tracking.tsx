@@ -9,12 +9,45 @@ type Win = Window & {
   ttq?: { track: (event: string, data?: unknown) => void; page: () => void };
 };
 
-/** Dispara eventos de conversão nos pixels configurados (Meta, GA4, TikTok). */
+type TrackEvent = "AddToCart" | "InitiateCheckout" | "Purchase" | "ViewContent" | "Lead";
+type InterestItem = { productId: number; variantId?: number };
+
+const INTEREST: Partial<Record<TrackEvent, string>> = { ViewContent: "view", AddToCart: "add_to_cart", InitiateCheckout: "checkout" };
+
+/**
+ * Rastreio próprio de interesse por produto (/admin/interesse), sem dados pessoais: a sessão é um uuid aleatório
+ * guardado no navegador. Vai por sendBeacon (ou fetch keepalive), sem atrasar a navegação.
+ */
+function sendInterest(type: string, items: InterestItem[]) {
+  try {
+    let sid = localStorage.getItem("loja-sid");
+    if (!sid) {
+      sid = crypto.randomUUID();
+      localStorage.setItem("loja-sid", sid);
+    }
+    const utm = readUtm();
+    const body = JSON.stringify({ type, sid, items, utmSource: utm?.utm_source, utmCampaign: utm?.utm_campaign, utmContent: utm?.utm_content });
+    if (!navigator.sendBeacon?.("/api/interesse", body)) void fetch("/api/interesse", { method: "POST", body, keepalive: true }).catch(() => {});
+  } catch {
+    // armazenamento ou rede indisponível: ignore
+  }
+}
+
+/** Dispara eventos de conversão nos pixels configurados (Meta, GA4, TikTok) e, com `items`, no rastreio próprio. */
 export function track(
-  event: "AddToCart" | "InitiateCheckout" | "Purchase" | "ViewContent" | "Lead",
-  data: { value?: number; currency?: string; contentIds?: (string | number)[]; contentName?: string; contentType?: "product" | "product_group" } = {},
+  event: TrackEvent,
+  data: {
+    value?: number;
+    currency?: string;
+    contentIds?: (string | number)[];
+    contentName?: string;
+    contentType?: "product" | "product_group";
+    items?: InterestItem[];
+  } = {},
 ) {
   if (typeof window === "undefined") return;
+  const interest = INTEREST[event];
+  if (interest && data.items?.length) sendInterest(interest, data.items);
   const w = window as Win;
   const value = data.value != null ? Number((data.value / 100).toFixed(2)) : undefined;
   const payload = { value, currency: "BRL", content_ids: data.contentIds?.map(String), content_name: data.contentName, content_type: data.contentType ?? "product" };
