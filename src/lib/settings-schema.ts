@@ -55,9 +55,9 @@ export const settingsSchema = z.object({
           { label: "Seja membro", href: "/#membros" },
         ]),
       promoEnabled: z.boolean().default(true),
-      promoText: z.string().default("BLACK ESTENDIDA: 20% OFF NO PIX"),
+      promoText: z.string().default("BLACK LENTO PRORROGADA: 20% OFF NO PIX"),
       promoHref: z.string().default("/produtos?ofertas=1"),
-      promoEndsAt: z.string().default("2026-12-07T23:59:00-03:00"),
+      promoEndsAt: z.string().default("2026-12-10T23:59:59-03:00"),
       messages: z
         .array(z.string())
         .default([
@@ -68,7 +68,7 @@ export const settingsSchema = z.object({
       benefits: z
         .array(benefitSchema)
         .default([
-          { strong: "20% OFF", text: "no Pix" },
+          { strong: "10% OFF", text: "no Pix" },
           { strong: "Parcele em até 3x", text: "sem juros" },
           { strong: "Edição limitada", text: "& troca grátis" },
           { strong: "Frete grátis", text: "acima de R$ 219" },
@@ -92,7 +92,8 @@ export const settingsSchema = z.object({
     .prefault({}),
   sales: z
     .object({
-      pixDiscountPercent: z.number().min(0).max(50).default(20),
+      // Fora das promoções de src/lib/promo.ts (durante elas vale o Pix da promoção).
+      pixDiscountPercent: z.number().min(0).max(50).default(10),
       installmentsNoInterest: z.number().int().min(1).max(12).default(3),
       maxInstallments: z.number().int().min(1).max(12).default(12),
       freeShippingThresholdCents: z.number().int().min(0).default(21900),

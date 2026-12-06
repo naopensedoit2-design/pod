@@ -36,6 +36,13 @@
       "when": 1796474591123,
       "tag": "0004_lonely_valkyrie",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796585170996,
+      "tag": "0005_order_promo",
+      "breakpoints": true
     }
   ]
 }

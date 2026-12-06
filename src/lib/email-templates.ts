@@ -1,6 +1,7 @@
 import "server-only";
 import type { Order, OrderItem } from "@/db/schema";
 import { formatBRL } from "./format";
+import { orderDiscountLabel } from "./promo";
 import type { StoreSettings } from "./settings-schema";
 
 const esc = (s: string | null | undefined) =>
@@ -38,12 +39,15 @@ function itemsTable(items: OrderItem[], order: Order) {
 <td align="right" style="padding:8px 0;border-bottom:1px solid #eee;white-space:nowrap">${formatBRL(i.totalCents)}</td></tr>`,
     )
     .join("");
+  // pago no Pix com desconto: mostra a diferença para a conta fechar (subtotal − descontos + frete = total)
+  const pixSavings = order.captureMethod === "pix" && order.paidAmountCents != null ? Math.max(0, order.totalCents - order.paidAmountCents) : 0;
   const line = (label: string, value: string, bold = false) =>
     `<tr><td style="padding:4px 0;${bold ? "font-weight:bold" : "color:#555"}">${label}</td><td align="right" style="padding:4px 0;${bold ? "font-weight:bold" : ""}">${value}</td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">${rows}
 ${line("Subtotal", formatBRL(order.subtotalCents))}
-${order.discountCents ? line(`Desconto${order.couponCode ? ` (${esc(order.couponCode)})` : ""}`, `− ${formatBRL(order.discountCents)}`) : ""}
+${order.discountCents ? line(esc(orderDiscountLabel(order)), `− ${formatBRL(order.discountCents)}`) : ""}
 ${line("Frete", order.shippingCents ? formatBRL(order.shippingCents) : "Grátis")}
+${pixSavings > 0 ? line("Desconto no Pix", `− ${formatBRL(pixSavings)}`) : ""}
 ${line("Total", formatBRL(order.paidAmountCents ?? order.totalCents), true)}
 </table>`;
 }

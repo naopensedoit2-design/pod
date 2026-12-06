@@ -1,11 +1,21 @@
 import { formatBRL, pixPrice } from "@/lib/format";
+import type { PromoPhase } from "@/lib/promo";
 
 export type PricingConfig = {
+  /** Desconto no Pix fora das promoções (painel), já zerado quando o Pix não pode ter desconto. */
   pixDiscountPercent: number;
+  /** O desconto no Pix pode ser aplicado de verdade (API Key da InfinitePay ou modo de teste)? */
+  pixEnabled: boolean;
   installmentsNoInterest: number;
   maxInstallments: number;
   freeShippingThresholdCents: number;
 };
+
+/** Pix da promoção em vigor (src/lib/promo.ts) no lugar do valor do painel. Mesma regra do servidor (pixPercentFor). */
+export function resolvePricing(cfg: PricingConfig, promo: Pick<PromoPhase, "pixDiscountPercent"> | null): PricingConfig {
+  const pct = cfg.pixEnabled ? (promo ? promo.pixDiscountPercent : cfg.pixDiscountPercent) : 0;
+  return pct === cfg.pixDiscountPercent ? cfg : { ...cfg, pixDiscountPercent: pct };
+}
 
 /** Parcela mínima para exibir o parcelamento sem juros. */
 const MIN_INSTALLMENT_CENTS = 3000;

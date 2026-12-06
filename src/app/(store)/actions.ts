@@ -10,15 +10,17 @@ import { orderItems, orders, subscribers, variants } from "@/db/schema";
 import { validateCoupon } from "@/lib/coupons";
 import { sendEmail } from "@/lib/email";
 import { welcomeEmail } from "@/lib/email-templates";
-import { formatBRL, isValidCpf, onlyDigits, variantLabel } from "@/lib/format";
+import { formatBRL, isValidCpf, onlyDigits, pixPrice, variantLabel } from "@/lib/format";
 import { addEvent, markOrderPaid, processPaidOrder } from "@/lib/fulfillment";
 import {
   createCheckoutLink,
-  effectivePixDiscount,
   getInfinitePayConfig,
   isInfinitePayConfigured,
   isPaymentTestMode,
+  pixPercentFor,
 } from "@/lib/infinitepay";
+import { promoAt, quoteCart, type QuoteCoupon } from "@/lib/promo";
+import { promoNowServer } from "@/lib/promo-server";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
 import { getBaseUrl } from "@/lib/site-url";
@@ -27,13 +29,14 @@ import { getBaseUrl } from "@/lib/site-url";
 
 export async function checkCouponAction(code: string, subtotalCents: number) {
   const res = await validateCoupon(code, Math.max(0, Math.round(subtotalCents)));
-  if (!res.ok) return { ok: false as const, error: res.error };
+  if (!res.ok) return { ok: false as const, error: res.error, serverNow: promoNowServer() };
   return {
     ok: true as const,
     code: res.coupon.code,
     label: res.label,
     discountCents: res.discountCents,
     freeShipping: res.freeShipping,
+    serverNow: promoNowServer(),
   };
 }
 
@@ -71,12 +74,26 @@ const checkoutSchema = z.object({
     .min(1, "Seu carrinho está vazio.")
     .max(30),
   utm: z.record(z.string(), z.string().max(200)).optional(),
+  /** O que o cliente viu no resumo: se não bater com o cálculo do servidor, o pedido não é criado (a tela atualiza). */
+  expected: z
+    .object({
+      itemsCents: z.number().int().min(0),
+      pixPercent: z.number().min(0).max(100),
+      shippingCents: z.number().int().min(0).nullable().default(null),
+    })
+    .optional(),
 });
 
 export type CheckoutInput = z.input<typeof checkoutSchema>;
 export type CheckoutResult =
   | { ok: true; redirectUrl: string; external: boolean; token: string }
-  | { ok: false; error: string; fieldErrors?: Record<string, string> };
+  | {
+      ok: false;
+      error: string;
+      fieldErrors?: Record<string, string>;
+      /** Valores do servidor para a tela se atualizar (hora para a promoção e preço atual de cada variação). */
+      refresh?: { serverNow: number; prices: Record<number, number> };
+    };
 
 export async function createOrderAction(input: CheckoutInput): Promise<CheckoutResult> {
   const parsed = checkoutSchema.safeParse(input);
@@ -122,22 +139,42 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     });
   }
 
-  let discount = 0;
-  let freeShippingCoupon = false;
-  let couponCode: string | null = null;
+  // Promoção em vigor (src/lib/promo.ts), decidida aqui pela hora do servidor: é o que vai para o pedido e para o link.
+  const now = promoNowServer();
+  const promo = promoAt(now);
+  const pixPercent = pixPercentFor(settings, promo);
+  let coupon: QuoteCoupon | null = null;
   if (data.couponCode) {
     const c = await validateCoupon(data.couponCode, subtotal);
     if (!c.ok) return { ok: false, error: c.error, fieldErrors: { couponCode: c.error } };
-    discount = c.discountCents;
-    freeShippingCoupon = c.freeShipping;
-    couponCode = c.coupon.code;
+    coupon = { code: c.coupon.code, label: c.label, discountCents: c.discountCents, freeShipping: c.freeShipping };
   }
+  const q = quoteCart({
+    lines: lines.map((l) => ({ key: l.variantId ?? 0, unitPriceCents: l.unitPriceCents, quantity: l.quantity })),
+    promo,
+    coupon,
+    pixPercent,
+  });
+  const discount = q.discountCents;
+  const couponCode = q.coupon?.code ?? null;
+  const promoId = q.bundleCents > 0 && promo ? promo.id : null;
 
   const ship = await quoteShipping({ cep: data.cep, items: [...merged].map(([variantId, quantity]) => ({ variantId, quantity })), subtotalCents: subtotal, settings });
   if (!ship.ok) return { ok: false, error: ship.error, fieldErrors: { cep: ship.error } };
-  const shipping = freeShippingCoupon ? 0 : ship.quote.priceCents;
-  const total = subtotal - discount + shipping;
+  const shipping = q.freeShippingCoupon ? 0 : ship.quote.priceCents;
+  const total = q.itemsCents + shipping;
   if (total < 100) return { ok: false, error: "O valor mínimo do pedido é R$ 1,00." };
+
+  // O total do pedido e o link precisam bater com o que o cliente viu: se a promoção virou (ou um preço mudou)
+  // entre a tela e o clique, nada é criado e a tela se atualiza com os valores do servidor.
+  const e = data.expected;
+  if (e && (e.itemsCents !== q.itemsCents || e.pixPercent !== pixPercent || (e.shippingCents != null && e.shippingCents !== shipping))) {
+    return {
+      ok: false,
+      error: "Os valores do seu pedido foram atualizados (a promoção ou um preço mudou). Confira o resumo e toque em “Ir para o pagamento” de novo.",
+      refresh: { serverNow: now, prices: Object.fromEntries(lines.map((l) => [l.variantId ?? 0, l.unitPriceCents])) },
+    };
+  }
 
   const testMode = isPaymentTestMode(settings);
   if (!isInfinitePayConfigured(settings) && !testMode) {
@@ -165,6 +202,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
       shippingCents: shipping,
       totalCents: total,
       couponCode,
+      promo: promoId,
       shippingService: ship.quote.name,
       shippingDays: ship.quote.days,
       paymentProvider: testMode ? "teste" : "infinitepay",
@@ -172,7 +210,18 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     })
     .returning();
   await db.insert(orderItems).values(lines.map((l) => ({ ...l, orderId: order.id })));
-  await addEvent(order.id, "created", `Pedido criado — total ${formatBRL(total)} (${lines.length} item(ns)).`);
+  const notes = [
+    promoId && promo ? `${promo.label} −${formatBRL(q.bundleCents)}` : "",
+    couponCode ? `cupom ${couponCode} −${formatBRL(q.couponCents)}` : "",
+    q.couponDropped ? "cupom não acumula com a promoção (valeu o maior desconto)" : "",
+    pixPercent > 0 ? `Pix ${pixPercent}%: ${formatBRL(q.pixItemsCents + shipping)}` : "",
+  ].filter(Boolean);
+  await addEvent(
+    order.id,
+    "created",
+    `Pedido criado — total ${formatBRL(total)} (${lines.length} item(ns))${notes.length ? `. ${notes.join(" · ")}` : ""}.`,
+    { promo: promo?.id ?? null, bundleCents: q.bundleCents, couponCents: q.couponCents, pixPercent },
+  );
 
   const baseUrl = await getBaseUrl();
   if (testMode) {
@@ -183,7 +232,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     const config = getInfinitePayConfig(settings);
     const itemsForLink =
       discount > 0
-        ? [{ description: `Pedido #${order.number} — ${settings.brand.name}`, quantity: 1, priceCents: total }]
+        ? [{ description: `Pedido #${order.number} — ${settings.brand.name}${promoId && promo ? ` (${promo.label})` : ""}`, quantity: 1, priceCents: total }]
         : [
             ...lines.map((l) => ({ description: `${l.title} (${l.variantLabel})`, quantity: l.quantity, priceCents: l.unitPriceCents })),
             ...(shipping > 0 ? [{ description: "Frete", quantity: 1, priceCents: shipping }] : []),
@@ -204,7 +253,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
         complement: data.complement,
       },
       // a InfinitePay aplica o % sobre o total do link (frete incluso): ajusta para o desconto cair só nos produtos
-      pixDiscountPercent: pixPercentOnProductsOnly(effectivePixDiscount(settings), total - shipping, total),
+      pixDiscountPercent: pixPercentOnProductsOnly(pixPercent, total - shipping, total),
       installmentsNoInterest: settings.sales.installmentsNoInterest,
     });
     await db.update(orders).set({ checkoutUrl: link.url }).where(eq(orders.id, order.id));
@@ -230,8 +279,9 @@ export async function simulatePaymentAction(token: string, method: "pix" | "cred
   if (!isPaymentTestMode(settings)) return;
   const order = await db.query.orders.findFirst({ where: eq(orders.token, token) });
   if (!order) return;
-  const pix = effectivePixDiscount(settings);
-  const paid = method === "pix" ? Math.round(order.totalCents * (1 - pix / 100)) : order.totalCents;
+  // Pix da promoção em vigor (o pagamento simulado vem logo depois do pedido); o desconto do Pix nunca pega o frete.
+  const pix = pixPercentFor(settings, promoAt(promoNowServer()));
+  const paid = method === "pix" ? pixPrice(order.totalCents - order.shippingCents, pix) + order.shippingCents : order.totalCents;
   const first = await markOrderPaid(order.id, {
     captureMethod: method,
     installments: method === "pix" ? 1 : Math.min(3, settings.sales.installmentsNoInterest),

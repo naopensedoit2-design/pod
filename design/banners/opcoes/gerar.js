@@ -1,4 +1,6 @@
-// Opções de banner do hero da home (3 conceitos x desktop/mobile). HTML + Playwright, só fotos reais da loja.
+// Banners do hero da home (conceitos x desktop/mobile). HTML + Playwright, só fotos reais da loja.
+// Publicados em public/banners/: 1-black → hero-1-black-prorrogada-*, 4-leve2 → hero-1-leve2-* (o slide de cada fase
+// vem de src/lib/promo.ts), 2-texture → hero-2-texture-*, 3-clube → hero-3-clube-*.
 // Hero: imagem cheia, sem texto por cima (o componente só desenha os pontinhos do carrossel embaixo, no centro).
 // Desktop 1920x720 (aspect 16/6), mobile 1080x1350 (aspect 4/5). Uso: node design/banners/opcoes/gerar.js
 const { chromium } = require('playwright');
@@ -25,7 +27,7 @@ const wide = (size, weight = 800, track = '.22em') =>
 const inter = (size, weight = 400) => `font-family:Inter;font-weight:${weight};font-size:${size}px`;
 const rule = (c, o = 1) => `height:1px;background:${c};opacity:${o}`;
 
-// ---------- 1. Última chamada (Black Lento) ----------
+// ---------- 1. Última chamada (Black Lento, prorrogada até 10/12) ----------
 const black = {
   desktop: `<div style="display:flex;width:1920px;height:720px;background:${BLACK};color:${CREAM}">
     <div style="flex:1;padding:72px 96px 76px 110px;display:flex;flex-direction:column">
@@ -35,7 +37,7 @@ const black = {
       </div>
       <div style="${rule(CREAM, .35)};margin-top:30px"></div>
       <div style="display:flex;justify-content:space-between;margin-top:14px;${wide(14, 700)}">
-        <span style="color:${RED}">Última chamada</span><span style="opacity:.75">Termina 07/12</span>
+        <span style="color:${RED}">Última chamada</span><span style="opacity:.75">Prorrogada · termina 10/12</span>
       </div>
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
         <div style="${wide(122, 800, '.01em')};line-height:.9;white-space:nowrap">20% off</div>
@@ -58,7 +60,7 @@ const black = {
     </div>
     <div style="flex:1;padding:48px 72px 96px;display:flex;flex-direction:column">
       <div style="display:flex;justify-content:space-between;${wide(22, 700)}">
-        <span style="color:${RED}">Última chamada</span><span style="opacity:.75">Termina 07/12</span>
+        <span style="color:${RED}">Última chamada</span><span style="opacity:.75">Prorrogada · termina 10/12</span>
       </div>
       <div style="${rule(CREAM, .35)};margin-top:18px"></div>
       <div style="flex:1;display:flex;align-items:center;justify-content:space-between">
@@ -156,13 +158,84 @@ const clube = {
   </div>`,
 };
 
+// ---------- 4. Leve 2 (a 2ª peça sai com 30% off) ----------
+// Fotos planas reais da loja (capa de costas, fundo branco), sem IA: E01 Classic Off-White e E01 Suedine Preto.
+// O fundo branco some no papel creme (multiply). Desktop: texto à esquerda no preto, como o banner da Black.
+const FLAT_OFF = f('public/products/e01/v2/e01-classic-offwhite-1-costas.webp');
+const FLAT_PRETO = f('public/products/e01/v2/e01-suedine-preto-1-costas.webp');
+const L2_PAPER = '#ECE5D6';
+// Camiseta inteira (com as mangas) na largura da caixa; a etiqueta fica fora do multiply (cor pura).
+const flat = (src, w, h, scale = 'cover', pos = 'center 46%') => `<div style="width:${w}px;height:${h}px;background:url(${src}) ${pos}/${scale} no-repeat;mix-blend-mode:multiply"></div>`;
+const tag = (size, top = size * 1.2, right = size * 0.6) => `<div style="position:absolute;top:${top}px;right:${right}px;background:${RED};color:${CREAM};padding:${size * 0.45}px ${size * 0.7}px;${wide(size, 800, '.12em')}">30% off</div>`;
+const capt = (n, txt, size, red = false) => `<div style="${rule(INK, .25)}"></div>
+    <div style="display:flex;gap:12px;padding-top:12px;${wide(size, 700, '.16em')};color:${INK}"><span style="color:${RED}">0${n}</span><span style="${red ? `color:${RED}` : ''}">${txt}</span></div>`;
+const leve2 = {
+  desktop: `<div style="display:flex;width:1920px;height:720px;background:${BLACK};color:${CREAM}">
+    <div style="flex:1;padding:72px 96px 76px 110px;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <img src="${LOGO_CREAM}" style="width:150px">
+        <div style="${wide(15, 700)};opacity:.75">Lento Social Club · Leve 2</div>
+      </div>
+      <div style="${rule(CREAM, .35)};margin-top:30px"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;${wide(14, 700)}">
+        <span style="color:${RED}">A cada 2 peças</span><span style="opacity:.75">Na de menor valor</span>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+        <div style="${wide(150, 800, '.01em')};line-height:.86;white-space:nowrap">Leve 2</div>
+        <div style="${wide(40, 800, '.12em')};color:${RED};margin-top:26px;white-space:nowrap">A 2ª sai com 30% off</div>
+      </div>
+      <div style="${rule(CREAM, .35)}"></div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:22px">
+        <div style="${inter(22)};opacity:.85">Frete grátis pra todo o Brasil.</div>
+        <div style="${wide(16, 800)};border-bottom:2px solid ${CREAM};padding-bottom:6px">Ver a coleção →</div>
+      </div>
+    </div>
+    <div style="width:940px;background:${L2_PAPER};display:flex;gap:24px;padding:40px 48px 52px">
+      <div style="flex:1;display:flex;flex-direction:column">
+        <div style="flex:1;display:flex;align-items:center">${flat(FLAT_OFF, 410, 520, '100% auto', 'center 49%')}</div>
+        <div style="margin-top:10px">${capt(1, 'Preço cheio', 13)}</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column">
+        <div style="position:relative;flex:1;display:flex;align-items:center">${flat(FLAT_PRETO, 410, 520, '100% auto', 'center 49%')}${tag(17, 96, 0)}</div>
+        <div style="margin-top:10px">${capt(2, '30% off', 13, true)}</div>
+      </div>
+    </div></div>`,
+  mobile: `<div style="width:1080px;height:1350px;background:${BLACK};color:${CREAM};display:flex;flex-direction:column">
+    <div style="height:700px;background:${L2_PAPER};display:flex;gap:30px;padding:48px 56px 34px">
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end">
+        ${flat(FLAT_OFF, 469, 560)}
+        <div style="margin-top:14px">${capt(1, 'Preço cheio', 19)}</div>
+      </div>
+      <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end">
+        ${flat(FLAT_PRETO, 469, 560)}
+        ${tag(24)}
+        <div style="margin-top:14px">${capt(2, '30% off', 19, true)}</div>
+      </div>
+    </div>
+    <div style="flex:1;padding:48px 72px 96px;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;${wide(22, 700)}">
+        <span style="color:${RED}">A cada 2 peças</span><span style="opacity:.75">Na de menor valor</span>
+      </div>
+      <div style="${rule(CREAM, .35)};margin-top:18px"></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+        <div style="${wide(150, 800, '.01em')};line-height:.86">Leve 2</div>
+        <div style="${wide(46, 800, '.12em')};color:${RED};margin-top:22px;white-space:nowrap">A 2ª sai com 30% off</div>
+      </div>
+      <div style="${rule(CREAM, .35)}"></div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:24px">
+        <div style="${inter(28)};opacity:.85;line-height:1.3">Frete grátis pra<br>todo o Brasil.</div>
+        <img src="${LOGO_CREAM}" style="width:170px">
+      </div>
+    </div></div>`,
+};
+
 async function prepEditorial() {
   const sharp = require('sharp');
   await sharp(EDIT_SRC).resize({ height: 720, kernel: 'lanczos3' }).png().toFile(EDIT_D);
   await sharp(EDIT_SRC).resize({ width: 1080, kernel: 'lanczos3' }).sharpen({ sigma: 0.6, m1: 0.6, m2: 1.5 }).png().toFile(EDIT_M);
 }
 
-const sets = { '1-black': black, '2-texture': texture, '3-clube': clube };
+const sets = { '1-black': black, '2-texture': texture, '3-clube': clube, '4-leve2': leve2 };
 const only = process.argv[2];
 
 (async () => {
@@ -191,9 +264,10 @@ const only = process.argv[2];
       <img src="${n}-desktop.jpg" style="width:600px">
       <img src="${n}-mobile.jpg" style="width:360px">
       <div style="${inter(14)};color:#aaa">desktop 1920×720 · mobile 1080×1350</div></div>`;
-    const p = await b.newPage({ viewport: { width: 2000, height: 900 }, deviceScaleFactor: 1 });
+    const W = names.length * 650 + 50;
+    const p = await b.newPage({ viewport: { width: W, height: 900 }, deviceScaleFactor: 1 });
     const t = path.join(OUT, '.tmp-folha.html');
-    fs.writeFileSync(t, `<html><head><meta charset="utf-8"><style>${FONT}</style></head><body style="background:#1a1a1a;padding:50px;display:flex;gap:50px;width:2000px">${names.map(cell).join('')}</body></html>`);
+    fs.writeFileSync(t, `<html><head><meta charset="utf-8"><style>${FONT}</style></head><body style="background:#1a1a1a;padding:50px;display:flex;gap:50px;width:${W}px">${names.map(cell).join('')}</body></html>`);
     await p.goto('file://' + t, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(250);

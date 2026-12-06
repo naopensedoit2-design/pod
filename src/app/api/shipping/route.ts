@@ -2,6 +2,7 @@ import { inArray } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
 import { variants } from "@/db/schema";
+import { promoNowServer } from "@/lib/promo-server";
 import { getSettings } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
 
@@ -37,5 +38,7 @@ export async function POST(req: Request) {
     quote: { name: res.quote.name, priceCents: res.quote.priceCents, days: res.quote.days, free: res.quote.free },
     freeShippingThresholdCents: settings.sales.freeShippingThresholdCents,
     subtotalCents: subtotal,
+    // hora do servidor: o checkout acerta o relógio da promoção por ela (o pedido usa a mesma hora)
+    serverNow: promoNowServer(),
   });
 }

@@ -5,6 +5,7 @@ import { ActionButton, CopyButton } from "@/components/admin/action-button";
 import { ImageField } from "@/components/admin/image-upload";
 import { Card, Field, Notice, buttonClass, inputClass } from "@/components/admin/ui";
 import { centsToInput, cn, parseBRL } from "@/lib/format";
+import { promoScheduleText } from "@/lib/promo";
 import { defaultSettings, type StoreSettings } from "@/lib/settings-schema";
 import { saveSettingsAction, testEmailAction, testYouDrawAction } from "./actions";
 
@@ -162,6 +163,10 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
             <p className="mt-3 text-xs text-neutral-500">Links úteis: /produtos · /produtos?novidades=1 · /produtos?ofertas=1 · /produtos?ordem=mais-vendidos · /colecao/slug-da-categoria · /p/slug-da-pagina</p>
           </Card>
           <Card title="Faixa de promoção (vermelha, com contagem regressiva)">
+            <p className="mb-4 text-xs text-neutral-500">
+              Durante as promoções programadas no código (src/lib/promo.ts) a faixa do topo, o 1º banner e o Pix vêm da promoção e esta faixa e as
+              mensagens não aparecem: {promoScheduleText()}.
+            </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="flex items-center gap-2 text-sm sm:col-span-2">
                 <input type="checkbox" checked={s.bars.promoEnabled} onChange={(e) => patch("bars", { promoEnabled: e.target.checked })} /> Mostrar faixa
@@ -256,7 +261,10 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
         <div className="space-y-6">
           <Card title="Pagamento">
             <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="Desconto no Pix (%)" hint={env.infinitepayApiKey ? "Aplicado no checkout da InfinitePay." : "Só é aplicado com a API Key da InfinitePay."}>
+              <Field
+                label="Desconto no Pix (%)"
+                hint={`${env.infinitepayApiKey ? "Aplicado no checkout da InfinitePay." : "Só é aplicado com a API Key da InfinitePay."} Vale fora das promoções programadas; durante elas vale o Pix da promoção (src/lib/promo.ts).`}
+              >
                 <input type="number" min={0} max={50} step="0.5" value={s.sales.pixDiscountPercent} onChange={(e) => patch("sales", { pixDiscountPercent: Number(e.target.value) || 0 })} className={inputClass} />
               </Field>
               <Field label="Parcelas sem juros" hint="A loja absorve a taxa até aqui.">

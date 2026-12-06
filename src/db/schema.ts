@@ -213,6 +213,8 @@ export const orders = pgTable(
     shippingCents: integer("shipping_cents").notNull().default(0),
     totalCents: integer("total_cents").notNull(),
     couponCode: text("coupon_code"),
+    /** Promoção que deu o desconto do pedido (src/lib/promo.ts, ex.: "leve2"); o valor fica em discountCents. */
+    promo: text("promo"),
     shippingService: text("shipping_service").notNull().default(""),
     shippingDays: integer("shipping_days"),
 

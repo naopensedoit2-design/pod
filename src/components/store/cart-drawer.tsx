@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { cn, formatBRL } from "@/lib/format";
-import { BlackLine } from "./black-countdown";
-import { cartCount, cartSubtotal, useCart } from "./cart-store";
+import { quoteCart } from "@/lib/promo";
+import { cartCount, cartSubtotal, promoLines, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
+import { BundleProgress, PromoLine } from "./promo-bar";
+import { usePricing, usePromo } from "./promo-client";
 import { CardPhoto } from "./card-photo";
 import { ProductImage } from "./product-image";
 import { PixHighlight, TrustSeals } from "./trust-seals";
@@ -24,8 +26,10 @@ export type CartSuggestion = {
 
 const SUGGESTIONS_SHOWN = 2;
 
-export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConfig; suggestions?: CartSuggestion[] }) {
+export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing: PricingConfig; suggestions?: CartSuggestion[] }) {
   const { lines, open, setOpen, setQuantity, remove, hydrated } = useCart();
+  const promo = usePromo();
+  const pricing = usePricing(basePricing);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -48,11 +52,14 @@ export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConf
 
   const subtotal = cartSubtotal(lines);
   const count = cartCount(lines);
+  // Mesmo cálculo do servidor (src/lib/promo.ts): Leve 2 e Pix da promoção em vigor.
+  const q = quoteCart({ lines: promoLines(lines), promo, pixPercent: pricing.pixDiscountPercent });
+  const bundleOn = q.bundleCents > 0;
   const threshold = pricing.freeShippingThresholdCents;
   const missing = Math.max(0, threshold - subtotal);
   const progress = threshold > 0 ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 0;
-  const p = priceLines(subtotal, pricing);
-  const pixSavings = p.hasPix ? Math.max(0, subtotal - p.pix) : 0;
+  const p = priceLines(q.itemsCents, pricing);
+  const pixSavings = p.hasPix ? Math.max(0, q.itemsCents - p.pix) : 0;
 
   const picks = suggestions.filter((s) => !lines.some((l) => l.productId === s.id)).slice(0, SUGGESTIONS_SHOWN);
 
@@ -75,7 +82,11 @@ export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConf
           </button>
         </div>
 
-        {threshold > 0 && lines.length > 0 && (
+        {promo?.bundle && lines.length > 0 ? (
+          <div className="shrink-0 border-b bg-neutral-50 px-5 py-3">
+            <BundleProgress label={promo.label} rule={promo.bundle} units={q.bundle.units} discountedUnits={q.bundle.discountedUnits} />
+          </div>
+        ) : threshold > 0 && lines.length > 0 && (
           <div className="shrink-0 border-b bg-neutral-50 px-5 py-3">
             <p className="text-[14px]">
               {missing > 0 ? (
@@ -118,42 +129,59 @@ export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConf
         ) : (
           <div className="flex-1 overflow-y-auto px-5">
             <ul className="divide-y">
-              {lines.map((l) => (
-                <li key={l.variantId} className="flex gap-4 py-4">
-                  <Link href={`/produto/${l.slug}`} onClick={() => setOpen(false)} className="relative aspect-[3/4] w-[84px] shrink-0 bg-white">
-                    {l.image && <ProductImage src={l.image} alt={l.title} sizes="84px" />}
-                  </Link>
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="flex justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium">{l.title}</p>
-                        <p className="text-xs text-neutral-500">{l.variantLabel}</p>
-                      </div>
-                      <button type="button" onClick={() => remove(l.variantId)} className="h-fit text-xs text-neutral-500 underline hover:text-black">
-                        Remover
-                      </button>
-                    </div>
-                    <div className="mt-auto flex items-center justify-between pt-3">
-                      <div className="flex items-center border">
-                        <button type="button" className="h-8 w-8 text-lg" onClick={() => setQuantity(l.variantId, l.quantity - 1)} aria-label="Diminuir">
-                          −
-                        </button>
-                        <span className="w-8 text-center text-sm tabular-nums">{l.quantity}</span>
-                        <button
-                          type="button"
-                          className="h-8 w-8 text-lg disabled:opacity-30"
-                          disabled={l.maxQuantity != null && l.quantity >= l.maxQuantity}
-                          onClick={() => setQuantity(l.variantId, l.quantity + 1)}
-                          aria-label="Aumentar"
-                        >
-                          +
+              {lines.map((l) => {
+                const off = bundleOn ? q.bundle.byLine[l.variantId] : undefined;
+                return (
+                  <li key={l.variantId} className="flex gap-4 py-4">
+                    <Link href={`/produto/${l.slug}`} onClick={() => setOpen(false)} className="relative aspect-[3/4] w-[84px] shrink-0 bg-white">
+                      {l.image && <ProductImage src={l.image} alt={l.title} sizes="84px" />}
+                    </Link>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <div className="flex justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">{l.title}</p>
+                          <p className="text-xs text-neutral-500">{l.variantLabel}</p>
+                          {off && promo?.bundle && (
+                            <p className="mt-1 text-[11px] font-semibold text-brand">
+                              {promo.label}: {off.units === 1 ? "1 peça" : `${off.units} peças`} com {promo.bundle.percentOff}% OFF
+                            </p>
+                          )}
+                        </div>
+                        <button type="button" onClick={() => remove(l.variantId)} className="h-fit text-xs text-neutral-500 underline hover:text-black">
+                          Remover
                         </button>
                       </div>
-                      <span className="text-sm font-semibold">{formatBRL(l.unitPriceCents * l.quantity)}</span>
+                      <div className="mt-auto flex items-center justify-between pt-3">
+                        <div className="flex items-center border">
+                          <button type="button" className="h-8 w-8 text-lg" onClick={() => setQuantity(l.variantId, l.quantity - 1)} aria-label="Diminuir">
+                            −
+                          </button>
+                          <span className="w-8 text-center text-sm tabular-nums">{l.quantity}</span>
+                          <button
+                            type="button"
+                            className="h-8 w-8 text-lg disabled:opacity-30"
+                            disabled={l.maxQuantity != null && l.quantity >= l.maxQuantity}
+                            onClick={() => setQuantity(l.variantId, l.quantity + 1)}
+                            aria-label="Aumentar"
+                          >
+                            +
+                          </button>
+                        </div>
+                        <span className="text-right text-sm font-semibold">
+                          {off ? (
+                            <>
+                              <s className="mr-1.5 font-normal text-neutral-400">{formatBRL(l.unitPriceCents * l.quantity)}</s>
+                              {formatBRL(l.unitPriceCents * l.quantity - off.discountCents)}
+                            </>
+                          ) : (
+                            formatBRL(l.unitPriceCents * l.quantity)
+                          )}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
             {picks.length > 0 && (
               <Suggestions title="Complete o pedido" picks={picks} pricing={pricing} open={open} missing={missing} onNavigate={() => setOpen(false)} className="border-t py-5" />
@@ -163,10 +191,24 @@ export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConf
 
         {lines.length > 0 && (
           <div className="shrink-0 border-t bg-white px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-10px_18px_-14px_rgba(0,0,0,0.35)]">
+            {bundleOn && promo?.bundle && (
+              <dl className="mb-1.5 space-y-0.5 border-b pb-1.5 text-sm">
+                <div className="flex justify-between text-neutral-600">
+                  <dt>Subtotal</dt>
+                  <dd>{formatBRL(subtotal)}</dd>
+                </div>
+                <div className="flex justify-between font-semibold text-brand">
+                  <dt>
+                    {promo.label} · {promo.bundle.percentOff}% OFF
+                  </dt>
+                  <dd>− {formatBRL(q.bundleCents)}</dd>
+                </div>
+              </dl>
+            )}
             <div className="flex items-baseline justify-between">
-              <span className="text-sm text-neutral-600">Subtotal</span>
+              <span className="text-sm text-neutral-600">{bundleOn ? "Total" : "Subtotal"}</span>
               <span className="text-right">
-                <span className="text-lg font-bold">{formatBRL(subtotal)}</span>
+                <span className="text-lg font-bold">{formatBRL(q.itemsCents)}</span>
                 <span className="block text-xs text-neutral-600">{p.installmentLabel}</span>
               </span>
             </div>
@@ -179,7 +221,7 @@ export function CartDrawer({ pricing, suggestions = [] }: { pricing: PricingConf
               Finalizar compra
             </Link>
             <TrustSeals freeShipping={missing === 0} freeShippingFromCents={threshold} className="mt-2.5" />
-            <BlackLine className="mt-2 justify-center" />
+            <PromoLine compact bundle={false} className="mt-2 justify-center" />
             <button type="button" onClick={() => setOpen(false)} className="mt-2 w-full py-1.5 text-center text-xs tracking-wide text-neutral-600 underline">
               Continuar comprando
             </button>

@@ -1,13 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { StoreSettings } from "@/lib/settings-schema";
+import { usePromo } from "./promo-client";
+
+type Benefit = StoreSettings["bars"]["benefits"][number];
+
+/** "20% OFF no Pix" do painel acompanha o Pix da promoção em vigor (src/lib/promo.ts). */
+function withPromoPix(benefits: Benefit[], pixPercent: number | null): Benefit[] {
+  if (pixPercent == null) return benefits;
+  return benefits.map((b) =>
+    /pix/i.test(`${b.strong} ${b.text}`) && /\d+(?:[.,]\d+)?\s*%/.test(b.strong) ? { ...b, strong: b.strong.replace(/\d+(?:[.,]\d+)?\s*%/, `${pixPercent}%`) } : b,
+  );
+}
 
 /**
  * Faixa de benefícios (borda preta em cima e embaixo). Fica parada quando cabe na tela
  * e vira um letreiro rolando quando não cabe (celular ou textos longos).
  */
-export function BenefitsBar({ benefits }: { benefits: StoreSettings["bars"]["benefits"] }) {
+export function BenefitsBar({ benefits: panelBenefits }: { benefits: StoreSettings["bars"]["benefits"] }) {
+  const promo = usePromo();
+  const pixPercent = promo ? promo.pixDiscountPercent : null;
+  const benefits = useMemo(() => withPromoPix(panelBenefits, pixPercent), [panelBenefits, pixPercent]);
   const box = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLDivElement>(null);
   const [marquee, setMarquee] = useState(false);

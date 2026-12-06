@@ -9,6 +9,9 @@ import { getPricing } from "@/lib/pricing-server";
 import { getStoreReviews } from "@/lib/reviews";
 import { StoreReviews } from "@/components/store/store-reviews";
 
+/** Banners antigos da Black com "termina 07/12" na arte: o 1º slide da promoção agora vem de src/lib/promo.ts. */
+const OLD_BLACK_BANNERS = new Set(["/banners/hero-1-black-desktop.jpg", "/banners/banner-black-desktop.jpg"]);
+
 function Section({ title, href, products, pricing, priority = 0 }: { title: string; href: string; products: ProductCard[]; pricing: PricingConfig; priority?: number }) {
   if (!products.length) return null;
   return (
@@ -42,7 +45,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroCarousel slides={banners} />
+      <HeroCarousel slides={banners.filter((b) => !OLD_BLACK_BANNERS.has(b.imageDesktop ?? ""))} />
       <BenefitsBar benefits={settings.bars.benefits} />
 
       <Section title={home.newArrivalsTitle} href="/produtos?novidades=1" products={novidades} pricing={pricing} priority={4} />

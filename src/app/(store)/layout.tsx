@@ -2,18 +2,22 @@ import { StoreHeader } from "@/components/store/header";
 import { StoreFooter } from "@/components/store/footer";
 import { CartDrawer, type CartSuggestion } from "@/components/store/cart-drawer";
 import { HelpButton } from "@/components/store/help-button";
+import { PromoProvider } from "@/components/store/promo-client";
 import { TrackingScripts } from "@/components/store/tracking";
 import { getCategories, getFooterPages, listProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
+import { getServerPromoId, promoSimulatedNow } from "@/lib/promo-server";
 
 export default async function StoreLayout({ children }: LayoutProps<"/">) {
-  const [settings, pages, categories, topSellers] = await Promise.all([
+  const [settings, pages, categories, topSellers, promoId] = await Promise.all([
     getSettings(),
     getFooterPages(),
     getCategories(),
     // Mesma consulta (em cache) da seção "Mais vendidos" da home: alimenta o "Complete o pedido" do carrinho.
     listProducts({ sort: "mais-vendidos", limit: 8 }),
+    // Promoção do HTML gerado no servidor; o navegador confere pela hora atual e troca sozinho na virada.
+    getServerPromoId(),
   ]);
   const pricing = getPricing(settings);
   const suggestions: CartSuggestion[] = topSellers
@@ -21,13 +25,13 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
     .slice(0, 6)
     .map((p) => ({ id: p.id, slug: p.slug, title: p.title, priceCents: p.priceCents, compareAtCents: p.compareAtCents, image: p.image!, modelImage: p.modelImage }));
   return (
-    <>
+    <PromoProvider initial={promoId} simulatedNow={promoSimulatedNow()}>
       <StoreHeader settings={settings} />
       <main className="min-h-[50vh]">{children}</main>
       <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
       <CartDrawer pricing={pricing} suggestions={suggestions} />
       <HelpButton whatsapp={settings.company.whatsapp} storeName={settings.brand.name} />
       <TrackingScripts {...settings.tracking} />
-    </>
+    </PromoProvider>
   );
 }

@@ -24,6 +24,8 @@ type CartState = {
   remove: (variantId: number) => void;
   clear: () => void;
   setOpen: (open: boolean) => void;
+  /** Atualiza o preço unitário das linhas com o preço atual do servidor (variantId → centavos). */
+  reprice: (prices: Record<number, number>) => void;
 };
 
 const MAX_PER_LINE = 20;
@@ -61,6 +63,10 @@ export const useCart = create<CartState>()(
       remove: (variantId) => set((s) => ({ lines: s.lines.filter((l) => l.variantId !== variantId) })),
       clear: () => set({ lines: [] }),
       setOpen: (open) => set({ open }),
+      reprice: (prices) =>
+        set((s) => ({
+          lines: s.lines.map((l) => (typeof prices[l.variantId] === "number" && prices[l.variantId] !== l.unitPriceCents ? { ...l, unitPriceCents: prices[l.variantId] } : l)),
+        })),
     }),
     {
       name: "loja-carrinho",
@@ -72,6 +78,11 @@ export const useCart = create<CartState>()(
     },
   ),
 );
+
+/** Linhas no formato do cálculo da promoção (src/lib/promo.ts). */
+export function promoLines(lines: CartLine[]) {
+  return lines.map((l) => ({ key: l.variantId, unitPriceCents: l.unitPriceCents, quantity: l.quantity }));
+}
 
 export function cartSubtotal(lines: CartLine[]): number {
   return lines.reduce((sum, l) => sum + l.unitPriceCents * l.quantity, 0);

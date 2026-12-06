@@ -767,7 +767,7 @@ async function applyBlackForaDaVitrine(sql) {
 /**
  * Hero da home com os 3 banners aprovados pelo dono (04/12/2026), na ordem: 1 Black (última chamada), 2 E01 Texture,
  * 3 Clube (foto editorial). Desativa os banners antigos (sem apagar). O título vira o alt da imagem. Uma vez.
- * A tabela banners não tem data de fim: o Black (termina 07/12) precisa ser desligado no painel depois.
+ * O slide da Black saiu do banco em 06/12 (applyPromoPorFase): o 1º slide agora vem de src/lib/promo.ts, por fase.
  */
 async function applyHeroTresBanners(sql) {
   const id = "banner:hero-3-opcoes:v1";
@@ -786,6 +786,37 @@ async function applyHeroTresBanners(sql) {
     }
     await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
     console.log(`[migrate] hero: ${off.length} banner(s) antigo(s) desativado(s), 3 novos ativos (Black, Texture, Clube).`);
+  });
+}
+
+/**
+ * Promoções por fase (aprovado pelo dono em 06/12/2026; regras e datas em src/lib/promo.ts): o 1º slide do hero passa
+ * a vir do código e troca sozinho (Black prorrogada até 10/12 23:59 → Leve 2 a partir de 11/12 00:00). Desativa o
+ * banner antigo da Black ("termina 07/12" na arte), sem apagar, deixa o Pix do painel em 10% (vale fora das promoções;
+ * a Black aplica 20% pelo código até 10/12 e o Leve 2, 10%) e desliga a faixa vermelha do painel ("BLACK ESTENDIDA",
+ * prazo 07/12), que voltaria com texto vencido. Uma vez.
+ */
+async function applyPromoPorFase(sql) {
+  const id = "store:promo-por-fase:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql.begin(async (tx) => {
+    const off = await tx`update banners set is_active = false
+                         where is_active and image_desktop in ('/banners/hero-1-black-desktop.jpg', '/banners/banner-black-desktop.jpg')
+                         returning id`;
+    const [row] = await tx`select data from settings where id = 'store'`;
+    if (row?.data && typeof row.data === "object") {
+      const sales = { ...(row.data.sales ?? {}), pixDiscountPercent: 10 };
+      // a faixa vermelha do painel ("BLACK ESTENDIDA", prazo 07/12) não volta depois da Black: fica desligada, com o texto
+      // e o prazo da prorrogação, para o dono religar com outro texto se quiser (durante as promoções a faixa vem do código)
+      const bars = { ...(row.data.bars ?? {}), promoEnabled: false, promoText: "BLACK LENTO PRORROGADA: 20% OFF NO PIX", promoEndsAt: "2026-12-10T23:59:59-03:00" };
+      await tx`update settings
+               set data = jsonb_set(jsonb_set(data, '{sales}', (${JSON.stringify(sales)})::text::jsonb), '{bars}', (${JSON.stringify(bars)})::text::jsonb),
+                   updated_at = now()
+               where id = 'store'`;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] promoções por fase: ${off.length} banner(s) antigo(s) da Black desativado(s); Pix do painel em 10% (fora das promoções); faixa vermelha do painel desligada.`);
   });
 }
 
@@ -842,6 +873,7 @@ try {
   await safeStep("reviews-legado-nomes", () => applyReviewsLegadoNomes(sql));
   await safeStep("black-fora-da-vitrine", () => applyBlackForaDaVitrine(sql));
   await safeStep("hero-tres-banners", () => applyHeroTresBanners(sql));
+  await safeStep("promo-por-fase", () => applyPromoPorFase(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

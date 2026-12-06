@@ -3,6 +3,7 @@ import { asc } from "drizzle-orm";
 import { db } from "@/db";
 import { banners } from "@/db/schema";
 import { Card, PageHeader, Pill } from "@/components/admin/ui";
+import { promoScheduleText } from "@/lib/promo";
 import { BannerEditor } from "./banner-editor";
 
 export const metadata: Metadata = { title: "Banners" };
@@ -12,6 +13,10 @@ export default async function BannersPage() {
   return (
     <>
       <PageHeader title="Banners da home" description="O carrossel do topo da página inicial. Use imagem própria ou só texto com cores da marca." />
+      <p className="mb-4 rounded border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-600">
+        O 1º slide é o da promoção em vigor e vem do código (src/lib/promo.ts): troca sozinho na virada da fase, sem mexer aqui. Os banners abaixo entram
+        depois dele. Programação: {promoScheduleText()}.
+      </p>
       <div className="space-y-4">
         {rows.map((b) => (
           <Card

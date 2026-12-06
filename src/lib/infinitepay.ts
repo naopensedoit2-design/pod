@@ -35,11 +35,20 @@ export function isPaymentTestMode(settings: StoreSettings): boolean {
   return process.env.PAYMENTS_TEST_MODE === "true" || process.env.NODE_ENV === "development";
 }
 
-/** Desconto no Pix só é exibido quando pode ser aplicado de verdade (API Key) ou em modo de teste. */
+/** O desconto no Pix só existe quando pode ser aplicado de verdade (API Key) ou em modo de teste. */
+export function isPixDiscountEnabled(settings: StoreSettings): boolean {
+  return Boolean(getInfinitePayConfig(settings).apiKey) || isPaymentTestMode(settings);
+}
+
+/** Desconto no Pix do painel (vale fora das promoções de src/lib/promo.ts). */
 export function effectivePixDiscount(settings: StoreSettings): number {
-  const c = getInfinitePayConfig(settings);
-  if (c.apiKey || isPaymentTestMode(settings)) return settings.sales.pixDiscountPercent;
-  return 0;
+  return isPixDiscountEnabled(settings) ? settings.sales.pixDiscountPercent : 0;
+}
+
+/** Desconto no Pix que vale agora: o da promoção em vigor ou, sem promoção, o do painel. Mesma regra da tela (resolvePricing). */
+export function pixPercentFor(settings: StoreSettings, promo: { pixDiscountPercent: number } | null): number {
+  if (!isPixDiscountEnabled(settings)) return 0;
+  return promo ? promo.pixDiscountPercent : settings.sales.pixDiscountPercent;
 }
 
 export type CheckoutLinkInput = {

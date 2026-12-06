@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cartSubtotal, useCart } from "@/components/store/cart-store";
+import { cartSubtotal, promoLines, useCart } from "@/components/store/cart-store";
 import { priceLines, type PricingConfig } from "@/components/store/pricing";
+import { BundleProgress, PromoLine } from "@/components/store/promo-bar";
+import { setServerNow, usePricing, usePromo } from "@/components/store/promo-client";
 import { readUtm, track } from "@/components/store/tracking";
-import { BlackLine } from "@/components/store/black-countdown";
 import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
 import { cn, formatBRL, formatCep, formatCpf, formatPhone, onlyDigits } from "@/lib/format";
+import { bundleMissing, quoteCart, type QuoteCoupon } from "@/lib/promo";
 import { checkCouponAction, createOrderAction } from "../actions";
 
 type Form = {
@@ -29,10 +31,13 @@ const EMPTY: Form = { email: "", name: "", phone: "", document: "", cep: "", str
 const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
 
 type Quote = { name: string; priceCents: number; days: number | null; free: boolean };
-type AppliedCoupon = { code: string; label: string; discountCents: number; freeShipping: boolean };
+type AppliedCoupon = QuoteCoupon;
 
-export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; testMode: boolean }) {
+export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: PricingConfig; testMode: boolean }) {
   const router = useRouter();
+  const promo = usePromo();
+  // Pix da promoção em vigor (src/lib/promo.ts): o mesmo que o servidor coloca no link de pagamento.
+  const pricing = usePricing(basePricing);
   const lines = useCart((s) => s.lines);
   const hydrated = useCart((s) => s.hydrated);
   const [form, setForm] = useState<Form>(EMPTY);
@@ -47,9 +52,11 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
   const loaded = useRef(false);
 
   const subtotal = cartSubtotal(lines);
-  const discount = coupon && !coupon.freeShipping ? coupon.discountCents : 0;
-  const shipping = coupon?.freeShipping ? 0 : (quote?.priceCents ?? 0);
-  const total = Math.max(0, subtotal - discount + shipping);
+  // Mesmo cálculo do servidor: Leve 2 (cupom não acumula, vale o maior desconto) e Pix só sobre os produtos.
+  const q = quoteCart({ lines: promoLines(lines), promo, coupon, pixPercent: pricing.pixDiscountPercent });
+  const shipping = q.freeShippingCoupon ? 0 : (quote?.priceCents ?? 0);
+  const total = Math.max(0, q.itemsCents + shipping);
+  const pixTotal = q.pixItemsCents + shipping;
   const p = priceLines(total, pricing);
 
   useEffect(() => {
@@ -91,6 +98,7 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
           body: JSON.stringify({ cep: onlyDigits(cep), items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })) }),
         });
         const data = await res.json();
+        setServerNow(data.serverNow);
         if (data.ok) {
           setQuote(data.quote);
           setQuoteState({ loading: false, error: "" });
@@ -142,6 +150,7 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
     let cancelled = false;
     void checkCouponAction(coupon.code, subtotal).then((r) => {
       if (cancelled) return;
+      setServerNow(r.serverNow);
       if (r.ok) setCoupon({ code: r.code, label: r.label, discountCents: r.discountCents, freeShipping: r.freeShipping });
       else {
         setCoupon(null);
@@ -158,6 +167,7 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
     setCouponError("");
     if (!couponInput.trim()) return;
     const r = await checkCouponAction(couponInput, subtotal);
+    setServerNow(r.serverNow);
     if (r.ok) {
       setCoupon({ code: r.code, label: r.label, discountCents: r.discountCents, freeShipping: r.freeShipping });
       setCouponInput("");
@@ -182,8 +192,16 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
         couponCode: coupon?.code ?? "",
         items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
         utm: readUtm(),
+        // o que está na tela: o servidor confere antes de criar o pedido e o link
+        expected: { itemsCents: q.itemsCents, pixPercent: pricing.pixDiscountPercent, shippingCents: quote ? shipping : null },
       });
       if (!res.ok) {
+        if (res.refresh) {
+          // a promoção virou ou um preço mudou: acerta o relógio e os preços; o resumo se recalcula sozinho
+          setServerNow(res.refresh.serverNow);
+          useCart.getState().reprice(res.refresh.prices);
+          if (cepDigits.length === 8) void fetchQuote(cepDigits);
+        }
         setErrors(res.fieldErrors ?? {});
         setFormError(res.error);
         setSubmitting(false);
@@ -230,7 +248,7 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
         <div>
           <h1 className="font-wide text-2xl font-extrabold tracking-[0.1em] uppercase">Finalizar compra</h1>
           <p className="mt-1 text-sm text-neutral-500">Compra 100% segura. Você paga no ambiente protegido da InfinitePay.</p>
-          <BlackLine className="mt-3" />
+          <PromoLine className="mt-3" />
         </div>
 
         {formError && (
@@ -303,7 +321,8 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
           <div className="space-y-2 bg-neutral-50 p-4 text-sm">
             {pricing.pixDiscountPercent > 0 && (
               <p>
-                <strong>Pix com {pricing.pixDiscountPercent}% OFF</strong> — aprovação na hora.
+                <strong>Pix com {pricing.pixDiscountPercent}% OFF</strong>
+                {q.bundleCents > 0 && promo ? ` sobre o valor já com o desconto do ${promo.label}` : ""} — aprovação na hora.
               </p>
             )}
             <p>
@@ -322,6 +341,16 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
       <aside className="mt-10 lg:mt-0">
         <div className="border border-neutral-200 p-5 lg:sticky lg:top-24">
           <h2 className="font-wide mb-4 text-sm font-bold tracking-[0.16em] uppercase">Resumo</h2>
+          {promo?.bundle && hydrated && lines.length > 0 && (
+            <div className="mb-3 border-b pb-4">
+              <BundleProgress label={promo.label} rule={promo.bundle} units={q.bundle.units} discountedUnits={q.bundle.discountedUnits} />
+              {bundleMissing(q.bundle.units, promo.bundle) > 0 && (
+                <Link href="/produtos" className="mt-2 inline-block text-xs font-semibold underline underline-offset-4">
+                  Ver peças
+                </Link>
+              )}
+            </div>
+          )}
           <ul className="divide-y">
             {lines.map((l) => (
               <li key={l.variantId} className="flex gap-3 py-3">
@@ -345,13 +374,25 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
 
           <div className="mt-4 border-t pt-4">
             {coupon ? (
-              <div className="flex items-center justify-between bg-neutral-50 px-3 py-2 text-sm">
-                <span>
-                  Cupom <strong>{coupon.code}</strong> ({coupon.label})
-                </span>
-                <button type="button" onClick={() => setCoupon(null)} className="text-xs underline">
-                  Remover
-                </button>
+              <div>
+                <div className="flex items-center justify-between bg-neutral-50 px-3 py-2 text-sm">
+                  <span>
+                    Cupom <strong>{coupon.code}</strong> ({coupon.label})
+                  </span>
+                  <button type="button" onClick={() => setCoupon(null)} className="text-xs underline">
+                    Remover
+                  </button>
+                </div>
+                {promo && q.couponDropped && (
+                  <p className="mt-1.5 text-xs text-neutral-600">
+                    O cupom não acumula com o {promo.label}: aplicamos o maior desconto ({promo.label}).
+                  </p>
+                )}
+                {promo && q.bundleDropped && (
+                  <p className="mt-1.5 text-xs text-neutral-600">
+                    O {promo.label} não acumula com cupom: aplicamos o maior desconto (cupom {coupon.code}).
+                  </p>
+                )}
               </div>
             ) : (
               <div>
@@ -383,10 +424,18 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
               <dt className="text-neutral-600">Subtotal</dt>
               <dd>{formatBRL(subtotal)}</dd>
             </div>
-            {discount > 0 && (
+            {q.bundleCents > 0 && promo?.bundle && (
+              <div className="flex justify-between font-semibold text-brand">
+                <dt>
+                  {promo.label} · {promo.bundle.percentOff}% OFF
+                </dt>
+                <dd>− {formatBRL(q.bundleCents)}</dd>
+              </div>
+            )}
+            {q.couponCents > 0 && q.coupon && (
               <div className="flex justify-between text-green-700">
-                <dt>Desconto</dt>
-                <dd>− {formatBRL(discount)}</dd>
+                <dt>Cupom {q.coupon.code}</dt>
+                <dd>− {formatBRL(q.couponCents)}</dd>
               </div>
             )}
             <div className="flex justify-between">
@@ -400,7 +449,7 @@ export function CheckoutForm({ pricing, testMode }: { pricing: PricingConfig; te
             <p className="text-right text-xs text-neutral-500">{p.installmentLabel}</p>
           </dl>
 
-          {p.hasPix && <PixHighlight pixCents={p.pix} savingsCents={Math.max(0, total - p.pix)} percent={pricing.pixDiscountPercent} className="mt-4" />}
+          {p.hasPix && <PixHighlight pixCents={pixTotal} savingsCents={Math.max(0, total - pixTotal)} percent={pricing.pixDiscountPercent} className="mt-4" />}
           {quote?.days && cepDigits.length === 8 && <p className="mt-3 text-center text-[13px] font-semibold">Chega em até {quote.days} dias úteis</p>}
           <button
             type="submit"

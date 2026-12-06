@@ -10,8 +10,9 @@ import { track } from "@/components/store/tracking";
 import type { ProductDetail } from "@/lib/catalog";
 import { RatingSummary } from "@/components/store/reviews";
 import { StoreRatingLink } from "@/components/store/store-reviews";
-import { BlackLine } from "@/components/store/black-countdown";
-import { cn, formatBRL, formatCep, variantLabel } from "@/lib/format";
+import { PromoLine } from "@/components/store/promo-bar";
+import { usePricing } from "@/components/store/promo-client";
+import { cn, formatBRL, formatCep, pixPrice, variantLabel } from "@/lib/format";
 
 const SIZE_ERROR = "Selecione um tamanho.";
 
@@ -25,7 +26,9 @@ type Props = {
   storeRating?: { average: number; count: number };
 };
 
-export function ProductView({ product, colors, sizes, pricing, sizeChart, rating, storeRating }: Props) {
+export function ProductView({ product, colors, sizes, pricing: basePricing, sizeChart, rating, storeRating }: Props) {
+  // Pix da promoção em vigor (src/lib/promo.ts); troca sozinho na virada da fase.
+  const pricing = usePricing(basePricing);
   const hasColor = colors.length > 0;
   const hasSize = sizes.length > 0;
   const isAvailable = (v?: ProductDetail["variants"][number]) => Boolean(v && (v.stock === null || v.stock > 0));
@@ -283,7 +286,7 @@ export function ProductView({ product, colors, sizes, pricing, sizeChart, rating
                 {error}
               </p>
             )}
-            {!soldOut && <BlackLine className="mt-2.5" />}
+            {!soldOut && <PromoLine className="mt-2.5" />}
             <TrustLine pricing={pricing} price={price} />
           </div>
 
@@ -467,7 +470,7 @@ function Payments({ price, pricing }: { price: number; pricing: PricingConfig })
     <div className="text-sm">
       {pricing.pixDiscountPercent > 0 && (
         <p className="mb-4 bg-neutral-50 p-3">
-          <strong>Pix:</strong> {formatBRL(Math.round(price * (1 - pricing.pixDiscountPercent / 100)))} ({pricing.pixDiscountPercent}% de desconto)
+          <strong>Pix:</strong> {formatBRL(pixPrice(price, pricing.pixDiscountPercent))} ({pricing.pixDiscountPercent}% de desconto)
         </p>
       )}
       <p className="mb-2 font-semibold">Cartão de crédito</p>

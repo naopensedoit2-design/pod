@@ -9,6 +9,7 @@ import { Card, LinkButton, Notice, PageHeader, Pill, STATUS_TONE } from "@/compo
 import { formatBRL, formatCep, formatCpf, formatDateTime, formatPhone, onlyDigits, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
 import { isYouDrawConfigured } from "@/lib/youdraw";
 import { getOrderOrigin } from "@/lib/order-origin";
+import { orderDiscountLabel } from "@/lib/promo";
 import {
   generatePixAction,
   markPaidManuallyAction,
@@ -94,7 +95,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
               </div>
               {order.discountCents > 0 && (
                 <div className="flex justify-between">
-                  <dt className="text-neutral-500">Desconto ({order.couponCode})</dt>
+                  <dt className="text-neutral-500">Desconto ({orderDiscountLabel(order)})</dt>
                   <dd className="tabular-nums">− {formatBRL(order.discountCents)}</dd>
                 </div>
               )}

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ProductCard as Card } from "@/lib/catalog";
-import { discountPercent, formatBRL } from "@/lib/format";
-import { priceLines, type PricingConfig } from "./pricing";
+import { discountPercent } from "@/lib/format";
+import type { PricingConfig } from "./pricing";
 import { CardPhoto } from "./card-photo";
+import { CardPrice } from "./card-price";
 
 /** Grades de produto: 2 colunas no celular, 4 a partir de 1024px. */
 const CARD_SIZES = "(min-width: 1024px) 25vw, 50vw";
@@ -38,7 +39,6 @@ export function ProductBadges({ product, size = "card" }: { product: Pick<Card, 
 }
 
 export function ProductCard({ product, pricing, priority = false }: { product: Card; pricing: PricingConfig; priority?: boolean }) {
-  const p = priceLines(product.priceCents, pricing);
   return (
     <Link href={`/produto/${product.slug}`} className="group block">
       <div className="relative aspect-[3/4] overflow-hidden bg-white">
@@ -58,19 +58,7 @@ export function ProductCard({ product, pricing, priority = false }: { product: C
       </div>
       <div className="px-2 pt-3 pb-6 text-center">
         <h3 className="text-[14px] font-medium sm:text-[15px]">{product.title}</h3>
-        <p className="mt-0.5 text-[13px] sm:text-[14px]">
-          {product.compareAtCents && product.compareAtCents > product.priceCents && (
-            <>
-              <span className="sr-only">de </span>
-              <s className="mr-1.5 text-neutral-500">{formatBRL(product.compareAtCents)}</s>
-            </>
-          )}
-          <strong>
-            {formatBRL(p.hasPix ? p.pix : product.priceCents)}
-            {p.hasPix && " no pix"}
-          </strong>
-        </p>
-        <p className="text-[12px] text-neutral-500">{p.installmentLabel}</p>
+        <CardPrice priceCents={product.priceCents} compareAtCents={product.compareAtCents} pricing={pricing} />
         {product.colors.length > 1 && (
           <div className="mt-2 flex justify-center gap-1.5" aria-label={`${product.colors.length} cores`}>
             {product.colors.slice(0, 5).map((c) => (

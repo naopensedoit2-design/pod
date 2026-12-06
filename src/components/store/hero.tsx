@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Banner } from "@/db/schema";
 import { cn } from "@/lib/format";
+import type { PromoSlide } from "@/lib/promo";
+import { usePromo } from "./promo-client";
 
-type Slide = Pick<Banner, "id" | "eyebrow" | "title" | "subtitle" | "ctaLabel" | "href" | "imageDesktop" | "imageMobile" | "bgColor" | "textColor">;
+type Slide = PromoSlide;
 
-export function HeroCarousel({ slides }: { slides: Slide[] }) {
+/** Carrossel da home. O 1º slide é o da promoção em vigor (src/lib/promo.ts) e troca sozinho na virada da fase. */
+export function HeroCarousel({ slides: panelSlides }: { slides: Slide[] }) {
+  const promo = usePromo();
+  const slides = promo ? [promo.slide, ...panelSlides] : panelSlides;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const track = useRef<HTMLDivElement>(null);

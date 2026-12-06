@@ -3,7 +3,7 @@ import type { StoreSettings } from "@/lib/settings-schema";
 import { cn } from "@/lib/format";
 import { CartButton, MobileMenu, SearchButton } from "./header-client";
 import { MessageBar, PromoBar } from "./top-bars";
-import { BlackBar } from "./black-countdown";
+import { PromoTopBar } from "./promo-bar";
 
 export function StoreHeader({ settings }: { settings: StoreSettings }) {
   const { bars, brand, menu } = settings;
@@ -20,11 +20,11 @@ export function StoreHeader({ settings }: { settings: StoreSettings }) {
           </div>
         </div>
       )}
-      {/* Durante a Black só a faixa dela; depois do fim voltam as faixas configuradas no painel. */}
-      <BlackBar>
+      {/* Com promoção em vigor (src/lib/promo.ts) só a faixa dela; sem promoção, as faixas configuradas no painel. */}
+      <PromoTopBar>
         {bars.promoEnabled && <PromoBar text={bars.promoText} href={bars.promoHref} endsAt={bars.promoEndsAt} />}
         <MessageBar messages={bars.messages} />
-      </BlackBar>
+      </PromoTopBar>
 
       <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/90">
         <div className="mx-auto grid h-[68px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 lg:flex lg:h-[82px] lg:px-12">

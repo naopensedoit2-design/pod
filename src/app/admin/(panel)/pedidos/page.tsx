@@ -6,6 +6,7 @@ import { orders } from "@/db/schema";
 import { EmptyState, PageHeader, Pill, STATUS_TONE, inputClass } from "@/components/admin/ui";
 import { getOrderOrigin } from "@/lib/order-origin";
 import { cn, formatBRL, formatDateTime, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
+import { orderDiscountLabel } from "@/lib/promo";
 
 export const metadata: Metadata = { title: "Pedidos" };
 
@@ -107,6 +108,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
                   <td className="px-3 py-3 tabular-nums">
                     {formatBRL(o.paidAmountCents ?? o.totalCents)}
                     {o.captureMethod && <p className="text-xs text-neutral-500">{o.captureMethod === "pix" ? "Pix" : `Cartão ${o.installments ?? 1}x`}</p>}
+                    {o.discountCents > 0 && <p className="text-xs text-neutral-500">{orderDiscountLabel(o)} −{formatBRL(o.discountCents)}</p>}
                   </td>
                   <td className="px-3 py-3">
                     <Pill tone={STATUS_TONE[o.status]}>{ORDER_STATUS_LABEL[o.status] ?? o.status}</Pill>

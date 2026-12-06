@@ -9,6 +9,7 @@ import { isEmailConfigured } from "@/lib/email";
 import { isPaymentTestMode } from "@/lib/infinitepay";
 import { getSettings } from "@/lib/settings";
 import { cn, formatBRL, formatCep, formatDateTime } from "@/lib/format";
+import { orderDiscountLabel } from "@/lib/promo";
 import { simulatePaymentAction } from "../../actions";
 import { OrderClientEffects } from "./order-effects";
 
@@ -128,7 +129,7 @@ async function OrderContent({ params }: { params: PageProps<"/pedido/[token]">["
           </div>
           {order.discountCents > 0 && (
             <div className="flex justify-between">
-              <dt className="text-neutral-600">Desconto {order.couponCode && `(${order.couponCode})`}</dt>
+              <dt className="text-neutral-600">{orderDiscountLabel(order)}</dt>
               <dd>− {formatBRL(order.discountCents)}</dd>
             </div>
           )}
@@ -136,6 +137,12 @@ async function OrderContent({ params }: { params: PageProps<"/pedido/[token]">["
             <dt className="text-neutral-600">Frete</dt>
             <dd>{order.shippingCents ? formatBRL(order.shippingCents) : "Grátis"}</dd>
           </div>
+          {paid && order.captureMethod === "pix" && order.paidAmountCents != null && order.paidAmountCents < order.totalCents && (
+            <div className="flex justify-between">
+              <dt className="text-neutral-600">Desconto no Pix</dt>
+              <dd>− {formatBRL(order.totalCents - order.paidAmountCents)}</dd>
+            </div>
+          )}
           <div className="flex justify-between text-base font-bold">
             <dt>Total{paid && order.paidAmountCents && order.paidAmountCents !== order.totalCents ? " pago" : ""}</dt>
             <dd>{formatBRL(paid ? (order.paidAmountCents ?? order.totalCents) : order.totalCents)}</dd>
