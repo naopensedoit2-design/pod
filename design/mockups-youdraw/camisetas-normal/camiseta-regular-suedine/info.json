@@ -1,0 +1,237 @@
+{
+ "id": "39",
+ "nome": "Camiseta Regular Suedine",
+ "slug": "camiseta-regular-suedine",
+ "categoria": "camisetas-normal",
+ "pasta": "camisetas-normal/camiseta-regular-suedine",
+ "custo_inicial_brl": 43.61,
+ "cores": [
+  {
+   "nome": "Preta",
+   "hex": "#000000",
+   "disponivel_para_criar": true,
+   "frente": "preta-frente.jpg",
+   "costas": "preta-costas.jpg"
+  },
+  {
+   "nome": "Off-White",
+   "hex": "#f0f2cf",
+   "disponivel_para_criar": true,
+   "frente": "off-white-frente.jpg",
+   "costas": "off-white-costas.jpg"
+  },
+  {
+   "nome": "Chocolate",
+   "hex": "#675537",
+   "disponivel_para_criar": true,
+   "frente": "chocolate-frente.jpg",
+   "costas": "chocolate-costas.jpg"
+  }
+ ],
+ "tamanhos": [
+  "PP",
+  "P",
+  "M",
+  "G",
+  "GG"
+ ],
+ "tecnicas": [
+  {
+   "codigo": "DTF",
+   "cores": [
+    "Preta",
+    "Off-White",
+    "Chocolate"
+   ],
+   "tamanhos": [
+    "PP",
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "combinacoes_indisponiveis": [],
+   "areas_impressao": [
+    {
+     "id": "front",
+     "nome": "Frente",
+     "max_largura_cm": 40,
+     "max_altura_cm": 50,
+     "modo": "free",
+     "obrigatoria": false,
+     "box": null
+    },
+    {
+     "id": "back",
+     "nome": "Costas",
+     "max_largura_cm": 40,
+     "max_altura_cm": 50,
+     "modo": "free",
+     "obrigatoria": false,
+     "box": null
+    }
+   ],
+   "mockup_scale_cm_per_px": 0.1908,
+   "minimum_dpi": 150,
+   "custo_inicial_brl": 43.61,
+   "custo_varia_com_area": false,
+   "pronta_para_criar": true,
+   "motivo_indisponivel": null
+  }
+ ],
+ "mockup_scale_cm_per_px": 0.1908,
+ "reference_canvas_px": 500,
+ "minimum_dpi": 150,
+ "orientacoes": null,
+ "coordinate_space": {
+  "unit": "normalized",
+  "origin": "top_left",
+  "width": 1,
+  "height": 1,
+  "reference_canvas_px": 500
+ },
+ "composicao": "52% Algodão 48% Poliéster",
+ "descricao": "Camiseta Regular Suedine\n\nCorte regular, tecido premium. Toque macio, leve e respirável.\n\nMalha suedine dá um leve efeito acetinado à estampa, com boa retenção de cor e durabilidade no dia a dia.\n\nModelagem clássica, caimento reto, gola estruturada. Versátil o bastante pra qualquer estilo de arte, do minimalista ao maximalista.\n\nCusto-benefício pra quem quer lançar coleção com qualidade sem pesar no preço final.",
+ "pronto_para_criar": true,
+ "urls_originais": {
+  "capa_da_lista": "https://cdn.youdraw.com.br/catalog-uploads/gallery/b1zPABMDtC19DWxmvdaarE32i3FZLht9SVyTZlPK.png",
+  "galeria": [
+   "https://cdn.youdraw.com.br/catalog-uploads/gallery/b1zPABMDtC19DWxmvdaarE32i3FZLht9SVyTZlPK.png"
+  ],
+  "mockups": [
+   {
+    "cor": "Preta",
+    "hex": "#000000",
+    "frente": "https://cdn.youdraw.com.br/catalog-uploads/mockups/RYwVbmDljCA2JIi8BI8NzYLBrsAv8ImmfDVBHqxN.png",
+    "costas": "https://cdn.youdraw.com.br/catalog-uploads/mockups/xLDVsl5WCl8dNuob13goVmqZiIFseFhLukhkPPiw.png"
+   },
+   {
+    "cor": "Off-White",
+    "hex": "#f0f2cf",
+    "frente": "https://cdn.youdraw.com.br/catalog-uploads/mockups/rbrINHrHftyMG9JYUWz2I1rcamKmTlsaltAaeMtK.png",
+    "costas": "https://cdn.youdraw.com.br/catalog-uploads/mockups/D6ifasoR2cd0AYgQ4lCg86ulmewtdH0CQPtc7FJq.png"
+   },
+   {
+    "cor": "Chocolate",
+    "hex": "#675537",
+    "frente": "https://cdn.youdraw.com.br/catalog-uploads/mockups/V54dAZeHfuGCOz1xUC0nsGsSbY5AP7D90kf7uivw.png",
+    "costas": "https://cdn.youdraw.com.br/catalog-uploads/mockups/enjkHxs2uthJdG9gMnWJ03B4pmjI1xOdfWxcG3YA.png"
+   }
+  ]
+ },
+ "arquivos": [
+  {
+   "arquivo": "preta-frente.jpg",
+   "tipo": "mockup-frente",
+   "cor": "Preta",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/RYwVbmDljCA2JIi8BI8NzYLBrsAv8ImmfDVBHqxN.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1250120,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 119411,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência",
+   "cm_por_px_no_arquivo": 0.07608
+  },
+  {
+   "arquivo": "preta-costas.jpg",
+   "tipo": "mockup-costas",
+   "cor": "Preta",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/xLDVsl5WCl8dNuob13goVmqZiIFseFhLukhkPPiw.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1166231,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 104955,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência",
+   "cm_por_px_no_arquivo": 0.07608
+  },
+  {
+   "arquivo": "off-white-frente.jpg",
+   "tipo": "mockup-frente",
+   "cor": "Off-White",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/rbrINHrHftyMG9JYUWz2I1rcamKmTlsaltAaeMtK.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1249218,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 93645,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência",
+   "cm_por_px_no_arquivo": 0.07608
+  },
+  {
+   "arquivo": "off-white-costas.jpg",
+   "tipo": "mockup-costas",
+   "cor": "Off-White",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/D6ifasoR2cd0AYgQ4lCg86ulmewtdH0CQPtc7FJq.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1126085,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 78308,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência",
+   "cm_por_px_no_arquivo": 0.07608
+  },
+  {
+   "arquivo": "chocolate-frente.jpg",
+   "tipo": "mockup-frente",
+   "cor": "Chocolate",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/V54dAZeHfuGCOz1xUC0nsGsSbY5AP7D90kf7uivw.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1307508,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 124644,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência",
+   "cm_por_px_no_arquivo": 0.07608
+  },
+  {
+   "arquivo": "chocolate-costas.jpg",
+   "tipo": "mockup-costas",
+   "cor": "Chocolate",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/enjkHxs2uthJdG9gMnWJ03B4pmjI1xOdfWxcG3YA.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1148805,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 103407,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência",
+   "cm_por_px_no_arquivo": 0.07608
+  },
+  {
+   "arquivo": "foto-1.jpg",
+   "tipo": "galeria",
+   "cor": null,
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/gallery/b1zPABMDtC19DWxmvdaarE32i3FZLht9SVyTZlPK.png",
+   "formato_original": "png",
+   "largura_original_px": 1122,
+   "altura_original_px": 1402,
+   "bytes_original": 1404455,
+   "fundo_transparente_no_original": false,
+   "largura_px": 1122,
+   "altura_px": 1402,
+   "bytes": 116127,
+   "conversao": "jpeg q90"
+  }
+ ],
+ "fonte": "GET https://api.youdraw.com.br/api/v1/catalog/products/39 (e /catalog/products?per_page=100)",
+ "baixado_em": "2026-12-05"
+}
