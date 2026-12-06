@@ -1,0 +1,123 @@
+{
+ "_doc": "V4 'fundos': o vídeo v2 'Brasil devagar' (fundos de design/ads/v2/fundos, desfocados e escurecidos, com a camiseta recortada da foto da loja em design/ads/v2/cut) refeito com a música do v3, trecho a partir de 0:20. Cortes medidos por ritmo.py: acentos da introdução em 1,03 e 2,93 s; bateria entra em 4,00 s; depois um corte no bumbo do 1º tempo de cada compasso de 3 s e outro no bumbo sincopado (+1,33 s). Fundo contínuo onde a cena repete o fundo ('zoom'): a camiseta troca no lugar. Fechamento igual ao v3.",
+ "id": "v4-fundos",
+ "nome": "V4 · fundos",
+ "fps": 30,
+ "fim": 15.27,
+ "musica": {
+  "arquivo": "../audio/alge-make-the-visible-invisible.mp3",
+  "titulo": "make the visible invisible — Alge (YouTube Audio Library)",
+  "inicio": 20.0,
+  "fade_in": 0.2,
+  "fade_out": 1.0,
+  "ganho_db": -3.0
+ },
+ "saida": {
+  "9x16": "video-v4-fundos-9x16.mp4",
+  "4x5": "video-v4-fundos-4x5.mp4",
+  "folha": "video-v4-folha.jpg"
+ },
+ "cenas": [
+  {
+   "id": "abertura",
+   "tipo": "abertura-fundo",
+   "de": 0,
+   "fundo": "1-xadrez.png",
+   "zoom": "xadrez"
+  },
+  {
+   "id": "e07",
+   "tipo": "fundo",
+   "de": 1.03,
+   "batida": "acento da introdução",
+   "fundo": "1-xadrez.png",
+   "zoom": "xadrez",
+   "recorte": "e07-off.png",
+   "nome": "E07 Chess Dept.",
+   "cor": "Off-White"
+  },
+  {
+   "id": "e02",
+   "tipo": "fundo",
+   "de": 2.93,
+   "batida": "acento antes da bateria",
+   "fundo": "2-copacabana.png",
+   "recorte": "e02-preta.png",
+   "nome": "E02 Run Club",
+   "cor": "Preta"
+  },
+  {
+   "id": "e03",
+   "tipo": "fundo",
+   "de": 4.001,
+   "batida": "bumbo: entra a bateria",
+   "fundo": "3-skate.png",
+   "recorte": "e03-off.png",
+   "nome": "E03 Nothing to Prove",
+   "cor": "Off-White"
+  },
+  {
+   "id": "torra",
+   "tipo": "fundo",
+   "de": 5.33,
+   "batida": "bumbo sincopado",
+   "fundo": "4-cafe.png",
+   "recorte": "torra-preta.png",
+   "nome": "Torra Lenta",
+   "cor": "Preta"
+  },
+  {
+   "id": "mrb",
+   "tipo": "fundo",
+   "de": 7.001,
+   "batida": "bumbo",
+   "fundo": "5-feira.png",
+   "zoom": "feira",
+   "recorte": "mrb-off.png",
+   "nome": "Manga Rosa Brasiliano",
+   "cor": "Off-White"
+  },
+  {
+   "id": "mrbot",
+   "tipo": "fundo",
+   "de": 8.33,
+   "batida": "bumbo sincopado",
+   "fundo": "5-feira.png",
+   "zoom": "feira",
+   "recorte": "mrbot-off.png",
+   "nome": "Manga Rosa Botânica",
+   "cor": "Off-White"
+  },
+  {
+   "id": "caramelo",
+   "tipo": "fundo",
+   "de": 10.002,
+   "batida": "bumbo",
+   "fundo": "6-caramelo.png",
+   "recorte": "caramelo-off.png",
+   "nome": "Caramelo",
+   "cor": "Off-White"
+  },
+  {
+   "id": "e01",
+   "tipo": "fundo",
+   "de": 11.33,
+   "batida": "bumbo sincopado",
+   "fundo": "7-boteco.png",
+   "recorte": "e01-preto.png",
+   "nome": "E01 Social Club",
+   "cor": "Preto"
+  },
+  {
+   "id": "fecho",
+   "tipo": "fecho",
+   "de": 13.001,
+   "batida": "bumbo"
+  }
+ ],
+ "fecho": {
+  "linha1": "Oversized com estampa nas costas",
+  "linha2": "Frete grátis pra todo o Brasil",
+  "url": "lentoclub.com.br"
+ }
+}

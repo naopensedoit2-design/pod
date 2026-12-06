@@ -1,0 +1,101 @@
+{
+ "_doc": "V6 'corte curto' para Stories: começa na entrada da bateria (0:24,00 da faixa, sem fade-in) com 8 fotos do v3 em cortes rápidos (bumbo, caixa, bumbo sincopado e caixa de cada compasso de 3 s, alternando peça inteira e close) e fechamento curto do v3 no bumbo de 6,00 s.",
+ "id": "v6-curto",
+ "nome": "V6 · corte curto",
+ "fps": 30,
+ "fim": 7.75,
+ "musica": {
+  "arquivo": "../audio/alge-make-the-visible-invisible.mp3",
+  "titulo": "make the visible invisible — Alge (YouTube Audio Library)",
+  "inicio": 24.0,
+  "fade_in": 0,
+  "fade_out": 0.6,
+  "ganho_db": -3.0
+ },
+ "saida": {
+  "9x16": "video-v6-curto-9x16.mp4",
+  "4x5": "video-v6-curto-4x5.mp4",
+  "folha": "video-v6-folha.jpg"
+ },
+ "cenas": [
+  {
+   "id": "texture-azul",
+   "tipo": "peca",
+   "foto": "public/products/piloto/v3/e01-texture-azul-1-costas.webp",
+   "nome": "E01 Texture",
+   "cor": "Azul Mediterrâneo",
+   "de": 0.001,
+   "batida": "bumbo: entra a bateria"
+  },
+  {
+   "id": "e02-detalhe",
+   "tipo": "detalhe",
+   "foto": "public/products/c02/v1/camiseta-e02-run-club-off-white-off-white-3-detalhe-costas.webp",
+   "de": 0.747,
+   "batida": "caixa",
+   "peca": "E02 Run Club"
+  },
+  {
+   "id": "manga-rosa",
+   "tipo": "peca",
+   "foto": "public/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-1-costas.webp",
+   "nome": "Manga Rosa Brasiliano",
+   "cor": "Off-White",
+   "de": 1.33,
+   "batida": "bumbo sincopado"
+  },
+  {
+   "id": "torra-lenta-detalhe",
+   "tipo": "detalhe",
+   "foto": "public/products/c04/v1/torra-lenta-tld3-azul-marinho-3-detalhe-costas.webp",
+   "de": 2.243,
+   "batida": "caixa",
+   "peca": "Torra Lenta"
+  },
+  {
+   "id": "e03",
+   "tipo": "peca",
+   "foto": "public/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-1-costas.webp",
+   "nome": "E03 Nothing to Prove",
+   "cor": "Off-White",
+   "de": 3.001,
+   "batida": "bumbo"
+  },
+  {
+   "id": "e07-detalhe",
+   "tipo": "detalhe",
+   "foto": "public/products/c02/v1/camiseta-e07-chess-dept-preta-preta-3-detalhe-costas.webp",
+   "de": 3.744,
+   "batida": "caixa",
+   "peca": "E07 Chess Dept."
+  },
+  {
+   "id": "torra-lenta",
+   "tipo": "peca",
+   "foto": "public/products/c04/v1/torra-lenta-tld3-azul-marinho-1-costas.webp",
+   "nome": "Torra Lenta",
+   "cor": "Azul Marinho",
+   "de": 4.33,
+   "batida": "bumbo sincopado"
+  },
+  {
+   "id": "manga-rosa-detalhe",
+   "tipo": "detalhe",
+   "foto": "public/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-3-detalhe-costas.webp",
+   "de": 5.243,
+   "batida": "caixa",
+   "peca": "Manga Rosa Brasiliano"
+  },
+  {
+   "id": "fecho",
+   "tipo": "fecho",
+   "de": 6.002,
+   "batida": "bumbo"
+  }
+ ],
+ "fecho": {
+  "linha1": "Oversized com estampa nas costas",
+  "linha2": "Frete grátis pra todo o Brasil",
+  "url": "lentoclub.com.br"
+ }
+}

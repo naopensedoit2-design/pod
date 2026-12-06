@@ -1,0 +1,146 @@
+{
+ "_doc": "V5 'texture': lançamento do E01 Texture (4 cores, fotos da loja em public/products/piloto/v3). Música do v3 a partir de 0:20: título na introdução, foto inteira e close nos acentos de 1,03 e 2,93 s; com a bateria (4,00 s) as 4 cores trocam no lugar nas costas e depois nos closes da estampa (bumbo, caixa, bumbo sincopado, caixa de cada compasso de 3 s). Legenda do tecido nos closes. Fechamento igual ao v3.",
+ "id": "v5-texture",
+ "nome": "V5 · E01 Texture",
+ "fps": 30,
+ "fim": 12.27,
+ "musica": {
+  "arquivo": "../audio/alge-make-the-visible-invisible.mp3",
+  "titulo": "make the visible invisible — Alge (YouTube Audio Library)",
+  "inicio": 20.0,
+  "fade_in": 0.2,
+  "fade_out": 1.0,
+  "ganho_db": -3.0
+ },
+ "saida": {
+  "9x16": "video-v5-texture-9x16.mp4",
+  "4x5": "video-v5-texture-4x5.mp4",
+  "folha": "video-v5-folha.jpg"
+ },
+ "titulo": {
+  "kicker": "Lançamento",
+  "titulo": "E01 Texture"
+ },
+ "tag": "Malhão Texture 300 g/m²",
+ "cenas": [
+  {
+   "id": "titulo",
+   "tipo": "titulo",
+   "de": 0
+  },
+  {
+   "id": "azul",
+   "tipo": "peca",
+   "de": 1.03,
+   "batida": "acento da introdução",
+   "foto": "public/products/piloto/v3/e01-texture-azul-1-costas.webp",
+   "nome": "E01 Texture",
+   "cor": "Azul Mediterrâneo"
+  },
+  {
+   "id": "close-azul-intro",
+   "tipo": "detalhe",
+   "de": 2.93,
+   "batida": "acento antes da bateria",
+   "foto": "public/products/piloto/v3/e01-texture-azul-3-detalhe-costas.webp",
+   "tag": true,
+   "peca": "E01 Texture",
+   "cor_nome": "Azul Mediterrâneo"
+  },
+  {
+   "id": "costas-chumbo",
+   "tipo": "peca",
+   "de": 4.001,
+   "batida": "bumbo: entra a bateria",
+   "zoom": "costas",
+   "foto": "public/products/piloto/v3/e01-texture-chumbo-1-costas.webp",
+   "nome": "E01 Texture",
+   "cor": "Chumbo Cassino"
+  },
+  {
+   "id": "costas-preto",
+   "tipo": "peca",
+   "de": 4.747,
+   "batida": "caixa",
+   "zoom": "costas",
+   "foto": "public/products/piloto/v3/e01-texture-preto-1-costas.webp",
+   "nome": "E01 Texture",
+   "cor": "Preto"
+  },
+  {
+   "id": "costas-bege",
+   "tipo": "peca",
+   "de": 5.33,
+   "batida": "bumbo",
+   "zoom": "costas",
+   "foto": "public/products/piloto/v3/e01-texture-bege-1-costas.webp",
+   "nome": "E01 Texture",
+   "cor": "Bege Costeiro"
+  },
+  {
+   "id": "costas-azul",
+   "tipo": "peca",
+   "de": 6.243,
+   "batida": "caixa",
+   "zoom": "costas",
+   "foto": "public/products/piloto/v3/e01-texture-azul-1-costas.webp",
+   "nome": "E01 Texture",
+   "cor": "Azul Mediterrâneo"
+  },
+  {
+   "id": "close-chumbo",
+   "tipo": "detalhe",
+   "de": 7.001,
+   "batida": "bumbo",
+   "zoom": "closes",
+   "foto": "public/products/piloto/v3/e01-texture-chumbo-3-detalhe-costas.webp",
+   "cor_nome": "Chumbo Cassino",
+   "tag": true,
+   "peca": "E01 Texture"
+  },
+  {
+   "id": "close-preto",
+   "tipo": "detalhe",
+   "de": 7.744,
+   "batida": "caixa",
+   "zoom": "closes",
+   "foto": "public/products/piloto/v3/e01-texture-preto-3-detalhe-costas.webp",
+   "cor_nome": "Preto",
+   "tag": true,
+   "peca": "E01 Texture"
+  },
+  {
+   "id": "close-bege",
+   "tipo": "detalhe",
+   "de": 8.33,
+   "batida": "bumbo",
+   "zoom": "closes",
+   "foto": "public/products/piloto/v3/e01-texture-bege-3-detalhe-costas.webp",
+   "cor_nome": "Bege Costeiro",
+   "tag": true,
+   "peca": "E01 Texture"
+  },
+  {
+   "id": "close-azul",
+   "tipo": "detalhe",
+   "de": 9.243,
+   "batida": "caixa",
+   "zoom": "closes",
+   "foto": "public/products/piloto/v3/e01-texture-azul-3-detalhe-costas.webp",
+   "cor_nome": "Azul Mediterrâneo",
+   "tag": true,
+   "peca": "E01 Texture"
+  },
+  {
+   "id": "fecho",
+   "tipo": "fecho",
+   "de": 10.002,
+   "batida": "bumbo"
+  }
+ ],
+ "fecho": {
+  "linha1": "Oversized com estampa nas costas",
+  "linha2": "Frete grátis pra todo o Brasil",
+  "url": "lentoclub.com.br"
+ }
+}
