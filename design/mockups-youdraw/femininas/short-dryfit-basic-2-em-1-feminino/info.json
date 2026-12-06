@@ -1,0 +1,172 @@
+{
+ "id": "42",
+ "nome": "Short Dryfit Basic 2 em 1 Feminino",
+ "slug": "short-dryfit-basic-2-em-1-feminino",
+ "categoria": "femininas",
+ "pasta": "femininas/short-dryfit-basic-2-em-1-feminino",
+ "custo_inicial_brl": 46.19,
+ "cores": [
+  {
+   "nome": "Preto",
+   "hex": "#000000",
+   "disponivel_para_criar": true,
+   "frente": "preto-frente.jpg",
+   "costas": "preto-costas.jpg"
+  }
+ ],
+ "tamanhos": [
+  "P",
+  "M",
+  "G",
+  "GG"
+ ],
+ "tecnicas": [
+  {
+   "codigo": "DTF",
+   "cores": [
+    "Preto"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "combinacoes_indisponiveis": [],
+   "areas_impressao": [
+    {
+     "id": "front",
+     "nome": "Externo",
+     "max_largura_cm": 10,
+     "max_altura_cm": 16,
+     "modo": "fixed",
+     "obrigatoria": false,
+     "box": {
+      "x": 0.121,
+      "y": 0.448,
+      "width": 0.177,
+      "height": 0.23,
+      "rotation_degrees": 15.1
+     }
+    },
+    {
+     "id": "back",
+     "nome": "Interna",
+     "max_largura_cm": 16,
+     "max_altura_cm": 12,
+     "modo": "fixed",
+     "obrigatoria": false,
+     "box": {
+      "x": 0.555,
+      "y": 0.555,
+      "width": 0.325,
+      "height": 0.194,
+      "rotation_degrees": -5
+     }
+    }
+   ],
+   "mockup_scale_cm_per_px": 0.1018,
+   "minimum_dpi": 150,
+   "custo_inicial_brl": 46.19,
+   "custo_varia_com_area": false,
+   "pronta_para_criar": true,
+   "motivo_indisponivel": null
+  }
+ ],
+ "mockup_scale_cm_per_px": 0.1018,
+ "reference_canvas_px": 500,
+ "minimum_dpi": 150,
+ "orientacoes": null,
+ "coordinate_space": {
+  "unit": "normalized",
+  "origin": "top_left",
+  "width": 1,
+  "height": 1,
+  "reference_canvas_px": 500
+ },
+ "composicao": null,
+ "descricao": null,
+ "pronto_para_criar": true,
+ "urls_originais": {
+  "capa_da_lista": "https://cdn.youdraw.com.br/catalog-uploads/gallery/Rw6Agn6xCmbGK1D5889xXJiNdh9AccHiSYOAo5HM.png",
+  "galeria": [
+   "https://cdn.youdraw.com.br/catalog-uploads/gallery/Rw6Agn6xCmbGK1D5889xXJiNdh9AccHiSYOAo5HM.png",
+   "https://cdn.youdraw.com.br/catalog-uploads/gallery/bpCFAqF5MMQaUo1Dj2MluQlBXOiFW1xJ0cuDbF2J.png"
+  ],
+  "mockups": [
+   {
+    "cor": "Preto",
+    "hex": "#000000",
+    "frente": "https://cdn.youdraw.com.br/catalog-uploads/mockups/8wVj5QKt3JMRbZKwKAE6uy3GCVDfJUdYovRttcUu.png",
+    "costas": "https://cdn.youdraw.com.br/catalog-uploads/mockups/PDmOewmv9ztFrLiirxjMrTEQtI0VD3T1AaxHZXUp.png"
+   }
+  ]
+ },
+ "arquivos": [
+  {
+   "arquivo": "preto-frente.jpg",
+   "tipo": "mockup-frente",
+   "cor": "Preto",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/8wVj5QKt3JMRbZKwKAE6uy3GCVDfJUdYovRttcUu.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1179458,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 123037,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência",
+   "cm_por_px_no_arquivo": 0.04059
+  },
+  {
+   "arquivo": "preto-costas.jpg",
+   "tipo": "mockup-costas",
+   "cor": "Preto",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/PDmOewmv9ztFrLiirxjMrTEQtI0VD3T1AaxHZXUp.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1179458,
+   "fundo_transparente_no_original": true,
+   "mesmo_conteudo_que": "preto-frente.jpg",
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 123037,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência",
+   "cm_por_px_no_arquivo": 0.04059
+  },
+  {
+   "arquivo": "foto-1.jpg",
+   "tipo": "galeria",
+   "cor": null,
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/gallery/Rw6Agn6xCmbGK1D5889xXJiNdh9AccHiSYOAo5HM.png",
+   "formato_original": "png",
+   "largura_original_px": 1086,
+   "altura_original_px": 1448,
+   "bytes_original": 2052243,
+   "fundo_transparente_no_original": false,
+   "largura_px": 1086,
+   "altura_px": 1448,
+   "bytes": 225479,
+   "conversao": "jpeg q90"
+  },
+  {
+   "arquivo": "foto-2.jpg",
+   "tipo": "galeria",
+   "cor": null,
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/gallery/bpCFAqF5MMQaUo1Dj2MluQlBXOiFW1xJ0cuDbF2J.png",
+   "formato_original": "png",
+   "largura_original_px": 1122,
+   "altura_original_px": 1402,
+   "bytes_original": 1586143,
+   "fundo_transparente_no_original": false,
+   "largura_px": 1122,
+   "altura_px": 1402,
+   "bytes": 129300,
+   "conversao": "jpeg q90"
+  }
+ ],
+ "fonte": "GET https://api.youdraw.com.br/api/v1/catalog/products/42 (e /catalog/products?per_page=100)",
+ "baixado_em": "2026-12-05"
+}
