@@ -118,3 +118,10 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - Segurança: INFINITEPAY_HANDLE=lentoclub fixo na Vercel; alertas de configuração para 2 e-mails (ADMIN_NOTIFY_EMAIL). SMTP Gmail com senha de app funcionando.
 - Pendências: "pode" para anúncio novo com fotos editoriais (com utm_campaign); desligar banner Black e remarketing em 08/12; dono vai migrar e-mail para Resend/@lentoclub.com.br; música dos ads só da Coleção de Sons da Meta (isaintjames sem licença).
 - Higgsfield: ~7 créditos; SEMPRE confirmar com o dono antes de gastar.
+
+## 06/12/2026 — Black prorrogada + Leve 2
+- Promoção aprovada pelo dono: **B** até 10/12 23:59 (Pix 20% + frete grátis) e **A** a partir de 11/12 00:00 ("a cada 2 peças, a de menor valor com 30% OFF" + Pix 10% + frete grátis; cupom não soma). Regras em `src/lib/promo.ts`, troca automática (cron `/api/cron/promo`), pedido grava `orders.promo`.
+- Meta: anúncios B (vídeo v3 + carrossel modelos) com fim 10/12 23:59; anúncios A (vídeo v3) com início 11/12 00:00; antigos pausados (diziam "domingo 07/12", mas 07/12 é segunda). Remarketing estendido até 31/12.
+- **Bloqueio:** conta de anúncios com "limite de gastos da conta atingido" desde 05/12 — só o dono aumenta (Cobrança e pagamentos → Limite de gastos da conta).
+- Pendentes com o dono: aprovar vídeos V4 (fundos), V5 (Texture), V6 (curto) em `design/ads/v3/`; escolher estampas da linha Clube (`design/c06-clube/prompts-nano-banana.md`); e-mail profissional.
+- Feito: painel `/admin/interesse`; mockups YouDraw em `design/mockups-youdraw/` (43 produtos); fotos editoriais Texture retiradas (comprimento errado). Higgsfield congelado (~7 créditos).
