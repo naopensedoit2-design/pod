@@ -1,0 +1,2 @@
+# O build da loja não usa nada de design/ (artes, fotos, mockups): fica fora do deploy da Vercel.
+/design/
