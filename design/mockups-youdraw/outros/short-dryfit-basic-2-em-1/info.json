@@ -1,0 +1,183 @@
+{
+ "id": "37",
+ "nome": "Short Dryfit Basic 2 em 1 Masculino",
+ "slug": "short-dryfit-basic-2-em-1",
+ "categoria": "outros",
+ "pasta": "outros/short-dryfit-basic-2-em-1",
+ "custo_inicial_brl": 46.19,
+ "cores": [
+  {
+   "nome": "Branco",
+   "hex": "#ffffff",
+   "disponivel_para_criar": true,
+   "frente": "branco-frente.jpg",
+   "costas": null
+  },
+  {
+   "nome": "Preto",
+   "hex": "#000000",
+   "disponivel_para_criar": true,
+   "frente": "preto-frente.jpg",
+   "costas": null
+  }
+ ],
+ "tamanhos": [
+  "P",
+  "M",
+  "G",
+  "GG"
+ ],
+ "tecnicas": [
+  {
+   "codigo": "DTF",
+   "cores": [
+    "Branco",
+    "Preto"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "combinacoes_indisponiveis": [],
+   "areas_impressao": [
+    {
+     "id": "front",
+     "nome": "Interna",
+     "max_largura_cm": 12,
+     "max_altura_cm": 12,
+     "modo": "fixed",
+     "obrigatoria": false,
+     "box": {
+      "x": 0.554,
+      "y": 0.547,
+      "width": 0.384,
+      "height": 0.228,
+      "rotation_degrees": -20.1
+     }
+    },
+    {
+     "id": "back",
+     "nome": "Externo",
+     "max_largura_cm": 10,
+     "max_altura_cm": 12,
+     "modo": "fixed",
+     "obrigatoria": true,
+     "box": {
+      "x": 0.095,
+      "y": 0.402,
+      "width": 0.189,
+      "height": 0.263,
+      "rotation_degrees": 15.3
+     }
+    }
+   ],
+   "mockup_scale_cm_per_px": null,
+   "minimum_dpi": 150,
+   "custo_inicial_brl": 46.19,
+   "custo_varia_com_area": false,
+   "pronta_para_criar": true,
+   "motivo_indisponivel": null
+  }
+ ],
+ "mockup_scale_cm_per_px": null,
+ "reference_canvas_px": 500,
+ "minimum_dpi": 150,
+ "orientacoes": null,
+ "coordinate_space": {
+  "unit": "normalized",
+  "origin": "top_left",
+  "width": 1,
+  "height": 1,
+  "reference_canvas_px": 500
+ },
+ "composicao": null,
+ "descricao": "Short Dryfit Basic 2 em 1\n\nShort + bermuda térmica interna, num só produto. Feito pra treino intenso, sem travar movimento.\n\nAbertura lateral libera a passada em qualquer exercício. Cordão de ajuste reforçado + elástico na cintura garantem que ele fica no lugar, do aquecimento ao último treino.\n\nTecido leve, secagem rápida e antiodor, o suor não fica, o cheiro não fica, o desconforto não fica.\n\nPersonalize nas duas bases do short. Sua marca, na peça que o cliente vai usar todo dia de treino.",
+ "pronto_para_criar": true,
+ "urls_originais": {
+  "capa_da_lista": "https://cdn.youdraw.com.br/catalog-uploads/gallery/ZluocSrx3mstvk0DxUZgtVq5lb82p4bmFdFGg7uh.png",
+  "galeria": [
+   "https://cdn.youdraw.com.br/catalog-uploads/gallery/ZluocSrx3mstvk0DxUZgtVq5lb82p4bmFdFGg7uh.png",
+   "https://cdn.youdraw.com.br/catalog-uploads/gallery/fIesnjffI3T7Q6koueW8ydktJhQACTu56QLkK4DC.png"
+  ],
+  "mockups": [
+   {
+    "cor": "Branco",
+    "hex": "#ffffff",
+    "frente": "https://cdn.youdraw.com.br/catalog-uploads/mockups/5EnHrtomLD9mUd5aWM7fAfVfyxlakmYAYPFi9qGz.png",
+    "costas": null
+   },
+   {
+    "cor": "Preto",
+    "hex": "#000000",
+    "frente": "https://cdn.youdraw.com.br/catalog-uploads/mockups/bHdWaVrOpVJHWxLf72PlxuYMYBkmQacDbL08lBfT.png",
+    "costas": null
+   }
+  ]
+ },
+ "arquivos": [
+  {
+   "arquivo": "branco-frente.jpg",
+   "tipo": "mockup-frente",
+   "cor": "Branco",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/5EnHrtomLD9mUd5aWM7fAfVfyxlakmYAYPFi9qGz.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1522761,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 196013,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência"
+  },
+  {
+   "arquivo": "preto-frente.jpg",
+   "tipo": "mockup-frente",
+   "cor": "Preto",
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/mockups/bHdWaVrOpVJHWxLf72PlxuYMYBkmQacDbL08lBfT.png",
+   "formato_original": "png",
+   "largura_original_px": 1254,
+   "altura_original_px": 1254,
+   "bytes_original": 1462297,
+   "fundo_transparente_no_original": true,
+   "largura_px": 1254,
+   "altura_px": 1254,
+   "bytes": 186146,
+   "conversao": "jpeg q90, fundo branco no lugar da transparência"
+  },
+  {
+   "arquivo": "foto-1.jpg",
+   "tipo": "galeria",
+   "cor": null,
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/gallery/ZluocSrx3mstvk0DxUZgtVq5lb82p4bmFdFGg7uh.png",
+   "formato_original": "png",
+   "largura_original_px": 1122,
+   "altura_original_px": 1402,
+   "bytes_original": 2143360,
+   "fundo_transparente_no_original": false,
+   "largura_px": 1122,
+   "altura_px": 1402,
+   "bytes": 269776,
+   "conversao": "jpeg q90"
+  },
+  {
+   "arquivo": "foto-2.jpg",
+   "tipo": "galeria",
+   "cor": null,
+   "url_original": "https://cdn.youdraw.com.br/catalog-uploads/gallery/fIesnjffI3T7Q6koueW8ydktJhQACTu56QLkK4DC.png",
+   "formato_original": "png",
+   "largura_original_px": 1632,
+   "altura_original_px": 2048,
+   "bytes_original": 4156060,
+   "fundo_transparente_no_original": false,
+   "largura_px": 1632,
+   "altura_px": 2048,
+   "bytes": 328954,
+   "conversao": "jpeg q90"
+  }
+ ],
+ "fonte": "GET https://api.youdraw.com.br/api/v1/catalog/products/37 (e /catalog/products?per_page=100)",
+ "baixado_em": "2026-12-05"
+}
