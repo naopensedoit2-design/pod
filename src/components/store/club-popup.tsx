@@ -87,7 +87,7 @@ export function ClubPopup({ percent }: { percent: number }) {
         </h2>
         <p className="mt-2 text-base text-cream/85">Ganhe {percent}% na primeira compra.</p>
         <div className="mt-6">
-          <NewsletterForm dark source="popup" cta="Quero meu cupom" />
+          <NewsletterForm dark source="popup" cta="Quero meu cupom" stack />
         </div>
         <button type="button" onClick={() => setOpen(false)} className="mt-4 text-xs text-cream/50 underline underline-offset-4 hover:text-cream/80">
           Agora não

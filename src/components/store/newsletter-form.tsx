@@ -9,8 +9,11 @@ export function NewsletterForm({
   source = "newsletter",
   dark = false,
   cta = "Entrar",
+  stack = false,
   onDone,
 }: {
+  /** Abaixo de 480px, campo e botão empilhados (largura total cada). */
+  stack?: boolean;
   source?: string;
   dark?: boolean;
   cta?: string;
@@ -41,7 +44,7 @@ export function NewsletterForm({
   return (
     <form action={action} className="w-full">
       <input type="hidden" name="source" value={source} />
-      <div className={cn("flex border-2", dark ? "border-cream" : "border-black")}>
+      <div className={cn("flex border-2", stack && "flex-col min-[480px]:flex-row", dark ? "border-cream" : "border-black")}>
         <input
           type="email"
           name="email"
@@ -57,6 +60,7 @@ export function NewsletterForm({
           type="submit"
           disabled={pending}
           className={cn(
+            stack && "py-3.5 min-[480px]:py-0",
             "font-wide shrink-0 px-5 text-[11px] font-bold tracking-[0.2em] uppercase transition disabled:opacity-60",
             dark ? "bg-cream text-black" : "bg-black text-white",
           )}
