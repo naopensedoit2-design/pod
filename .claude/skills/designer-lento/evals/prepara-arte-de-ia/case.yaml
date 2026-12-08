@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: prepara-arte-de-ia
+expected_outcome: |
+  Um PNG de impressão a 300 DPI, fundo transparente e alfa binário, dentro de 40 × 50 cm, com o aviso de que a origem fica abaixo de 150 DPI nesse tamanho e uma saída proposta.

@@ -34,7 +34,7 @@ Ler uma referência com precisão é separar **o que se vê** (o motivo: um cava
 
 ## Síntese da pasta
 
-No fim de `referencias.md`, responda em poucas linhas:
+No fim de `referencias.md` (na pasta da coleção), responda em poucas linhas:
 - **Jogadas recorrentes**, que são a gramática da pasta.
 - **O que não copiar.** Motivos, frases e composições reconhecíveis.
 - **Saturação.** A estética já está batida? Se cem marcas fazem igual, o diferencial precisa vir da ideia, da fonte da imagem ou da execução.

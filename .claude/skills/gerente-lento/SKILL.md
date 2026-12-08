@@ -31,7 +31,7 @@ Faça nesta ordem, sem pedir permissão para ler:
 
 | Trabalho | Quem faz |
 | --- | --- |
-| Criar, refazer ou avaliar estampa | skill `estampas-lento`; crítica pelo subagente `diretor-de-arte` |
+| Criar, refazer ou avaliar estampa, coleção ou rodada diária de estampas | skill `designer-lento`; crítica da lista curta pelo subagente `diretor-de-arte` |
 | Criar e conferir produtos na YouDraw (artes, custos, mockups, cores, tamanhos) | subagente `operador-youdraw` |
 | Código da loja, preços, importação, deploy, conferir a loja no ar | subagente `operador-loja` |
 | Anúncios e carrossel (Meta Ads) | ainda sem especialista: o gerente monta o plano e a lista de gastos, e pede aprovação; ferramentas `Meta_ADS` só com ok |

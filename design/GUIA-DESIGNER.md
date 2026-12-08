@@ -7,12 +7,12 @@ Bem-vindo(a). Este guia explica o que a LENTO é, como entregar uma estampa pron
 ## 1. A marca em 30 segundos
 - **LENTO Social Club** — streetwear brasileiro com ar de clube: *members only*, *dress code: none*, *arrive late, leave later*. O tema é desacelerar com estilo.
 - **Tom:** bem-humorado, elegante, brasileiro sem clichê (nada de arara, coqueiro e bandeira de enfeite). Detalhes vividos > símbolos óbvios.
-- **Cores da marca:** vermelho `#C4252F`, azul royal `#1F3D9C`, creme `#F1E9D8`, preto.
+- **Cores da marca:** vermelho `#C4252F`, azul royal `#1F3D9C`, creme `#F1E9D8`, preto. São as cores do logo e do site; **as estampas não têm paleta fixa**: a cor de cada uma sai da coleção e da malha.
 - **Logo:** "Lento" em script com traço, e "✦ SOCIAL CLUB ✦" embaixo. Arquivos em `public/brand/`.
 - **O produto que vende é a estampa das COSTAS.** A frente costuma ser pequena (logo, selo ou assinatura).
 
 ## 2. Regras de produção (não negociáveis)
-Imprimimos em **DTF** pela YouDraw. A arte precisa respeitar a peça real.
+Imprimimos pela YouDraw, quase tudo em **DTF**. Algumas bases também têm **DTG**, com área menor (35 × 40 cm) e custo maior; quando usar cada uma está em `.claude/skills/designer-lento/references/bases-e-impressao.md`. A arte precisa respeitar a peça real.
 
 | Base | Área máxima | Cores disponíveis |
 |---|---|---|
@@ -48,7 +48,7 @@ Antes de criar, confira cores e tamanhos no catálogo da YouDraw — **não inve
 Referências do dono e briefings ficam em `design/<coleção>/` (ex.: `design/c05-criativos/brief.md`).
 
 ## 4. Higgsfield (IA) — como usar sem jogar crédito fora
-O plano é pequeno (~100 créditos/mês). **Use IA para foto de modelo e ambientação, não para desenhar a estampa** (a IA erra texto e detalhe).
+O plano é pequeno (~100 créditos/mês). **Use IA para a imagem da estampa (ilustração, pintura, gravura) e para foto de modelo, nunca para o texto**: a IA erra letra e acento, então o texto é sempre refeito em vetor. Tipografia e grafismo saem em código, sem crédito. Prompts e preços: `.claude/skills/designer-lento/references/higgsfield.md`.
 
 **Custos de referência (por imagem)**
 - GPT Image 2.6, qualidade média, 1k — **1 crédito** (melhor para texto e para seguir referência).
