@@ -1,4 +1,5 @@
 import "server-only";
+import { canonicalTrackingUrl } from "@/lib/tracking-url";
 import type { Order, OrderItem } from "@/db/schema";
 import { formatBRL } from "./format";
 import { orderDiscountLabel } from "./promo";
@@ -68,7 +69,7 @@ ${button(`${baseUrl}/pedido/${order.token}`, "Acompanhar pedido", settings.theme
 }
 
 export function orderShippedEmail(settings: StoreSettings, baseUrl: string, order: Order) {
-  const track = order.trackingUrl || `${baseUrl}/pedido/${order.token}`;
+  const track = canonicalTrackingUrl(order.trackingUrl) || `${baseUrl}/pedido/${order.token}`;
   const body = `<h1 style="font-size:22px;margin:8px 0 12px">Seu pedido está a caminho</h1>
 <p>O pedido <strong>#${order.number}</strong> foi enviado${order.carrier ? ` pela ${esc(order.carrier)}` : ""}.</p>
 ${order.trackingCode ? `<p style="font-size:18px;letter-spacing:.08em;background:#f4f2ee;padding:12px 16px;display:inline-block"><strong>${esc(order.trackingCode)}</strong></p>` : ""}
@@ -88,8 +89,10 @@ ${button(`${baseUrl}/produtos?novidades=1`, "Ver lançamentos", settings.theme.b
 }
 
 export function welcomeEmail(settings: StoreSettings, baseUrl: string) {
-  const coupon = settings.sales.welcomeCouponCode;
+  const club = settings.club.popupEnabled;
+  const coupon = club ? settings.club.couponCode : settings.sales.welcomeCouponCode;
   const body = `<h1 style="font-size:22px;margin:8px 0 12px">Você agora é membro.</h1>
+${club ? `<p>Seu cupom vale ${settings.club.percent}% sobre os produtos na primeira compra (não acumula com outras promoções).</p>` : ""}
 <p>Obrigado por entrar para o ${esc(settings.brand.name)}. Você vai receber os drops antes de todo mundo.</p>
 ${coupon ? `<p>Seu presente de boas-vindas:</p><p style="font-size:22px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:12px 18px;display:inline-block"><strong>${esc(coupon)}</strong></p>` : ""}
 ${button(`${baseUrl}/produtos`, "Ir para a loja", settings.theme.button)}`;

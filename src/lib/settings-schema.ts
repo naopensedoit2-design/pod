@@ -104,6 +104,14 @@ export const settingsSchema = z.object({
       thankYouCouponCode: z.string().default("VOLTA10"),
     })
     .prefault({}),
+  /** "Entre pro clube": pop-up de captação e cupom de 1ª compra (src/lib/first-order.ts). Desligado por padrão. */
+  club: z
+    .object({
+      popupEnabled: z.boolean().default(false),
+      percent: z.number().int().min(1).max(50).default(10),
+      couponCode: z.string().default("PRIMEIRA10"),
+    })
+    .prefault({}),
   integrations: z
     .object({
       infinitepayHandle: z.string().default(""),

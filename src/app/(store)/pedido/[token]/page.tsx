@@ -1,3 +1,4 @@
+import { canonicalTrackingUrl } from "@/lib/tracking-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -94,7 +95,7 @@ async function OrderContent({ params }: { params: PageProps<"/pedido/[token]">["
             <p className="mt-1 text-lg font-bold tracking-wider">{order.trackingCode}</p>
           </div>
           {order.trackingUrl && (
-            <a href={order.trackingUrl} target="_blank" rel="noreferrer" className="font-wide bg-black px-5 py-3 text-xs font-bold tracking-[0.18em] text-white uppercase">
+            <a href={canonicalTrackingUrl(order.trackingUrl) ?? undefined} target="_blank" rel="noreferrer" className="font-wide bg-black px-5 py-3 text-xs font-bold tracking-[0.18em] text-white uppercase">
               Rastrear
             </a>
           )}

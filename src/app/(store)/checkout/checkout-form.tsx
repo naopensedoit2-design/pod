@@ -148,7 +148,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
   useEffect(() => {
     if (!coupon) return;
     let cancelled = false;
-    void checkCouponAction(coupon.code, subtotal).then((r) => {
+    void checkCouponAction(coupon.code, subtotal, form.email, form.document).then((r) => {
       if (cancelled) return;
       setServerNow(r.serverNow);
       if (r.ok) setCoupon({ code: r.code, label: r.label, discountCents: r.discountCents, freeShipping: r.freeShipping });
@@ -166,7 +166,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
   async function applyCoupon() {
     setCouponError("");
     if (!couponInput.trim()) return;
-    const r = await checkCouponAction(couponInput, subtotal);
+    const r = await checkCouponAction(couponInput, subtotal, form.email, form.document);
     setServerNow(r.serverNow);
     if (r.ok) {
       setCoupon({ code: r.code, label: r.label, discountCents: r.discountCents, freeShipping: r.freeShipping });

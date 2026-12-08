@@ -5,17 +5,36 @@ import { subscribeAction } from "@/app/(store)/actions";
 import { cn } from "@/lib/format";
 import { track } from "./tracking";
 
-export function NewsletterForm({ source = "newsletter", dark = false }: { source?: string; dark?: boolean }) {
+export function NewsletterForm({
+  source = "newsletter",
+  dark = false,
+  cta = "Entrar",
+  onDone,
+}: {
+  source?: string;
+  dark?: boolean;
+  cta?: string;
+  onDone?: () => void;
+}) {
   const [state, action, pending] = useActionState(async (prev: unknown, fd: FormData) => {
     const res = await subscribeAction(prev, fd);
-    if (res.ok) track("Lead");
+    if (res.ok) {
+      track("Lead");
+      onDone?.();
+    }
     return res;
   }, null);
 
   if (state?.ok) {
     return (
       <div className={cn("animate-fade-in border-2 px-5 py-4 text-sm", dark ? "border-cream text-cream" : "border-black")}>
-        {state.message}
+        <p>Bem-vindo ao clube!{state.coupon ? " Seu cupom de primeira compra:" : ""}</p>
+        {state.coupon && (
+          <p className={cn("font-wide mt-3 inline-block border-2 border-dashed px-4 py-2 text-lg font-extrabold tracking-[0.2em]", dark ? "border-cream" : "border-brand text-brand")}>
+            {state.coupon}
+          </p>
+        )}
+        {state.coupon && <p className={cn("mt-2 text-xs", dark ? "text-cream/70" : "text-neutral-500")}>Também mandamos por e-mail.</p>}
       </div>
     );
   }
@@ -42,9 +61,13 @@ export function NewsletterForm({ source = "newsletter", dark = false }: { source
             dark ? "bg-cream text-black" : "bg-black text-white",
           )}
         >
-          {pending ? "..." : "Entrar"}
+          {pending ? "..." : cta}
         </button>
       </div>
+      <label className={cn("mt-3 flex items-start gap-2 text-xs", dark ? "text-cream/80" : "text-neutral-600")}>
+        <input type="checkbox" name="consent" required defaultChecked className="mt-0.5 accent-current" />
+        Quero receber novidades da LENTO
+      </label>
       {state && !state.ok && <p className="mt-2 text-xs text-red-500">{state.message}</p>}
     </form>
   );

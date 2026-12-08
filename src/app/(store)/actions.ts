@@ -8,6 +8,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { orderItems, orders, subscribers, variants } from "@/db/schema";
 import { validateCoupon } from "@/lib/coupons";
+import { isFirstOrderCode, validateFirstOrderCoupon } from "@/lib/first-order";
 import { sendEmail } from "@/lib/email";
 import { welcomeEmail } from "@/lib/email-templates";
 import { formatBRL, isValidCpf, onlyDigits, pixPrice, variantLabel } from "@/lib/format";
@@ -27,7 +28,13 @@ import { getBaseUrl } from "@/lib/site-url";
 
 // ----------------------------------------------------------------------------- cupom
 
-export async function checkCouponAction(code: string, subtotalCents: number) {
+export async function checkCouponAction(code: string, subtotalCents: number, email = "", document = "") {
+  const settings = await getSettingsFresh();
+  if (isFirstOrderCode(settings, code)) {
+    const f = await validateFirstOrderCoupon(settings, Math.max(0, Math.round(subtotalCents)), { email, document }, promoAt(promoNowServer()));
+    if (!f.ok) return { ok: false as const, error: f.error, serverNow: promoNowServer() };
+    return { ok: true as const, code: f.code, label: f.label, discountCents: f.discountCents, freeShipping: false, serverNow: promoNowServer() };
+  }
   const res = await validateCoupon(code, Math.max(0, Math.round(subtotalCents)));
   if (!res.ok) return { ok: false as const, error: res.error, serverNow: promoNowServer() };
   return {
@@ -144,7 +151,12 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   const promo = promoAt(now);
   const pixPercent = pixPercentFor(settings, promo);
   let coupon: QuoteCoupon | null = null;
-  if (data.couponCode) {
+  if (data.couponCode && isFirstOrderCode(settings, data.couponCode)) {
+    // 1ª compra: conferido aqui, no servidor, pelo e-mail e CPF do pedido
+    const f = await validateFirstOrderCoupon(settings, subtotal, { email: data.email, document: data.document }, promo);
+    if (!f.ok) return { ok: false, error: f.error, fieldErrors: { couponCode: f.error } };
+    coupon = { code: f.code, label: f.label, discountCents: f.discountCents, freeShipping: false };
+  } else if (data.couponCode) {
     const c = await validateCoupon(data.couponCode, subtotal);
     if (!c.ok) return { ok: false, error: c.error, fieldErrors: { couponCode: c.error } };
     coupon = { code: c.coupon.code, label: c.label, discountCents: c.discountCents, freeShipping: c.freeShipping };
@@ -322,6 +334,7 @@ export async function subscribeAction(_prev: unknown, formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const ok = z.string().email().safeParse(email).success;
   if (!ok) return { ok: false, message: "Digite um e-mail válido." };
+  if (formData.get("consent") !== "on") return { ok: false, message: "Marque a caixa para receber as novidades." };
   const settings = await getSettingsFresh();
   const inserted = await db
     .insert(subscribers)
@@ -332,7 +345,7 @@ export async function subscribeAction(_prev: unknown, formData: FormData) {
     const baseUrl = await getBaseUrl();
     after(() => sendEmail({ to: email, ...welcomeEmail(settings, baseUrl) }));
   }
-  const coupon = settings.sales.welcomeCouponCode;
+  const coupon = settings.club.popupEnabled ? settings.club.couponCode : settings.sales.welcomeCouponCode;
   return {
     ok: true,
     message: coupon ? `Bem-vindo ao clube! Use o cupom ${coupon} na sua primeira compra.` : "Bem-vindo ao clube!",

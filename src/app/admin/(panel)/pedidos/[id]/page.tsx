@@ -1,3 +1,4 @@
+import { canonicalTrackingUrl } from "@/lib/tracking-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -187,7 +188,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
                   Rastreio: <strong>{order.trackingCode}</strong>
                   {order.carrier && ` · ${order.carrier}`}{" "}
                   {order.trackingUrl && (
-                    <a href={order.trackingUrl} target="_blank" rel="noreferrer" className="underline">
+                    <a href={canonicalTrackingUrl(order.trackingUrl) ?? undefined} target="_blank" rel="noreferrer" className="underline">
                       abrir
                     </a>
                   )}

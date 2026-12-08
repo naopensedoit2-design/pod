@@ -20,8 +20,11 @@ export function StoreFooter({
         <div className="mx-auto grid max-w-[1600px] items-center gap-6 px-5 py-12 lg:grid-cols-2 lg:px-12">
           <div>
             <p className="font-wide text-[11px] tracking-[0.3em] text-brand uppercase">✦ Members only ✦</p>
-            <h2 className="font-wide mt-2 text-2xl font-extrabold tracking-wide text-white uppercase lg:text-3xl">{home.newsletterTitle}</h2>
-            <p className="mt-2 max-w-md text-sm text-neutral-400">{home.newsletterText}</p>
+            <h2 className="font-wide mt-2 text-2xl font-extrabold tracking-wide text-white uppercase lg:text-3xl">{settings.club.popupEnabled ? "Entre pro clube." : home.newsletterTitle}
+            </h2>
+            <p className="mt-2 max-w-md text-sm text-neutral-400">
+              {settings.club.popupEnabled ? `Ganhe ${settings.club.percent}% na primeira compra, além de acesso antecipado aos drops.` : home.newsletterText}
+            </p>
           </div>
           <div className="lg:justify-self-end lg:w-[440px]">
             <NewsletterForm dark source="footer" />

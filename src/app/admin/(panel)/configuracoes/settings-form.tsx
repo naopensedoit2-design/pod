@@ -291,6 +291,19 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
               </Field>
             </div>
           </Card>
+          <Card title="Entre pro clube (pop-up + cupom de 1ª compra)">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={s.club.popupEnabled} onChange={(e) => patch("club", { popupEnabled: e.target.checked })} /> Ligar pop-up e cupom
+              </label>
+              <Field label="Desconto (%)" hint="Sobre os produtos, só no 1º pedido pago por e-mail/CPF. Não acumula com promoção.">
+                <input type="number" min={1} max={50} value={s.club.percent} onChange={(e) => patch("club", { percent: Math.min(50, Math.max(1, Number(e.target.value) || 10)) })} className={inputClass} />
+              </Field>
+              <Field label="Código do cupom" hint="Não precisa criar em Cupons.">
+                <input value={s.club.couponCode} onChange={(e) => patch("club", { couponCode: e.target.value.toUpperCase() })} className={inputClass} />
+              </Field>
+            </div>
+          </Card>
           <Card title="Retenção (cupons automáticos)">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Cupom de boas-vindas" hint="Mostrado e enviado por e-mail a quem se cadastra. Crie-o em Cupons.">

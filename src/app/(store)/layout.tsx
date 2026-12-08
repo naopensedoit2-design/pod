@@ -1,6 +1,7 @@
 import { StoreHeader } from "@/components/store/header";
 import { StoreFooter } from "@/components/store/footer";
 import { CartDrawer, type CartSuggestion } from "@/components/store/cart-drawer";
+import { ClubPopup } from "@/components/store/club-popup";
 import { HelpButton } from "@/components/store/help-button";
 import { PromoProvider } from "@/components/store/promo-client";
 import { TrackingScripts } from "@/components/store/tracking";
@@ -30,6 +31,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
       <main className="min-h-[50vh]">{children}</main>
       <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
       <CartDrawer pricing={pricing} suggestions={suggestions} />
+      {settings.club.popupEnabled && <ClubPopup percent={settings.club.percent} />}
       <HelpButton whatsapp={settings.company.whatsapp} storeName={settings.brand.name} />
       <TrackingScripts {...settings.tracking} />
     </PromoProvider>

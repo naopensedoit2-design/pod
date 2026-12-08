@@ -1,4 +1,5 @@
 import "server-only";
+import { canonicalTrackingUrl } from "@/lib/tracking-url";
 import { randomUUID } from "node:crypto";
 import { and, eq, ne, sql } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
@@ -327,7 +328,7 @@ export async function applyYouDrawOrder(order: Order, yd: YdOrder, baseUrl: stri
   const trackingNew = Boolean(shipment && shipment.tracking_code !== order.trackingCode);
   if (shipment && trackingNew) {
     patch.trackingCode = shipment.tracking_code;
-    patch.trackingUrl = shipment.tracking_url;
+    patch.trackingUrl = canonicalTrackingUrl(shipment.tracking_url);
     patch.carrier = shipment.carrier;
   }
 
@@ -415,7 +416,7 @@ export async function setOrderShipped(
     .set({
       status: "shipped",
       trackingCode: data.trackingCode || null,
-      trackingUrl: data.trackingUrl || null,
+      trackingUrl: canonicalTrackingUrl(data.trackingUrl),
       carrier: data.carrier || null,
       shippedAt: now,
       updatedAt: now,
