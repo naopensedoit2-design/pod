@@ -820,6 +820,72 @@ async function applyPromoPorFase(sql) {
   });
 }
 
+/**
+ * C08 Plano de Sábado — Oversized Classic (aprovado pelo dono em 08/12/2026: "pode"). UM produto na loja com 4 cores;
+ * como a arte muda por cor, cada cor é um produto irmão na YouDraw (85e9ba08 laranja, f9b11749 verde, d725aac3 rosa,
+ * 0339138a preta) e o pedido vai pelo SKU da variação. R$ 119,90 (de R$ 179,90, igual às Classic). Fotos e bolinhas vêm
+ * de product-photos.json (chave 85e9ba08), aplicadas logo depois. Uma vez.
+ */
+async function applyPlanoDeSabado(sql) {
+  const id = "product:c08-plano-de-sabado:v1";
+  const ydId = "85e9ba08-c44f-4a22-b447-2c128d2e3a10";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const title = "Camiseta Plano de Sábado — Oversized Classic";
+  const description = `O plano era correr às 6:30. Saiu 8:50. A corrida leve terminou 9:05 e o resto foi café sem pressa. Nas costas, o cartaz do Lento Run Club com o plano de sábado rabiscado à mão por cima, horários riscados e adiados. No peito, do lado esquerdo: "Lento Run Club · desde amanhã".
+
+Tecido: malha Classic 100% algodão, oversized, de corte largo que mantém a forma.
+Estampa: DTF de alta definição nas costas e no peito. As letras grandes são feitas de linhas finas, para a estampa ficar leve no corpo.
+Cuidados: lave do avesso, em água fria, e não passe ferro sobre a estampa. Ela dura mais.
+
+Edição limitada da linha Clube.`;
+  const cost = 3403;
+  const rows = [
+    ["Off-White Laranja", "#EE6A2E", "P", "IdcJtZYC"], // 85e9ba08
+    ["Off-White Laranja", "#EE6A2E", "M", "s1QvAfLl"], // 85e9ba08
+    ["Off-White Laranja", "#EE6A2E", "G", "LJpeMz5W"], // 85e9ba08
+    ["Off-White Laranja", "#EE6A2E", "GG", "uPVErwhe"], // 85e9ba08
+    ["Off-White Laranja", "#EE6A2E", "G1", "Bee2vumm"], // 85e9ba08
+    ["Off-White Laranja", "#EE6A2E", "G2", "Z0yMDQBM"], // 85e9ba08
+    ["Off-White Verde", "#1F6B45", "P", "9we5eLH5"], // f9b11749
+    ["Off-White Verde", "#1F6B45", "M", "rdito5q8"], // f9b11749
+    ["Off-White Verde", "#1F6B45", "G", "YMwcrF7v"], // f9b11749
+    ["Off-White Verde", "#1F6B45", "GG", "JE8Sw9yA"], // f9b11749
+    ["Off-White Verde", "#1F6B45", "G1", "FHAEBpr1"], // f9b11749
+    ["Off-White Verde", "#1F6B45", "G2", "SUmSIOMg"], // f9b11749
+    ["Off-White Rosa", "#F07AA3", "P", "TCFWEChg"], // d725aac3
+    ["Off-White Rosa", "#F07AA3", "M", "PXtToA4c"], // d725aac3
+    ["Off-White Rosa", "#F07AA3", "G", "EjtH6RFe"], // d725aac3
+    ["Off-White Rosa", "#F07AA3", "GG", "ecnahvuB"], // d725aac3
+    ["Off-White Rosa", "#F07AA3", "G1", "DNfDHRKu"], // d725aac3
+    ["Off-White Rosa", "#F07AA3", "G2", "YDkIsTEx"], // d725aac3
+    ["Preta", "#000000", "P", "lG3zcUin"], // 0339138a
+    ["Preta", "#000000", "M", "rkuZBOWT"], // 0339138a
+    ["Preta", "#000000", "G", "yC06Qgrs"], // 0339138a
+    ["Preta", "#000000", "GG", "lGsTkToI"], // 0339138a
+    ["Preta", "#000000", "G1", "nxmjTx79"], // 0339138a
+    ["Preta", "#000000", "G2", "jqWGR5Ld"], // 0339138a
+  ];
+  await sql.begin(async (tx) => {
+    const categoryId = await findTshirtCategoryId(tx);
+    let [prod] = await tx`select id, slug from products where yd_product_id = ${ydId} order by id limit 1`;
+    if (!prod) {
+      const slug = await uniqueSlug(tx, title);
+      [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                        values (${title}, ${slug}, ${description}, ${categoryId}, 'active', 11990, 17990, true, ${ydId}, now(), 'Cor', 'Tamanho') returning id, slug`;
+    }
+    for (const [i, [color, hex, size, sku]] of rows.entries()) {
+      const [v] = await tx`select id from variants where product_id = ${prod.id} and yd_sku = ${sku} limit 1`;
+      if (v) continue;
+      await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+               values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+    }
+    await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] Plano de Sábado ativo: /produto/${prod.slug} (${rows.length} variações).`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -853,6 +919,7 @@ try {
   }
   await safeStep("e01-texture", () => applyE01Texture(sql));
   await safeStep("e01-texture-bege-vinho", () => applyE01TextureBegeVinho(sql));
+  await safeStep("plano-de-sabado", () => applyPlanoDeSabado(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

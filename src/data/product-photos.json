@@ -1593,5 +1593,96 @@
     "alt": "Camiseta Torra Lenta Heavy Boxy Preta — detalhe das costas"
    }
   ]
+ },
+ "85e9ba08-c44f-4a22-b447-2c128d2e3a10": {
+  "version": "sab-v1",
+  "images": [
+   {
+    "url": "/products/sab/sab-classic-off-laranja-1-costas.webp",
+    "color": "Off-White Laranja",
+    "alt": "Camiseta Plano de Sábado Off-White Laranja — costas"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-laranja-2-frente.webp",
+    "color": "Off-White Laranja",
+    "alt": "Camiseta Plano de Sábado Off-White Laranja — frente"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-laranja-3-detalhe-costas.webp",
+    "color": "Off-White Laranja",
+    "alt": "Camiseta Plano de Sábado Off-White Laranja — detalhe das costas"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-laranja-4-detalhe-peito.webp",
+    "color": "Off-White Laranja",
+    "alt": "Camiseta Plano de Sábado Off-White Laranja — detalhe do peito"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-verde-1-costas.webp",
+    "color": "Off-White Verde",
+    "alt": "Camiseta Plano de Sábado Off-White Verde — costas"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-verde-2-frente.webp",
+    "color": "Off-White Verde",
+    "alt": "Camiseta Plano de Sábado Off-White Verde — frente"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-verde-3-detalhe-costas.webp",
+    "color": "Off-White Verde",
+    "alt": "Camiseta Plano de Sábado Off-White Verde — detalhe das costas"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-verde-4-detalhe-peito.webp",
+    "color": "Off-White Verde",
+    "alt": "Camiseta Plano de Sábado Off-White Verde — detalhe do peito"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-rosa-1-costas.webp",
+    "color": "Off-White Rosa",
+    "alt": "Camiseta Plano de Sábado Off-White Rosa — costas"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-rosa-2-frente.webp",
+    "color": "Off-White Rosa",
+    "alt": "Camiseta Plano de Sábado Off-White Rosa — frente"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-rosa-3-detalhe-costas.webp",
+    "color": "Off-White Rosa",
+    "alt": "Camiseta Plano de Sábado Off-White Rosa — detalhe das costas"
+   },
+   {
+    "url": "/products/sab/sab-classic-off-rosa-4-detalhe-peito.webp",
+    "color": "Off-White Rosa",
+    "alt": "Camiseta Plano de Sábado Off-White Rosa — detalhe do peito"
+   },
+   {
+    "url": "/products/sab/sab-classic-preta-1-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta Plano de Sábado Preta — costas"
+   },
+   {
+    "url": "/products/sab/sab-classic-preta-2-frente.webp",
+    "color": "Preta",
+    "alt": "Camiseta Plano de Sábado Preta — frente"
+   },
+   {
+    "url": "/products/sab/sab-classic-preta-3-detalhe-costas.webp",
+    "color": "Preta",
+    "alt": "Camiseta Plano de Sábado Preta — detalhe das costas"
+   },
+   {
+    "url": "/products/sab/sab-classic-preta-4-detalhe-peito.webp",
+    "color": "Preta",
+    "alt": "Camiseta Plano de Sábado Preta — detalhe do peito"
+   }
+  ],
+  "colors": {
+   "Off-White Laranja": "#EE6A2E",
+   "Off-White Verde": "#1F6B45",
+   "Off-White Rosa": "#F07AA3",
+   "Preta": "#000000"
+  }
  }
 }

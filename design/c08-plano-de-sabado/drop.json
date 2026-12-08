@@ -1,0 +1,19 @@
+{
+ "prefix": "LENTO C08",
+ "ref_prefix": "lento-c08",
+ "suffix": {},
+ "designs": [
+  { "id": "SABO", "slug": "plano-de-sabado-off-laranja", "name": "Camiseta Plano de Sábado (Laranja)",
+    "front": "arte/arte/SAB-peito-off.png", "back": "arte/arte/SAB-costas-off.png",
+    "colors": { "40": ["Off-White"] }, "desc": "Camiseta oversized LENTO, linha Clube. Edição limitada.", "placement": { "backTop": 7.5 } },
+  { "id": "SABV", "slug": "plano-de-sabado-off-verde", "name": "Camiseta Plano de Sábado (Verde)",
+    "front": "arte/arte/SAB-peito-off-verde.png", "back": "arte/arte/SAB-costas-off-verde.png",
+    "colors": { "40": ["Off-White"] }, "desc": "Camiseta oversized LENTO, linha Clube. Edição limitada.", "placement": { "backTop": 7.5 } },
+  { "id": "SABR", "slug": "plano-de-sabado-off-rosa", "name": "Camiseta Plano de Sábado (Rosa)",
+    "front": "arte/arte/SAB-peito-off-rosa.png", "back": "arte/arte/SAB-costas-off-rosa.png",
+    "colors": { "40": ["Off-White"] }, "desc": "Camiseta oversized LENTO, linha Clube. Edição limitada.", "placement": { "backTop": 7.5 } },
+  { "id": "SABP", "slug": "plano-de-sabado-preta", "name": "Camiseta Plano de Sábado (Preta)",
+    "front": "arte/arte/SAB-peito-preta.png", "back": "arte/arte/SAB-costas-preta.png",
+    "colors": { "40": ["Preta"] }, "desc": "Camiseta oversized LENTO, linha Clube. Edição limitada.", "placement": { "backTop": 7.5 } }
+ ]
+}

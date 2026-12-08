@@ -1,0 +1,106 @@
+{
+ "SABO": {
+  "name": "Camiseta Plano de Sábado (Laranja)",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.5573,
+      "y": 0.2367,
+      "width": 0.0945,
+      "height": 0.0277
+     },
+     "back": {
+      "x": 0.3133,
+      "y": 0.1604,
+      "width": 0.3734,
+      "height": 0.5346
+     }
+    },
+    "productId": "85e9ba08-c44f-4a22-b447-2c128d2e3a10"
+   }
+  },
+  "artworks": {
+   "front": 92269,
+   "back": 92270
+  }
+ },
+ "SABV": {
+  "name": "Camiseta Plano de Sábado (Verde)",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.5573,
+      "y": 0.2367,
+      "width": 0.0945,
+      "height": 0.0277
+     },
+     "back": {
+      "x": 0.3133,
+      "y": 0.1604,
+      "width": 0.3734,
+      "height": 0.5346
+     }
+    },
+    "productId": "f9b11749-2bde-41b1-8528-ff404fe001dd"
+   }
+  },
+  "artworks": {
+   "front": 92272,
+   "back": 92274
+  }
+ },
+ "SABR": {
+  "name": "Camiseta Plano de Sábado (Rosa)",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.5573,
+      "y": 0.2367,
+      "width": 0.0945,
+      "height": 0.0277
+     },
+     "back": {
+      "x": 0.3133,
+      "y": 0.1604,
+      "width": 0.3734,
+      "height": 0.5346
+     }
+    },
+    "productId": "d725aac3-a970-4491-bebd-f5c3cf2db163"
+   }
+  },
+  "artworks": {
+   "front": 92276,
+   "back": 92277
+  }
+ },
+ "SABP": {
+  "name": "Camiseta Plano de Sábado (Preta)",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.5553,
+      "y": 0.2307,
+      "width": 0.0945,
+      "height": 0.0277
+     },
+     "back": {
+      "x": 0.3123,
+      "y": 0.1554,
+      "width": 0.3734,
+      "height": 0.5346
+     }
+    },
+    "productId": "0339138a-a526-44b6-8e06-e1ba4b9abde5"
+   }
+  },
+  "artworks": {
+   "front": 92279,
+   "back": 92280
+  }
+ }
+}
