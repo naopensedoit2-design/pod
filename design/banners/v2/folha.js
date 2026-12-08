@@ -17,7 +17,7 @@ const wide = (s, w = 800, t = '.18em') => `font-family:Archivo;font-stretch:125%
 const cond = (s, w = 800) => `font-family:Archivo;font-stretch:62%;font-weight:${w};text-transform:uppercase;font-size:${s}px;line-height:.9;letter-spacing:-.005em`;
 const inter = (s, w = 400) => `font-family:Inter;font-weight:${w};font-size:${s}px`;
 const cta = (txt, c) => `<div style="display:inline-block;${wide(17, 800)};color:${c};border-bottom:2px solid ${c};padding-bottom:6px">${txt} →</div>`;
-const photo = (pos) => `<div style="flex:0 0 1180px;background:url('${BASE}') ${pos}/cover no-repeat"></div>`;
+const photo = () => `<div style="flex:0 0 1180px;background:url('${BASE}') -1105px -14px/2285px auto no-repeat"></div>`;
 
 const banners = [
   // 1. Black prorrogada — urgência
