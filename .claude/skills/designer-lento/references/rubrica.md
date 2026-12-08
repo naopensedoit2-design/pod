@@ -1,6 +1,8 @@
 # Rubrica do diretor de arte
 
-Usada pelo agente `diretor-de-arte` e pela autocrítica. Notas de 1 a 5. **Para avançar: nota ≥ 4 em todos os critérios, e 5 em Produção.** Uma nota sem evidência não vale: cada nota precisa apontar o que na imagem a justifica.
+Usada pelo agente `diretor-de-arte` na lista curta de cada rodada e quando o dono pede uma crítica mais funda. Notas de 1 a 5. Uma nota sem evidência não vale: cada nota precisa apontar o que na imagem a justifica.
+
+**Produção é o único critério que trava:** abaixo de 5, a arte não vai para a YouDraw. Nos outros, nota baixa é recomendação para o dono decidir, não bloqueio, porque quem decide no fim é o mercado (a Run Club vendeu antes de qualquer crítica).
 
 | # | Critério | 5 | 3 | 1 |
 | --- | --- | --- | --- | --- |
@@ -10,7 +12,7 @@ Usada pelo agente `diretor-de-arte` e pela autocrítica. Notas de 1 a 5. **Para 
 | 4 | **Tipografia** | Voz forte, desenhada ou customizada, escala corajosa, kerning e acentos impecáveis | Fonte bem escolhida, só digitada | Fonte batida, três vozes sem motivo, microtexto de enchimento |
 | 5 | **Composição** | Herói claro, tensão, vazio usado, letra e imagem conversando; não é um esqueleto de template | Organizada mas centrada e morna | Pilha de rótulo, tudo do mesmo peso |
 | 6 | **Peça** | Posição e escala pensadas para o corpo; frente e costas dialogam; cor da malha faz parte; lê a 3 m e premia a 30 cm | Posição padrão sem prejuízo | Some na malha, cai em dobra, escala errada |
-| 7 | **Produção (DTF)** | `qa.py` limpo; traços ≥ 0,4 mm; nada semitransparente; 300 DPI; pouca área chapada | Pequenos ajustes | Vai falhar na impressão |
+| 7 | **Produção (DTF/DTG)** | `qa.py` limpo; traços ≥ 0,4 mm; nada semitransparente; 300 DPI; pouca área chapada no DTF; cabe na área da base e da técnica | Pequenos ajustes | Vai falhar na impressão |
 | 8 | **Desejo** | Alguém pagaria R$ 150 e vestiria em público; funciona como miniatura de anúncio | "Bonitinha" | Ninguém compraria |
 | 9 | **Anti-genérico** | Nenhum sinal de `anti-generico.md` sem motivo | 1–2 sinais | 3 ou mais |
 

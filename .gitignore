@@ -43,3 +43,6 @@ next-env.d.ts
 # exemplo de variáveis (sem segredos)
 !.env.example
 __pycache__/
+
+# esboços de estampa (rascunho rápido, refeito a qualquer hora)
+design/**/esboco/

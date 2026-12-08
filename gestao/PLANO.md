@@ -21,7 +21,7 @@ Sem redes sociais por enquanto: venda por anúncio (Facebook e Instagram via Pá
 ## Em seguida (P1)
 - [ ] (ok) Fotos com modelo que faltam (Torra Lenta Azul Marinho, Caramelo e Manga Rosa na Branca, Branco Gelo do E01): precisa liberar a geração na Higgsfield. → gerente
 - [ ] (ok) Refazer E02, E03, E07 a partir do PDF vetorial (300 DPI reais) e recriar os produtos. → `operador-youdraw`
-- [ ] (ok) Melhorar a resolução das 3 artes de IA (gerar em 4K). → skill `estampas-lento`
+- [ ] (ok) Melhorar a resolução das 3 artes de IA (gerar em 4K). → skill `designer-lento`
 - [ ] Carrinho abandonado (e-mail ou WhatsApp). → `operador-loja`
 - [ ] (ok) Campanha de vendas: montar e disparar com o orçamento aprovado; relatório de 3 dias. → gerente
 
@@ -30,7 +30,7 @@ Sem redes sociais por enquanto: venda por anúncio (Facebook e Instagram via Pá
 - [ ] Teste do Pix 20% (só durante a Black) com a margem de `PRECOS-MARGENS.md`.
 - [ ] Prova social: avaliações e fotos de clientes na página.
 - [ ] Tabela de medidas por base (medir peça física).
-- [ ] Segunda coleção (C03): briefing → skill `estampas-lento`.
+- [ ] Segunda coleção (C03): mandar um assunto → skill `designer-lento`.
 
 ## Feito
 - [x] 10 produtos novos na YouDraw e na loja; 7 antigos arquivados; Black estendida; Pix 15%; frete grátis a partir de 2.

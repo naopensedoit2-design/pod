@@ -20,7 +20,7 @@
 - 05 "COMERCH": minimalismo, palavra pequena centralizada.
 
 ## Processo
-Seguir a skill `estampas-lento` (briefing, leitura das refs, ≥8 conceitos por vaga, direção de arte, crítica do `diretor-de-arte`, QA letra a letra) e só então produzir na YouDraw com aprovação.
+Seguir a skill `designer-lento` (coleção, lista de ideias, arte plana primeiro, checagem DTF/DTG, folha para o dono escolher, QA letra a letra) e só então produzir na YouDraw com aprovação.
 
 ## Ecobag (pedido do dono, 02/12)
 - Base real na YouDraw: **Ecobag Classic** (id 28), cor única **Bege** (#DDD4CB), tamanho único, custo a partir de **R$ 30,03**.

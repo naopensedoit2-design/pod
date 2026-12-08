@@ -11,6 +11,7 @@
 // { "prefix": "LENTO 002", "ref_prefix": "lento-d002", "suffix": { "40": " Malha 100% algodão." },
 //   "designs": [ { "id": "D01", "slug": "nome-curto", "name": "Camiseta Nome", "front": "D01-frente.png", "back": "D01-costas.png",
 //                  "colors": { "40": ["Off-White"] }, "desc": "Descrição da loja.", "placement": { "frontOffset": 10, "backTop": 8 } } ] }
+// "technique" (opcional, no drop ou no design; texto ou { "<base>": "DTG" }): "DTF" (padrão) ou "DTG", só nas bases que têm DTG.
 //
 // A chave da YouDraw é injetada pelo proxy do ambiente: o cabeçalho usa um marcador ("proxy-injected"), nunca a chave real.
 // A chave não tem permissão de pedidos/pagamentos — e este script nunca deve criar pedidos.
@@ -107,7 +108,7 @@ async function runDrop(dropFile, { create = false, only = null } = {}) {
           catalog_product_id: +base,
           name: `${d.name} — ${label}`,
           description: d.desc + (drop.suffix?.[base] ?? ""),
-          technique: "DTF",
+          technique: d.technique?.[base] ?? (typeof d.technique === "string" ? d.technique : drop.technique) ?? "DTF",
           colors,
           sizes: M.BASES[base].sizes,
           designs,

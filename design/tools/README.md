@@ -1,6 +1,6 @@
 # Ferramentas de design
 
-Ferramentas para criar e produzir as estampas da LENTO. O processo criativo que elas servem está em `.claude/skills/estampas-lento/SKILL.md`.
+Ferramentas para criar e produzir as estampas da LENTO. O processo criativo que elas servem está em `.claude/skills/designer-lento/SKILL.md` (o Designer da LENTO), que também traz `scripts/preparar_arte.py` (imagem da IA → arquivo de impressão) e `scripts/folha.py` (folha de estampas para o dono escolher).
 
 Todas as medidas de arte são em px a 300 DPI (1 cm = 118,11 px). O DTF não imprime semitransparência, então as artes finais têm alfa binário.
 

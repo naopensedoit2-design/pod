@@ -20,7 +20,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Estampas e drops
 
-- Qualquer trabalho de estampa (criar, refazer, avaliar, produzir) segue a skill `.claude/skills/estampas-lento/SKILL.md`: briefing, leitura precisa das referências, conceitos, direção de arte, crítica do agente `diretor-de-arte` (`.claude/agents/`) e produção.
+- Qualquer trabalho de estampa (criar, refazer, avaliar, produzir) segue a skill `.claude/skills/designer-lento/SKILL.md`, o Designer da LENTO: de um assunto sai uma coleção (tendência, lista de ideias, arte plana primeiro em vetor, checagem de DTF/DTG por base, folha para o dono escolher), e só depois vitrine e produto. Crítica funda na lista curta: agente `diretor-de-arte` (`.claude/agents/`).
 - Ferramentas em `design/tools/` (rode `bash design/tools/setup.sh` no início da sessão). Cada projeto fica em `design/<projeto>/`.
 - Na YouDraw: criar arte e produto só com aprovação do usuário; nunca criar pedidos ou cobranças. A chave é injetada pelo proxy (`Bearer proxy-injected`).
 - Higgsfield (créditos pagos): SEMPRE perguntar ao dono e esperar confirmação explícita antes de gastar qualquer crédito, mesmo quando ele pedir uma imagem. Modelo oficial: `design/modelos/MODELO-OFICIAL.md`.
