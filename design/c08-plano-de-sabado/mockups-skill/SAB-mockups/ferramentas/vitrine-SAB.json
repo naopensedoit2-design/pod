@@ -1,0 +1,202 @@
+[
+ {
+  "nome": "SAB-off-classic-off-white",
+  "grupo": "off",
+  "costas": "design/c06-clube/arte/SAB-costas-off.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off.png",
+  "base": "40",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-suedine-off-white",
+  "grupo": "off",
+  "costas": "design/c06-clube/arte/SAB-costas-off.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off.png",
+  "base": "34",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-cotton-off-white",
+  "grupo": "off",
+  "costas": "design/c06-clube/arte/SAB-costas-off.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off.png",
+  "base": "17",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-texture-off-white",
+  "grupo": "off",
+  "costas": "design/c06-clube/arte/SAB-costas-off.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off.png",
+  "base": "81",
+  "cor": "Off White"
+ },
+ {
+  "nome": "SAB-off-verde-classic-off-white",
+  "grupo": "off-verde",
+  "costas": "design/c06-clube/arte/SAB-costas-off-verde.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off-verde.png",
+  "base": "40",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-verde-suedine-off-white",
+  "grupo": "off-verde",
+  "costas": "design/c06-clube/arte/SAB-costas-off-verde.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off-verde.png",
+  "base": "34",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-verde-cotton-off-white",
+  "grupo": "off-verde",
+  "costas": "design/c06-clube/arte/SAB-costas-off-verde.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off-verde.png",
+  "base": "17",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-verde-texture-off-white",
+  "grupo": "off-verde",
+  "costas": "design/c06-clube/arte/SAB-costas-off-verde.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off-verde.png",
+  "base": "81",
+  "cor": "Off White"
+ },
+ {
+  "nome": "SAB-off-rosa-classic-off-white",
+  "grupo": "off-rosa",
+  "costas": "design/c06-clube/arte/SAB-costas-off-rosa.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off-rosa.png",
+  "base": "40",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-rosa-suedine-off-white",
+  "grupo": "off-rosa",
+  "costas": "design/c06-clube/arte/SAB-costas-off-rosa.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off-rosa.png",
+  "base": "34",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-rosa-cotton-off-white",
+  "grupo": "off-rosa",
+  "costas": "design/c06-clube/arte/SAB-costas-off-rosa.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off-rosa.png",
+  "base": "17",
+  "cor": "Off-White"
+ },
+ {
+  "nome": "SAB-off-rosa-texture-off-white",
+  "grupo": "off-rosa",
+  "costas": "design/c06-clube/arte/SAB-costas-off-rosa.png",
+  "peito": "design/c06-clube/arte/SAB-peito-off-rosa.png",
+  "base": "81",
+  "cor": "Off White"
+ },
+ {
+  "nome": "SAB-preta-classic-preta",
+  "grupo": "preta",
+  "costas": "design/c06-clube/arte/SAB-costas-preta.png",
+  "peito": "design/c06-clube/arte/SAB-peito-preta.png",
+  "base": "40",
+  "cor": "Preta"
+ },
+ {
+  "nome": "SAB-preta-suedine-preto",
+  "grupo": "preta",
+  "costas": "design/c06-clube/arte/SAB-costas-preta.png",
+  "peito": "design/c06-clube/arte/SAB-peito-preta.png",
+  "base": "34",
+  "cor": "Preto"
+ },
+ {
+  "nome": "SAB-preta-cotton-preta",
+  "grupo": "preta",
+  "costas": "design/c06-clube/arte/SAB-costas-preta.png",
+  "peito": "design/c06-clube/arte/SAB-peito-preta.png",
+  "base": "17",
+  "cor": "Preta"
+ },
+ {
+  "nome": "SAB-preta-texture-preto",
+  "grupo": "preta",
+  "costas": "design/c06-clube/arte/SAB-costas-preta.png",
+  "peito": "design/c06-clube/arte/SAB-peito-preta.png",
+  "base": "81",
+  "cor": "Preto"
+ },
+ {
+  "nome": "SAB-preta-creme-classic-preta",
+  "grupo": "preta-creme",
+  "costas": "design/c06-clube/arte/SAB-costas-preta-creme.png",
+  "peito": "design/c06-clube/arte/SAB-peito-preta-creme.png",
+  "base": "40",
+  "cor": "Preta"
+ },
+ {
+  "nome": "SAB-preta-creme-suedine-preto",
+  "grupo": "preta-creme",
+  "costas": "design/c06-clube/arte/SAB-costas-preta-creme.png",
+  "peito": "design/c06-clube/arte/SAB-peito-preta-creme.png",
+  "base": "34",
+  "cor": "Preto"
+ },
+ {
+  "nome": "SAB-preta-creme-cotton-preta",
+  "grupo": "preta-creme",
+  "costas": "design/c06-clube/arte/SAB-costas-preta-creme.png",
+  "peito": "design/c06-clube/arte/SAB-peito-preta-creme.png",
+  "base": "17",
+  "cor": "Preta"
+ },
+ {
+  "nome": "SAB-preta-creme-texture-preto",
+  "grupo": "preta-creme",
+  "costas": "design/c06-clube/arte/SAB-costas-preta-creme.png",
+  "peito": "design/c06-clube/arte/SAB-peito-preta-creme.png",
+  "base": "81",
+  "cor": "Preto"
+ },
+ {
+  "nome": "SAB-branca-clube-classic-branca",
+  "grupo": "branca-clube",
+  "costas": "design/c06-clube/arte/SAB-costas-branca-clube.png",
+  "peito": "design/c06-clube/arte/SAB-peito-branca-clube.png",
+  "base": "40",
+  "cor": "Branca"
+ },
+ {
+  "nome": "SAB-branca-clube-cotton-branca",
+  "grupo": "branca-clube",
+  "costas": "design/c06-clube/arte/SAB-costas-branca-clube.png",
+  "peito": "design/c06-clube/arte/SAB-peito-branca-clube.png",
+  "base": "17",
+  "cor": "Branca"
+ },
+ {
+  "nome": "SAB-chocolate-classic-chocolate",
+  "grupo": "chocolate",
+  "costas": "design/c06-clube/arte/SAB-costas-chocolate.png",
+  "peito": "design/c06-clube/arte/SAB-peito-chocolate.png",
+  "base": "40",
+  "cor": "Chocolate"
+ },
+ {
+  "nome": "SAB-chocolate-cotton-chocolate",
+  "grupo": "chocolate",
+  "costas": "design/c06-clube/arte/SAB-costas-chocolate.png",
+  "peito": "design/c06-clube/arte/SAB-peito-chocolate.png",
+  "base": "17",
+  "cor": "Chocolate"
+ },
+ {
+  "nome": "SAB-militar-suedine-verde-militar",
+  "grupo": "militar",
+  "costas": "design/c06-clube/arte/SAB-costas-militar.png",
+  "peito": "design/c06-clube/arte/SAB-peito-militar.png",
+  "base": "34",
+  "cor": "Verde Militar"
+ }
+]
