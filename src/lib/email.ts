@@ -14,12 +14,14 @@ export async function sendEmail(mail: Mail): Promise<{ ok: boolean; provider: st
   const from =
     process.env.EMAIL_FROM ??
     (process.env.SMTP_USER ? `${process.env.EMAIL_FROM_NAME ?? "LENTO"} <${process.env.SMTP_USER}>` : "LENTO <onboarding@resend.dev>");
+  // Aceita vários destinatários separados por vírgula ou ponto e vírgula (ex.: ADMIN_NOTIFY_EMAIL com 2 e-mails).
+  const to = mail.to.split(/[,;]+/).map((e) => e.trim()).filter(Boolean);
   try {
     if (process.env.RESEND_API_KEY) {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from, to: [mail.to], subject: mail.subject, html: mail.html, reply_to: mail.replyTo }),
+        body: JSON.stringify({ from, to, subject: mail.subject, html: mail.html, reply_to: mail.replyTo }),
         signal: AbortSignal.timeout(15_000),
       });
       if (!res.ok) throw new Error(`Resend HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
@@ -27,7 +29,7 @@ export async function sendEmail(mail: Mail): Promise<{ ok: boolean; provider: st
     }
     const smtp = smtpTransport();
     if (smtp) {
-      await smtp.sendMail({ from, to: mail.to, subject: mail.subject, html: mail.html, replyTo: mail.replyTo });
+      await smtp.sendMail({ from, to: to.join(", "), subject: mail.subject, html: mail.html, replyTo: mail.replyTo });
       return { ok: true, provider: "smtp" };
     }
     console.info(`[email:dev] para=${mail.to} assunto="${mail.subject}" (configure SMTP_USER + SMTP_PASS ou RESEND_API_KEY para enviar de verdade)`);
