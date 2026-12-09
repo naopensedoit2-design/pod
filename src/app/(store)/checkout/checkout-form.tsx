@@ -7,7 +7,7 @@ import { cartSubtotal, promoLines, useCart } from "@/components/store/cart-store
 import { priceLines, type PricingConfig } from "@/components/store/pricing";
 import { BundleProgress, PromoLine } from "@/components/store/promo-bar";
 import { setServerNow, usePricing, usePromo } from "@/components/store/promo-client";
-import { readUtm, track } from "@/components/store/tracking";
+import { readUtm, track, trackInterest } from "@/components/store/tracking";
 import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
 import { cn, formatBRL, formatCep, formatCpf, formatPhone, onlyDigits } from "@/lib/format";
 import { bundleMissing, quoteCart, type QuoteCoupon } from "@/lib/promo";
@@ -58,6 +58,35 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
   const total = Math.max(0, q.itemsCents + shipping);
   const pixTotal = q.pixItemsCents + shipping;
   const p = priceLines(total, pricing);
+  // Frete grátis já conhecido antes do CEP (limite do painel ou cupom): o cliente não fica na dúvida até o fim.
+  const freeShipping =
+    Boolean(coupon?.freeShipping) || (pricing.freeShippingThresholdCents > 0 && subtotal >= pricing.freeShippingThresholdCents) || (quote != null && shipping === 0);
+  const itemCount = lines.reduce((n, l) => n + l.quantity, 0);
+  const mainPayRef = useRef<HTMLButtonElement>(null);
+  const [mainPayVisible, setMainPayVisible] = useState(false);
+  const viewedCheckout = useRef(false);
+
+  // Rastreio próprio: a sessão abriu o checkout (mede carrinho → checkout → envio → pagamento).
+  useEffect(() => {
+    if (!hydrated || !lines.length || viewedCheckout.current) return;
+    viewedCheckout.current = true;
+    trackInterest("checkout_view", lines.map((l) => ({ productId: l.productId, variantId: l.variantId })));
+  }, [hydrated, lines]);
+
+  // Celular: barra fixa de pagamento, que some quando o botão do resumo aparece; o "Ajuda" flutuante sai do caminho.
+  useEffect(() => {
+    const el = mainPayRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setMainPayVisible(e.isIntersecting), { threshold: 0.1 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hydrated, lines.length]);
+  useEffect(() => {
+    document.body.dataset.stickyBuy = "on";
+    return () => {
+      delete document.body.dataset.stickyBuy;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -243,13 +272,39 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
   );
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-6xl px-4 py-8 lg:grid lg:grid-cols-[1fr_400px] lg:gap-12 lg:py-12" noValidate>
+    <form onSubmit={submit} className="mx-auto max-w-6xl px-4 pt-8 pb-28 lg:grid lg:grid-cols-[1fr_400px] lg:gap-12 lg:py-12" noValidate>
       <div className="space-y-10">
         <div>
           <h1 className="font-wide text-2xl font-extrabold tracking-[0.1em] uppercase">Finalizar compra</h1>
           <p className="mt-1 text-sm text-neutral-500">Compra 100% segura. Você paga no ambiente protegido da InfinitePay.</p>
           <PromoLine className="mt-3" />
         </div>
+
+        {hydrated && lines.length > 0 && (
+          <details className="border border-neutral-200 lg:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+              <span className="text-sm">
+                Seu pedido · {itemCount} {itemCount === 1 ? "peça" : "peças"}{" "}
+                <span className="text-xs text-neutral-500 underline underline-offset-2">ver</span>
+              </span>
+              <span className="text-right leading-tight">
+                <strong className="text-base">{formatBRL(p.hasPix ? pixTotal : total)}</strong>
+                {p.hasPix && <span className="block text-[11px] text-neutral-500">no Pix · {formatBRL(total)} no cartão</span>}
+              </span>
+            </summary>
+            <ul className="divide-y border-t px-4">
+              {lines.map((l) => (
+                <li key={l.variantId} className="flex items-center gap-3 py-2 text-sm">
+                  <span className="min-w-0 flex-1 truncate">
+                    {l.quantity}× {l.title} <span className="text-xs text-neutral-500">{l.variantLabel}</span>
+                  </span>
+                  <span>{formatBRL(l.unitPriceCents * l.quantity)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="border-t px-4 py-2 text-xs font-semibold">{freeShipping ? "Frete grátis para todo o Brasil ✦" : "Frete calculado pelo CEP"}</p>
+          </details>
+        )}
 
         {formError && (
           <div className="border-l-4 border-red-600 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
@@ -300,7 +355,15 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
         <fieldset>
           <legend className="font-wide mb-4 text-sm font-bold tracking-[0.16em] uppercase">3. Frete</legend>
           {cepDigits.length !== 8 ? (
-            <p className="text-sm text-neutral-500">Informe o CEP para calcular o frete e o prazo.</p>
+            <p className="text-sm text-neutral-500">
+              {freeShipping ? (
+                <>
+                  <strong className="text-black">Frete grátis para todo o Brasil.</strong> Informe o CEP para ver o prazo de entrega.
+                </>
+              ) : (
+                "Informe o CEP para calcular o frete e o prazo."
+              )}
+            </p>
           ) : quoteState.loading ? (
             <p className="text-sm text-neutral-500">Calculando frete…</p>
           ) : quoteState.error ? (
@@ -440,7 +503,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
             )}
             <div className="flex justify-between">
               <dt className="text-neutral-600">Frete</dt>
-              <dd>{cepDigits.length !== 8 || !quote ? "—" : shipping === 0 ? "Grátis" : formatBRL(shipping)}</dd>
+              <dd>{cepDigits.length !== 8 || !quote ? (freeShipping ? "Grátis" : "—") : shipping === 0 ? "Grátis" : formatBRL(shipping)}</dd>
             </div>
             <div className="flex justify-between border-t pt-3 text-base font-bold">
               <dt>Total</dt>
@@ -452,6 +515,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
           {p.hasPix && <PixHighlight pixCents={pixTotal} savingsCents={Math.max(0, total - pixTotal)} percent={pricing.pixDiscountPercent} className="mt-4" />}
           {quote?.days && cepDigits.length === 8 && <p className="mt-3 text-center text-[13px] font-semibold">Chega em até {quote.days} dias úteis</p>}
           <button
+            ref={mainPayRef}
             type="submit"
             disabled={submitting || !hydrated || !lines.length}
             className={cn(
@@ -462,7 +526,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
             {submitting ? "Abrindo pagamento…" : "Ir para o pagamento"}
           </button>
           <TrustSeals
-            freeShipping={Boolean(coupon?.freeShipping) || (pricing.freeShippingThresholdCents > 0 && subtotal >= pricing.freeShippingThresholdCents) || (quote != null && shipping === 0)}
+            freeShipping={freeShipping}
             freeShippingFromCents={pricing.freeShippingThresholdCents}
             className="mt-3"
           />
@@ -479,6 +543,35 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
           </p>
         </div>
       </aside>
+
+      {hydrated && lines.length > 0 && (
+        <div
+          className={cn(
+            "fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] transition-transform lg:hidden",
+            mainPayVisible && "translate-y-full",
+          )}
+        >
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1 leading-tight">
+              <p className="text-base font-bold">
+                {formatBRL(p.hasPix ? pixTotal : total)}
+                {p.hasPix && <span className="ml-1 text-xs font-semibold text-green-700">no Pix</span>}
+              </p>
+              <p className="truncate text-[11px] text-neutral-500">
+                {p.hasPix ? `ou ${formatBRL(total)} no cartão · ` : ""}
+                {freeShipping ? "frete grátis" : "frete pelo CEP"}
+              </p>
+            </div>
+            <button
+              type="submit"
+              disabled={submitting || !hydrated || !lines.length}
+              className="font-wide h-12 shrink-0 bg-btn px-4 text-[11px] font-bold tracking-[0.14em] text-btn-ink uppercase disabled:opacity-50"
+            >
+              {submitting ? "Abrindo…" : "Ir para o pagamento"}
+            </button>
+          </div>
+        </div>
+      )}
     </form>
   );
 }

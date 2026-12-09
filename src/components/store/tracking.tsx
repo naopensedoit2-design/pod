@@ -33,6 +33,12 @@ function sendInterest(type: string, items: InterestItem[]) {
   }
 }
 
+/** Só o rastreio próprio (sem pixel), para etapas sem evento padrão, como abrir o checkout. */
+export function trackInterest(type: "checkout_view", items: InterestItem[]) {
+  if (typeof window === "undefined" || !items.length) return;
+  sendInterest(type, items);
+}
+
 /** Dispara eventos de conversão nos pixels configurados (Meta, GA4, TikTok) e, com `items`, no rastreio próprio. */
 export function track(
   event: TrackEvent,

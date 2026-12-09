@@ -3,7 +3,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { productEvents } from "@/db/schema";
 
-// Interesse por produto (/admin/interesse): recebe view, add_to_cart e checkout da loja via sendBeacon.
+// Interesse por produto (/admin/interesse): recebe view, add_to_cart, checkout_view (abriu o checkout) e checkout (enviou) via sendBeacon.
 // Sem dados pessoais: só ids de produto, a sessão anônima do navegador e as utm da visita.
 
 const MAX_BYTES = 4096;
@@ -12,7 +12,7 @@ const BOT_UA = /(^|[^u])bot|crawl|spider|slurp|headless|lighthouse|facebookexter
 
 const utm = z.string().trim().max(200).optional();
 const bodySchema = z.object({
-  type: z.enum(["view", "add_to_cart", "checkout"]),
+  type: z.enum(["view", "add_to_cart", "checkout", "checkout_view"]),
   sid: z.uuid(),
   items: z
     .array(z.object({ productId: z.number().int().positive(), variantId: z.number().int().positive().optional() }))
@@ -57,6 +57,14 @@ export async function POST(req: Request) {
           select 1 from product_events
           where type = 'view' and session_id = ${sid}::uuid and product_id = ${productId}::int
             and created_at >= date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo')`);
+    } else if (type === "checkout_view") {
+      // abriu o checkout: uma vez por sessão a cada 6 horas (recarregar a página não conta de novo)
+      await db.execute(sql`
+        insert into product_events (product_id, type, session_id, utm_source, utm_campaign, utm_content)
+        select ${items[0].productId}::int, 'checkout_view', ${sid}::uuid, ${utmSource}::text, ${utmCampaign}::text, ${utmContent}::text
+        where not exists (
+          select 1 from product_events
+          where type = 'checkout_view' and session_id = ${sid}::uuid and created_at >= now() - interval '6 hours')`);
     } else {
       const unique = [...new Map(items.map((i) => [`${i.productId}:${i.variantId ?? ""}`, i])).values()];
       await db.insert(productEvents).values(

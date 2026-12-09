@@ -530,6 +530,25 @@ async function applyDespesasIniciais(sql) {
   console.log("[migrate] despesas iniciais lançadas.");
 }
 
+/** Relatório do funil no log do build (só números, sem dados pessoais): sessões por etapa e pedidos, por origem. */
+async function reportFunil(sql) {
+  const desde = "2026-11-29T00:00:00-03:00";
+  const etapas = await sql`
+    select coalesce(nullif(utm_source, ''), 'sem-utm') as origem, type, count(distinct session_id)::int as sessoes
+    from product_events where created_at >= ${desde} group by 1, 2 order by 1, 2`;
+  const porOrigem = {};
+  for (const r of etapas) (porOrigem[r.origem] ??= {})[r.type] = r.sessoes;
+  for (const [origem, t] of Object.entries(porOrigem))
+    console.log(`[funil] ${origem}: viu ${t.view ?? 0} · carrinho ${t.add_to_cart ?? 0} · abriu checkout ${t.checkout_view ?? "-"} · enviou checkout ${t.checkout ?? 0}`);
+  const pedidos = await sql`
+    select coalesce(nullif(utm->>'utm_source', ''), 'sem-utm') as origem, status, count(*)::int as n,
+           count(*) filter (where created_at >= now() - interval '48 hours')::int as n48h
+    from orders where created_at >= ${desde} group by 1, 2 order by 1, 2`;
+  for (const r of pedidos) console.log(`[funil] pedidos ${r.origem} ${r.status}: ${r.n} (últimas 48h: ${r.n48h})`);
+  const [{ n }] = await sql`select count(*)::int as n from subscribers`;
+  console.log(`[funil] lista do clube: ${n} e-mails`);
+}
+
 /** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).
  *  Conferido na Meta em 08/12/2026: 02/12 40,39 · 03/12 44,52 · 04/12 31,33 · 05/12 1,80 = R$ 118,04.
  *  Recibos de pagamento e Pix de saldo da Meta não são custo da LENTO (misturam a ECL; Pix é crédito). */
@@ -1000,6 +1019,7 @@ try {
   await safeStep("promo-por-fase", () => applyPromoPorFase(sql));
   await safeStep("hero-v2", () => applyHeroV2(sql));
   await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
+  await safeStep("funil", () => reportFunil(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
