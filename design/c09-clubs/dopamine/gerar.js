@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // CREATIVITY IS MY NEW DOPAMINE (costas): arte já aprovada pelo dono, refeita em vetor para impressão.
 // Ajuste pedido: "enquadramento melhor". O original ia quase de manga a manga e a frase de baixo ficava solta
-// lá embaixo. Aqui o bloco tem 26 cm, o D caligráfico entra na margem esquerda e "MAKE STUFF. TAKE NAPS."
-// fica a 6 cm do bloco, para tudo ler como uma peça só.
+// lá embaixo. Aqui o bloco tem 32 cm, o D caligráfico entra na margem esquerda e "MAKE STUFF. TAKE NAPS."
+// fica 15 cm abaixo, como pausa antes da piada (ajustes da crítica do diretor de arte em 09/12).
 // Uso: node gerar.js [fonte-do-D]  (padrão: pinyon-script, o mais próximo do D original)
 const path = require("path");
 const { render, cm, T } = require("../../tools/lib.js");
 
 const INK = process.env.TINTA ?? "#FFFFFF";
-const WIDTH = cm(+(process.env.LARGURA ?? 26)); // largura de "CREATIVITY"
+const WIDTH = cm(+(process.env.LARGURA ?? 32)); // largura de "CREATIVITY" (crítica 09/12: 26 → 32 cm)
 const D_FONT = process.argv[2] ?? "pinyon-script";
 
 (async () => {
@@ -37,7 +37,7 @@ const D_FONT = process.argv[2] ?? "pinyon-script";
   // 3ª linha: D caligráfico (maior que a maiúscula) + "OPAMINE" na serifa; o conjunto alinha à direita com CREATIVITY
   // o D sobe no máximo 1,22 × a altura da maiúscula acima da linha de base (não invade a linha de cima)
   const dProbe = T.text(script, "D", { size: 1000 });
-  const dSize = (1000 * (+(process.env.D_ALTURA ?? 1.22) * cap)) / -dProbe.bbox.y1;
+  const dSize = (1000 * (+(process.env.D_ALTURA ?? 1.1) * cap)) / -dProbe.bbox.y1;
   const rest = T.text(serif, "OPAMINE", { size, tracking: TR });
   const dGlyph = T.text(script, "D", { size: dSize });
   const dW = dGlyph.bbox.x2 - dGlyph.bbox.x1;
@@ -50,10 +50,10 @@ const D_FONT = process.argv[2] ?? "pinyon-script";
   const D = T.text(script, "D", { x: dX, y: y + cap * 0.02, size: dSize });
   d += D.d;
 
-  // frase de apoio: grotesca bold, pequena, 6 cm abaixo do bloco
-  const tagSize = (cm(0.62) / capOf(sans)); // altura de maiúscula 6,2 mm
+  // frase de apoio: grotesca bold, pequena, 15 cm abaixo do bloco (a piada precisa de pausa; crítica 09/12)
+  const tagSize = (cm(0.7) / capOf(sans)); // altura de maiúscula 7 mm
   const blockBottom = Math.max(l3.bbox.y2, D.bbox.y2);
-  const tag = T.text(sans, "MAKE STUFF. TAKE NAPS.", { x: cx, y: blockBottom + cm(6) + capOf(sans) * tagSize, size: tagSize, tracking: 60, anchor: "middle" });
+  const tag = T.text(sans, "MAKE STUFF. TAKE NAPS.", { x: cx, y: blockBottom + cm(+(process.env.PAUSA ?? 15)) + capOf(sans) * tagSize, size: tagSize, tracking: 60, anchor: "middle" });
   d += tag.d;
 
   const W = Math.ceil(margin * 2 + WIDTH + cm(4)), H = Math.ceil(tag.bbox.y2 + margin);

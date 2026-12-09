@@ -28,7 +28,7 @@ const A = (cx, cy, rx, ry, a0, a1) => ({ kind: "arc", cx, cy, rx, ry, a0, a1 });
 
 const G = {
   L: { w: 0.5, s: [L([0.03, 0], [0, 1], [0.5, 0.985])] },
-  O: { w: 0.66, s: [A(0.33, 0.5, 0.33, 0.5, -78, -78 - 372)] },
+  O: { w: 0.66, s: [A(0.33, 0.5, 0.33, 0.5, -78, -78 - 355)] }, // fecha em 355°, sem nó
   W: { w: 0.9, s: [L([0, 0.02], [0.21, 1], [0.45, 0.3], [0.68, 1], [0.9, 0])] },
   C: { w: 0.6, s: [A(0.34, 0.5, 0.34, 0.5, -40, -320)] },
   R: { w: 0.58, s: [L([0, 0], [0.01, 1]), S([0, 0.03], [0.3, 0], [0.52, 0.12], [0.54, 0.31], [0.36, 0.48], [0.03, 0.52]), L([0.22, 0.52], [0.58, 1])] },
@@ -91,7 +91,7 @@ function wobble(pts, r, amp) {
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
     let nx = -(b[1] - a[1]), ny = b[0] - a[0];
     const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
-    const d = amp * (0.75 * Math.sin(ph1 + t * Math.PI * f1) + 0.25 * Math.sin(ph2 + t * Math.PI * f2));
+    const d = amp * Math.sin(ph1 + t * Math.PI * f1) + 0 * ph2 * f2; // só a onda longa (crítica de 09/12: a onda curta parecia filtro)
     return [p[0] + nx * d, p[1] + ny * d];
   });
 }
@@ -115,7 +115,7 @@ function glyphPaths(ch, r, j) {
 const KERN = { TO: -0.03, LT: -0.1, TI: -0.05, LO: -0.04, ub: 0.08 };
 
 /** Uma linha de texto: devolve traços em unidades de maiúscula e a largura. */
-function lineStrokes(str, r, j, gap = 0.24) {
+function lineStrokes(str, r, j, gap = 0.15) {
   let x = 0, prev = "";
   const all = [];
   for (const ch of str) {
@@ -133,19 +133,19 @@ function toPath(pts, k, ox, oy) {
   return "M" + pts.map(([x, y]) => `${(ox + x * k).toFixed(1)},${(oy + y * k).toFixed(1)}`).join("L");
 }
 
-/** Monta um bloco de linhas centralizadas e renderiza a 300 DPI. widthCm = largura da linha mais longa. */
+/** Monta um bloco de linhas alinhadas à esquerda (desvio de mão de até 4 mm por linha) e renderiza a 300 DPI.
+ * widthCm = largura da linha mais longa. Alinhado à esquerda para fugir do zigue-zague centrado da referência. */
 async function bloco(lines, { seed, widthCm, out, lineGap = 1.4, jitter, extra = () => [], extraW = 0 }) {
   const r = rng(seed);
-  const L1 = lines.map((t) => lineStrokes(t.text, r, jitter, t.gap ?? 0.24));
+  const L1 = lines.map((t) => lineStrokes(t.text, r, jitter, t.gap ?? 0.15));
   const maxW = Math.max(...L1.map((l) => l.w));
   const k = cm(widthCm) / maxW; // px por unidade de maiúscula
   const sw = STROKE * k;
   const pad = sw * 4 + k * 0.3;
-  const W = Math.ceil(cm(widthCm) + extraW * k + pad * 2), H = Math.ceil(k * (lines.length - 1) * lineGap + k * 1.2 + pad * 2);
+  const W = Math.ceil(cm(widthCm) + extraW * k + pad * 2 + cm(0.8)), H = Math.ceil(k * (lines.length - 1) * lineGap + k * 1.2 + pad * 2);
   let d = "";
   L1.forEach((ln, i) => {
-    const shift = (lines[i].shift ?? 0) + (r() - 0.5) * 0.12;
-    const ox = pad + ((maxW - ln.w) / 2 + shift) * k, oy = pad + i * lineGap * k;
+    const ox = pad + cm(0.4) + (r() - 0.5) * 2 * cm(0.4), oy = pad + i * lineGap * k;
     for (const s of ln.strokes) d += toPath(s, k, ox, oy);
     for (const s of extra(i, ln, r, jitter)) d += toPath(s, k, ox, oy);
   });
@@ -157,7 +157,7 @@ async function bloco(lines, { seed, widthCm, out, lineGap = 1.4, jitter, extra =
 function registrado(ln, r, j) {
   const R = glyphPaths("R", r, { ...j, rot: 2 });
   const s = 0.42, cxr = ln.w + 0.4, cyr = 0.14;
-  const circ = wobble(strokePoints(A(cxr, cyr, 0.33, 0.33, -70, -70 - 365)), r, j.amp * 0.4);
+  const circ = wobble(strokePoints(A(cxr, cyr, 0.33, 0.33, -70, -70 - 355)), r, j.amp * 0.4);
   const rr = R.strokes.map((st) => st.map(([x, y]) => [cxr - (R.w * s) / 2 + x * s, cyr - 0.5 * s + y * s]));
   return [circ, ...rr];
 }
@@ -165,17 +165,17 @@ function registrado(ln, r, j) {
 (async () => {
   const seedBack = +(process.argv[2] ?? 7), seedChest = +(process.argv[3] ?? 11);
   const dir = __dirname;
-  const jit = { rot: 5, sx: 0.08, sy: 0.11, dy: 0.06, amp: 0.022, gap: 0.06 };
+  const jit = { rot: 5, sx: 0.08, sy: 0.11, dy: 0.06, amp: 0.006, gap: 0.04 };
 
   const costas = await bloco(
-    [{ text: "LOW", shift: 0.18 }, { text: "CORTISOL" }, { text: "CLUB", shift: -0.12 }],
-    { seed: seedBack, widthCm: +(process.env.LARGURA ?? 29), out: path.resolve(dir, process.env.SAIDA ?? "costas.png"), jitter: jit },
+    [{ text: "LOW" }, { text: "CORTISOL" }, { text: "CLUB" }],
+    { seed: seedBack, widthCm: +(process.env.LARGURA ?? 33), out: path.resolve(dir, process.env.SAIDA ?? "costas.png"), jitter: jit },
   );
   const peito = await bloco(
-    [{ text: "LENTO" }, { text: "Club", shift: -0.3, gap: 0.22 }],
+    [{ text: "LENTO" }, { text: "Club", gap: 0.18 }],
     {
       seed: seedChest, widthCm: 7.4, out: path.resolve(dir, process.env.SAIDA_PEITO ?? "peito.png"), lineGap: 1.2, jitter: { ...jit, rot: 3.5 }, extraW: 0.8,
-      extra: (i, ln, r, j) => (i === 0 ? registrado(ln, r, j) : []),
+      extra: (i, ln, r, j) => (i === 0 && !process.env.SEM_R ? registrado(ln, r, j) : []), // SEM_R=1: sem o ® (se o INPI não concedeu)
     },
   );
   console.log(JSON.stringify({ costas, peito }));

@@ -20,8 +20,8 @@
 
 | Peça | Sistema | Base e cor | Estado |
 | --- | --- | --- | --- |
-| Low Cortisol Club | Letra de marcador por código, tinta #12118C | 40 Classic Branca (e Off-White) | Arte pronta (costas 29,3 × 19,2 cm a 14 cm da gola; peito 8,8 × 4,5 cm) |
-| Creativity Is My New Dopamine | Oranienbaum + D da Pinyon Script + Archivo Bold, branco | 40 Classic Chocolate e Preta; opção 75 Streetwear Vermelho Carmine (a YouDraw não tem vinho oversized) | Arte pronta (26,9 × 20,4 cm a 9 cm da gola) |
+| Low Cortisol Club | Letra de marcador por código, tinta #12118C, alinhada à esquerda | 40 Classic Off-White (Branca como 2ª) | Arte pronta após a crítica (costas 33,9 × 24,8 cm a 14 cm da gola; peito 9 × 5 cm, com ® ou `peito-sem-r.png`) |
+| Creativity Is My New Dopamine | Oranienbaum + D da Pinyon Script + Archivo Bold, branco | 40 Classic Chocolate (Preta como 2ª). A Carmine (base 75) ficou de fora: lê Natal em dezembro e custa R$ 55,21 | Arte pronta após a crítica (32,4 × 32,6 cm a 9 cm da gola; frase 15 cm abaixo do bloco) |
 | Creative Juice | Script azul + serifa vermelha + ilustração | Off-White | Falta o original em alta. Sem ele, gerar copo e laranjas em 4K (créditos) |
 | Caipirinha Social Club | Instrument Serif Italic + ilustração realista | Branca / Off-White | Falta a ilustração (créditos) |
 | +2 ideias | — | — | Propostas ao dono em 09/12 |
@@ -33,3 +33,16 @@
   - Açaí After Run Club;
   - Slow Sunday Rules (lista à mão com piadas nossas);
   - Pão de Queijo Social Club.
+
+## Crítica do diretor de arte (09/12): as duas voltaram para ajuste e foram ajustadas
+- **Low Cortisol.** O layout centrado em zigue-zague repetia o da referência.
+  - Alinhei à esquerda, com desvio de mão de até 4 mm.
+  - O tremor parecia filtro: amplitude 0,022 → 0,006, só a onda longa. Os O fecham em 355°.
+  - Letras mais próximas (vão de 0,24 → 0,15). "LENTO" no peito não lê mais "LENT O".
+  - CORTISOL com 33 cm. A cor principal virou Off-White, que também afasta a peça da referência.
+  - O furo do peito foi fechado com `qa.py --fill-holes`.
+- **Dopamine.** O bloco encolheu demais e a frase ficou sem lugar.
+  - CREATIVITY com 32 cm e o D com 1,10 × a maiúscula, com ~7 mm de folga do "IS".
+  - A frase fica 15 cm abaixo, com 7 mm de maiúscula.
+  - Cor: Chocolate.
+- Ficaram de fora da crítica, para conferir com o dono: o registro do ® no INPI, e se a Another Cotton já vende "Low Cortisol Club". Numa busca na web não achei nada.
