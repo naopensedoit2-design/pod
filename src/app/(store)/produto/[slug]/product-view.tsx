@@ -294,7 +294,7 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
             Mais formas de pagamento
           </button>
 
-          <ShippingCalculator variantId={selected?.id ?? product.variants[0]?.id} freeAbove={pricing.freeShippingThresholdCents} />
+          <ShippingCalculator variantId={selected?.id ?? product.variants[0]?.id} freeAbove={pricing.freeShippingThresholdCents} priceCents={price} />
 
           {product.description && (
             <details open className="border-t pt-4">
@@ -487,7 +487,7 @@ function Payments({ price, pricing }: { price: number; pricing: PricingConfig })
   );
 }
 
-function ShippingCalculator({ variantId, freeAbove }: { variantId?: number; freeAbove: number }) {
+function ShippingCalculator({ variantId, freeAbove, priceCents }: { variantId?: number; freeAbove: number; priceCents: number }) {
   const [cep, setCep] = useState("");
   const [state, setState] = useState<{ loading: boolean; result?: string; error?: string }>({ loading: false });
 
@@ -547,7 +547,10 @@ function ShippingCalculator({ variantId, freeAbove }: { variantId?: number; free
       {state.result && <p className="mt-2 text-sm">{state.result}</p>}
       {state.error && <p className="mt-2 text-sm text-red-600">{state.error}</p>}
       {freeAbove > 0 && (
-        <p className="mt-2 inline-block bg-neutral-200 px-3 py-1 text-[12px] tracking-wide">Frete grátis acima de {formatBRL(freeAbove)}</p>
+        <p className="mt-2 inline-block bg-neutral-200 px-3 py-1 text-[12px] tracking-wide">
+          {/* a peça sozinha já passa do limite: diz logo que o frete é grátis */}
+          {priceCents >= freeAbove ? "Frete grátis para todo o Brasil" : `Frete grátis acima de ${formatBRL(freeAbove)}`}
+        </p>
       )}
     </div>
   );

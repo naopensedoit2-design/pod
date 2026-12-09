@@ -136,3 +136,16 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - Caixa (dono, 08/12): reinvestir 100% do lucro em saldo de anúncio conforme as vendas entram no Pix. O dono paga a YouDraw na hora, então o que sobra do Pix é lucro e vai todo para saldo (≈ R$ 48 por Classic no Pix da Black; ≈ R$ 90 por kit Leve 2). Resultado até 08/12: 1 venda (margem R$ 48,52) − R$ 118,04 de anúncio.
 - Checagem dos anúncios 2x/dia (08:40 e 20:40): pausar prospecção com ≥ R$ 25 gastos e 0 carrinho; orçamento total só muda com "pode" do dono.
 - Pendentes com o dono: tirar o "de R$ 179,90" do Plano de Sábado?; produzir as estampas Run Club (Cooper, Padaria, Tartaruga)?; rotina de estampas (frequência e horário); ligar o popup "Entre pro clube" na sexta; anúncio de catálogo no remarketing (aprovado).
+
+## 09/12/2026 (madrugada) — conversão, e-mail e velocidade
+- E-mail próprio no ar: Resend com LENTO <pedidos@lentoclub.com.br>; o teste chegou na caixa de entrada. Avisos para os 2 e-mails do dono corrigidos (vários destinatários).
+- Funil real (rastreio próprio, desde 29/11): anúncios → 53 sessões viram produto e **0 carrinho**; sem utm → 12 viram, 5 carrinhos (parte teste). 2 pedidos pagos (1 enviado, 1 em produção). Lista do clube: 1 e-mail (do dono). O relatório sai no log de cada build (linhas `[funil]`).
+- Checkout no celular: resumo com o total no topo, frete grátis desde o início, barra fixa de pagamento e "Ajuda" fora do caminho. Evento novo `checkout_view` (abriu o checkout).
+- Lembrete automático de pedido não pago: 1 e-mail por pedido, de 1 h a 48 h depois (coluna `orders.payment_reminder_at`, migração 0006). Roda de carona nas visitas e no cron diário.
+- Velocidade (4G lento): home mostrava o banner em 7 s → 2,7 s com AVIF (gerado no build, `scripts/banners-avif.mjs`). Produto 1,5 s; vitrine `/produtos` 2,1 s (é onde caem os vídeos dos anúncios).
+- Popup "Entre pro clube" liga sozinho na sexta 00:01 (cron promo, uma vez; aprovado).
+- Página do produto: "Frete grátis para todo o Brasil" quando a peça já passa do limite.
+- **Ads sem gastar desde 05/12** mesmo com ~R$ 120 de saldo (Pix R$ 50,18 + R$ 70 em 08/12): conferir "Limite de gastos da conta" em Cobrança e pagamentos.
+- Ecobags na YouDraw: "Bag Sabadin LENTO" e "Claramente sou uma ecobag. LENTO." (base 28, 26×26 cm, custo R$ 27,03). Proposta: R$ 69,90 avulsa e a Sabadin de brinde a partir de 3 camisetas. Aguardando "pode" (criar na loja + regra do brinde).
+- YouDraw PRO assinado em 08/12: meta de R$ 150 de lucro em 30 dias (até 07/01) para manter.
+- Artes compradas: Vexels (licença merch) ou Creative Fabrica (biblioteca Full POD). Evitar Envato Elements (proíbe POD) e "packs" do Hotmart.
