@@ -927,6 +927,59 @@ Edição limitada da linha Clube.`;
 }
 
 /**
+ * Ecobags (aprovadas pelo dono em 09/12/2026: vender a R$ 69,90 e dar a Sabadin de brinde a partir de 3 camisetas,
+ * regra em src/lib/promo.ts). Base Ecobag Classic da YouDraw (28), bege, tamanho único, custo R$ 27,03. Fotos em
+ * product-photos.json (chaves 287534c9 e 4dd7f8e6), aplicadas logo depois. Uma vez.
+ */
+async function applyEcobags(sql) {
+  const id = "product:ecobags:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const cuidados = `Tecido: 100% algodão, cor natural (bege), tamanho único.
+Estampa: DTF de alta definição.
+Cuidados: lave do avesso, em água fria, e não passe ferro sobre a estampa. Ela dura mais.`;
+  const bags = [
+    {
+      ydId: "287534c9-313e-411c-b1d2-695b1bbf8212",
+      sku: "r9GciK7y",
+      title: "Ecobag Sabadin — Lento Run Club",
+      description: `A ecobag do Plano de Sábado: o horário riscado à mão (6:30 virou 8:50), a corrida leve e o café sem pressa, sobre um LENTO RUN CLUB gigante em tom sobre tom. Cabe o pão da padaria, a garrafa e a camiseta da corrida.
+
+${cuidados}
+
+Levando 3 camisetas, ela vai de brinde no mesmo pacote.`,
+    },
+    {
+      ydId: "4dd7f8e6-ae8a-44fe-9a4b-8b1f7760ef77",
+      sku: "tNviRKLP",
+      title: "Ecobag Claramente sou uma ecobag — LENTO",
+      description: `Claramente, uma ecobag. Algodão cru e o selo LENTO no canto: vai da feira ao trabalho sem pedir licença.
+
+${cuidados}`,
+    },
+  ];
+  await sql.begin(async (tx) => {
+    let [cat] = await tx`select id from categories where slug = 'acessorios' order by id limit 1`;
+    if (!cat) [cat] = await tx`insert into categories (name, slug, sort_order) values ('Acessórios', 'acessorios', 20) returning id`;
+    for (const b of bags) {
+      let [prod] = await tx`select id, slug from products where yd_product_id = ${b.ydId} order by id limit 1`;
+      if (!prod) {
+        const slug = await uniqueSlug(tx, b.title);
+        [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                          values (${b.title}, ${slug}, ${b.description}, ${cat.id}, 'active', 6990, null, true, ${b.ydId}, now(), 'Cor', 'Tamanho') returning id, slug`;
+      }
+      const [v] = await tx`select id from variants where product_id = ${prod.id} and yd_sku = ${b.sku} limit 1`;
+      if (!v) {
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, 'Bege', '#D4C4A8', 'Único', ${b.sku}, ${b.sku}, 2703, 0, 0)`;
+      }
+      console.log(`[migrate] ecobag ativa: /produto/${prod.slug} (R$ 69,90).`);
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
+/**
  * Hero v2 (aprovado pelo dono em 09/12/2026: "Sim" para colocar os banners no site). O 1º slide continua vindo de
  * src/lib/promo.ts por fase, agora com as artes v2 (Black até 10/12 23:59, Leve 2 a partir de 11/12 00:00); 2º slide
  * Plano de Sábado e 3º Run Club (E02 Off-White). Desativa os slides antigos da Texture e do Clube, sem apagar (a foto do
@@ -996,6 +1049,7 @@ try {
   await safeStep("e01-texture", () => applyE01Texture(sql));
   await safeStep("e01-texture-bege-vinho", () => applyE01TextureBegeVinho(sql));
   await safeStep("plano-de-sabado", () => applyPlanoDeSabado(sql));
+  await safeStep("ecobags", () => applyEcobags(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

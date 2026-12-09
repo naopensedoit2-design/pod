@@ -13,6 +13,7 @@ import { StoreRatingLink } from "@/components/store/store-reviews";
 import { PromoLine } from "@/components/store/promo-bar";
 import { usePricing } from "@/components/store/promo-client";
 import { cn, formatBRL, formatCep, pixPrice, variantLabel } from "@/lib/format";
+import { GIFT } from "@/lib/promo";
 
 const SIZE_ERROR = "Selecione um tamanho.";
 
@@ -294,6 +295,11 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
             Mais formas de pagamento
           </button>
 
+          {GIFT && /^camiseta/i.test(product.title.trim()) && (
+            <p className="my-4 bg-neutral-50 px-3 py-2 text-[13px]">
+              🎁 Levando {GIFT.minUnits} camisetas, a <strong>{GIFT.title}</strong> vai de brinde no mesmo pacote.
+            </p>
+          )}
           <ShippingCalculator variantId={selected?.id ?? product.variants[0]?.id} freeAbove={pricing.freeShippingThresholdCents} priceCents={price} />
 
           {product.description && (

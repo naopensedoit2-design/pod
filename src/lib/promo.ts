@@ -254,3 +254,27 @@ export function promoScheduleText(): string {
     return `${p.label} ${when} (Pix ${p.pixDiscountPercent}%${p.bundle ? `, a cada ${p.bundle.every} peças a de menor valor com ${p.bundle.percentOff}% OFF` : ""})`;
   }).join(" · ");
 }
+
+// ----------------------------------------------------------------------------- brinde
+
+/**
+ * Brinde por quantidade (aprovado pelo dono em 09/12/2026): a partir de 3 camisetas no pedido, a Ecobag Sabadin vai
+ * junto, de graça, no mesmo pacote da YouDraw. Fica fora das contas (Leve 2, cupom, Pix e link de pagamento).
+ * Para desligar, troque por null.
+ */
+export const GIFT: { minUnits: number; ydSku: string; title: string; image: string } | null = {
+  minUnits: 3,
+  ydSku: "r9GciK7y",
+  title: "Ecobag Sabadin",
+  image: "/products/eco/ecobag-sabadin-1.webp",
+};
+
+/** Peças que contam para o brinde: só camisetas (pelo título do produto). */
+export function giftUnits(lines: readonly { title: string; quantity: number }[]): number {
+  return lines.reduce((n, l) => n + (/^camiseta/i.test(l.title.trim()) ? l.quantity : 0), 0);
+}
+
+/** Quantas camisetas faltam para o brinde (0 = já ganhou ou não há brinde). */
+export function giftMissing(units: number): number {
+  return GIFT ? Math.max(0, GIFT.minUnits - units) : 0;
+}

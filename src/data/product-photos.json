@@ -1684,5 +1684,25 @@
    "Off-White Rosa": "#F07AA3",
    "Preta": "#000000"
   }
+ },
+ "287534c9-313e-411c-b1d2-695b1bbf8212": {
+  "version": "eco-v1",
+  "images": [
+   {
+    "url": "/products/eco/ecobag-sabadin-1.webp",
+    "color": "",
+    "alt": "Ecobag Sabadin — Lento Run Club, frente"
+   }
+  ]
+ },
+ "4dd7f8e6-ae8a-44fe-9a4b-8b1f7760ef77": {
+  "version": "eco-v1",
+  "images": [
+   {
+    "url": "/products/eco/ecobag-claramente-1.webp",
+    "color": "",
+    "alt": "Ecobag Claramente sou uma ecobag — LENTO, frente"
+   }
+  ]
  }
 }

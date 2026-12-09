@@ -9,6 +9,7 @@ import { priceLines, type PricingConfig } from "./pricing";
 import { BundleProgress, PromoLine } from "./promo-bar";
 import { usePricing, usePromo } from "./promo-client";
 import { CardPhoto } from "./card-photo";
+import { GiftNote } from "./gift-note";
 import { ProductImage } from "./product-image";
 import { PixHighlight, TrustSeals } from "./trust-seals";
 
@@ -128,6 +129,7 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto px-5">
+            <GiftNote lines={lines} className="border-b py-3" />
             <ul className="divide-y">
               {lines.map((l) => {
                 const off = bundleOn ? q.bundle.byLine[l.variantId] : undefined;

@@ -20,7 +20,7 @@ import {
   isPaymentTestMode,
   pixPercentFor,
 } from "@/lib/infinitepay";
-import { promoAt, quoteCart, type QuoteCoupon } from "@/lib/promo";
+import { GIFT, giftUnits, promoAt, quoteCart, type QuoteCoupon } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
@@ -193,6 +193,30 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     return { ok: false, error: "Pagamentos ainda não estão configurados nesta loja. Fale com a gente pelo WhatsApp." };
   }
 
+  // Brinde (src/lib/promo.ts): a partir de N camisetas, a ecobag vai junto, de graça, no mesmo pacote da YouDraw.
+  // Fica fora das contas: não entra no Leve 2, no cupom, no Pix nem no link de pagamento.
+  const giftLines: (typeof orderItems.$inferInsert)[] = [];
+  if (GIFT && giftUnits(lines.map((l) => ({ title: l.title, quantity: l.quantity }))) >= GIFT.minUnits) {
+    const g = await db.query.variants.findFirst({
+      where: and(eq(variants.ydSku, GIFT.ydSku), eq(variants.isActive, true)),
+      with: { product: { columns: { title: true, status: true }, with: { images: { columns: { url: true }, orderBy: (i, { asc }) => [asc(i.sortOrder), asc(i.id)], limit: 1 } } } },
+    });
+    if (g && (g.product.status === "active" || g.product.status === "unlisted")) {
+      giftLines.push({
+        orderId: 0,
+        productId: g.productId,
+        variantId: g.id,
+        title: `${g.product.title} (brinde)`,
+        variantLabel: "Brinde",
+        sku: g.sku,
+        ydSku: g.ydSku,
+        imageUrl: g.product.images[0]?.url ?? GIFT.image,
+        unitPriceCents: 0,
+        quantity: 1,
+        totalCents: 0,
+      });
+    }
+  }
   const token = randomBytes(18).toString("base64url");
   const [order] = await db
     .insert(orders)
@@ -221,12 +245,13 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
       utm: data.utm && Object.keys(data.utm).length ? data.utm : null,
     })
     .returning();
-  await db.insert(orderItems).values(lines.map((l) => ({ ...l, orderId: order.id })));
+  await db.insert(orderItems).values([...lines, ...giftLines].map((l) => ({ ...l, orderId: order.id })));
   const notes = [
     promoId && promo ? `${promo.label} −${formatBRL(q.bundleCents)}` : "",
     couponCode ? `cupom ${couponCode} −${formatBRL(q.couponCents)}` : "",
     q.couponDropped ? "cupom não acumula com a promoção (valeu o maior desconto)" : "",
     pixPercent > 0 ? `Pix ${pixPercent}%: ${formatBRL(q.pixItemsCents + shipping)}` : "",
+    giftLines.length ? `brinde: ${giftLines[0].title}` : "",
   ].filter(Boolean);
   await addEvent(
     order.id,

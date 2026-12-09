@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cartSubtotal, promoLines, useCart } from "@/components/store/cart-store";
 import { priceLines, type PricingConfig } from "@/components/store/pricing";
 import { BundleProgress, PromoLine } from "@/components/store/promo-bar";
+import { GiftNote } from "@/components/store/gift-note";
 import { setServerNow, usePricing, usePromo } from "@/components/store/promo-client";
 import { readUtm, track, trackInterest } from "@/components/store/tracking";
 import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
@@ -302,6 +303,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
                 </li>
               ))}
             </ul>
+            <GiftNote lines={lines} className="border-t px-4 py-2" />
             <p className="border-t px-4 py-2 text-xs font-semibold">{freeShipping ? "Frete grátis para todo o Brasil ✦" : "Frete calculado pelo CEP"}</p>
           </details>
         )}
@@ -434,6 +436,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
               </li>
             ))}
           </ul>
+          <GiftNote lines={lines} className="border-t py-3" />
 
           <div className="mt-4 border-t pt-4">
             {coupon ? (
