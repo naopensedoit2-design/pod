@@ -1,4 +1,6 @@
 import { revalidateTag } from "next/cache";
+import { sql } from "drizzle-orm";
+import { db } from "@/db";
 import { promoAt } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
 
@@ -13,5 +15,21 @@ export async function GET(req: Request) {
     return Response.json({ error: "não autorizado" }, { status: 401 });
   }
   revalidateTag("promo", { expire: 0 });
-  return Response.json({ ok: true, promo: promoAt(promoNowServer())?.id ?? null });
+  const promo = promoAt(promoNowServer());
+
+  // Sexta 11/12: o popup "Entre pro clube" liga junto com o Leve 2 (aprovado pelo dono em 09/12). Uma vez só:
+  // se alguém desligar no painel depois, continua desligado.
+  let clubPopup = false;
+  if (promo?.id === "leve2") {
+    const first = await db.execute(sql`insert into data_patches (id) values ('club:popup-leve2') on conflict do nothing returning id`);
+    if (first.length) {
+      await db.execute(sql`
+        update settings
+        set data = jsonb_set(data, '{club}', coalesce(data->'club', '{}'::jsonb) || '{"popupEnabled": true}'::jsonb), updated_at = now()
+        where id = 'store'`);
+      revalidateTag("settings", { expire: 0 });
+      clubPopup = true;
+    }
+  }
+  return Response.json({ ok: true, promo: promo?.id ?? null, clubPopup });
 }
