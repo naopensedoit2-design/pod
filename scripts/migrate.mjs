@@ -530,6 +530,26 @@ async function applyDespesasIniciais(sql) {
   console.log("[migrate] despesas iniciais lançadas.");
 }
 
+/** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).
+ *  Conferido na Meta em 08/12/2026: 02/12 40,39 · 03/12 44,52 · 04/12 31,33 · 05/12 1,80 = R$ 118,04.
+ *  Recibos de pagamento e Pix de saldo da Meta não são custo da LENTO (misturam a ECL; Pix é crédito). */
+async function applyAnunciosLento(sql) {
+  const id = "despesas:anuncios-lento:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const dias = [["2026-12-02", 4039], ["2026-12-03", 4452], ["2026-12-04", 3133], ["2026-12-05", 180]];
+  for (const [day, cents] of dias) {
+    await sql`insert into expenses (date, category, description, amount_cents, recurrence, source, external_ref)
+              values (${`${day}T12:00:00-03:00`}, 'anuncios', 'Anúncios Meta (campanhas LENTO)', ${cents}, 'unica', 'meta', ${`meta:3765004703782009:${day}`})
+              on conflict (external_ref) do update set amount_cents = excluded.amount_cents, category = 'anuncios', source = 'meta'`;
+  }
+  const rows = await sql`select to_char(date at time zone 'America/Sao_Paulo', 'DD/MM') as dia, description, amount_cents, source
+                         from expenses where category = 'anuncios' order by date`;
+  for (const r of rows) console.log(`[migrate] despesa anúncio ${r.dia} ${r.source} R$ ${(r.amount_cents / 100).toFixed(2)} | ${r.description}`);
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] gasto real de anúncios da LENTO lançado (R$ 118,04 de 02 a 05/12).");
+}
+
 /** Tira as notas internas "(Revise este texto…)" das páginas e escreve o "Sobre o clube". Uma vez. */
 async function applyPaginasRevisadas(sql) {
   const id = "paginas:revisadas:v1";
@@ -979,6 +999,7 @@ try {
   await safeStep("hero-tres-banners", () => applyHeroTresBanners(sql));
   await safeStep("promo-por-fase", () => applyPromoPorFase(sql));
   await safeStep("hero-v2", () => applyHeroV2(sql));
+  await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
