@@ -59,7 +59,7 @@ const banners = [
       </div>
       <div style="margin-top:34px">${cta('Ver a estampa', CREAM)}</div>
     </div>
-    <div style="flex:0 0 1180px;display:flex;gap:0;background:#ece6da">
+    <div style="flex:0 0 1180px;display:flex;gap:0;background:#fff">
       ${['off-laranja', 'preta', 'off-verde'].map((c) => `<div style="flex:1;background:url('${SAB(c)}') center 42%/118% no-repeat"></div>`).join('')}
     </div></div>`,
   // 4. Run Club / confiança — marca + garantias
