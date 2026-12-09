@@ -146,6 +146,7 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - Popup "Entre pro clube" liga sozinho na sexta 00:01 (cron promo, uma vez; aprovado).
 - Página do produto: "Frete grátis para todo o Brasil" quando a peça já passa do limite.
 - **Ads sem gastar desde 05/12** mesmo com ~R$ 120 de saldo (Pix R$ 50,18 + R$ 70 em 08/12): conferir "Limite de gastos da conta" em Cobrança e pagamentos.
-- Ecobags na YouDraw: "Bag Sabadin LENTO" e "Claramente sou uma ecobag. LENTO." (base 28, 26×26 cm, custo R$ 27,03). Proposta: R$ 69,90 avulsa e a Sabadin de brinde a partir de 3 camisetas. Aguardando "pode" (criar na loja + regra do brinde).
+- **Ecobags no ar (dono: "ok")**: Ecobag Sabadin — Lento Run Club e Ecobag Claramente sou uma ecobag — LENTO, em Acessórios, R$ 69,90 (base 28 da YouDraw, custo R$ 27,03). **Brinde**: com 3+ camisetas, a Sabadin vai de graça no mesmo pacote (regra `GIFT` em `src/lib/promo.ts`; aviso no carrinho, no checkout e na página das camisetas). Ficou fora do Leve 2, do cupom, do Pix e do link de pagamento.
+- Lição: produto novo criado por patch precisa gravar a marca `price:10990:<id>` em data_patches, senão o ajuste antigo de preço único o coloca em R$ 109,90 "de" R$ 179,90 (aconteceu com as ecobags por ~10 min; corrigido pelo patch `product:ecobags-preco:v1`).
 - YouDraw PRO assinado em 08/12: meta de R$ 150 de lucro em 30 dias (até 07/01) para manter.
 - Artes compradas: Vexels (licença merch) ou Creative Fabrica (biblioteca Full POD). Evitar Envato Elements (proíbe POD) e "packs" do Hotmart.
