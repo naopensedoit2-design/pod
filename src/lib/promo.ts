@@ -21,7 +21,11 @@ export type PromoId = "black-prorrogada" | "leve2";
 /** "A cada `every` peças, a de menor valor sai com `percentOff`% OFF." */
 export type BundleRule = { every: number; percentOff: number };
 
-/** 1º slide do carrossel da home durante a fase (mesmo formato dos banners do painel). */
+/**
+ * 1º slide do carrossel da home durante a fase (mesmo formato dos banners do painel). Artes v2 (aprovadas pelo dono em
+ * 09/12/2026) em design/banners/v2/folha.js: banner-1 Black → hero-1-black-v2-*, banner-2 Leve 2 → hero-1-leve2-v2-*.
+ * Os slides 2 (Plano de Sábado) e 3 (Run Club) vêm do banco (scripts/migrate.mjs, applyHeroV2).
+ */
 export type PromoSlide = Pick<Banner, "id" | "eyebrow" | "title" | "subtitle" | "ctaLabel" | "href" | "imageDesktop" | "imageMobile" | "bgColor" | "textColor">;
 
 export type PromoPhase = {
@@ -55,12 +59,12 @@ export const PROMO_PHASES: readonly PromoPhase[] = [
       id: -1,
       eyebrow: "Black Lento",
       title:
-        "Black Lento prorrogada: 20% off no Pix e frete grátis para todo o Brasil, termina 10/12. Duas pessoas de costas vestindo a camiseta E01 Social Club, off-white e preta",
+        "Black Lento prorrogada: 20% off no Pix e frete grátis para todo o Brasil, termina 10/12. Duas pessoas de costas vestindo as camisetas E02 Run Club off-white e Plano de Sábado preta",
       subtitle: "Frete grátis pra todo o Brasil",
       ctaLabel: "Ver a coleção",
       href: "/produtos",
-      imageDesktop: "/banners/hero-1-black-prorrogada-desktop.jpg",
-      imageMobile: "/banners/hero-1-black-prorrogada-mobile.jpg",
+      imageDesktop: "/banners/hero-1-black-v2-desktop.jpg",
+      imageMobile: "/banners/hero-1-black-v2-mobile.jpg",
       bgColor: "#0D0D0D",
       textColor: "#F1E9D8",
     },
@@ -76,14 +80,14 @@ export const PROMO_PHASES: readonly PromoPhase[] = [
       id: -2,
       eyebrow: "Leve 2",
       title:
-        "Leve 2: a 2ª peça sai com 30% off (na de menor valor) e frete grátis para todo o Brasil. Camisetas E01 Social Club off-white e preta, de costas",
+        "Leve 2: a 2ª peça sai com 30% off (na de menor valor) e frete grátis para todo o Brasil. Duas pessoas de costas vestindo as camisetas E02 Run Club off-white e Plano de Sábado preta",
       subtitle: "Frete grátis pra todo o Brasil",
       ctaLabel: "Ver a coleção",
       href: "/produtos",
-      imageDesktop: "/banners/hero-1-leve2-desktop.jpg",
-      imageMobile: "/banners/hero-1-leve2-mobile.jpg",
-      bgColor: "#0D0D0D",
-      textColor: "#F1E9D8",
+      imageDesktop: "/banners/hero-1-leve2-v2-desktop.jpg",
+      imageMobile: "/banners/hero-1-leve2-v2-mobile.jpg",
+      bgColor: "#F1E9D8",
+      textColor: "#0D0D0D",
     },
   },
 ];

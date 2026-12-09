@@ -768,6 +768,7 @@ async function applyBlackForaDaVitrine(sql) {
  * Hero da home com os 3 banners aprovados pelo dono (04/12/2026), na ordem: 1 Black (última chamada), 2 E01 Texture,
  * 3 Clube (foto editorial). Desativa os banners antigos (sem apagar). O título vira o alt da imagem. Uma vez.
  * O slide da Black saiu do banco em 06/12 (applyPromoPorFase): o 1º slide agora vem de src/lib/promo.ts, por fase.
+ * Texture e Clube saíram em 09/12 (applyHeroV2): no lugar, Plano de Sábado e Run Club.
  */
 async function applyHeroTresBanners(sql) {
   const id = "banner:hero-3-opcoes:v1";
@@ -886,6 +887,42 @@ Edição limitada da linha Clube.`;
   });
 }
 
+/**
+ * Hero v2 (aprovado pelo dono em 09/12/2026: "Sim" para colocar os banners no site). O 1º slide continua vindo de
+ * src/lib/promo.ts por fase, agora com as artes v2 (Black até 10/12 23:59, Leve 2 a partir de 11/12 00:00); 2º slide
+ * Plano de Sábado e 3º Run Club (E02 Off-White). Desativa os slides antigos da Texture e do Clube, sem apagar (a foto do
+ * Clube mostrava a camiseta com o comprimento errado). Artes em design/banners/v2/folha.js; o título vira o alt. Uma vez.
+ */
+async function applyHeroV2(sql) {
+  const id = "banner:hero-v2:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const slides = [
+    ["Novo · Lento Run Club", "Plano de Sábado: o plano era 6:30, saímos 8:50. Camiseta Oversized Classic em 4 cores; de costas, as versões off-white laranja, preta e off-white verde, com o cartaz do Lento Run Club rabiscado à mão", "Corrida leve, café sem pressa. 4 cores. Oversized Classic.", "Ver a estampa", "/produto/camiseta-plano-de-sabado-oversized-classic", "hero-2-plano-de-sabado", "#1A1A1A", "#F1E9D8", 2],
+    ["Depto. de atletismo", "Run Club. Pace: dá pra conversar. Camiseta E02 Run Club off-white de costas, com a pista de corrida estampada. Frete grátis, troca grátis e 3x sem juros", "Frete grátis · Troca grátis · 3x sem juros", "Entrar pro clube", "/produto/camiseta-e02-run-club-off-white-oversized-classic", "hero-3-run-club", "#F1E9D8", "#0D0D0D", 3],
+  ];
+  await sql.begin(async (tx) => {
+    const off = await tx`update banners set is_active = false
+                         where is_active and image_desktop in ('/banners/hero-2-texture-desktop.jpg', '/banners/hero-3-clube-desktop.jpg')
+                         returning id`;
+    for (const [eyebrow, title, subtitle, cta, href, file, bg, fg, sort] of slides) {
+      const desktop = `/banners/${file}-desktop.jpg`;
+      const mobile = `/banners/${file}-mobile.jpg`;
+      const [cur] = await tx`select id from banners where image_desktop = ${desktop} order by id limit 1`;
+      if (cur) {
+        await tx`update banners set eyebrow = ${eyebrow}, title = ${title}, subtitle = ${subtitle}, cta_label = ${cta}, href = ${href},
+                 image_mobile = ${mobile}, bg_color = ${bg}, text_color = ${fg}, is_active = true, sort_order = ${sort}
+                 where id = ${cur.id}`;
+      } else {
+        await tx`insert into banners (eyebrow, title, subtitle, cta_label, href, image_desktop, image_mobile, bg_color, text_color, is_active, sort_order)
+                 values (${eyebrow}, ${title}, ${subtitle}, ${cta}, ${href}, ${desktop}, ${mobile}, ${bg}, ${fg}, true, ${sort})`;
+      }
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] hero v2: ${off.length} banner(s) antigo(s) desativado(s) (Texture, Clube); ativos Plano de Sábado e Run Club (o 1º slide vem de src/lib/promo.ts).`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -941,6 +978,7 @@ try {
   await safeStep("black-fora-da-vitrine", () => applyBlackForaDaVitrine(sql));
   await safeStep("hero-tres-banners", () => applyHeroTresBanners(sql));
   await safeStep("promo-por-fase", () => applyPromoPorFase(sql));
+  await safeStep("hero-v2", () => applyHeroV2(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
