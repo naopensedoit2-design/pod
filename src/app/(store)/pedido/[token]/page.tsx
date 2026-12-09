@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { orders } from "@/db/schema";
+import { orders, products } from "@/db/schema";
 import { isEmailConfigured } from "@/lib/email";
 import { isPaymentTestMode } from "@/lib/infinitepay";
 import { getSettings } from "@/lib/settings";
@@ -34,10 +34,16 @@ async function OrderContent({ params }: { params: PageProps<"/pedido/[token]">["
   const paid = order.paymentStatus === "paid";
   const canceled = order.status === "canceled" || order.status === "refunded";
   const current = Math.max(0, STEPS.findIndex((s) => s.key === order.status));
+  // slugs dos produtos pagos (sem brinde) = item_group_id do catálogo da Meta: o anúncio de catálogo sabe o que já foi comprado
+  const paidProductIds = [...new Set(order.items.flatMap((it) => (it.productId && it.unitPriceCents > 0 ? [it.productId] : [])))];
+  const contentIds =
+    paid && paidProductIds.length
+      ? (await db.select({ slug: products.slug }).from(products).where(inArray(products.id, paidProductIds))).map((p) => p.slug)
+      : [];
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 lg:py-14">
-      <OrderClientEffects token={order.token} paid={paid} totalCents={order.paidAmountCents ?? order.totalCents} />
+      <OrderClientEffects token={order.token} paid={paid} totalCents={order.paidAmountCents ?? order.totalCents} contentIds={contentIds} />
       <p className="font-wide text-[11px] tracking-[0.24em] text-neutral-500 uppercase">Pedido #{order.number}</p>
       <h1 className="font-wide mt-2 text-2xl font-extrabold tracking-[0.08em] uppercase lg:text-3xl">
         {canceled ? "Pedido cancelado" : paid ? `Valeu, ${order.name.split(" ")[0]}!` : "Aguardando pagamento"}

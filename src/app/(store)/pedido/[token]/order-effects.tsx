@@ -6,7 +6,17 @@ import { useCart } from "@/components/store/cart-store";
 import { track } from "@/components/store/tracking";
 
 /** Limpa o carrinho do pedido recém-criado, dispara o evento de compra e atualiza a página enquanto o pagamento não chega. */
-export function OrderClientEffects({ token, paid, totalCents }: { token: string; paid: boolean; totalCents: number }) {
+export function OrderClientEffects({
+  token,
+  paid,
+  totalCents,
+  contentIds,
+}: {
+  token: string;
+  paid: boolean;
+  totalCents: number;
+  contentIds: string[];
+}) {
   const router = useRouter();
   const clear = useCart((s) => s.clear);
 
@@ -27,13 +37,13 @@ export function OrderClientEffects({ token, paid, totalCents }: { token: string;
     try {
       const key = `loja-compra-${token}`;
       if (!localStorage.getItem(key)) {
-        track("Purchase", { value: totalCents });
+        track("Purchase", { value: totalCents, contentIds, contentType: "product_group" });
         localStorage.setItem(key, "1");
       }
     } catch {
       // ignore
     }
-  }, [paid, token, totalCents]);
+  }, [paid, token, totalCents, contentIds]);
 
   useEffect(() => {
     if (paid) return;
