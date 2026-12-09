@@ -394,6 +394,12 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
               <strong>Cartão de crédito</strong> em até {pricing.maxInstallments}x ({pricing.installmentsNoInterest}x sem juros).
             </p>
             <p className="text-neutral-500">Ao continuar, você vai para o checkout seguro da InfinitePay e volta para cá depois do pagamento.</p>
+            {p.hasPix && (
+              <p className="border-l-2 border-green-600 pl-3 text-neutral-700">
+                Na tela da InfinitePay, toque em <strong>Pix</strong>: o total aparece cheio até você escolher, e o desconto entra na hora (
+                <strong>{formatBRL(pixTotal)}</strong>).
+              </p>
+            )}
             {testMode && (
               <p className="mt-2 border border-amber-300 bg-amber-50 p-2 text-amber-900">
                 Modo de teste: a InfinitePay ainda não está configurada. O pagamento será simulado.
@@ -528,6 +534,11 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
           >
             {submitting ? "Abrindo pagamento…" : "Ir para o pagamento"}
           </button>
+          {p.hasPix && (
+            <p className="mt-2 text-center text-[12px] text-neutral-600">
+              Na próxima tela, escolha <strong>Pix</strong> para pagar {formatBRL(pixTotal)}.
+            </p>
+          )}
           <TrustSeals
             freeShipping={freeShipping}
             freeShippingFromCents={pricing.freeShippingThresholdCents}

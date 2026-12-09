@@ -267,11 +267,26 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
 
   try {
     const config = getInfinitePayConfig(settings);
+    // A página da InfinitePay só mostra a descrição (sem foto) e corta em ~50 letras: nome curto + cor/tamanho
+    // primeiro, para o cliente ver o que está pagando; o brinde aparece escrito.
+    const short = (l: { title: string; variantLabel?: string | null }) =>
+      `${l.title.replace(/^camiseta\s+/i, "").replace(/\s+—\s+oversized\s+\S+$/i, "")}${l.variantLabel ? ` · ${l.variantLabel}` : ""}`;
+    const giftNote = giftLines.length ? " + ecobag de brinde" : "";
     const itemsForLink =
       discount > 0
-        ? [{ description: `Pedido #${order.number} — ${settings.brand.name}${promoId && promo ? ` (${promo.label})` : ""}`, quantity: 1, priceCents: total }]
+        ? [
+            {
+              description: `${lines.map((l) => `${l.quantity > 1 ? `${l.quantity}x ` : ""}${short(l)}`).join(" + ")}${giftNote}${promoId && promo ? ` (${promo.label})` : ""}`,
+              quantity: 1,
+              priceCents: total,
+            },
+          ]
         : [
-            ...lines.map((l) => ({ description: `${l.title} (${l.variantLabel})`, quantity: l.quantity, priceCents: l.unitPriceCents })),
+            ...lines.map((l, i) => ({
+              description: `${short(l)}${i === lines.length - 1 ? giftNote : ""}`,
+              quantity: l.quantity,
+              priceCents: l.unitPriceCents,
+            })),
             ...(shipping > 0 ? [{ description: "Frete", quantity: 1, priceCents: shipping }] : []),
           ];
     const link = await createCheckoutLink(config, {
