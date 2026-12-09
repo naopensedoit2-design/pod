@@ -125,3 +125,11 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Bloqueio:** conta de anúncios com "limite de gastos da conta atingido" desde 05/12 — só o dono aumenta (Cobrança e pagamentos → Limite de gastos da conta).
 - Pendentes com o dono: aprovar vídeos V4 (fundos), V5 (Texture), V6 (curto) em `design/ads/v3/`; escolher estampas da linha Clube (`design/c06-clube/prompts-nano-banana.md`); e-mail profissional.
 - Feito: painel `/admin/interesse`; mockups YouDraw em `design/mockups-youdraw/` (43 produtos); fotos editoriais Texture retiradas (comprimento errado). Higgsfield congelado (~7 créditos).
+
+## 08/12/2026 — Plano de Sábado, banners v2, e-mail próprio
+- Plano de Sábado no ar (só Classic, 4 cores, custo R$ 34,03) e no feed da Meta.
+- Banners v2 no ar (commit e994e47 + ajuste 947f82b): 3 slides (fase da promoção → Plano de Sábado → Run Club); o Leve 2 entra sozinho em 11/12 00:00. Fonte em `design/banners/v2/folha.js`. Higgsfield: 1,75 crédito gasto na foto base do Run Club (~5 restantes, congelado).
+- Ads: campanha ECL pausada; Prospecção R$ 22/dia + RMK R$ 8/dia; V4/V5 pausados. Saldo pré-pago +R$ 50,18 (Pix) em 08/12 21:30. **A conta não entrega desde 05/12** (gasto zero em 06, 07 e 08/12, mesmo com anúncios ativos e saldo): conferir "Limite de gastos da conta" em Cobrança e pagamentos (só o dono).
+- E-mail: domínio lentoclub.com.br verificado no Resend (DNS no Registro.br: DKIM, rsend, send, DMARC). Vercel: EMAIL_FROM = LENTO <pedidos@lentoclub.com.br> + RESEND_API_KEY (colocada pelo dono). Respostas dos clientes vão para o e-mail de contato da loja (pedidos@ não recebe).
+- Checagem dos anúncios 2x/dia (08:40 e 20:40): pausar prospecção com ≥ R$ 25 gastos e 0 carrinho; orçamento total só muda com "pode" do dono.
+- Pendentes com o dono: tirar o "de R$ 179,90" do Plano de Sábado?; produzir as estampas Run Club (Cooper, Padaria, Tartaruga)?; rotina de estampas (frequência e horário); ligar o popup "Entre pro clube" na sexta; anúncio de catálogo no remarketing (aprovado).
