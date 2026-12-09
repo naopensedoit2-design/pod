@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { StoreHeader } from "@/components/store/header";
 import { StoreFooter } from "@/components/store/footer";
 import { CartDrawer, type CartSuggestion } from "@/components/store/cart-drawer";
@@ -31,7 +32,12 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
       <main className="min-h-[50vh]">{children}</main>
       <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
       <CartDrawer pricing={pricing} suggestions={suggestions} />
-      {settings.club.popupEnabled && <ClubPopup percent={settings.club.percent} />}
+      {/* usePathname no popup: no Suspense para não travar a pré-renderização (Cache Components) */}
+      {settings.club.popupEnabled && (
+        <Suspense fallback={null}>
+          <ClubPopup percent={settings.club.percent} />
+        </Suspense>
+      )}
       <HelpButton whatsapp={settings.company.whatsapp} storeName={settings.brand.name} />
       <TrackingScripts {...settings.tracking} />
     </PromoProvider>
