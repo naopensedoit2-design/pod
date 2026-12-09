@@ -973,9 +973,29 @@ ${cuidados}`,
         await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
                  values (${prod.id}, 'Bege', '#D4C4A8', 'Único', ${b.sku}, ${b.sku}, 2703, 0, 0)`;
       }
+      // fora do "de R$ 179,90 por R$ 109,90" das camisetas (applyStorePatches)
+      await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
       console.log(`[migrate] ecobag ativa: /produto/${prod.slug} (R$ 69,90).`);
     }
     await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
+/** As ecobags saíram no 1º deploy com o preço único das camisetas (R$ 109,90, "de" R$ 179,90). Volta para R$ 69,90 sem "de". Uma vez. */
+async function applyEcobagsPreco(sql) {
+  const id = "product:ecobags-preco:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const ids = ["287534c9-313e-411c-b1d2-695b1bbf8212", "4dd7f8e6-ae8a-44fe-9a4b-8b1f7760ef77"];
+  await sql.begin(async (tx) => {
+    const prods = await tx`update products set price_cents = 6990, compare_at_cents = null, updated_at = now()
+                           where yd_product_id in ${tx(ids)} returning id, slug`;
+    for (const p of prods) {
+      await tx`update variants set price_cents = null where product_id = ${p.id}`;
+      await tx`insert into data_patches (id) values (${"price:10990:" + p.id}) on conflict do nothing`;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] ecobags em R$ 69,90: ${prods.map((p) => p.slug).join(", ") || "nenhuma na loja"}.`);
   });
 }
 
@@ -1050,6 +1070,7 @@ try {
   await safeStep("e01-texture-bege-vinho", () => applyE01TextureBegeVinho(sql));
   await safeStep("plano-de-sabado", () => applyPlanoDeSabado(sql));
   await safeStep("ecobags", () => applyEcobags(sql));
+  await safeStep("ecobags-preco", () => applyEcobagsPreco(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);
