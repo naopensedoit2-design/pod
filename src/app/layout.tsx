@@ -15,7 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   return {
     metadataBase: new URL(siteUrl()),
-    other: { "facebook-domain-verification": "yxk6eh7alfg02wncnuz2rtwt3ab2e8" },
+    // Verificação de domínio: Meta (fixa), Google Merchant Center e Pinterest (códigos nas envs da Vercel, sem segredo)
+    verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+    other: {
+      "facebook-domain-verification": "yxk6eh7alfg02wncnuz2rtwt3ab2e8",
+      ...(process.env.PINTEREST_DOMAIN_VERIFY ? { "p:domain_verify": process.env.PINTEREST_DOMAIN_VERIFY } : {}),
+    },
     title: { default: s.seo.title, template: `%s | ${s.brand.name}` },
     description: s.seo.description,
     icons: { icon: s.brand.faviconUrl },
