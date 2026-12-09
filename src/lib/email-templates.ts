@@ -1,5 +1,5 @@
 import "server-only";
-import { canonicalTrackingUrl } from "@/lib/tracking-url";
+import { canonicalTrackingUrl, isJtTracking } from "@/lib/tracking-url";
 import type { Order, OrderItem } from "@/db/schema";
 import { formatBRL } from "./format";
 import { orderDiscountLabel } from "./promo";
@@ -100,6 +100,7 @@ export function orderShippedEmail(settings: StoreSettings, baseUrl: string, orde
 <p>O pedido <strong>#${order.number}</strong> foi enviado${order.carrier ? ` pela ${esc(order.carrier)}` : ""}.</p>
 ${order.trackingCode ? `<p style="font-size:18px;letter-spacing:.08em;background:#f4f2ee;padding:12px 16px;display:inline-block"><strong>${esc(order.trackingCode)}</strong></p>` : ""}
 ${button(track, "Rastrear entrega", settings.theme.button)}
+${isJtTracking(order.trackingUrl, order.carrier) ? `<p style="color:#555;font-size:14px">No site da J&amp;T, cole o código acima no campo de rastreio, toque em pesquisar e arraste a peça do quebra-cabeça para ver o caminho da sua encomenda.</p>` : ""}
 ${address(order)}`;
   return { subject: `Pedido #${order.number} enviado — acompanhe a entrega`, html: layout(settings, baseUrl, "Pedido enviado", body) };
 }

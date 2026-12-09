@@ -1,4 +1,5 @@
-import { canonicalTrackingUrl } from "@/lib/tracking-url";
+import { canonicalTrackingUrl, isJtTracking } from "@/lib/tracking-url";
+import { CopyCode } from "@/components/store/copy-code";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -89,15 +90,26 @@ async function OrderContent({ params }: { params: PageProps<"/pedido/[token]">["
       )}
 
       {order.trackingCode && (
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-2 border-black p-4">
-          <div>
-            <p className="text-xs tracking-wider text-neutral-500 uppercase">Código de rastreio{order.carrier ? ` · ${order.carrier}` : ""}</p>
-            <p className="mt-1 text-lg font-bold tracking-wider">{order.trackingCode}</p>
+        <div className="mt-8 border-2 border-black p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs tracking-wider text-neutral-500 uppercase">Código de rastreio{order.carrier ? ` · ${order.carrier}` : ""}</p>
+              <p className="mt-1 text-lg font-bold tracking-wider select-all">{order.trackingCode}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <CopyCode code={order.trackingCode} className="border-2 border-black px-4 py-2.5 text-xs font-bold tracking-[0.14em] uppercase" />
+              {order.trackingUrl && (
+                <a href={canonicalTrackingUrl(order.trackingUrl) ?? undefined} target="_blank" rel="noreferrer" className="font-wide bg-black px-5 py-3 text-xs font-bold tracking-[0.18em] text-white uppercase">
+                  Rastrear
+                </a>
+              )}
+            </div>
           </div>
-          {order.trackingUrl && (
-            <a href={canonicalTrackingUrl(order.trackingUrl) ?? undefined} target="_blank" rel="noreferrer" className="font-wide bg-black px-5 py-3 text-xs font-bold tracking-[0.18em] text-white uppercase">
-              Rastrear
-            </a>
+          {isJtTracking(order.trackingUrl, order.carrier) && (
+            <p className="mt-3 text-sm text-neutral-600">
+              No site da J&amp;T: cole o código no campo de rastreio, toque em pesquisar e arraste a peça do quebra-cabeça. Aí aparece todo o caminho da
+              sua encomenda.
+            </p>
           )}
         </div>
       )}
