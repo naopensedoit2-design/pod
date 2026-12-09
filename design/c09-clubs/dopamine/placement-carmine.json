@@ -1,0 +1,16 @@
+{
+ "out": "dopamine/previa-carmine.jpg",
+ "base": "75",
+ "placements": {
+  "Vermelho Carmine/back": {
+   "x": 0.3694,
+   "y": 0.2015,
+   "width": 0.2591,
+   "height": 0.1956,
+   "cm": [
+    26.9,
+    20.3
+   ]
+  }
+ }
+}

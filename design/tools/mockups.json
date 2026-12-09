@@ -328,5 +328,36 @@
     }
    }
   }
+ },
+ "75": {
+  "label": "Streetwear 30.1",
+  "catalog_name": "Camiseta Streetwear 30.1",
+  "cm_per_px": 0.104,
+  "front_offset_cm": 10.0,
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "_nota": "Geometria estimada em 09/12/2026 (escala pela largura do corpo comparada à base 40; costura = topo da gola + 3,2 cm). Serve para prévia, não para medida fina.",
+  "colors": {
+   "Vermelho Carmine": {
+    "hex": "#960018",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/7GhjPn9k0VQnLlZHv0pVhzKeCBDkbtNJoRcuHmmu.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/HGSbxdNhjo0hDdRzVm39sYwUSxq5Wfyrosqzj98R.png",
+     "cx": 499,
+     "seam": 115
+    }
+   }
+  }
  }
 }

@@ -1,0 +1,26 @@
+{
+ "out": "dopamine/previa-classic.jpg",
+ "base": "40",
+ "placements": {
+  "Chocolate/back": {
+   "x": 0.3537,
+   "y": 0.1687,
+   "width": 0.2926,
+   "height": 0.2209,
+   "cm": [
+    26.9,
+    20.3
+   ]
+  },
+  "Preta/back": {
+   "x": 0.3527,
+   "y": 0.1717,
+   "width": 0.2926,
+   "height": 0.2209,
+   "cm": [
+    26.9,
+    20.3
+   ]
+  }
+ }
+}
