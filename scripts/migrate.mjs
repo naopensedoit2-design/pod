@@ -1000,6 +1000,24 @@ async function applyEcobagsPreco(sql) {
 }
 
 /**
+ * Popup "Entre pro clube" ligado já (dono, 09/12/2026: "liga, quero vender"), antes da sexta. Grava também a marca do
+ * cron da sexta (club:popup-leve2) para ele não religar se for desligado no painel depois. Uma vez.
+ */
+async function applyClubPopupAgora(sql) {
+  const id = "club:popup-agora:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql.begin(async (tx) => {
+    await tx`update settings
+             set data = jsonb_set(data, '{club}', coalesce(data->'club', '{}'::jsonb) || '{"popupEnabled": true}'::jsonb), updated_at = now()
+             where id = 'store'`;
+    await tx`insert into data_patches (id) values ('club:popup-leve2') on conflict do nothing`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+  console.log("[migrate] popup \"Entre pro clube\" ligado (10% na 1ª compra, cupom do painel).");
+}
+
+/**
  * Hero v2 (aprovado pelo dono em 09/12/2026: "Sim" para colocar os banners no site). O 1º slide continua vindo de
  * src/lib/promo.ts por fase, agora com as artes v2 (Black até 10/12 23:59, Leve 2 a partir de 11/12 00:00); 2º slide
  * Plano de Sábado e 3º Run Club (E02 Off-White). Desativa os slides antigos da Texture e do Clube, sem apagar (a foto do
@@ -1071,6 +1089,7 @@ try {
   await safeStep("plano-de-sabado", () => applyPlanoDeSabado(sql));
   await safeStep("ecobags", () => applyEcobags(sql));
   await safeStep("ecobags-preco", () => applyEcobagsPreco(sql));
+  await safeStep("club-popup-agora", () => applyClubPopupAgora(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);
