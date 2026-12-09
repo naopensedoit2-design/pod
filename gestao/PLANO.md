@@ -4,25 +4,30 @@ Objetivo: loja pronta para vender e anunciar (carrossel patrocinado), com experi
 Legenda: `[ ]` aberto · `[x]` feito · `(dono)` só o dono faz · `(ok)` precisa de aprovação antes.
 
 ## Fase 2 — vender por anúncio (plano de 01/12/2026)
-Sem redes sociais por enquanto: venda por anúncio (Facebook e Instagram via Página, catálogo e carrossel), site como vitrine principal.
+Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google Shopping e Pinterest) e, desde 10/12, um pacote semanal de posts no Instagram (`INSTAGRAM.md`). O site é a vitrine principal. Mercado Livre e atendente de WhatsApp com IA só acima de R$ 2 mil de faturamento (dono, 09/12).
 1. [ ] Limpeza do catálogo: arquivar na loja tudo menos os pilotos; recriar a grade aprovada com nomes e SKUs padronizados. → `operador-youdraw` + `operador-loja` (ok)
 2. [~] Fotos profissionais: pack editorial de 16 fotos pronto (`design/modelos/editorial-luxo/`), IA veste a peça a partir da foto real. Falta o dono escolher e o `operador-loja` publicar. (ok)
 3. [ ] Site no celular 100%: auditoria de compra completa (produto → carrinho → checkout → Pix) em 3 tamanhos de tela. → `operador-loja`
-4. [ ] Base de anúncio: Página do Facebook, conta de anúncio da LENTO, pixel + API de conversões (compra), feed de catálogo (`/feed`). → gerente + `operador-loja`
-5. [ ] Campanha teste: catálogo (Advantage+) + carrossel no feed, R$ 20/dia por 5 dias, relatório no 3º dia. (ok)
-6. [ ] Depois: Pinterest (conta comercial + catálogo), redes orgânicas quando houver estrutura.
+4. [~] Base de anúncio: Página, conta de anúncio, pixel com produtos em todos os eventos (compra desde 09/12) e feed de catálogo (`/api/feed/meta`) prontos. Falta a API de conversões. → gerente + `operador-loja`
+5. [x] Anúncios no ar: prospecção R$ 22/dia + catálogo (quem viu ou pôs no carrinho) R$ 8/dia; checagem automática 08:40 e 20:40.
+6. [~] Catálogo grátis: feeds `/api/feed/google` e `/api/feed/pinterest` no ar (09/12). Falta o dono criar as contas e mandar os códigos de verificação.
 
-## Agora (P0)
-- [ ] (dono) **Primeiro pedido real: E02 Off-White para ele.** Teste de ponta a ponta (checkout, Pix, pedido na YouDraw). → `operador-loja` acompanha e confere.
+## Agora (P0) — atualizado em 09/12
+- [ ] (dono) Google Merchant Center e Pinterest Business: criar as contas, mandar os 2 códigos de verificação (eu coloco na Vercel) e cadastrar os feeds.
+- [ ] (dono) Agendar a semana 1 do Instagram no Business Suite (`INSTAGRAM.md`).
+- [ ] (dono) Gerar as estampas Run Club v2 com as referências dele (`design/c06-clube/prompts-run-club-v2.md`) e mandar os PNGs → vetor, arquivo de impressão, prévia. Produto só com ok.
+- [ ] (dono) WhatsApp para os clientes antigos (as 32 pessoas das avaliações "Antes do site"): última chamada da Black (10/12) e Leve 2 (11/12).
+- [ ] (dono) Pedir foto vestindo e avaliação ao cliente do pedido #1004, em troca de cupom.
+- [x] (dono) **Primeiro pedido real: E02 Off-White para ele.** Teste de ponta a ponta (checkout, Pix, pedido na YouDraw). → `operador-loja` acompanha e confere.
 - [ ] (dono) Responder as perguntas curtas (regime tributário, conta de anúncio, etc.).
-- [ ] Conferir o **pixel de compra** da Meta (precisa da conta de anúncio certa). → gerente
+- [x] Conferir o **pixel de compra** da Meta: saudável, 93% dos produtos casam com o catálogo; a compra passou a mandar os produtos em 09/12.
 - [ ] (dono) Apagar na YouDraw as 8 versões antigas (ver `STATUS.md`).
 
 ## Em seguida (P1)
 - [ ] (ok) Fotos com modelo que faltam (Torra Lenta Azul Marinho, Caramelo e Manga Rosa na Branca, Branco Gelo do E01): precisa liberar a geração na Higgsfield. → gerente
 - [ ] (ok) Refazer E02, E03, E07 a partir do PDF vetorial (300 DPI reais) e recriar os produtos. → `operador-youdraw`
 - [ ] (ok) Melhorar a resolução das 3 artes de IA (gerar em 4K). → skill `estampas-lento`
-- [ ] Carrinho abandonado (e-mail ou WhatsApp). → `operador-loja`
+- [x] Pedido não pago: e-mail automático de 1 h a 48 h depois (09/12). Carrinho sem e-mail continua sem lembrete.
 - [ ] (ok) Campanha de vendas: montar e disparar com o orçamento aprovado; relatório de 3 dias. → gerente
 
 ## Depois (P2)

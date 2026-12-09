@@ -150,3 +150,26 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - Lição: produto novo criado por patch precisa gravar a marca `price:10990:<id>` em data_patches, senão o ajuste antigo de preço único o coloca em R$ 109,90 "de" R$ 179,90 (aconteceu com as ecobags por ~10 min; corrigido pelo patch `product:ecobags-preco:v1`).
 - YouDraw PRO assinado em 08/12: meta de R$ 150 de lucro em 30 dias (até 07/01) para manter.
 - Artes compradas: Vexels (licença merch) ou Creative Fabrica (biblioteca Full POD). Evitar Envato Elements (proíbe POD) e "packs" do Hotmart.
+
+## 09/12/2026 (noite) — catálogos, Instagram e estampas
+- Dono aprovou: os 3 canais grátis (Google Shopping, Pinterest, posts semanais no Instagram), anúncio de catálogo e mais estampas. Mercado Livre e atendente de WhatsApp com IA ficam para quando o faturamento passar de R$ 2 mil.
+- **Anúncio de catálogo no ar** (campanha 120257190988150321, R$ 8/dia):
+  - Carrossel que mostra a camiseta que cada pessoa viu.
+  - Público: viu ou pôs no carrinho nos últimos 14 dias, sem quem comprou.
+  - Otimizado para visita à página. O remarketing antigo, otimizado para compra, entregou 1 impressão em 7 dias: público pequeno e evento raro.
+  - O remarketing antigo (120257111303030321) foi pausado; o total segue R$ 30/dia.
+  - A checagem automática das 08:40 e 20:40 passou a olhar o catálogo. Não pausa sozinha; avisa se passar de R$ 25 sem carrinho.
+- Pixel: o evento de compra ia sem os produtos. Desde o commit aa8831b manda os slugs. A saúde do catálogo é boa: 93% dos eventos casam com os produtos.
+- **Feeds grátis no ar**: `/api/feed/google` e `/api/feed/pinterest`.
+  - 164 itens e 15 modelos, preço real sem "de/por", frete grátis.
+  - As ecobags ficam fora: estão abaixo do frete grátis.
+  - Falta o dono: criar o Merchant Center e o Pinterest Business e mandar os códigos de verificação (`GOOGLE_SITE_VERIFICATION`, `PINTEREST_DOMAIN_VERIFY`).
+- Instagram: pacote da semana 1 (10 a 17/12) em `INSTAGRAM.md`. São 7 posts com mídia que já existia (banners, carrossel, vídeos v4/v5/v6, ecobag). O dono agenda no Business Suite.
+- Estampas: prompts Run Club v2 (Cooper, Padaria, Tartaruga) em `design/c06-clube/prompts-run-club-v2.md`. O dono gera com as referências dele e manda os PNGs; eu faço o vetor e a prévia; produto só com ok.
+- Também no ar hoje:
+  - Termômetro de interesse no painel.
+  - Rastreio J&T com link direto e botão de copiar o código.
+  - Aviso do Pix antes da tela da InfinitePay.
+  - Avatar da InfinitePay (`design/marca/lento-perfil-infinitepay.png`), para o dono subir.
+- Clientes antigos (as 32 pessoas das avaliações "Antes do site"): o dono manda WhatsApp para a última chamada (10/12) e o Leve 2 (11/12).
+
