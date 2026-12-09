@@ -5,6 +5,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/format";
 import type { PromoSlide } from "@/lib/promo";
 import { usePromo } from "./promo-client";
+import bannerAvif from "@/data/banner-avif.json";
+
+// Banners com versão AVIF (scripts/banners-avif.mjs, roda no build): ≈ 4x menores; o JPG fica de reserva.
+const AVIF = bannerAvif as Record<string, string>;
+const avifOf = (src: string | null | undefined) =>
+  src && AVIF[src] ? `${src.replace(/\.(jpe?g|png)$/i, ".avif")}?v=${AVIF[src]}` : null;
 
 type Slide = PromoSlide;
 
@@ -60,11 +66,15 @@ export function HeroCarousel({ slides: panelSlides }: { slides: Slide[] }) {
           >
             {s.imageDesktop || s.imageMobile ? (
               <picture>
+                {s.imageMobile && avifOf(s.imageMobile) && <source media="(max-width: 767px)" type="image/avif" srcSet={avifOf(s.imageMobile)!} />}
                 {s.imageMobile && <source media="(max-width: 767px)" srcSet={s.imageMobile} />}
+                {avifOf(s.imageDesktop) && <source media={s.imageMobile ? "(min-width: 768px)" : undefined} type="image/avif" srcSet={avifOf(s.imageDesktop)!} />}
                 <img
                   src={s.imageDesktop ?? s.imageMobile ?? ""}
                   alt={s.title}
                   loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  decoding={i === 0 ? "sync" : "async"}
                   className="block aspect-[4/5] w-full object-cover md:aspect-[16/6]"
                 />
               </picture>

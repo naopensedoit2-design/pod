@@ -558,8 +558,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
                 {p.hasPix && <span className="ml-1 text-xs font-semibold text-green-700">no Pix</span>}
               </p>
               <p className="truncate text-[11px] text-neutral-500">
-                {p.hasPix ? `ou ${formatBRL(total)} no cartão · ` : ""}
-                {freeShipping ? "frete grátis" : "frete pelo CEP"}
+                {p.hasPix ? `ou ${formatBRL(total)} no cartão` : freeShipping ? "frete grátis" : "frete pelo CEP"}
               </p>
             </div>
             <button

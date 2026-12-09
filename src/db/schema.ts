@@ -227,6 +227,8 @@ export const orders = pgTable(
     paidAmountCents: integer("paid_amount_cents"),
     receiptUrl: text("receipt_url"),
     paidAt: timestamp("paid_at", { withTimezone: true }),
+    /** Quando o lembrete "seu pedido está te esperando" foi enviado (pedido criado e não pago). Um por pedido. */
+    paymentReminderAt: timestamp("payment_reminder_at", { withTimezone: true }),
 
     ydOrderId: text("yd_order_id"),
     ydPublicCode: text("yd_public_code"),

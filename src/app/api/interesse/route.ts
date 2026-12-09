@@ -1,7 +1,10 @@
 import { sql } from "drizzle-orm";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { productEvents } from "@/db/schema";
+import { maybeSendPaymentReminders } from "@/lib/payment-reminder";
+import { getBaseUrlFromRequest } from "@/lib/site-url";
 
 // Interesse por produto (/admin/interesse): recebe view, add_to_cart, checkout_view (abriu o checkout) e checkout (enviou) via sendBeacon.
 // Sem dados pessoais: só ids de produto, a sessão anônima do navegador e as utm da visita.
@@ -77,5 +80,7 @@ export async function POST(req: Request) {
     console.error("[interesse] evento não gravado:", err);
     return reply(500);
   }
+  // lembrete de pedido não pago "de carona" nas visitas (no máximo a cada 10 min por instância)
+  after(() => maybeSendPaymentReminders(getBaseUrlFromRequest(req)));
   return reply(204);
 }

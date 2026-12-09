@@ -68,6 +68,32 @@ ${button(`${baseUrl}/pedido/${order.token}`, "Acompanhar pedido", settings.theme
   return { subject: `Pedido #${order.number} confirmado ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido confirmado", body) };
 }
 
+/** Lembrete para pedido criado e não pago (uma vez, de 1 h a 48 h depois): leva direto ao pagamento. */
+export function paymentReminderEmail(
+  settings: StoreSettings,
+  baseUrl: string,
+  order: Order,
+  items: OrderItem[],
+  promo: { label: string; pixPercent: number; lastDay: string | null } | null,
+) {
+  const first = order.name.split(" ")[0];
+  const payUrl = order.checkoutUrl || `${baseUrl}/pedido/${order.token}`;
+  const pix =
+    promo && promo.pixPercent > 0
+      ? `<p style="margin:16px 0;padding:12px 14px;background:#ecfdf3;border:1px solid #a7f3d0;font-size:14px"><strong>${esc(promo.label)}:</strong> Pix com ${promo.pixPercent}% OFF${promo.lastDay ? ` até ${esc(promo.lastDay)}` : ""}. No Pix a aprovação é na hora.</p>`
+      : `<p style="font-size:14px">No Pix a aprovação é na hora.</p>`;
+  const body = `<h1 style="font-size:22px;margin:8px 0 12px">Seu pedido está te esperando, ${esc(first)}.</h1>
+<p>O pedido <strong>#${order.number}</strong> foi criado, mas o pagamento ainda não caiu. Falta só finalizar.</p>
+${itemsTable(items, order)}
+${pix}
+${button(payUrl, "Finalizar pagamento", settings.theme.button)}
+<p style="color:#777;font-size:13px">Pagamento seguro pela InfinitePay. Se você já pagou, pode ignorar este e-mail. Dúvidas? É só responder.</p>`;
+  return {
+    subject: `Seu pedido #${order.number} está te esperando ✦ ${settings.brand.name}`,
+    html: layout(settings, baseUrl, "Pedido aguardando pagamento", body),
+  };
+}
+
 export function orderShippedEmail(settings: StoreSettings, baseUrl: string, order: Order) {
   const track = canonicalTrackingUrl(order.trackingUrl) || `${baseUrl}/pedido/${order.token}`;
   const body = `<h1 style="font-size:22px;margin:8px 0 12px">Seu pedido está a caminho</h1>

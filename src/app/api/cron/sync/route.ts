@@ -6,6 +6,7 @@ import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 import { isYouDrawConfigured } from "@/lib/youdraw";
 import { syncMetaAdSpend } from "@/lib/meta-spend";
+import { sendPaymentReminders } from "@/lib/payment-reminder";
 
 /**
  * Reconciliação periódica (Vercel Cron): atualiza status/rastreio dos pedidos na YouDraw
@@ -18,9 +19,11 @@ export async function GET(req: Request) {
   }
   // gasto de anúncio da Meta vira despesa (painel → Despesas); falha aqui não impede o resto
   const metaSpend = await syncMetaAdSpend().catch((e: Error) => ({ days: 0, skipped: e.message }));
-  if (!isYouDrawConfigured()) return Response.json({ ok: true, metaSpend, skipped: "YouDraw não configurada" });
-
   const baseUrl = getBaseUrlFromRequest(req);
+  // lembrete de pedido não pago (também roda "de carona" nas visitas, ver /api/interesse)
+  const reminders = await sendPaymentReminders(baseUrl, 20).catch((e: Error) => ({ sent: 0, failed: 0, error: e.message }));
+  if (!isYouDrawConfigured()) return Response.json({ ok: true, metaSpend, reminders, skipped: "YouDraw não configurada" });
+
   const since = new Date(Date.now() - 45 * 24 * 3600_000);
   const settings = await getSettingsFresh();
 
@@ -56,5 +59,5 @@ export async function GET(req: Request) {
     if (r.ok) result.synced++;
     else if (r.error) result.errors.push(`#${o.id}: ${r.error}`);
   }
-  return Response.json({ ok: true, metaSpend, ...result });
+  return Response.json({ ok: true, metaSpend, reminders, ...result });
 }
