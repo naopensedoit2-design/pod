@@ -192,3 +192,4 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 
 
 - **Low Cortisol duplicada na YouDraw:** e1f39bf8 (Off-White) e edf96a72 (Branca) são a mesma arte e a mesma tinta; a divisão foi da ferramenta (um produto por cor), não do design. Plano: dono acrescenta Branca na e1f39bf8, ajusta o peito, apaga edf96a72 (e as antigas 4e04c6ac e 833eb5c7); depois atualizo os SKUs e as fotos na loja.
+- **Conferência site × YouDraw (10/12):** as 258 variações à venda têm SKU existente na YouDraw. Corrigido: Low Cortisol Branca (produto unificado e1f39bf8; fotos de frente com o peito novo) e XG das E01 Suedine (a YouDraw trocou XG por G1/G2/G3; virou G1). 15 produtos antigos na YouDraw não são usados pelo site (lista na conversa de 10/12); o dono pode apagar. Carrossel dos Clubs: cartões 2, 4 e 5 mostram a estampa antiga (pequena; o 5 é Areia com letra bordô, que não existe mais).
