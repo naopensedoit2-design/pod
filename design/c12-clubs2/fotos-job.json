@@ -1,0 +1,235 @@
+{
+ "out": "fotos",
+ "items": [
+  {
+   "name": "running-late-club-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/running-late-club.png",
+   "placement": {
+    "x": 0.2985,
+    "y": 0.173,
+    "width": 0.403,
+    "height": 0.522
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "running-late-club-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/running-late-club.png",
+   "placement": {
+    "x": 0.2985,
+    "y": 0.173,
+    "width": 0.403,
+    "height": 0.522
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "running-late-club-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes/running-late-club.png",
+   "placement": {
+    "x": 0.2985,
+    "y": 0.173,
+    "width": 0.403,
+    "height": 0.522
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "long-coffee-zero-hurry-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/long-coffee-zero-hurry.png",
+   "placement": {
+    "x": 0.3254,
+    "y": 0.173,
+    "width": 0.3493,
+    "height": 0.5222
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "long-coffee-zero-hurry-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/long-coffee-zero-hurry.png",
+   "placement": {
+    "x": 0.3254,
+    "y": 0.173,
+    "width": 0.3493,
+    "height": 0.5222
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "long-coffee-zero-hurry-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes/long-coffee-zero-hurry.png",
+   "placement": {
+    "x": 0.3254,
+    "y": 0.173,
+    "width": 0.3493,
+    "height": 0.5222
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "low-endurance-culture-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/low-endurance-culture.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.3578
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "low-endurance-culture-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/low-endurance-culture.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.3578
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "low-endurance-culture-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes/low-endurance-culture.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.3578
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "go-slow-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/go-slow.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.3893
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "go-slow-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/go-slow.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.3893
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "go-slow-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes/go-slow.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.3893
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "espresso-yourself-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/espresso-yourself.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.4837
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "espresso-yourself-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/espresso-yourself.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.4837
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "espresso-yourself-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes/espresso-yourself.png",
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.4837
+   },
+   "kind": "full",
+   "dark": false
+  }
+ ]
+}

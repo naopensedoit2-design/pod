@@ -1046,6 +1046,48 @@ Edição limitada da linha Clubs.`;
 }
 
 /**
+ * Clubs 2 (dono, 10/12/2026: "Essas estampas foram criadas agora há pouco... pode só criar os produtos na loja e na
+ * YouDraw"): Running Late Club, Long Coffee Zero Hurry, Low Endurance Culture, Go Slow e Espresso Yourself. Oversized
+ * Classic (base 40), Off-White e Branca, R$ 119,90 sem "de", estampa só nas costas no tamanho máximo. Mesmo formato do
+ * applyClubsC09: produtos e SKUs em src/data/c12-produtos.json e fotos em product-photos.json (versão c12-v1). Uma vez.
+ */
+async function applyClubsC12(sql) {
+  const id = "product:c12-clubs2:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const prods = JSON.parse(readFileSync(new URL("../src/data/c12-produtos.json", import.meta.url), "utf8"));
+  const photos = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"));
+  await sql.begin(async (tx) => {
+    const tshirt = await findTshirtCategoryId(tx);
+    for (const p of prods) {
+      let [prod] = await tx`select id, slug from products where yd_product_id = ${p.yd} order by id limit 1`;
+      if (!prod) {
+        const slug = await uniqueSlug(tx, p.title);
+        [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                          values (${p.title}, ${slug}, ${p.desc}, ${tshirt}, 'active', ${p.price}, null, true, ${p.yd}, now(), 'Cor', 'Tamanho') returning id, slug`;
+      }
+      for (const [i, [color, hex, size, sku, cost]] of p.rows.entries()) {
+        const [v] = await tx`select id from variants where product_id = ${prod.id} and yd_sku = ${sku} limit 1`;
+        if (v) continue;
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      }
+      const ph = photos[p.yd];
+      if (ph?.images?.length) {
+        await tx`delete from product_images where product_id = ${prod.id}`;
+        for (const [i, img] of ph.images.entries()) {
+          await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt ?? ""}, ${img.color ?? ""}, ${i})`;
+        }
+        await tx`insert into data_patches (id) values (${`product-photos:${p.yd}:${ph.version}`}) on conflict do nothing`;
+      }
+      await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
+      console.log(`[migrate] Clubs 2: /produto/${prod.slug} (${p.rows.length} variações, R$ ${(p.price / 100).toFixed(2)}).`);
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
+/**
  * Dopamine Off White, letra azul (dono, 10/12/2026): o dono apagou na YouDraw a versão com a estampa pequena (a12891c0)
  * e pediu de novo no tamanho que ele usou na letra branca. Produto novo 4cfb6fc3; as 6 variações Off White da loja
  * passam para os SKUs novos (mesmo custo, R$ 55,21). A foto nova entra pelo manifesto (versão c09-v3). Uma vez.
@@ -1320,6 +1362,7 @@ try {
   await safeStep("dopamine-v2", () => applyDopamineV2(sql));
   await safeStep("skus-conferidos", () => applySkusConferidos(sql));
   await safeStep("dopamine-off-white-v2", () => applyDopamineOffWhiteV2(sql));
+  await safeStep("clubs-c12", () => applyClubsC12(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

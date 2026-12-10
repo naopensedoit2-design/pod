@@ -1,0 +1,57 @@
+{
+ "running-late-club": {
+  "svg": "vetor/running-late-club.svg",
+  "caixa_4x": [
+   311,
+   324,
+   3270,
+   4157
+  ],
+  "proporcao": 0.772,
+  "fundo_removido": null
+ },
+ "long-coffee-zero-hurry": {
+  "svg": "vetor/long-coffee-zero-hurry.svg",
+  "caixa_4x": [
+   329,
+   212,
+   3127,
+   4394
+  ],
+  "proporcao": 0.6691,
+  "fundo_removido": null
+ },
+ "low-endurance-culture": {
+  "svg": "vetor/low-endurance-culture.svg",
+  "caixa_4x": [
+   245,
+   1087,
+   2610,
+   3130
+  ],
+  "proporcao": 1.1576,
+  "fundo_removido": null
+ },
+ "go-slow": {
+  "svg": "vetor/go-slow.svg",
+  "caixa_4x": [
+   171,
+   888,
+   3286,
+   3818
+  ],
+  "proporcao": 1.0631,
+  "fundo_removido": null
+ },
+ "espresso-yourself": {
+  "svg": "vetor/espresso-yourself.svg",
+  "caixa_4x": [
+   31,
+   52,
+   5873,
+   6876
+  ],
+  "proporcao": 0.8561,
+  "fundo_removido": "#F5F0E4"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "running-late-club": {
+  "arte": "artes/running-late-club.png",
+  "px": [
+   4383,
+   5677
+  ],
+  "cm": [
+   37.11,
+   48.07
+  ],
+  "placement": {
+   "x": 0.2985,
+   "y": 0.173,
+   "width": 0.403,
+   "height": 0.522
+  }
+ },
+ "long-coffee-zero-hurry": {
+  "arte": "artes/long-coffee-zero-hurry.png",
+  "px": [
+   3797,
+   5677
+  ],
+  "cm": [
+   32.15,
+   48.07
+  ],
+  "placement": {
+   "x": 0.3254,
+   "y": 0.173,
+   "width": 0.3493,
+   "height": 0.5222
+  }
+ },
+ "low-endurance-culture": {
+  "arte": "artes/low-endurance-culture.png",
+  "px": [
+   4501,
+   3890
+  ],
+  "cm": [
+   38.11,
+   32.94
+  ],
+  "placement": {
+   "x": 0.293,
+   "y": 0.173,
+   "width": 0.414,
+   "height": 0.3578
+  }
+ },
+ "go-slow": {
+  "arte": "artes/go-slow.png",
+  "px": [
+   4503,
+   4234
+  ],
+  "cm": [
+   38.13,
+   35.85
+  ],
+  "placement": {
+   "x": 0.293,
+   "y": 0.173,
+   "width": 0.414,
+   "height": 0.3893
+  }
+ },
+ "espresso-yourself": {
+  "arte": "artes/espresso-yourself.png",
+  "px": [
+   4502,
+   5260
+  ],
+  "cm": [
+   38.12,
+   44.53
+  ],
+  "placement": {
+   "x": 0.293,
+   "y": 0.173,
+   "width": 0.414,
+   "height": 0.4837
+  }
+ }
+}

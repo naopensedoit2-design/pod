@@ -1,0 +1,77 @@
+{
+ "running-late-club": {
+  "nome": "Camiseta Running Late Club",
+  "artworkId": 95179,
+  "productId": "a10adc5e-b57a-4751-859f-25194a686d7f",
+  "placement": {
+   "x": 0.2985,
+   "y": 0.173,
+   "width": 0.403,
+   "height": 0.522
+  },
+  "mockups": {
+   "Off-White": "mockups/running-late-club-0.png",
+   "Branca": "mockups/running-late-club-1.png"
+  }
+ },
+ "long-coffee-zero-hurry": {
+  "nome": "Camiseta Long Coffee Zero Hurry",
+  "artworkId": 95180,
+  "productId": "d74b6c31-fd4e-4e0b-bcf3-d0c03b332938",
+  "placement": {
+   "x": 0.3254,
+   "y": 0.173,
+   "width": 0.3493,
+   "height": 0.5222
+  },
+  "mockups": {
+   "Off-White": "mockups/long-coffee-zero-hurry-0.png",
+   "Branca": "mockups/long-coffee-zero-hurry-1.png"
+  }
+ },
+ "low-endurance-culture": {
+  "nome": "Camiseta Low Endurance Culture",
+  "artworkId": 95181,
+  "productId": "60d05ca4-5ce9-4a00-a802-466a300a9f6a",
+  "placement": {
+   "x": 0.293,
+   "y": 0.173,
+   "width": 0.414,
+   "height": 0.3578
+  },
+  "mockups": {
+   "Off-White": "mockups/low-endurance-culture-0.png",
+   "Branca": "mockups/low-endurance-culture-1.png"
+  }
+ },
+ "go-slow": {
+  "nome": "Camiseta Go Slow",
+  "artworkId": 95182,
+  "productId": "05fc43f1-428e-49c4-9faf-6feb7fb2472b",
+  "placement": {
+   "x": 0.293,
+   "y": 0.173,
+   "width": 0.414,
+   "height": 0.3893
+  },
+  "mockups": {
+   "Off-White": "mockups/go-slow-0.png",
+   "Branca": "mockups/go-slow-1.png"
+  }
+ },
+ "espresso-yourself": {
+  "nome": "Camiseta Espresso Yourself",
+  "artworkId": 95183,
+  "productId": "03e3c5bd-9da8-4b61-af5c-f4e08fe307fa",
+  "placement": {
+   "x": 0.293,
+   "y": 0.173,
+   "width": 0.414,
+   "height": 0.4837
+  },
+  "mockups": {
+   "Off-White": "mockups/espresso-yourself-0.png",
+   "Branca": "mockups/espresso-yourself-1.png"
+  }
+ }
+}
