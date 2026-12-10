@@ -4,13 +4,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { orders, products } from "@/db/schema";
+import { orderEvents, orders, products } from "@/db/schema";
 import { isEmailConfigured } from "@/lib/email";
 import { isPaymentTestMode } from "@/lib/infinitepay";
 import { getSettings } from "@/lib/settings";
+import type { StoreSettings } from "@/lib/settings-schema";
 import { cn, formatBRL, formatCep, formatDateTime } from "@/lib/format";
+import { EVENTO_PESQUISA, recompensaDoEvento, recompensaVigente } from "@/lib/pos-venda";
 import { orderDiscountLabel } from "@/lib/promo";
 import { simulatePaymentAction } from "../../actions";
 import { OrderClientEffects } from "./order-effects";
@@ -25,11 +27,29 @@ const STEPS = [
   { key: "delivered", label: "Entregue" },
 ];
 
-async function OrderContent({ params }: { params: PageProps<"/pedido/[token]">["params"] }) {
+/** Faixa de quem respondeu o bilhete do e-mail "a caminho" (?pesquisa=1): a recompensa gravada junto com a resposta. */
+async function bilheteDestravado(orderId: number, settings: StoreSettings) {
+  const [ev] = await db
+    .select({ data: orderEvents.data })
+    .from(orderEvents)
+    .where(and(eq(orderEvents.orderId, orderId), eq(orderEvents.type, EVENTO_PESQUISA)))
+    .orderBy(asc(orderEvents.id))
+    .limit(1);
+  return ev ? (recompensaDoEvento(ev.data) ?? recompensaVigente(settings)) : null;
+}
+
+async function OrderContent({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/pedido/[token]">["params"];
+  searchParams: PageProps<"/pedido/[token]">["searchParams"];
+}) {
   const { token } = await params;
   const order = await db.query.orders.findFirst({ where: eq(orders.token, token), with: { items: true } });
   if (!order) notFound();
   const settings = await getSettings();
+  const bilhete = (await searchParams).pesquisa === "1" ? await bilheteDestravado(order.id, settings) : null;
   const testMode = isPaymentTestMode(settings);
   const paid = order.paymentStatus === "paid";
   const canceled = order.status === "canceled" || order.status === "refunded";
@@ -44,6 +64,16 @@ async function OrderContent({ params }: { params: PageProps<"/pedido/[token]">["
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 lg:py-14">
       <OrderClientEffects token={order.token} paid={paid} totalCents={order.paidAmountCents ?? order.totalCents} contentIds={contentIds} />
+      {bilhete && (
+        <div role="status" className="mb-8 flex flex-wrap items-center justify-between gap-3 border-2 border-dashed border-brand bg-cream px-4 py-3.5 sm:px-5">
+          <p className="text-sm leading-relaxed sm:text-[15px]">
+            <span aria-hidden>🎟️ </span>
+            <strong>Bilhete destravado:</strong> {bilhete.texto} com o cupom{" "}
+            <strong className="font-wide tracking-[0.16em] text-brand">{bilhete.codigo}</strong>
+          </p>
+          <CopyCode code={bilhete.codigo} className="shrink-0 border-2 border-black bg-white px-4 py-2 text-xs font-bold tracking-[0.14em] uppercase" />
+        </div>
+      )}
       <p className="font-wide text-[11px] tracking-[0.24em] text-neutral-500 uppercase">Pedido #{order.number}</p>
       <h1 className="font-wide mt-2 text-2xl font-extrabold tracking-[0.08em] uppercase lg:text-3xl">
         {canceled ? "Pedido cancelado" : paid ? `Valeu, ${order.name.split(" ")[0]}!` : "Aguardando pagamento"}
@@ -228,7 +258,7 @@ export default function OrderPage(props: PageProps<"/pedido/[token]">) {
         </div>
       }
     >
-      <OrderContent params={props.params} />
+      <OrderContent params={props.params} searchParams={props.searchParams} />
     </Suspense>
   );
 }
