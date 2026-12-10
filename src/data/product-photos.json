@@ -1741,7 +1741,7 @@
   ]
  },
  "4571a92e-a7fb-4e4c-b69f-61c68a8a3130": {
-  "version": "c09-v2",
+  "version": "c09-v3",
   "images": [
    {
     "url": "/products/c09/dop2-azul-royal-1-costas.webp",
@@ -1789,14 +1789,9 @@
     "alt": "Camiseta Creativity Is My New Dopamine Mescla — costas"
    },
    {
-    "url": "/products/c09/dop-off-white-1-costas.webp",
+    "url": "/products/c09/dop2-off-white-1-costas.webp",
     "color": "Off White",
     "alt": "Camiseta Creativity Is My New Dopamine Off White — costas"
-   },
-   {
-    "url": "/products/c09/dop-off-white-2-detalhe.webp",
-    "color": "Off White",
-    "alt": "Camiseta Creativity Is My New Dopamine Off White — detalhe das costas"
    }
   ]
  },

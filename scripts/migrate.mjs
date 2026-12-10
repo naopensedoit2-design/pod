@@ -1046,6 +1046,27 @@ Edição limitada da linha Clubs.`;
 }
 
 /**
+ * Dopamine Off White, letra azul (dono, 10/12/2026): o dono apagou na YouDraw a versão com a estampa pequena (a12891c0)
+ * e pediu de novo no tamanho que ele usou na letra branca. Produto novo 4cfb6fc3; as 6 variações Off White da loja
+ * passam para os SKUs novos (mesmo custo, R$ 55,21). A foto nova entra pelo manifesto (versão c09-v3). Uma vez.
+ */
+async function applyDopamineOffWhiteV2(sql) {
+  const id = "variants:c09-dopamine-off-white:v2";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const troca = { PitPWArs: "37BfJyWp", iobgMYCv: "jbQRdDxa", N6ThenX7: "5MMgUM5j", Hn8Xu1se: "d4o6d7YW", IjrFgRwN: "WTNVgH9g", "24ZQ9NQH": "sMFZxdhv" };
+  await sql.begin(async (tx) => {
+    let n = 0;
+    for (const [velho, novo] of Object.entries(troca)) {
+      const r = await tx`update variants set sku = ${novo}, yd_sku = ${novo} where yd_sku = ${velho} or sku = ${velho}`;
+      n += r.count;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] Dopamine Off White v2: ${n} variações no produto novo da YouDraw.`);
+  });
+}
+
+/**
  * Conferência site × YouDraw (10/12/2026). Corrige variações que apontavam para SKUs que não existem mais na YouDraw:
  * - Low Cortisol Branca: o dono juntou as cores no produto e1f39bf8 e apagou o edf96a72; Branca passa aos SKUs novos.
  * - E01 Suedine: a YouDraw trocou o XG por G1/G2/G3 na base Suedine; o XG da loja vira G1 (mesmo custo, R$ 41,57).
@@ -1298,6 +1319,7 @@ try {
   await safeStep("clubs-c09", () => applyClubsC09(sql));
   await safeStep("dopamine-v2", () => applyDopamineV2(sql));
   await safeStep("skus-conferidos", () => applySkusConferidos(sql));
+  await safeStep("dopamine-off-white-v2", () => applyDopamineOffWhiteV2(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

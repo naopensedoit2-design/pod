@@ -197,5 +197,24 @@
   "artworks": {
    "back": 95013
   }
+ },
+ "DOPA2": {
+  "name": "Camiseta Creativity Is My New Dopamine (Off White, letra azul)",
+  "bases": {
+   "75": {
+    "placements": {
+     "back": {
+      "x": 0.2955,
+      "y": 0.199,
+      "width": 0.408,
+      "height": 0.3196
+     }
+    },
+    "productId": "4cfb6fc3-dcd3-4f6f-b33f-5ac72a6906c3"
+   }
+  },
+  "artworks": {
+   "back": 95011
+  }
  }
 }
