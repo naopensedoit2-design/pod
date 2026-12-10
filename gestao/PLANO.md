@@ -24,6 +24,8 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (dono) Apagar na YouDraw as 8 versões antigas (ver `STATUS.md`).
 
 ## Em seguida (P1)
+- [ ] Vídeos novos dos anúncios (pedido do dono em 10/12): os de fundos e modelos com outra música e mais rápidos, mostrando mais modelos, incluindo a linha Clubs. → gerente
+- [ ] (dono) Apagar na YouDraw os 2 produtos antigos da Low Cortisol (4e04c6ac, 833eb5c7).
 - [ ] (ok) Fotos com modelo que faltam (Torra Lenta Azul Marinho, Caramelo e Manga Rosa na Branca, Branco Gelo do E01): precisa liberar a geração na Higgsfield. → gerente
 - [ ] (ok) Refazer E02, E03, E07 a partir do PDF vetorial (300 DPI reais) e recriar os produtos. → `operador-youdraw`
 - [ ] (ok) Melhorar a resolução das 3 artes de IA (gerar em 4K). → skill `estampas-lento`

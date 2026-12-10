@@ -173,3 +173,20 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
   - Avatar da InfinitePay (`design/marca/lento-perfil-infinitepay.png`), para o dono subir.
 - Clientes antigos (as 32 pessoas das avaliações "Antes do site"): o dono manda WhatsApp para a última chamada (10/12) e o Leve 2 (11/12).
 
+## 10/12/2026 — linha Clubs no ar
+- **Low Cortisol Club:** sem ® (a marca LENTO não tem registro no INPI). v2 com as costas centralizadas em 35 cm, Off-White e Branca, R$ 119,90.
+  - Produtos na YouDraw: e1f39bf8 e edf96a72.
+  - O dono apaga os antigos (4e04c6ac, 833eb5c7).
+- **Creativity Is My New Dopamine v3:**
+  - Frase logo abaixo do DOPAMINE, com LENTO SOCIAL CLUB embaixo.
+  - Streetwear 30.1 em 10 cores, custo R$ 55,21, **R$ 129,90**. A Mescla ficou de fora.
+  - Letra branca nas cores fortes, bordô na Branca e na Areia, azul piscina na Off White.
+  - Produtos na YouDraw: 4571a92e, 8e85201f, a12891c0.
+- **Creative Juice:** v2 refeita a partir da arte original do dono, só com o copo menor (31 × 39 cm). Off-White, R$ 119,90.
+  - A v1 com tipografia nossa foi reprovada pelo dono: "riscos perdidos".
+- **Caipirinha Social Club:** ocupa as costas inteiras (CAIPIRINHA / copo / SOCIAL CLUB). Off-White e Branca, R$ 119,90.
+- **Ecobags:** Low Cortisol e Run Club, base 28 (DTG), R$ 69,90.
+- **Regra do dono:** primeiro ele aprova a arte de impressão (PNG sem fundo, ocupando bem as costas), sem mockup. Prefere as bases mais baratas. A cor da letra deve combinar com a da malha (paleta de verão).
+- **Higgsfield:** 13 créditos gastos em 10/12 (aprovado: até 12 + 2). Restam cerca de 42.
+- **Página do Facebook:** o campo "Site" mostrava lento-social-club.vercel.app. O dono troca para lentoclub.com.br em Editar Página.
+
