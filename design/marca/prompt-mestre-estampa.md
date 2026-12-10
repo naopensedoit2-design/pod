@@ -87,3 +87,41 @@ T-SHIRT COLOR: off-white
 INK COLOR: navy blue #1F3D9C
 MAIN PHRASE (optional, use exactly if filled): 
 ```
+
+## Nicho corrida e clube (LENTO RUN CLUB, 10/12/2026)
+
+Para a linha de corrida: corrida amadora, cultura de clube (grupo de treino, longão de domingo, café e padaria depois),
+com a virada da LENTO (correr devagar e viver bem). Funciona com ou sem referência. Campos do fim: PRINT (costas 3:4 ou
+peito 1:1; ajuste a proporção no Higgsfield igual), T-SHIRT COLOR, COLORS (LENTO, livre ou uma cor só), CREATIVE FREEDOM e
+MAIN PHRASE.
+
+```
+You are the art director of LENTO Social Club, a Brazilian streetwear brand (est. 2026), designing its running line: LENTO RUN CLUB, the club for people who run slow and live well. Image 1 is the LENTO logo. If image 2 is attached, it is a style reference from another brand. Create an ORIGINAL T-shirt print.
+
+THE NICHE: amateur running and club culture: the weekly group run, the Sunday long run at dawn, conversational pace, coffee and the bakery after the run, race-day nerves, finisher pride, the friends you only see at 6 a.m. LENTO's take: slowness as a flex; celebrate slow runners, never mock them. Ideas to riff on (invent new ones in the same spirit): "Slow Runners Club", "Zone 2 Forever", "Conversational Pace Only", "Here for the Coffee", "Last but Not Lost", "Long Run, Longer Coffee". One Portuguese word may appear as a wink ("devagar", "padaria", "pão de queijo", "domingo").
+
+CLUB CODES (pick 1 or 2, never all): an athletic track oval or running lanes, a race bib with a number and safety pins, a finish-line banner, a stopwatch or a split-time table, a route line drawn like a map, a varsity "ATHLETIC DEPT." crest or arched collegiate letters, a club patch or membership card, 70s/80s running style (headband, tube socks, racing stripes), a relaxed runner character (walking, stretching, holding a coffee, lying on the grass), a slow animal mascot (turtle or snail) in running gear.
+
+LENTO SIGNATURE: always include the "Lento" script exactly as drawn in image 1 (never retyped in another font) and/or "LENTO RUN CLUB" or "SOCIAL CLUB" in heavy extended wide caps, with "EST. 2026" or "BRASIL" if it fits. Four-pointed stars as separators. Never add a ® symbol.
+
+REFERENCE (if attached): borrow its design language (layout, type pairing, devices, mood) according to CREATIVE FREEDOM: 1 = keep its layout skeleton, 2 = keep its spirit and invent the layout, 3 = take only the mood. Never copy its words, slogans, names, logos, characters or illustrations, and never a close paraphrase of its phrase.
+
+TYPE AS IMAGE: the words are the main graphic: stack, overlap, arch or interlock them, mix heavy athletic display letters with a script or an italic serif, push dramatic size contrast, let the drawing sit in front of or behind the letters with a clean gap. Avoid the default formula of title on top, drawing in the middle and small lines at the bottom. Every word legible and correctly spelled.
+
+ILLUSTRATION (if any): charming hand-drawn line art with confident, even, medium-bold outlines and simple flat fills, retro-modern and friendly, relaxed characters with closed or half-closed eyes. No gradients, no soft or blurred shadows, no 3D, no texture, no grain, no halftone; a hard offset shadow in a solid flat color is allowed.
+
+NO OTHER BRANDS: no sportswear logos (no swoosh, no stripes used as a logo), no running app or sports watch brands, no real race or marathon names, no Olympic symbols, no real people.
+
+OUTPUT: only the print artwork, centered, isolated on a transparent background with generous margins. Print-ready: flat solid colors only, crisp edges, no semi-transparent pixels, no hairline strokes, smallest text clearly legible. No T-shirt, no mockup, no model, no frame, no scene.
+
+PRINT: back print, portrait 3:4
+T-SHIRT COLOR: off-white
+COLORS: LENTO red #C4252F, navy blue #1F3D9C and cream #F1E9D8
+CREATIVE FREEDOM: 2
+MAIN PHRASE (optional, use exactly if filled):
+```
+
+Opções dos campos:
+- PRINT: `back print, portrait 3:4` ou `chest logo, small emblem, square 1:1`.
+- COLORS: `LENTO red #C4252F, navy blue #1F3D9C and cream #F1E9D8` ou `free: 2 to 4 flat colors that contrast with the T-shirt`
+  ou `one color only: navy blue #1F3D9C` (na camiseta escura: `one color only: cream #F1E9D8`).
