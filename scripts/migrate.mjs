@@ -1046,6 +1046,43 @@ Edição limitada da linha Clubs.`;
 }
 
 /**
+ * Low Cortisol Club v2 (dono, 10/12/2026: "centralizar e deixar um pouquinho maior"): costas centralizadas com 35 cm.
+ * Produtos novos na YouDraw (e1f39bf8 Off-White, edf96a72 Branca); o produto da loja passa a apontar para eles, com os
+ * SKUs novos, e ganha as fotos novas. Os produtos antigos da YouDraw (4e04c6ac, 833eb5c7) devem ser apagados lá. Uma vez.
+ */
+async function applyLowCortisolV2(sql) {
+  const id = "product:c09-low-cortisol:v2";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const oldYd = "4e04c6ac-bec4-49f4-88fb-52025913f07e", newYd = "e1f39bf8-19e6-4da0-9c84-15ca00fd8196";
+  const skus = {
+    "Off-White": { P: "c1rvU2OI", M: "bWANccFV", G: "XR8j8han", GG: "gTv5rVJG", G1: "C4OVu6BI", G2: "8BNkrxB4" },
+    Branca: { P: "DTZeP9by", M: "JvtMxXFU", G: "Q887AML0", GG: "G2k8oqUj", G1: "RivvadVH", G2: "lJuQJP7w" },
+  };
+  const manifest = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"));
+  const photos = manifest[newYd];
+  await sql.begin(async (tx) => {
+    const [prod] = await tx`select id, slug from products where yd_product_id in (${oldYd}, ${newYd}) order by id limit 1`;
+    if (!prod) { console.log("[migrate] Low Cortisol v2: produto ainda não está na loja."); return; }
+    await tx`update products set yd_product_id = ${newYd}, updated_at = now() where id = ${prod.id}`;
+    const vs = await tx`select id, option1, option2 from variants where product_id = ${prod.id}`;
+    for (const v of vs) {
+      const sku = skus[v.option1]?.[v.option2];
+      if (sku) await tx`update variants set sku = ${sku}, yd_sku = ${sku} where id = ${v.id}`;
+    }
+    if (photos?.images?.length) {
+      await tx`delete from product_images where product_id = ${prod.id}`;
+      for (const [i, img] of photos.images.entries()) {
+        await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt}, ${img.color}, ${i})`;
+      }
+      await tx`insert into data_patches (id) values (${`product-photos:${newYd}:${photos.version}`}) on conflict do nothing`;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] Low Cortisol v2: /produto/${prod.slug} com SKUs e fotos novos (${vs.length} variações).`);
+  });
+}
+
+/**
  * Popup "Entre pro clube" ligado já (dono, 09/12/2026: "liga, quero vender"), antes da sexta. Grava também a marca do
  * cron da sexta (club:popup-leve2) para ele não religar se for desligado no painel depois. Uma vez.
  */
@@ -1137,6 +1174,7 @@ try {
   await safeStep("ecobags-preco", () => applyEcobagsPreco(sql));
   await safeStep("club-popup-agora", () => applyClubPopupAgora(sql));
   await safeStep("low-cortisol", () => applyLowCortisol(sql));
+  await safeStep("low-cortisol-v2", () => applyLowCortisolV2(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

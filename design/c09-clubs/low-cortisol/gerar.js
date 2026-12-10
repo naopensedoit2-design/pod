@@ -135,7 +135,7 @@ function toPath(pts, k, ox, oy) {
 
 /** Monta um bloco de linhas alinhadas à esquerda (desvio de mão de até 4 mm por linha) e renderiza a 300 DPI.
  * widthCm = largura da linha mais longa. Alinhado à esquerda para fugir do zigue-zague centrado da referência. */
-async function bloco(lines, { seed, widthCm, out, lineGap = 1.4, jitter, extra = () => [], extraW = 0 }) {
+async function bloco(lines, { seed, widthCm, out, lineGap = 1.4, jitter, extra = () => [], extraW = 0, align = "left" }) {
   const r = rng(seed);
   const L1 = lines.map((t) => lineStrokes(t.text, r, jitter, t.gap ?? 0.15));
   const maxW = Math.max(...L1.map((l) => l.w));
@@ -145,7 +145,9 @@ async function bloco(lines, { seed, widthCm, out, lineGap = 1.4, jitter, extra =
   const W = Math.ceil(cm(widthCm) + extraW * k + pad * 2 + cm(0.8)), H = Math.ceil(k * (lines.length - 1) * lineGap + k * 1.2 + pad * 2);
   let d = "";
   L1.forEach((ln, i) => {
-    const ox = pad + cm(0.4) + (r() - 0.5) * 2 * cm(0.4), oy = pad + i * lineGap * k;
+    // centralizado (dono, 10/12) com desvio de mão de até 4 mm; o peito continua à esquerda (ALINHAR=esq)
+    const dev = (r() - 0.5) * 2 * cm(0.4);
+    const ox = (align === "center" ? pad + ((maxW - ln.w) / 2) * k : pad) + cm(0.4) + dev, oy = pad + i * lineGap * k;
     for (const s of ln.strokes) d += toPath(s, k, ox, oy);
     for (const s of extra(i, ln, r, jitter)) d += toPath(s, k, ox, oy);
   });
@@ -169,7 +171,7 @@ function registrado(ln, r, j) {
 
   const costas = await bloco(
     [{ text: "LOW" }, { text: "CORTISOL" }, { text: "CLUB" }],
-    { seed: seedBack, widthCm: +(process.env.LARGURA ?? 33), out: path.resolve(dir, process.env.SAIDA ?? "costas.png"), jitter: jit },
+    { seed: seedBack, widthCm: +(process.env.LARGURA ?? 35), out: path.resolve(dir, process.env.SAIDA ?? "costas.png"), jitter: jit, align: "center", lineGap: 1.3 },
   );
   const peito = await bloco(
     [{ text: "LENTO" }, { text: "Club", gap: 0.18 }],

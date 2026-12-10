@@ -2,26 +2,26 @@
  "out": "fotos",
  "items": [
   {
-   "name": "lc-classic-off-white-1-costas",
+   "name": "lc2-classic-off-white-1-costas",
    "base": "40",
    "color": "Off-White",
    "side": "back",
-   "art": "low-cortisol/costas.png",
+   "art": "low-cortisol/costas-v2.png",
    "placement": {
-    "x": 0.3162,
-    "y": 0.231,
-    "width": 0.3675,
-    "height": 0.2694
+    "x": 0.308,
+    "y": 0.2093,
+    "width": 0.384,
+    "height": 0.2716
    },
    "kind": "full",
    "dark": false
   },
   {
-   "name": "lc-classic-off-white-2-frente",
+   "name": "lc2-classic-off-white-2-frente",
    "base": "40",
    "color": "Off-White",
    "side": "front",
-   "art": "low-cortisol/peito-final.png",
+   "art": "low-cortisol/peito-v2.png",
    "placement": {
     "x": 0.5641,
     "y": 0.2389,
@@ -32,27 +32,27 @@
    "dark": false
   },
   {
-   "name": "lc-classic-off-white-3-detalhe-costas",
+   "name": "lc2-classic-off-white-3-detalhe-costas",
    "base": "40",
    "color": "Off-White",
    "side": "back",
-   "art": "low-cortisol/costas.png",
+   "art": "low-cortisol/costas-v2.png",
    "placement": {
-    "x": 0.3162,
-    "y": 0.231,
-    "width": 0.3675,
-    "height": 0.2694
+    "x": 0.308,
+    "y": 0.2093,
+    "width": 0.384,
+    "height": 0.2716
    },
    "kind": "detail",
    "fill": 0.72,
    "dark": false
   },
   {
-   "name": "lc-classic-off-white-4-detalhe-peito",
+   "name": "lc2-classic-off-white-4-detalhe-peito",
    "base": "40",
    "color": "Off-White",
    "side": "front",
-   "art": "low-cortisol/peito-final.png",
+   "art": "low-cortisol/peito-v2.png",
    "placement": {
     "x": 0.5641,
     "y": 0.2389,
@@ -64,26 +64,26 @@
    "dark": false
   },
   {
-   "name": "lc-classic-branca-1-costas",
+   "name": "lc2-classic-branca-1-costas",
    "base": "40",
    "color": "Branca",
    "side": "back",
-   "art": "low-cortisol/costas-branca.png",
+   "art": "low-cortisol/costas-v2-branca.png",
    "placement": {
-    "x": 0.3162,
-    "y": 0.231,
-    "width": 0.3675,
-    "height": 0.2694
+    "x": 0.308,
+    "y": 0.2093,
+    "width": 0.384,
+    "height": 0.2716
    },
    "kind": "full",
    "dark": false
   },
   {
-   "name": "lc-classic-branca-2-frente",
+   "name": "lc2-classic-branca-2-frente",
    "base": "40",
    "color": "Branca",
    "side": "front",
-   "art": "low-cortisol/peito-final-branca.png",
+   "art": "low-cortisol/peito-v2-branca.png",
    "placement": {
     "x": 0.5641,
     "y": 0.2389,
@@ -94,27 +94,27 @@
    "dark": false
   },
   {
-   "name": "lc-classic-branca-3-detalhe-costas",
+   "name": "lc2-classic-branca-3-detalhe-costas",
    "base": "40",
    "color": "Branca",
    "side": "back",
-   "art": "low-cortisol/costas-branca.png",
+   "art": "low-cortisol/costas-v2-branca.png",
    "placement": {
-    "x": 0.3162,
-    "y": 0.231,
-    "width": 0.3675,
-    "height": 0.2694
+    "x": 0.308,
+    "y": 0.2093,
+    "width": 0.384,
+    "height": 0.2716
    },
    "kind": "detail",
    "fill": 0.72,
    "dark": false
   },
   {
-   "name": "lc-classic-branca-4-detalhe-peito",
+   "name": "lc2-classic-branca-4-detalhe-peito",
    "base": "40",
    "color": "Branca",
    "side": "front",
-   "art": "low-cortisol/peito-final-branca.png",
+   "art": "low-cortisol/peito-v2-branca.png",
    "placement": {
     "x": 0.5641,
     "y": 0.2389,

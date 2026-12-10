@@ -38,6 +38,42 @@
     "frontTop": 8,
     "backTop": 14
    }
+  },
+  {
+   "id": "LCOW2",
+   "slug": "low-cortisol-club-off-white-v2",
+   "name": "Camiseta Low Cortisol Club (Off-White)",
+   "front": "low-cortisol/peito-v2.png",
+   "back": "low-cortisol/costas-v2.png",
+   "colors": {
+    "40": [
+     "Off-White"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+   "placement": {
+    "frontOffset": 10,
+    "frontTop": 8,
+    "backTop": 12
+   }
+  },
+  {
+   "id": "LCBR2",
+   "slug": "low-cortisol-club-branca-v2",
+   "name": "Camiseta Low Cortisol Club (Branca)",
+   "front": "low-cortisol/peito-v2-branca.png",
+   "back": "low-cortisol/costas-v2-branca.png",
+   "colors": {
+    "40": [
+     "Branca"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+   "placement": {
+    "frontOffset": 10,
+    "frontTop": 8,
+    "backTop": 12
+   }
   }
  ]
 }
