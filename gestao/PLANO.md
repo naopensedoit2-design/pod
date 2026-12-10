@@ -24,7 +24,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (dono) Apagar na YouDraw as 8 versões antigas (ver `STATUS.md`).
 
 ## Em seguida (P1)
-- [ ] (dono) Estampa no peito nas 7 camisetas só com costas: o dono aplica à mão na YouDraw (os SKUs continuam os mesmos) com os arquivos de `design/c12-clubs2/peito-youdraw/`. Depois: atualizar as fotos da loja (frente) a partir dos mockups da YouDraw. Dopamine (Streetwear) fica para depois.
+- [ ] (ok) Peito da Dopamine (Streetwear 30.1): falta confirmar o custo com 2 lados antes de aplicar.
 - [ ] Checkout: pela Meta, 3 pessoas abriram o checkout e nenhuma enviou o pedido (funil desde 29/11). Investigar o formulário (campos, frete, confiança) antes de pôr mais verba. → `operador-loja`
 - [ ] (dono) Mescla para Go Slow e Running Late Club: só existe na Streetwear 30.1 (custo R$ 55,21, venda R$ 129,90). Aguardando o "pode".
 - [ ] (dono) Anúncio para os Clubs 2 (5 estampas novas): carrossel com as fotos novas, só com o "pode".
@@ -42,8 +42,10 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] Prova social: avaliações e fotos de clientes na página.
 - [ ] Tabela de medidas por base (medir peça física).
 - [ ] Segunda coleção (C03): briefing → skill `estampas-lento`.
+- [ ] (dono) Família Run Club (Nap, Coffee, Beach, Pedal, Slow Run em `design/marca/run-club-variacoes/`): decidir o uso (peito de camisetas novas, ecobag, linha "clubes").
 
 ## Feito
+- [x] Peito nas 7 camisetas que só tinham costas (10/12): o dono aplicou na YouDraw; fotos da frente no ar na loja.
 - [x] Clubs 2 (10/12): Running Late Club, Long Coffee Zero Hurry, Low Endurance Culture, Go Slow e Espresso Yourself vetorizadas, na YouDraw e na loja (Oversized Classic, Off-White e Branca, R$ 119,90).
 - [x] 10 produtos novos na YouDraw e na loja; 7 antigos arquivados; Black estendida; Pix 15%; frete grátis a partir de 2.
 - [x] Capa com modelo em todos os produtos; fundo branco; zoom; carrinho e página de produto com foco em conversão.

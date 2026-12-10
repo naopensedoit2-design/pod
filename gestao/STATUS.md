@@ -206,3 +206,15 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Loja:** R$ 119,90 (sem "de"), 3 fotos cada (`public/products/c12/`), patch `clubs-c12`; feed da Meta conferido (12 variações cada) depois de invalidar a tag `products` na Vercel (o patch grava direto no banco e não invalida o cache sozinho).
 - **Campanhas (10/12, 13h40):** gasto ontem R$ 26,91, hoje R$ 14,84. Vídeo B: R$ 30,65 e 11 carrinhos desde o início; V6: R$ 8,77 e 6 carrinhos; carrossel Clubs v2: R$ 2,24, começando. Nenhuma compra pela Meta. Funil da loja desde 29/11: Meta viu 75 · carrinho 4 · abriu checkout 3 · enviou 0; orgânico viu 30 · carrinho 7 · abriu checkout 2 · enviou 1. Catálogo ainda "preparando" (público pequeno, sem gasto). Nada pausado. De 06 a 08/12 a campanha não gastou (sem mudança no histórico; provável saldo pré-pago zerado).
 - **Variações de peito (10/12):** folha com 5 marcas (LENTO club, LENTO SOCIAL CLUB, LENTO CREW, LENTO DEPT. Nº 026, LENTO creative dept.) gerada no Nano Banana 3 com a logo de referência (0,75 crédito, aprovado até 1). Separadas e vetorizadas em `design/marca/peito-variacoes/` (PNG 300 DPI, 7 a 8,5 cm, QA ok). Higgsfield: 0,75 crédito gasto nesta conversa.
+
+## 10/12/2026 (tarde): peito nas 7 camisetas e família Run Club
+- **Peito aplicado pelo dono na YouDraw** (Go Slow, Espresso Yourself, Long Coffee Zero Hurry, Low Endurance Culture, Running Late Club, Caipirinha Social Club e Creative Juice): mesmos SKUs e mesmo custo (a Oversized Classic cobra R$ 30,63 com 1 ou 2 lados). A Running Late usa a variação LENTO SOCIAL CLUB (serifa). Posições medidas nos mockups da YouDraw em `design/c12-clubs2/peito-fotos/placements-medidos.json`.
+- **Fotos da frente no ar** (commit 46bcf9a, tag `products` invalidada): as 7 páginas mostram a frente com o peito, conferido ao vivo. A Creative Juice só tem Off-White.
+- **Família Run Club:** 5 emblemas novos no estilo da arte de peito do Run Club (E02):
+  - LENTO NAP CLUB (depto. de descanso, rede);
+  - COFFEE CLUB (depto. de cafezinho);
+  - BEACH CLUB (depto. de praia);
+  - PEDAL CLUB (depto. de ciclismo);
+  - SLOW RUN CLUB (pace: tranquilo, tartaruga).
+  Folha 2K do Nano Banana 3 (0,75 crédito; o dono pediu "mesma configuração"), separada e vetorizada em `design/marca/run-club-variacoes/`. São PNGs de 300 DPI, com 6,5 a 10,5 cm. QA ok: letra miúda com 2,6 mm ou mais, sem ilhas nem semitransparência. Uso ainda não decidido.
+- **Higgsfield nesta conversa:** 1,5 crédito (0,75 nas variações de peito e 0,75 na família Run Club).
