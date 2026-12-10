@@ -1,32 +1,37 @@
 #!/usr/bin/env node
-// CAIPIRINHA SOCIAL CLUB (costas). Mesma linguagem do "X Club" com bebida realista, composição nossa:
-// três linhas em serifa itálica condensada (Instrument Serif Italic) alinhadas à esquerda, em verde-garrafa,
-// e o copo pintado (Higgsfield, GPT Image 2.6, no estilo do Creative Juice) entrando à direita de SOCIAL / CLUB.
+// CAIPIRINHA SOCIAL CLUB (costas inteiras). v2 após o dono (10/12): "aumentar o copo, distribuir melhor as palavras,
+// preencher bem as costas". Composição em três andares, 32 cm de largura:
+//   CAIPIRINHA (largura cheia, serifa itálica condensada)
+//   copo pintado grande no centro (encosta por trás da linha de cima)
+//   SOCIAL CLUB (largura cheia)
 const path = require("path");
 const { render, cm, T, b64, sharp } = require("../../tools/lib.js");
 
 const INK = process.env.TINTA ?? "#183D27";
-const W = cm(30);
+const W = cm(+(process.env.LARGURA ?? 32));
 
 (async () => {
   const serif = T.font("instrument-serif", 400, "italic");
-  const textW = cm(+(process.env.LARGURA ?? 27)); // largura de CAIPIRINHA
-  const size = (textW / T.text(serif, "CAIPIRINHA", { size: 1000, tracking: -10 }).width) * 1000;
-  const cap = (serif.tables.os2.sCapHeight / serif.unitsPerEm) * size;
-  const x0 = cm(1.5), y0 = cm(1.5) + cap, pitch = cap * 1.08;
-  const l = ["CAIPIRINHA", "SOCIAL", "CLUB"].map((t, i) => T.text(serif, t, { x: x0, y: y0 + i * pitch, size, tracking: -10 }));
+  const fit = (s, w, tr) => (w / T.text(serif, s, { size: 1000, tracking: tr }).width) * 1000;
+  const m0 = cm(0.6);
+  const s1 = fit("CAIPIRINHA", W - 2 * m0, -10);
+  const cap1 = (serif.tables.os2.sCapHeight / serif.unitsPerEm) * s1;
+  const l1 = T.text(serif, "CAIPIRINHA", { x: W / 2, y: m0 + cap1, size: s1, tracking: -10, anchor: "middle" });
 
   const ill = path.join(__dirname, "recorte.png");
   const m = await sharp(ill).metadata();
-  // o copo fica abaixo de CAIPIRINHA e à direita de SOCIAL, sem cobrir letra nenhuma
-  const illY = l[0].bbox.y2 + cm(0.5);
-  const illH = l[2].bbox.y2 + cm(1.2) - illY, illW = (illH * m.width) / m.height;
-  const illX = Math.max(l[1].bbox.x2, l[2].bbox.x2) + cm(0.6);
+  const illH = cm(+(process.env.COPO ?? 22)), illW = (illH * m.width) / m.height;
+  const illY = l1.bbox.y2 - cm(1.2); // o gelo e o limão sobem por trás da base da linha de cima
+  const illX = (W - illW) / 2 + cm(1);
 
-  const Wc = Math.ceil(Math.max(W, illX + illW + cm(1))), H = Math.ceil(Math.max(l[2].bbox.y2, illY + illH) + cm(1.5));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${Wc}" height="${H}">
-  <g fill="${INK}">${l.map((t) => `<path d="${t.d}"/>`).join("")}</g>
-  <image href="${b64(ill)}" x="${illX}" y="${illY}" width="${illW}" height="${illH}"/></svg>`;
+  const s2 = fit("SOCIAL CLUB", W - 2 * m0, 0);
+  const cap2 = (serif.tables.os2.sCapHeight / serif.unitsPerEm) * s2;
+  const l2 = T.text(serif, "SOCIAL CLUB", { x: W / 2, y: illY + illH + cm(0.8) + cap2, size: s2, tracking: 0, anchor: "middle" });
+
+  const H = Math.ceil(l2.bbox.y2 + m0);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(W)}" height="${H}">
+  <image href="${b64(ill)}" x="${illX}" y="${illY}" width="${illW}" height="${illH}"/>
+  <g fill="${INK}"><path d="${l1.d}"/><path d="${l2.d}"/></g></svg>`;
   const r = await render(svg, path.resolve(__dirname, process.env.SAIDA ?? "costas.png"));
   console.log(JSON.stringify(r));
 })();
