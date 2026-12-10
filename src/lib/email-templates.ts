@@ -105,6 +105,101 @@ ${address(order)}`;
   return { subject: `Pedido #${order.number} enviado — acompanhe a entrega`, html: layout(settings, baseUrl, "Pedido enviado", body) };
 }
 
+/** Configuração da "dobradinha" pós-compra: cupom por responder a pesquisa e prêmio pelo vídeo. */
+export type PosVendaConfig = { surveyCoupon: string; surveyPercent: number; videoReward: string; assinatura: string };
+
+const primeiroNome = (nome: string) => (nome.trim().split(/\s+/)[0] || "").replace(/^./, (c) => c.toUpperCase());
+const nomeProduto = (items: OrderItem[]) => {
+  const t = (items[0]?.title ?? "camiseta").split(" — ")[0].trim();
+  return items.length > 1 ? `${t} e mais ${items.length - 1} peça${items.length > 2 ? "s" : ""}` : t;
+};
+const absUrl = (baseUrl: string, u?: string | null) => (!u ? "" : u.startsWith("http") ? u : `${baseUrl}${u}`);
+const preheader = (t: string) =>
+  `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(t)}</div>`;
+
+/** Linha do tempo visual do pedido (sem depender do site da transportadora). */
+function statusLinha(atual: number) {
+  const passos = ["Pago", "Produzida", "A caminho", "Entregue"];
+  const cel = passos
+    .map((p, i) => {
+      const feito = i < atual, agora = i === atual;
+      const bg = feito ? "#C4252F" : agora ? "#1F3D9C" : "#fff";
+      const borda = feito ? "#C4252F" : agora ? "#1F3D9C" : "#ccc";
+      const marca = feito ? "&#10003;" : agora ? "&#9679;" : "";
+      const cor = feito || agora ? "#fff" : "#ccc";
+      return `<td align="center" width="25%" style="padding:0 2px"><div style="width:26px;height:26px;border-radius:50%;background:${bg};border:2px solid ${borda};color:${cor};font-size:13px;line-height:26px;margin:0 auto;font-weight:bold">${marca}</div>
+<div style="font-size:12px;margin-top:6px;color:${feito || agora ? "#111" : "#999"};${agora ? "font-weight:bold" : ""}">${p}</div></td>`;
+    })
+    .join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 6px"><tr>${cel}</tr></table>`;
+}
+
+function botaoPesquisa(href: string, label: string) {
+  return `<a href="${href}" style="display:inline-block;margin:0 6px 8px 0;padding:10px 14px;border:2px solid #111;color:#111;text-decoration:none;font-size:13px;font-weight:bold">${esc(label)}</a>`;
+}
+
+function whatsappLink(settings: StoreSettings, texto: string) {
+  const d = (settings.company.whatsapp || "").replace(/\D/g, "");
+  if (!d) return "";
+  return `https://wa.me/${d.startsWith("55") ? d : `55${d}`}?text=${encodeURIComponent(texto)}`;
+}
+
+/** "A caminho": status visual + rastreio + pergunta de 1 toque (como conheceu) + convite do vídeo. */
+export function orderOnTheWayEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[], cfg: PosVendaConfig) {
+  const nome = primeiroNome(order.name);
+  const produto = nomeProduto(items);
+  const track = canonicalTrackingUrl(order.trackingUrl) || `${baseUrl}/pedido/${order.token}`;
+  const img = absUrl(baseUrl, items[0]?.imageUrl);
+  const opcoes: [string, string][] = [
+    ["instagram", "Instagram"],
+    ["indicacao", "Indicação de alguém"],
+    ["anuncio", "Anúncio"],
+    ["google", "Google"],
+    ["outro", "Outro jeito"],
+  ];
+  const pesquisa = opcoes.map(([k, l]) => botaoPesquisa(`${baseUrl}/api/pesquisa/${order.token}?r=${k}`, l)).join("");
+  const comeco = (order.number ?? 0) <= 1030;
+  const body = `${preheader("Rastreio aqui dentro + uma pergunta de 1 toque que vale desconto.")}
+<h1 style="font-size:22px;margin:8px 0 12px">Oi, ${esc(nome)}! Sua LENTO está a caminho.</h1>
+${img ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 8px"><tr><td style="padding-right:14px" valign="top"><img src="${img}" width="96" alt="" style="display:block;border:0;width:96px;background:#f4f2ee"></td><td valign="middle" style="font-size:15px">A sua <strong>${esc(produto)}</strong> já foi produzida e saiu para entrega.</td></tr></table>` : `<p>A sua <strong>${esc(produto)}</strong> já foi produzida e saiu para entrega.</p>`}
+${statusLinha(2)}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;margin:14px 0 0"><tr><td style="padding:14px 16px;font-size:14px">
+Código de rastreio${order.carrier ? ` (${esc(order.carrier)})` : ""}<br><strong style="font-size:18px;letter-spacing:.08em">${esc(order.trackingCode ?? "")}</strong></td></tr></table>
+${button(track, "Ver onde ela está", settings.theme.button)}
+<p style="margin:28px 0 10px"><strong>Uma pergunta rápida, só 1 toque:</strong> como você conheceu a LENTO?</p>
+<div>${pesquisa}</div>
+<p style="color:#555;font-size:14px;margin:6px 0 24px">Tocou, respondeu: você ganha <strong>${cfg.surveyPercent}% na próxima compra</strong>.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px dashed ${settings.theme.primary}"><tr><td style="padding:16px 18px;font-size:15px">
+<strong>E quando chegar&hellip;</strong> grava um vídeo curtinho abrindo e provando a peça, do jeito que for, sem produção. Conta o que achou do tecido e do caimento e manda pra gente no WhatsApp. Pelo vídeo, você ganha <strong>${esc(cfg.videoReward)}</strong>. A gente te lembra quando ela chegar.
+</td></tr></table>
+<p style="margin-top:24px">A LENTO é uma marca pequena, feita com calma aqui no Brasil${comeco ? ", e o seu pedido foi um dos primeiros da loja" : ""}. Cada pedido é comemorado por aqui. Obrigado por confiar na gente.</p>
+<p>Com calma,<br><strong>${esc(cfg.assinatura)}</strong><br><span style="color:#777">LENTO Social Club</span></p>`;
+  return { subject: `${nome}, sua LENTO está a caminho ✦`, html: layout(settings, baseUrl, "Pedido a caminho", body) };
+}
+
+/** "Chegou": desafio do vídeo (WhatsApp com mensagem pronta e autorização de uso) + lembrete do cupom. */
+export function orderDeliveredVideoEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[], cfg: PosVendaConfig) {
+  const nome = primeiroNome(order.name);
+  const produto = nomeProduto(items);
+  const zap = whatsappLink(
+    settings,
+    `Oi! Aqui é ${nome}, do pedido #${order.number}. Segue meu vídeo com a ${produto} 🎥\n\nAutorizo a LENTO a mostrar este vídeo nas redes sociais e no site.`,
+  );
+  const body = `${preheader("Seu presente de R$ 40 está a um vídeo de distância.")}
+<h1 style="font-size:22px;margin:8px 0 12px">Chegou, ${esc(nome)}! Agora o desafio do vídeo.</h1>
+<p>A sua <strong>${esc(produto)}</strong> foi entregue. Esperamos que você curta muito.</p>
+${statusLinha(4)}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px dashed ${settings.theme.primary};margin-top:16px"><tr><td style="padding:16px 18px;font-size:15px">
+<strong>Vale ${esc(cfg.videoReward)}:</strong> grava um vídeo de até 30 segundos abrindo e provando a peça. Pode ser no espelho, sem produção: conta o que achou do tecido, do caimento e da estampa.
+${zap ? button(zap, "Mandar meu vídeo no WhatsApp", "#1F3D9C") : `<p>É só responder este e-mail com o vídeo.</p>`}
+<p style="color:#777;font-size:12px;line-height:1.45;margin:0">A mensagem já vai pronta com o número do pedido e a autorização para a LENTO mostrar o vídeo. Se preferir que a gente não poste, é só apagar essa parte.</p>
+</td></tr></table>
+<p style="margin-top:22px">E o seu cupom de ${cfg.surveyPercent}% continua valendo na próxima compra:</p>
+<p style="font-size:20px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:10px 16px;display:inline-block;margin:0"><strong>${esc(cfg.surveyCoupon)}</strong></p>
+<p style="margin-top:24px">Com calma,<br><strong>${esc(cfg.assinatura)}</strong><br><span style="color:#777">LENTO Social Club</span></p>`;
+  return { subject: `Chegou, ${nome}? Seu presente está a um vídeo de distância 🎥`, html: layout(settings, baseUrl, "Pedido entregue", body) };
+}
+
 export function orderDeliveredEmail(settings: StoreSettings, baseUrl: string, order: Order) {
   const coupon = settings.sales.thankYouCouponCode;
   const body = `<h1 style="font-size:22px;margin:8px 0 12px">Chegou! Bem-vindo ao clube.</h1>
