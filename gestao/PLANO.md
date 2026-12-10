@@ -24,6 +24,9 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (dono) Apagar na YouDraw as 8 versões antigas (ver `STATUS.md`).
 
 ## Em seguida (P1)
+- [ ] Checkout: pela Meta, 3 pessoas abriram o checkout e nenhuma enviou o pedido (funil desde 29/11). Investigar o formulário (campos, frete, confiança) antes de pôr mais verba. → `operador-loja`
+- [ ] (dono) Mescla para Go Slow e Running Late Club: só existe na Streetwear 30.1 (custo R$ 55,21, venda R$ 129,90). Aguardando o "pode".
+- [ ] (dono) Anúncio para os Clubs 2 (5 estampas novas): carrossel com as fotos novas, só com o "pode".
 - [ ] Vídeos novos dos anúncios (pedido do dono em 10/12): os de fundos e modelos com outra música e mais rápidos, mostrando mais modelos, incluindo a linha Clubs. → gerente
 - [ ] (dono) Apagar na YouDraw os 2 produtos antigos da Low Cortisol (4e04c6ac, 833eb5c7).
 - [ ] (ok) Fotos com modelo que faltam (Torra Lenta Azul Marinho, Caramelo e Manga Rosa na Branca, Branco Gelo do E01): precisa liberar a geração na Higgsfield. → gerente
@@ -40,6 +43,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] Segunda coleção (C03): briefing → skill `estampas-lento`.
 
 ## Feito
+- [x] Clubs 2 (10/12): Running Late Club, Long Coffee Zero Hurry, Low Endurance Culture, Go Slow e Espresso Yourself vetorizadas, na YouDraw e na loja (Oversized Classic, Off-White e Branca, R$ 119,90).
 - [x] 10 produtos novos na YouDraw e na loja; 7 antigos arquivados; Black estendida; Pix 15%; frete grátis a partir de 2.
 - [x] Capa com modelo em todos os produtos; fundo branco; zoom; carrinho e página de produto com foco em conversão.
 - [x] Descrições novas (tecido, caimento, estampa, edição limitada).
