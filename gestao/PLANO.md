@@ -42,6 +42,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] Prova social: avaliações e fotos de clientes na página.
 - [ ] Tabela de medidas por base (medir peça física).
 - [ ] Segunda coleção (C03): briefing → skill `estampas-lento`.
+- [ ] (dono) C13 (Altinha, Cardio Club, Longão de Domingo): aplicar na YouDraw com os arquivos de `design/c13-deptos/artes/` e mandar os ids → eu crio na loja (ok). Carteado de reserva.
 - [ ] (dono) Família Run Club (Nap, Coffee, Beach, Pedal, Slow Run em `design/marca/run-club-variacoes/`): decidir o uso (peito de camisetas novas, ecobag, linha "clubes").
 
 ## Feito
