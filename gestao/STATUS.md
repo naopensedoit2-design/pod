@@ -188,7 +188,7 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Ecobags:** Low Cortisol e Run Club, base 28 (DTG), R$ 69,90.
 - **Regra do dono:** primeiro ele aprova a arte de impressão (PNG sem fundo, ocupando bem as costas), sem mockup. Prefere as bases mais baratas. A cor da letra deve combinar com a da malha (paleta de verão).
 - **Higgsfield:** 13 créditos gastos em 10/12 (aprovado: até 12 + 2). Restam cerca de 42.
-- **Página do Facebook:** o campo "Site" mostrava lento-social-club.vercel.app. Desde 10/12 esse link já cai em lentoclub.com.br (redirecionamento), mas o texto só muda quando o dono editar o campo (Sobre → Informações de contato e básicas → Sites). Conferir também o link da bio do Instagram.
+- **Página do Facebook:** o campo "Site" mostrava lento-social-club.vercel.app. Desde 10/12 esse link já cai em lentoclub.com.br (redirecionamento), mas o texto só muda quando o dono editar o campo. Endereço da Página (perfil da Página, id 61597311981399, diferente do id 1458534154017273 usado nos anúncios): https://www.facebook.com/profile.php?id=61597311981399 → Alternar para a Página → Sobre → Links / Informações de contato. O link com o id 1458534154017273 abre o perfil pessoal do dono, não a Página. Conferir também o link da bio do Instagram.
 
 
 - **Low Cortisol duplicada na YouDraw:** e1f39bf8 (Off-White) e edf96a72 (Branca) são a mesma arte e a mesma tinta; a divisão foi da ferramenta (um produto por cor), não do design. Plano: dono acrescenta Branca na e1f39bf8, ajusta o peito, apaga edf96a72 (e as antigas 4e04c6ac e 833eb5c7); depois atualizo os SKUs e as fotos na loja.
