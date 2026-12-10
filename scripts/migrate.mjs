@@ -549,6 +549,50 @@ async function reportFunil(sql) {
   console.log(`[funil] lista do clube: ${n} e-mails`);
 }
 
+/** Pedidos um a um no log do build, SEM dados pessoais (nada de nome, e-mail, telefone, documento ou endereço; só a UF):
+ * data, status, origem (UTM), itens, valores, promoção, forma de pagamento, lembrete e se a pessoa já era cliente/assinante.
+ * Também o funil por dia nos últimos 10 dias. Serve para entender o que faz alguém pagar. */
+async function reportPedidos(sql) {
+  const desde = "2026-11-29T00:00:00-03:00";
+  const fmt = (c) => (c == null ? "-" : (c / 100).toFixed(2).replace(".", ","));
+  const pedidos = await sql`
+    select o.id, o.number, o.status, o.payment_status, o.state as uf, o.subtotal_cents, o.discount_cents, o.shipping_cents,
+           o.total_cents, o.promo, o.coupon_code, o.capture_method, o.installments, o.shipping_service, o.shipping_days,
+           o.utm, o.payment_reminder_at is not null as lembrete,
+           to_char(o.created_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as criado,
+           to_char(o.paid_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as pago,
+           round(extract(epoch from (o.paid_at - o.created_at)) / 60)::int as min_ate_pagar,
+           (select count(*) from orders o2 where lower(o2.email) = lower(o.email) and o2.created_at < o.created_at)::int as pedidos_antes,
+           exists(select 1 from subscribers s where lower(s.email) = lower(o.email)) as no_clube,
+           exists(select 1 from reviews r where r.source = 'legado'
+                    and lower(split_part(trim(r.name), ' ', 1)) = lower(split_part(trim(o.name), ' ', 1))
+                    and (r.city is null or r.city = '' or lower(r.city) like '%' || lower(o.city) || '%')) as avaliou_antes
+    from orders o where o.created_at >= ${desde} order by o.created_at`;
+  for (const o of pedidos) {
+    const itens = await sql`select title, variant_label, quantity from order_items where order_id = ${o.id}`;
+    const ev = await sql`select type, to_char(created_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as t from order_events where order_id = ${o.id} order by created_at`;
+    const u = o.utm || {};
+    console.log(
+      `[pedidos] #${o.number ?? o.id} · criado ${o.criado} · ${o.status}/${o.payment_status}` +
+        (o.pago ? ` · pago ${o.pago} (${o.min_ate_pagar} min depois)` : "") +
+        ` · origem ${u.utm_source || "sem-utm"}/${u.utm_medium || "-"}/${u.utm_campaign || "-"}/${u.utm_content || "-"}` +
+        ` · itens: ${itens.map((i) => `${i.title} (${i.variant_label}) x${i.quantity}`).join("; ")}` +
+        ` · subtotal ${fmt(o.subtotal_cents)} desconto ${fmt(o.discount_cents)} frete ${fmt(o.shipping_cents)} total ${fmt(o.total_cents)}` +
+        ` · promo ${o.promo || "-"} · cupom ${o.coupon_code || "-"} · pagamento ${o.capture_method || "-"}${o.installments ? ` ${o.installments}x` : ""}` +
+        ` · frete ${o.shipping_service || "-"} ${o.shipping_days ?? "-"}d · UF ${o.uf} · lembrete ${o.lembrete ? "sim" : "não"}` +
+        ` · já comprou antes: ${o.pedidos_antes} · no clube: ${o.no_clube ? "sim" : "não"} · parece cliente de antes do site: ${o.avaliou_antes ? "sim" : "não"}` +
+        ` · eventos: ${ev.map((e) => `${e.type}@${e.t}`).join(", ")}`,
+    );
+  }
+  const dias = await sql`
+    select to_char(created_at at time zone 'America/Sao_Paulo', 'DD/MM') as dia, type, count(distinct session_id)::int as s
+    from product_events where created_at >= now() - interval '10 days' group by 1, 2 order by 1, 2`;
+  const porDia = {};
+  for (const r of dias) (porDia[r.dia] ??= {})[r.type] = r.s;
+  for (const [dia, t] of Object.entries(porDia))
+    console.log(`[funil-dia] ${dia}: viu ${t.view ?? 0} · carrinho ${t.add_to_cart ?? 0} · abriu checkout ${t.checkout_view ?? 0} · enviou ${t.checkout ?? 0}`);
+}
+
 /** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).
  *  Conferido na Meta em 08/12/2026: 02/12 40,39 · 03/12 44,52 · 04/12 31,33 · 05/12 1,80 = R$ 118,04.
  *  Recibos de pagamento e Pix de saldo da Meta não são custo da LENTO (misturam a ECL; Pix é crédito). */
@@ -1387,6 +1431,7 @@ try {
   await safeStep("hero-v2", () => applyHeroV2(sql));
   await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
   await safeStep("funil", () => reportFunil(sql));
+  await safeStep("pedidos", () => reportPedidos(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;
