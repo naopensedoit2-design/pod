@@ -1796,22 +1796,32 @@
   ]
  },
  "092b0463-8707-4c2e-bb18-cbfe5fc88108": {
-  "version": "c09-v2",
+  "version": "c09-v3",
   "images": [
    {
     "url": "/products/c09/cj2-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Creative Juice Off-White — costas"
+   },
+   {
+    "url": "/products/c09/cj2-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Creative Juice Off-White — frente"
    }
   ]
  },
  "1ac56d7f-77a1-4088-aaa3-a51eb6b266dc": {
-  "version": "c09-v1",
+  "version": "c09-v2",
   "images": [
    {
     "url": "/products/c09/caip-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Caipirinha Social Club Off-White — costas"
+   },
+   {
+    "url": "/products/c09/caip-off-white-3-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caipirinha Social Club Off-White — frente"
    },
    {
     "url": "/products/c09/caip-off-white-2-detalhe.webp",
@@ -1822,6 +1832,11 @@
     "url": "/products/c09/caip-branca-1-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Caipirinha Social Club Branca — costas"
+   },
+   {
+    "url": "/products/c09/caip-branca-3-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Caipirinha Social Club Branca — frente"
    },
    {
     "url": "/products/c09/caip-branca-2-detalhe.webp",
@@ -1851,12 +1866,17 @@
   ]
  },
  "a10adc5e-b57a-4751-859f-25194a686d7f": {
-  "version": "c12-v1",
+  "version": "c12-v2",
   "images": [
    {
     "url": "/products/c12/running-late-club-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Running Late Club Off-White — costas"
+   },
+   {
+    "url": "/products/c12/running-late-club-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Running Late Club Off-White — frente"
    },
    {
     "url": "/products/c12/running-late-club-off-white-2-detalhe.webp",
@@ -1867,16 +1887,26 @@
     "url": "/products/c12/running-late-club-branca-3-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Running Late Club Branca — costas"
+   },
+   {
+    "url": "/products/c12/running-late-club-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Running Late Club Branca — frente"
    }
   ]
  },
  "d74b6c31-fd4e-4e0b-bcf3-d0c03b332938": {
-  "version": "c12-v1",
+  "version": "c12-v2",
   "images": [
    {
     "url": "/products/c12/long-coffee-zero-hurry-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Long Coffee Zero Hurry Off-White — costas"
+   },
+   {
+    "url": "/products/c12/long-coffee-zero-hurry-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Long Coffee Zero Hurry Off-White — frente"
    },
    {
     "url": "/products/c12/long-coffee-zero-hurry-off-white-2-detalhe.webp",
@@ -1887,16 +1917,26 @@
     "url": "/products/c12/long-coffee-zero-hurry-branca-3-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Long Coffee Zero Hurry Branca — costas"
+   },
+   {
+    "url": "/products/c12/long-coffee-zero-hurry-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Long Coffee Zero Hurry Branca — frente"
    }
   ]
  },
  "60d05ca4-5ce9-4a00-a802-466a300a9f6a": {
-  "version": "c12-v1",
+  "version": "c12-v2",
   "images": [
    {
     "url": "/products/c12/low-endurance-culture-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Low Endurance Culture Off-White — costas"
+   },
+   {
+    "url": "/products/c12/low-endurance-culture-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Low Endurance Culture Off-White — frente"
    },
    {
     "url": "/products/c12/low-endurance-culture-off-white-2-detalhe.webp",
@@ -1907,16 +1947,26 @@
     "url": "/products/c12/low-endurance-culture-branca-3-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Low Endurance Culture Branca — costas"
+   },
+   {
+    "url": "/products/c12/low-endurance-culture-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Low Endurance Culture Branca — frente"
    }
   ]
  },
  "05fc43f1-428e-49c4-9faf-6feb7fb2472b": {
-  "version": "c12-v1",
+  "version": "c12-v2",
   "images": [
    {
     "url": "/products/c12/go-slow-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Go Slow Off-White — costas"
+   },
+   {
+    "url": "/products/c12/go-slow-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Go Slow Off-White — frente"
    },
    {
     "url": "/products/c12/go-slow-off-white-2-detalhe.webp",
@@ -1927,16 +1977,26 @@
     "url": "/products/c12/go-slow-branca-3-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Go Slow Branca — costas"
+   },
+   {
+    "url": "/products/c12/go-slow-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Go Slow Branca — frente"
    }
   ]
  },
  "03e3c5bd-9da8-4b61-af5c-f4e08fe307fa": {
-  "version": "c12-v1",
+  "version": "c12-v2",
   "images": [
    {
     "url": "/products/c12/espresso-yourself-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Espresso Yourself Off-White — costas"
+   },
+   {
+    "url": "/products/c12/espresso-yourself-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Espresso Yourself Off-White — frente"
    },
    {
     "url": "/products/c12/espresso-yourself-off-white-2-detalhe.webp",
@@ -1947,6 +2007,11 @@
     "url": "/products/c12/espresso-yourself-branca-3-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Espresso Yourself Branca — costas"
+   },
+   {
+    "url": "/products/c12/espresso-yourself-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Espresso Yourself Branca — frente"
    }
   ]
  }

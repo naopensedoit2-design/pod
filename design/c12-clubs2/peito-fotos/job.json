@@ -1,0 +1,200 @@
+{
+ "out": "fotos",
+ "items": [
+  {
+   "name": "caipirinha-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../peito/caipirinha.png",
+   "placement": {
+    "x": 0.619,
+    "y": 0.274,
+    "width": 0.093,
+    "height": 0.032
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "caipirinha-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../peito/caipirinha.png",
+   "placement": {
+    "x": 0.619,
+    "y": 0.274,
+    "width": 0.093,
+    "height": 0.032
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "creative-juice-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../peito/creative-juice.png",
+   "placement": {
+    "x": 0.603,
+    "y": 0.258,
+    "width": 0.09,
+    "height": 0.031
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "espresso-yourself-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../peito/espresso-yourself.png",
+   "placement": {
+    "x": 0.604,
+    "y": 0.281,
+    "width": 0.068,
+    "height": 0.066
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "espresso-yourself-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../peito/espresso-yourself.png",
+   "placement": {
+    "x": 0.604,
+    "y": 0.281,
+    "width": 0.068,
+    "height": 0.066
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "go-slow-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../peito/go-slow.png",
+   "placement": {
+    "x": 0.618,
+    "y": 0.284,
+    "width": 0.072,
+    "height": 0.039
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "go-slow-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../peito/go-slow.png",
+   "placement": {
+    "x": 0.618,
+    "y": 0.284,
+    "width": 0.072,
+    "height": 0.039
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "long-coffee-zero-hurry-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../peito/long-coffee-zero-hurry.png",
+   "placement": {
+    "x": 0.617,
+    "y": 0.267,
+    "width": 0.083,
+    "height": 0.037
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "long-coffee-zero-hurry-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../peito/long-coffee-zero-hurry.png",
+   "placement": {
+    "x": 0.617,
+    "y": 0.267,
+    "width": 0.083,
+    "height": 0.037
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "low-endurance-culture-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../peito/low-endurance-culture.png",
+   "placement": {
+    "x": 0.606,
+    "y": 0.263,
+    "width": 0.089,
+    "height": 0.062
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "low-endurance-culture-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../peito/low-endurance-culture.png",
+   "placement": {
+    "x": 0.606,
+    "y": 0.263,
+    "width": 0.089,
+    "height": 0.062
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "running-late-club-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../marca/peito-variacoes/LENTO-peito-lento-social-club.png",
+   "placement": {
+    "x": 0.625,
+    "y": 0.278,
+    "width": 0.059,
+    "height": 0.026
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "running-late-club-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../../marca/peito-variacoes/LENTO-peito-lento-social-club.png",
+   "placement": {
+    "x": 0.625,
+    "y": 0.278,
+    "width": 0.059,
+    "height": 0.026
+   },
+   "kind": "full",
+   "dark": false
+  }
+ ]
+}

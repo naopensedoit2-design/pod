@@ -1,0 +1,44 @@
+{
+ "caipirinha": {
+  "x": 0.619,
+  "y": 0.274,
+  "width": 0.093,
+  "height": 0.032
+ },
+ "creative-juice": {
+  "x": 0.603,
+  "y": 0.258,
+  "width": 0.09,
+  "height": 0.031
+ },
+ "espresso-yourself": {
+  "x": 0.604,
+  "y": 0.281,
+  "width": 0.068,
+  "height": 0.066
+ },
+ "go-slow": {
+  "x": 0.618,
+  "y": 0.284,
+  "width": 0.072,
+  "height": 0.039
+ },
+ "long-coffee-zero-hurry": {
+  "x": 0.617,
+  "y": 0.267,
+  "width": 0.083,
+  "height": 0.037
+ },
+ "low-endurance-culture": {
+  "x": 0.606,
+  "y": 0.263,
+  "width": 0.089,
+  "height": 0.062
+ },
+ "running-late-club": {
+  "x": 0.625,
+  "y": 0.278,
+  "width": 0.059,
+  "height": 0.026
+ }
+}
