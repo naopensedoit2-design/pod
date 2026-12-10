@@ -1,0 +1,32 @@
+{
+ "a-bola-nao-cai": {
+  "arte": "artes/a-bola-nao-cai.png",
+  "px": [
+   4503,
+   5499
+  ],
+  "cm": [
+   38.13,
+   46.56
+  ],
+  "placement": {
+   "x": 0.293,
+   "y": 0.173,
+   "width": 0.414,
+   "height": 0.5056
+  }
+ },
+ "so-o-sol-pode-cair": {
+  "arte": "artes/so-o-sol-pode-cair.png",
+  "cm": [
+   37.88,
+   44.34
+  ],
+  "placement": {
+   "x": 0.2944,
+   "y": 0.173,
+   "width": 0.4113,
+   "height": 0.4814
+  }
+ }
+}

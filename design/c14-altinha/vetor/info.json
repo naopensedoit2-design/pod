@@ -1,0 +1,13 @@
+{
+ "a-bola-nao-cai": {
+  "svg": "vetor/a-bola-nao-cai.svg",
+  "caixa_4x": [
+   339,
+   808,
+   6669,
+   8538
+  ],
+  "proporcao": 0.8189,
+  "fundo_removido": null
+ }
+}

@@ -31,3 +31,7 @@ O dono aplica à mão na YouDraw.
 - **Hyrox:** marca registrada, inclusive para roupas. Não pode ir na camiseta.
 - **Carteado:** reserva, com a carta de baralho como moldura.
 - **Fishing, Tennis e Frescobol Club:** primeira proposta; o dono não quis o frescobol e trocou os temas.
+
+## Avaliação do dono (10/12)
+Longão de Domingo: cerca de 7/10. Altinha e Cardio Club: reprovadas ("porcaria"). Motivo: as três repetem o molde da Run
+Club, e o dono quer uma linguagem nova em cada estampa. A Altinha foi refeita em `design/c14-altinha/`.

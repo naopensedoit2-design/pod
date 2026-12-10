@@ -42,7 +42,8 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] Prova social: avaliações e fotos de clientes na página.
 - [ ] Tabela de medidas por base (medir peça física).
 - [ ] Segunda coleção (C03): briefing → skill `estampas-lento`.
-- [ ] (dono) C13 (Altinha, Cardio Club, Longão de Domingo): aplicar na YouDraw com os arquivos de `design/c13-deptos/artes/` e mandar os ids → eu crio na loja (ok). Carteado de reserva.
+- [ ] (dono) Altinha: escolher entre as 2 opções da C14 (`design/c14-altinha/`) e aplicar na YouDraw. Longão de Domingo (C13, nota 7) pode subir também. Altinha e Cardio da C13 foram reprovadas. → eu crio na loja (ok)
+- [ ] Novas estampas para Cardio Club, Longão e outros temas, cada uma com linguagem própria (sem o molde da Run Club). Carteado de reserva.
 - [ ] (dono) Família Run Club (Nap, Coffee, Beach, Pedal, Slow Run em `design/marca/run-club-variacoes/`): decidir o uso (peito de camisetas novas, ecobag, linha "clubes").
 
 ## Feito

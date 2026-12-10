@@ -219,4 +219,9 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
   Folha 2K do Nano Banana 3 (0,75 crédito; o dono pediu "mesma configuração"), separada e vetorizada em `design/marca/run-club-variacoes/`. São PNGs de 300 DPI, com 6,5 a 10,5 cm. QA ok: letra miúda com 2,6 mm ou mais, sem ilhas nem semitransparência. Uso ainda não decidido.
 - **C13, estampas de costas irmãs da Run Club:** Altinha Club, Cardio Club e Longão de Domingo, cada uma um "departamento" do clube com moldura própria (arco da bola, coração de faixas de pista, trajeto do treino num mapa). Nano Banana 3 2K com a E02 de referência, vetorizadas nas duas tintas da marca, 48 cm de altura, QA ok e texto conferido letra por letra. Arquivos em `design/c13-deptos/` (posições no README). O dono aplica à mão na YouDraw; depois eu ponho na loja, com o ok dele.
   - Hyrox ficou de fora: é marca registrada, inclusive para roupas, e a empresa proíbe estampar o nome em produto à venda. Carteado ficou de reserva. O frescobol da 1ª proposta foi recusado.
-- **Higgsfield nesta conversa:** 3,75 créditos (0,75 nas variações de peito, 0,75 na família Run Club e 2,25 nas 3 estampas C13). Saldo: cerca de 30,2.
+- **Avaliação da C13 pelo dono:** Longão de Domingo cerca de 7/10; Altinha e Cardio reprovadas ("porcaria") por repetirem o molde da Run Club. Regra nova (na skill do gerente): cada estampa com linguagem própria.
+- **C14, Altinha em duas linguagens novas** (`design/c14-altinha/`):
+  - "A BOLA NÃO CAI. / EU NÃO LEVANTO.": personagem na cadeira de praia fazendo altinha deitado, Nano Banana 3 2K (0,75 crédito), vetorizada.
+  - "SÓ O SOL PODE CAIR.": cartaz suíço feito em vetor no código, sem crédito; o sol leva listras para não virar bloco chapado no DTF.
+  - As duas: duas tintas, cerca de 38 × 45 cm, QA ok e texto conferido. O dono escolhe.
+- **Higgsfield nesta conversa:** 4,5 créditos (0,75 nas variações de peito, 0,75 na família Run Club, 2,25 na C13 e 0,75 na C14). Saldo: cerca de 29,45.

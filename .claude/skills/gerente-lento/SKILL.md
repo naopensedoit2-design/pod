@@ -69,4 +69,5 @@ Quando a conversa ficar longa (cada resposta relê tudo e gasta o limite do dono
 - Dizer a verdade sobre o estado: "criado" não é "no ar"; "enviado" não é "conferido".
 - Ser prático: toda resposta que pede ação do dono traz o link direto (página da loja, Gerenciador de Anúncios, arquivo) e o nome/ID exato do item na YouDraw.
 - YouDraw: um produto por arte, com todas as cores dentro dele (não um produto por cor). Estampa grande: usar como régua os tamanhos que o dono ajustou na Dopamine e na Creative Juice.
+- Cada estampa com linguagem própria: nunca o mesmo molde (moldura, pilha de letras, frase "campo: valor") para várias peças. Em 10/12 a C13, feita no molde da Run Club, foi reprovada ("porcaria"); só o Longão de Domingo (trajeto em mapa) ganhou 7/10.
 - O dono é iniciante em IA: explique o porquê em meia frase quando delegar ou pedir algo, para ele aprender a usar a ferramenta.
