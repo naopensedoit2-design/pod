@@ -198,3 +198,4 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 
 - **Variações da logo para o peito (10/12):** o dono vai gerar no Higgsfield. Os 7 prompts estão em `design/marca/prompts-variacoes-peito.md`. Quando ele mandar as que gostou: tirar o fundo, deixar as cores chapadas, conferir o mínimo do DTF e deixar no tamanho do peito.
 - **Espresso Yourself (10/12):** cartaz criado pelo dono; o prompt da estampa (só a arte, sem o cartaz) está em `design/c11-espresso-yourself/prompt.md`. Ele gera no Higgsfield; depois eu limpo, vetorizo e preparo para a YouDraw (com aprovação).
+- **Prompt mestre de estampa (10/12):** `design/marca/prompt-mestre-estampa.md`. O dono anexa a logo LENTO e uma referência no Nano Banana 3, e o modelo cria uma estampa original no estilo da referência, adaptada à marca.
