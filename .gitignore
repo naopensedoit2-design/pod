@@ -43,3 +43,6 @@ next-env.d.ts
 # exemplo de variáveis (sem segredos)
 !.env.example
 __pycache__/
+
+# cópias de trabalho temporárias dos agentes (git worktree)
+.claude/worktrees/
