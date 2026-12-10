@@ -33,6 +33,15 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (dono) Apagar na YouDraw as 8 versões antigas (ver `STATUS.md`).
 
 ## Em seguida (P1)
+- [~] Pós-venda e Clube com saldo que acumula (proposta de 10/12, aguardando ok dos valores):
+  - Fase 1, em andamento no branch `claude/pos-venda-dobradinha`: e-mail "A caminho, {nome}! E tem uma surpresa" com status, rastreio e o bilhete da pergunta "como ficou sabendo"; correção do rastreio que não avisava o cliente; botão no painel.
+  - Fase 2: saldo do clube.
+    - Cupom pessoal cujo valor sobe: +R$ 10 pela resposta, +R$ 15 pela avaliação, +R$ 15 pela foto aprovada, +R$ 10 por pedido.
+    - Teto de R$ 50.
+    - Vale em pedido a partir de R$ 199, em até 90 dias.
+    - Não soma com outros cupons nem com o Leve 2 (vale o maior); soma com o Pix.
+  - Fase 3: e-mail "chegou" com página de avaliação (estrelas de caimento, tamanho, toque e estampa, mais foto), moderação no painel e fotos na página do produto.
+  - Fase 4: indique um amigo.
 - [ ] (ok) Peito da Dopamine (Streetwear 30.1): falta confirmar o custo com 2 lados antes de aplicar.
 - [ ] Checkout: pela Meta, 3 pessoas abriram o checkout e nenhuma enviou o pedido (funil desde 29/11). Investigar o formulário (campos, frete, confiança) antes de pôr mais verba. → `operador-loja`
 - [ ] (dono) Mescla para Go Slow e Running Late Club: só existe na Streetwear 30.1 (custo R$ 55,21, venda R$ 129,90). Aguardando o "pode".
