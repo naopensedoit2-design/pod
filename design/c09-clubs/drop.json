@@ -74,6 +74,89 @@
     "frontTop": 8,
     "backTop": 12
    }
+  },
+  {
+   "id": "DOPW",
+   "slug": "dopamine-streetwear-letra-branca",
+   "name": "Camiseta Creativity Is My New Dopamine",
+   "back": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "colors": {
+    "75": [
+     "Preto",
+     "Marinho Profundo",
+     "Azul Royal",
+     "Vermelho Carmine",
+     "Marrom Monte Carlo",
+     "Chumbo Cannes",
+     "Amarelo Provençal"
+    ]
+   },
+   "placement": {
+    "backTop": 9
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada."
+  },
+  {
+   "id": "DOPB",
+   "slug": "dopamine-streetwear-letra-bordo",
+   "name": "Camiseta Creativity Is My New Dopamine (Bordô)",
+   "back": "artes-finais/dopamine-v3-costas-letra-bordo.png",
+   "colors": {
+    "75": [
+     "Branca",
+     "Areia Saint Tropez"
+    ]
+   },
+   "placement": {
+    "backTop": 9
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada."
+  },
+  {
+   "id": "DOPA",
+   "slug": "dopamine-streetwear-letra-azul",
+   "name": "Camiseta Creativity Is My New Dopamine (Azul Piscina)",
+   "back": "artes-finais/dopamine-v3-costas-letra-azul-piscina.png",
+   "colors": {
+    "75": [
+     "Off White"
+    ]
+   },
+   "placement": {
+    "backTop": 9
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada."
+  },
+  {
+   "id": "CJOW",
+   "slug": "creative-juice-off-white",
+   "name": "Camiseta Creative Juice",
+   "back": "artes-finais/creative-juice-costas.png",
+   "colors": {
+    "40": [
+     "Off-White"
+    ]
+   },
+   "placement": {
+    "backTop": 8
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada."
+  },
+  {
+   "id": "CAIP",
+   "slug": "caipirinha-social-club",
+   "name": "Camiseta Caipirinha Social Club",
+   "back": "artes-finais/caipirinha-social-club-costas.png",
+   "colors": {
+    "40": [
+     "Off-White",
+     "Branca"
+    ]
+   },
+   "placement": {
+    "backTop": 8
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada."
   }
  ]
 }

@@ -1083,6 +1083,50 @@ async function applyLowCortisolV2(sql) {
 }
 
 /**
+ * Linha Clubs (dono, 10/12/2026: "pode criá-las e anunciar"; ecobags Low Cortisol e Run Club). Dados em
+ * src/data/c09-produtos.json (produtos e SKUs da YouDraw) e fotos em product-photos.json, aplicadas junto. Camisetas
+ * Classic a R$ 119,90; Dopamine na Streetwear 30.1 (custo R$ 55,21) a R$ 129,90; ecobags a R$ 69,90. Sem "de/por". Uma vez.
+ */
+async function applyClubsC09(sql) {
+  const id = "product:c09-clubs:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const prods = JSON.parse(readFileSync(new URL("../src/data/c09-produtos.json", import.meta.url), "utf8"));
+  const photos = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"));
+  await sql.begin(async (tx) => {
+    const tshirt = await findTshirtCategoryId(tx);
+    let [acc] = await tx`select id from categories where slug = 'acessorios' order by id limit 1`;
+    if (!acc) [acc] = await tx`insert into categories (name, slug, sort_order) values ('Acessórios', 'acessorios', 20) returning id`;
+    for (const p of prods) {
+      const categoryId = p.cat === "acessorios" ? acc.id : tshirt;
+      let [prod] = await tx`select id, slug from products where yd_product_id = ${p.yd} order by id limit 1`;
+      if (!prod) {
+        const slug = await uniqueSlug(tx, p.title);
+        [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                          values (${p.title}, ${slug}, ${p.desc}, ${categoryId}, 'active', ${p.price}, null, true, ${p.yd}, now(), 'Cor', 'Tamanho') returning id, slug`;
+      }
+      for (const [i, [color, hex, size, sku, cost]] of p.rows.entries()) {
+        const [v] = await tx`select id from variants where product_id = ${prod.id} and yd_sku = ${sku} limit 1`;
+        if (v) continue;
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      }
+      const ph = photos[p.yd];
+      if (ph?.images?.length) {
+        await tx`delete from product_images where product_id = ${prod.id}`;
+        for (const [i, img] of ph.images.entries()) {
+          await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt ?? ""}, ${img.color ?? ""}, ${i})`;
+        }
+        await tx`insert into data_patches (id) values (${`product-photos:${p.yd}:${ph.version}`}) on conflict do nothing`;
+      }
+      await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
+      console.log(`[migrate] Clubs: /produto/${prod.slug} (${p.rows.length} variações, R$ ${(p.price / 100).toFixed(2)}).`);
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
+/**
  * Popup "Entre pro clube" ligado já (dono, 09/12/2026: "liga, quero vender"), antes da sexta. Grava também a marca do
  * cron da sexta (club:popup-leve2) para ele não religar se for desligado no painel depois. Uma vez.
  */
@@ -1175,6 +1219,7 @@ try {
   await safeStep("club-popup-agora", () => applyClubPopupAgora(sql));
   await safeStep("low-cortisol", () => applyLowCortisol(sql));
   await safeStep("low-cortisol-v2", () => applyLowCortisolV2(sql));
+  await safeStep("clubs-c09", () => applyClubsC09(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

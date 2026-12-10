@@ -1,0 +1,408 @@
+{
+ "out": "fotos-c09",
+ "items": [
+  {
+   "name": "dop-preto-1-costas",
+   "base": "75",
+   "color": "Preto",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop-preto-2-detalhe",
+   "base": "75",
+   "color": "Preto",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop-marinho-profundo-1-costas",
+   "base": "75",
+   "color": "Marinho Profundo",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop-marinho-profundo-2-detalhe",
+   "base": "75",
+   "color": "Marinho Profundo",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop-azul-royal-1-costas",
+   "base": "75",
+   "color": "Azul Royal",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop-azul-royal-2-detalhe",
+   "base": "75",
+   "color": "Azul Royal",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop-vermelho-carmine-1-costas",
+   "base": "75",
+   "color": "Vermelho Carmine",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop-vermelho-carmine-2-detalhe",
+   "base": "75",
+   "color": "Vermelho Carmine",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop-marrom-monte-carlo-1-costas",
+   "base": "75",
+   "color": "Marrom Monte Carlo",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop-marrom-monte-carlo-2-detalhe",
+   "base": "75",
+   "color": "Marrom Monte Carlo",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop-chumbo-cannes-1-costas",
+   "base": "75",
+   "color": "Chumbo Cannes",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop-chumbo-cannes-2-detalhe",
+   "base": "75",
+   "color": "Chumbo Cannes",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop-amarelo-provencal-1-costas",
+   "base": "75",
+   "color": "Amarelo Provençal",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "dop-amarelo-provencal-2-detalhe",
+   "base": "75",
+   "color": "Amarelo Provençal",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "dop-branca-1-costas",
+   "base": "75",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-bordo.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "dop-branca-2-detalhe",
+   "base": "75",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-bordo.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "dop-areia-saint-tropez-1-costas",
+   "base": "75",
+   "color": "Areia Saint Tropez",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-bordo.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "dop-areia-saint-tropez-2-detalhe",
+   "base": "75",
+   "color": "Areia Saint Tropez",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-bordo.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "dop-off-white-1-costas",
+   "base": "75",
+   "color": "Off White",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-azul-piscina.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "dop-off-white-2-detalhe",
+   "base": "75",
+   "color": "Off White",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-azul-piscina.png",
+   "placement": {
+    "x": 0.3382,
+    "y": 0.2015,
+    "width": 0.3216,
+    "height": 0.2519
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "cj-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes-finais/creative-juice-costas.png",
+   "placement": {
+    "x": 0.3315,
+    "y": 0.1659,
+    "width": 0.337,
+    "height": 0.4248
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "cj-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes-finais/creative-juice-costas.png",
+   "placement": {
+    "x": 0.3315,
+    "y": 0.1659,
+    "width": 0.337,
+    "height": 0.4248
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "caip-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes-finais/caipirinha-social-club-costas.png",
+   "placement": {
+    "x": 0.3327,
+    "y": 0.1659,
+    "width": 0.3345,
+    "height": 0.348
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "caip-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes-finais/caipirinha-social-club-costas.png",
+   "placement": {
+    "x": 0.3327,
+    "y": 0.1659,
+    "width": 0.3345,
+    "height": 0.348
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "caip-branca-1-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes-finais/caipirinha-social-club-costas.png",
+   "placement": {
+    "x": 0.3327,
+    "y": 0.1659,
+    "width": 0.3345,
+    "height": 0.348
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "caip-branca-2-detalhe",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "artes-finais/caipirinha-social-club-costas.png",
+   "placement": {
+    "x": 0.3327,
+    "y": 0.1659,
+    "width": 0.3345,
+    "height": 0.348
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  }
+ ]
+}

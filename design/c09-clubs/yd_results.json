@@ -102,5 +102,100 @@
    "front": 94823,
    "back": 94988
   }
+ },
+ "DOPW": {
+  "name": "Camiseta Creativity Is My New Dopamine",
+  "bases": {
+   "75": {
+    "placements": {
+     "back": {
+      "x": 0.3382,
+      "y": 0.2015,
+      "width": 0.3216,
+      "height": 0.2519
+     }
+    },
+    "productId": "4571a92e-a7fb-4e4c-b69f-61c68a8a3130"
+   }
+  },
+  "artworks": {
+   "back": 95009
+  }
+ },
+ "DOPB": {
+  "name": "Camiseta Creativity Is My New Dopamine (Bordô)",
+  "bases": {
+   "75": {
+    "placements": {
+     "back": {
+      "x": 0.3382,
+      "y": 0.2015,
+      "width": 0.3216,
+      "height": 0.2519
+     }
+    },
+    "productId": "8e85201f-d77b-465d-ac9f-fd9758c3efc3"
+   }
+  },
+  "artworks": {
+   "back": 95010
+  }
+ },
+ "DOPA": {
+  "name": "Camiseta Creativity Is My New Dopamine (Azul Piscina)",
+  "bases": {
+   "75": {
+    "placements": {
+     "back": {
+      "x": 0.3382,
+      "y": 0.2015,
+      "width": 0.3216,
+      "height": 0.2519
+     }
+    },
+    "productId": "a12891c0-6538-4d3e-ad87-d9a928302d12"
+   }
+  },
+  "artworks": {
+   "back": 95011
+  }
+ },
+ "CJOW": {
+  "name": "Camiseta Creative Juice",
+  "bases": {
+   "40": {
+    "placements": {
+     "back": {
+      "x": 0.3315,
+      "y": 0.1659,
+      "width": 0.337,
+      "height": 0.4248
+     }
+    },
+    "productId": "092b0463-8707-4c2e-bb18-cbfe5fc88108"
+   }
+  },
+  "artworks": {
+   "back": 95012
+  }
+ },
+ "CAIP": {
+  "name": "Camiseta Caipirinha Social Club",
+  "bases": {
+   "40": {
+    "placements": {
+     "back": {
+      "x": 0.3327,
+      "y": 0.1659,
+      "width": 0.3345,
+      "height": 0.348
+     }
+    },
+    "productId": "1ac56d7f-77a1-4088-aaa3-a51eb6b266dc"
+   }
+  },
+  "artworks": {
+   "back": 95013
+  }
  }
 }

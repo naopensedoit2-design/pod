@@ -340,8 +340,7 @@
    "G",
    "GG",
    "G1",
-   "G2",
-   "G3"
+   "G2"
   ],
   "_nota": "Geometria estimada em 09/12/2026 (escala pela largura do corpo comparada à base 40; costura = topo da gola + 3,2 cm). Serve para prévia, não para medida fina.",
   "colors": {
@@ -354,6 +353,146 @@
     },
     "back": {
      "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/HGSbxdNhjo0hDdRzVm39sYwUSxq5Wfyrosqzj98R.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Amarelo Provençal": {
+    "hex": "#e8c547",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/T5RCqAbiz3cxopKCAjNTwIH8vyVxRc71BGuGEocj.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/aZuUj60gThMZCOSqFa3KD672CjyNyalSgGEct9ME.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Areia Saint Tropez": {
+    "hex": "#d9c9a3",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/tiZjzQK5GcLUxq0hQ3CfGwdy5w8KxIoQSRPslUXA.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/XdQkYUwobdJXURKSnwDmCB45ZKMgSMzquO1PkLPX.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Azul Royal": {
+    "hex": "#2851a3",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/Iq5M5tYk0xmubL1fBcbQUNSIACjiKrSN47WdTZyq.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/JvLIWfQ4BOVOx6LX4MTZUvcijLlbD4Lxl6JCEOV7.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Branca": {
+    "hex": "#ffffff",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/peqZda2e9qLQufaH8QnB9P1j0g77UVgppbcuPwWH.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/qUI87rhVIXctlKGZu8pC3l2fP3xSC7TKl3UI7UnK.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Chumbo Cannes": {
+    "hex": "#4a4f55",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/DekhGSUZ3NP2s8PiHX3ueaHHCojoKB7VJNtPqvgi.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/UUkfTIXEtX432AQueHasmh3s840Tgcf81swez5ox.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Marinho Profundo": {
+    "hex": "#1b2a4a",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/OVUu7mTgk9BfHKEyGEEMtyqeK5zLiwJv02zwgFdh.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/2opVk5C1dIbl4MIS3EkzkYfZ9MFi7gJaWaTs3szn.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Marrom Monte Carlo": {
+    "hex": "#5c4033",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/Wdn3gSbaJhVm6MZvvy05T6xqg90IG65gQlmouMZU.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/9qw2QO977EzyiLQ76YE42ClssLv38p9Cl59RFN0T.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Mescla": {
+    "hex": "#a9a9a9",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/5HsVhQ4AhANXLoH1lxLbtta05AWEyo1kRLXlb1EB.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/OIOQz8t9q0lOM4fUINEy4gFtfSJS8PlpI2RxlNeo.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/T08JY38x6EtfBW90wk62jAhaJxupPFC1ljZ0gQ9a.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/04N0CKfkUUrP3IzaNtAR2LoIIGNOAuxD7Kx12nhD.png",
+     "cx": 499,
+     "seam": 115
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "geometry_from": "Vermelho Carmine",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/vpv3VaXtNWvfwn97h4KdYsUD6ylE1mCHMF9TawRH.png",
+     "cx": 499,
+     "seam": 150
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/VZC0wXiSMYwOPUGRdERnKZ2m83Xtl36MoIHMH9TO.png",
      "cx": 499,
      "seam": 115
     }

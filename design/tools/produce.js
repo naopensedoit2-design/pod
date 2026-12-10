@@ -107,7 +107,7 @@ async function runDrop(dropFile, { create = false, only = null } = {}) {
           catalog_product_id: +base,
           name: `${d.name} — ${label}`,
           description: d.desc + (drop.suffix?.[base] ?? ""),
-          technique: "DTF",
+          technique: d.technique ?? M.BASES[base].technique ?? "DTF",
           colors,
           sizes: M.BASES[base].sizes,
           designs,
