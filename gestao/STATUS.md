@@ -252,4 +252,11 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
   2. MEI e contador.
   3. Teste em 1 país, sem anúncio.
   4. Anúncio.
+- **Pós-venda fase 1 pronta no branch `claude/pos-venda-dobradinha` (commit 23fa41d), ainda não publicada:**
+  - e-mail "A caminho, {nome}! E tem uma surpresa pra você" com o bilhete "Como você ficou sabendo da LENTO?" (10%, VOLTA10);
+  - rota /api/pesquisa e faixa do cupom na página do pedido;
+  - correção: o rastreio agora avisa o cliente mesmo com o pedido "em produção";
+  - botão "Enviar 'a caminho' com pesquisa" no painel do pedido;
+  - relatório [funil] pesquisa e [cupons] no log do build.
+  Conferido: o código, a prévia no celular e o commit. Falta: ok do dono para publicar, confirmar se o VOLTA10 existe e está ativo, e mandar para o #1004 pelo botão.
 
