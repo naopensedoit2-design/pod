@@ -1,0 +1,35 @@
+{
+ "altinha": {
+  "svg": "vetor/altinha.svg",
+  "caixa_4x": [
+   582,
+   516,
+   6425,
+   8852
+  ],
+  "proporcao": 0.7009,
+  "fundo_removido": null
+ },
+ "longao-de-domingo": {
+  "svg": "vetor/longao-de-domingo.svg",
+  "caixa_4x": [
+   564,
+   516,
+   6444,
+   8832
+  ],
+  "proporcao": 0.7071,
+  "fundo_removido": null
+ },
+ "cardio-club": {
+  "svg": "vetor/cardio-club.svg",
+  "caixa_4x": [
+   409,
+   469,
+   6599,
+   8864
+  ],
+  "proporcao": 0.7373,
+  "fundo_removido": null
+ }
+}

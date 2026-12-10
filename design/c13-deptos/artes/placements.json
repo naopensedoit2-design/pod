@@ -1,0 +1,53 @@
+{
+ "altinha": {
+  "arte": "artes/altinha.png",
+  "px": [
+   3979,
+   5677
+  ],
+  "cm": [
+   33.69,
+   48.07
+  ],
+  "placement": {
+   "x": 0.3171,
+   "y": 0.173,
+   "width": 0.3659,
+   "height": 0.522
+  }
+ },
+ "longao-de-domingo": {
+  "arte": "artes/longao-de-domingo.png",
+  "px": [
+   4014,
+   5678
+  ],
+  "cm": [
+   33.99,
+   48.07
+  ],
+  "placement": {
+   "x": 0.3154,
+   "y": 0.173,
+   "width": 0.3691,
+   "height": 0.5221
+  }
+ },
+ "cardio-club": {
+  "arte": "artes/cardio-club.png",
+  "px": [
+   4186,
+   5677
+  ],
+  "cm": [
+   35.44,
+   48.07
+  ],
+  "placement": {
+   "x": 0.3076,
+   "y": 0.173,
+   "width": 0.3849,
+   "height": 0.522
+  }
+ }
+}
