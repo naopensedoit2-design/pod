@@ -13,6 +13,15 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 6. [~] Catálogo grátis: feeds `/api/feed/google` e `/api/feed/pinterest` no ar (09/12). Falta o dono criar as contas e mandar os códigos de verificação.
 
 ## Agora (P0) — atualizado em 09/12
+- [ ] (ok) Anúncios com caixa curto: pausar a prospecção fria e pôr os últimos R$ 100 só em remarketing (visitou, pôs no carrinho, interagiu no Instagram) durante o Leve 2, cerca de R$ 7/dia.
+- [ ] (ok) Confiança no site → `operador-loja`:
+  - botão de WhatsApp no produto e no checkout;
+  - prazo de entrega na página do produto sem precisar de CEP;
+  - link de pagamento já no valor do Pix, se a InfinitePay permitir;
+  - tirar o ® do logo;
+  - CNPJ e e-mail da marca no rodapé quando existirem.
+- [ ] (dono) Abrir MEI (CNPJ) no gov.br e criar e-mail da marca (contato@lentoclub.com.br).
+- [ ] (dono) Perguntar aos 2 compradores (#1003 e #1004) como conheceram a LENTO e o que fez comprar; pedir foto vestindo em troca de cupom.
 - [ ] (dono) Google Merchant Center e Pinterest Business: criar as contas, mandar os 2 códigos de verificação (eu coloco na Vercel) e cadastrar os feeds.
 - [ ] (dono) Agendar a semana 1 do Instagram no Business Suite (`INSTAGRAM.md`).
 - [ ] (dono) Gerar as estampas Run Club v2 com as referências dele (`design/c06-clube/prompts-run-club-v2.md`) e mandar os PNGs → vetor, arquivo de impressão, prévia. Produto só com ok.
@@ -37,6 +46,10 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (ok) Campanha de vendas: montar e disparar com o orçamento aprovado; relatório de 3 dias. → gerente
 
 ## Depois (P2)
+- [ ] Operação fora do Brasil (só depois de vender bem aqui), em 3 passos:
+  1. MEI e contador (regras de venda ao exterior).
+  2. Escolher Portugal ou EUA e testar sem anúncio, com público de brasileiros no exterior.
+  3. Loja em inglês ou português de Portugal + Gelato/Printful por API + PayPal.
 - [ ] Mais tecidos e cores por estampa (Cotton, Suedine), com a descrição de cada tecido.
 - [ ] Teste do Pix 20% (só durante a Black) com a margem de `PRECOS-MARGENS.md`.
 - [ ] Prova social: avaliações e fotos de clientes na página.

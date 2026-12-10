@@ -225,3 +225,31 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
   - "SÓ O SOL PODE CAIR.": cartaz suíço feito em vetor no código, sem crédito; o sol leva listras para não virar bloco chapado no DTF.
   - As duas: duas tintas, cerca de 38 × 45 cm, QA ok e texto conferido. O dono escolhe.
 - **Higgsfield nesta conversa:** 4,5 créditos (0,75 nas variações de peito, 0,75 na família Run Club, 2,25 na C13 e 0,75 na C14). Saldo: cerca de 29,45.
+
+## 10/12/2026 (noite): caixa baixo, diagnóstico de vendas e plano internacional
+- **Estampa:** a ilustração "A bola não cai" ficou infantil (reprovada). A frase "Só o sol pode cair" ficou boa: refazer com execução mais adulta quando der.
+- **Caixa:** o dono tem só mais R$ 100 para anúncios.
+- **Funil desde 29/11** (relatório novo no log do build, sem dados pessoais):
+  - Meta: viu 81 · carrinho 5 · abriu checkout 3 · enviou 0.
+  - Sem UTM (direto, WhatsApp, Instagram): viu 35 · carrinho 8 · abriu checkout 2 · enviou 1.
+  - Na própria Meta, desde o início: R$ 162,24, 167 cliques (R$ 0,68 cada, CTR 3,45%), 17 carrinhos, 0 compras.
+- **Pedidos pagos:** #1003 (01/12) e #1004 (04/12). Os dois vieram sem anúncio, levaram 1 camiseta e pagaram no Pix 8 e 2 minutos depois de criar o pedido: chegaram decididos, gente que já confiava. #1005 (09/12) foi cancelado 7 min depois.
+- **Leitura:** o anúncio traz curioso barato; quem compra já conhece a marca. Com cerca de 120 visitas, o esperado de uma loja nova (1 a 2% de conversão) seria 1 a 2 vendas: o problema é pouco tráfego e pouca confiança de quem chega frio, não a loja quebrada.
+- **Pontos de confiança achados no celular (10/12):**
+  - O rodapé mostra o CPF, o endereço pessoal e um @gmail do dono. A lei exige CPF ou CNPJ; um MEI troca o CPF por CNPJ.
+  - O prazo de entrega só aparece com CEP (cerca de 13 dias).
+  - Não há botão de WhatsApp no produto nem no checkout.
+  - Na InfinitePay o valor aparece cheio até o cliente escolher Pix.
+  - O logo leva ® sem registro no INPI.
+- **Proposta ao dono (aguardando ok):**
+  - Pausar a prospecção fria e usar os R$ 100 só em remarketing durante o Leve 2 (cerca de R$ 7/dia).
+  - Mudanças de confiança no site.
+  - Abrir MEI e criar e-mail da marca.
+  - WhatsApp do Leve 2 para os clientes antigos.
+  - Perguntar aos 2 compradores como conheceram a marca e pedir foto.
+- **Internacional (plano, não agora):** fornecedor com produção local e API (Gelato em 32 países; Printful nos EUA e Europa), receber via PayPal (Stripe e Etsy a confirmar para lojista do Brasil), público inicial de brasileiros no exterior (Portugal ou EUA). Ordem:
+  1. Vender no Brasil.
+  2. MEI e contador.
+  3. Teste em 1 país, sem anúncio.
+  4. Anúncio.
+
