@@ -1706,7 +1706,7 @@
   ]
  },
  "e1f39bf8-19e6-4da0-9c84-15ca00fd8196": {
-  "version": "lc-v2",
+  "version": "lc-v3",
   "images": [
    {
     "url": "/products/lc/lc2-classic-off-white-1-costas.webp",
@@ -1714,7 +1714,7 @@
     "alt": "Camiseta Low Cortisol Club Off-White — costas"
    },
    {
-    "url": "/products/lc/lc2-classic-off-white-2-frente.webp",
+    "url": "/products/lc/lc3-classic-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Low Cortisol Club Off-White — frente"
    },
@@ -1724,17 +1724,12 @@
     "alt": "Camiseta Low Cortisol Club Off-White — detalhe das costas"
    },
    {
-    "url": "/products/lc/lc2-classic-off-white-4-detalhe-peito.webp",
-    "color": "Off-White",
-    "alt": "Camiseta Low Cortisol Club Off-White — detalhe do peito"
-   },
-   {
     "url": "/products/lc/lc2-classic-branca-1-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Low Cortisol Club Branca — costas"
    },
    {
-    "url": "/products/lc/lc2-classic-branca-2-frente.webp",
+    "url": "/products/lc/lc3-classic-branca-2-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Low Cortisol Club Branca — frente"
    },
@@ -1742,11 +1737,6 @@
     "url": "/products/lc/lc2-classic-branca-3-detalhe-costas.webp",
     "color": "Branca",
     "alt": "Camiseta Low Cortisol Club Branca — detalhe das costas"
-   },
-   {
-    "url": "/products/lc/lc2-classic-branca-4-detalhe-peito.webp",
-    "color": "Branca",
-    "alt": "Camiseta Low Cortisol Club Branca — detalhe do peito"
    }
   ]
  },

@@ -1046,6 +1046,41 @@ Edição limitada da linha Clubs.`;
 }
 
 /**
+ * Conferência site × YouDraw (10/12/2026). Corrige variações que apontavam para SKUs que não existem mais na YouDraw:
+ * - Low Cortisol Branca: o dono juntou as cores no produto e1f39bf8 e apagou o edf96a72; Branca passa aos SKUs novos.
+ * - E01 Suedine: a YouDraw trocou o XG por G1/G2/G3 na base Suedine; o XG da loja vira G1 (mesmo custo, R$ 41,57).
+ * Uma vez.
+ */
+async function applySkusConferidos(sql) {
+  const id = "variants:skus-conferidos:2026-12-10";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const fixes = [
+    { yd: "e1f39bf8-19e6-4da0-9c84-15ca00fd8196", color: "Branca", size: "P", sku: "miXHJsDQ" },
+    { yd: "e1f39bf8-19e6-4da0-9c84-15ca00fd8196", color: "Branca", size: "M", sku: "91vUHvme" },
+    { yd: "e1f39bf8-19e6-4da0-9c84-15ca00fd8196", color: "Branca", size: "G", sku: "oqiD1M4j" },
+    { yd: "e1f39bf8-19e6-4da0-9c84-15ca00fd8196", color: "Branca", size: "GG", sku: "diPN4Nm8" },
+    { yd: "e1f39bf8-19e6-4da0-9c84-15ca00fd8196", color: "Branca", size: "G1", sku: "97R5EAMn" },
+    { yd: "e1f39bf8-19e6-4da0-9c84-15ca00fd8196", color: "Branca", size: "G2", sku: "MQnQQ0zC" },
+    { oldSku: "hJJQKlkQ", size: "G1", sku: "GvuJ50fk" },
+    { oldSku: "LTmoQgl1", size: "G1", sku: "2JKQRJYF" },
+    { oldSku: "m5g29Zu7", size: "G1", sku: "YRqOck6m" },
+  ];
+  await sql.begin(async (tx) => {
+    let n = 0;
+    for (const f of fixes) {
+      const r = f.oldSku
+        ? await tx`update variants set option2 = ${f.size}, sku = ${f.sku}, yd_sku = ${f.sku} where yd_sku = ${f.oldSku} or sku = ${f.oldSku}`
+        : await tx`update variants v set sku = ${f.sku}, yd_sku = ${f.sku} from products p
+                   where p.id = v.product_id and p.yd_product_id = ${f.yd} and v.option1 = ${f.color} and v.option2 = ${f.size}`;
+      n += r.count;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] SKUs conferidos com a YouDraw: ${n} variações corrigidas.`);
+  });
+}
+
+/**
  * Low Cortisol Club v2 (dono, 10/12/2026: "centralizar e deixar um pouquinho maior"): costas centralizadas com 35 cm.
  * Produtos novos na YouDraw (e1f39bf8 Off-White, edf96a72 Branca); o produto da loja passa a apontar para eles, com os
  * SKUs novos, e ganha as fotos novas. Os produtos antigos da YouDraw (4e04c6ac, 833eb5c7) devem ser apagados lá. Uma vez.
@@ -1262,6 +1297,7 @@ try {
   await safeStep("low-cortisol-v2", () => applyLowCortisolV2(sql));
   await safeStep("clubs-c09", () => applyClubsC09(sql));
   await safeStep("dopamine-v2", () => applyDopamineV2(sql));
+  await safeStep("skus-conferidos", () => applySkusConferidos(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);
