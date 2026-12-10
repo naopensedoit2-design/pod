@@ -3,7 +3,7 @@
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
 ## 03/12/2026 — domínio próprio
-- **lentoclub.com.br** no ar (Registro.br → Vercel; www redireciona). `NEXT_PUBLIC_SITE_URL=https://lentoclub.com.br`: links, e-mails, retorno do pagamento e feed da Meta usam o domínio novo. O `.vercel.app` continua funcionando (webhooks da YouDraw e anúncios atuais apontam para ele) — não redirecionar.
+- **lentoclub.com.br** no ar (Registro.br → Vercel; www redireciona). `NEXT_PUBLIC_SITE_URL=https://lentoclub.com.br`: links, e-mails, retorno do pagamento e feed da Meta usam o domínio novo. Desde 10/12 as **páginas** do `lento-social-club.vercel.app` redirecionam (308) para lentoclub.com.br (`next.config.ts`); **/api** continua respondendo no .vercel.app (webhooks da YouDraw e da InfinitePay, feed do catálogo da Meta, cron) — não redirecionar /api.
 - Painel → Despesas criado; páginas sem notas internas e sem "sob demanda"; Sobre o clube reescrito.
 
 ## 02/12/2026 — engrenagem do catálogo ligada
@@ -188,7 +188,7 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Ecobags:** Low Cortisol e Run Club, base 28 (DTG), R$ 69,90.
 - **Regra do dono:** primeiro ele aprova a arte de impressão (PNG sem fundo, ocupando bem as costas), sem mockup. Prefere as bases mais baratas. A cor da letra deve combinar com a da malha (paleta de verão).
 - **Higgsfield:** 13 créditos gastos em 10/12 (aprovado: até 12 + 2). Restam cerca de 42.
-- **Página do Facebook:** o campo "Site" mostrava lento-social-club.vercel.app. O dono troca para lentoclub.com.br em Editar Página.
+- **Página do Facebook:** o campo "Site" mostrava lento-social-club.vercel.app. Desde 10/12 esse link já cai em lentoclub.com.br (redirecionamento), mas o texto só muda quando o dono editar o campo (Sobre → Informações de contato e básicas → Sites). Conferir também o link da bio do Instagram.
 
 
 - **Low Cortisol duplicada na YouDraw:** e1f39bf8 (Off-White) e edf96a72 (Branca) são a mesma arte e a mesma tinta; a divisão foi da ferramenta (um produto por cor), não do design. Plano: dono acrescenta Branca na e1f39bf8, ajusta o peito, apaga edf96a72 (e as antigas 4e04c6ac e 833eb5c7); depois atualizo os SKUs e as fotos na loja.

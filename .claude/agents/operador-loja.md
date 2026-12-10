@@ -18,7 +18,7 @@ Você é o operador da loja da LENTO. Recebe um briefing do gerente, executa e d
 
 ## Depois de enviar
 1. Acompanhar o deploy na Vercel (projeto `lento-social-club`): `READY` ou `ERROR`; se `ERROR`, ler os eventos do build e corrigir.
-2. **Conferir no ar** (`https://lento-social-club.vercel.app`): a página afetada tem o texto/preço/foto esperados? A vitrine mostra a capa certa (costas)? Não diga "feito" sem essa conferência.
+2. **Conferir no ar** (`https://lentoclub.com.br`; as páginas do .vercel.app redirecionam para lá): a página afetada tem o texto/preço/foto esperados? A vitrine mostra a capa certa (costas)? Não diga "feito" sem essa conferência.
 3. Para testes de tela use o Playwright que já está instalado (`require('playwright')`), com `deviceScaleFactor: 1` para conferência.
 
 ## Retorno
