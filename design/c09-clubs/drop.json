@@ -1,0 +1,43 @@
+{
+ "prefix": "LENTO C09",
+ "ref_prefix": "lento-c09",
+ "suffix": {},
+ "designs": [
+  {
+   "id": "LCOW",
+   "slug": "low-cortisol-club-off-white",
+   "name": "Camiseta Low Cortisol Club (Off-White)",
+   "front": "low-cortisol/peito-final.png",
+   "back": "low-cortisol/costas.png",
+   "colors": {
+    "40": [
+     "Off-White"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+   "placement": {
+    "frontOffset": 10,
+    "frontTop": 8,
+    "backTop": 14
+   }
+  },
+  {
+   "id": "LCBR",
+   "slug": "low-cortisol-club-branca",
+   "name": "Camiseta Low Cortisol Club (Branca)",
+   "front": "low-cortisol/peito-final-branca.png",
+   "back": "low-cortisol/costas-branca.png",
+   "colors": {
+    "40": [
+     "Branca"
+    ]
+   },
+   "desc": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+   "placement": {
+    "frontOffset": 10,
+    "frontTop": 8,
+    "backTop": 14
+   }
+  }
+ ]
+}

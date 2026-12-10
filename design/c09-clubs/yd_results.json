@@ -1,0 +1,54 @@
+{
+ "LCOW": {
+  "name": "Camiseta Low Cortisol Club (Off-White)",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.5641,
+      "y": 0.2389,
+      "width": 0.081,
+      "height": 0.0506
+     },
+     "back": {
+      "x": 0.3162,
+      "y": 0.231,
+      "width": 0.3675,
+      "height": 0.2694
+     }
+    },
+    "productId": "4e04c6ac-bec4-49f4-88fb-52025913f07e"
+   }
+  },
+  "artworks": {
+   "front": 94823,
+   "back": 94824
+  }
+ },
+ "LCBR": {
+  "name": "Camiseta Low Cortisol Club (Branca)",
+  "bases": {
+   "40": {
+    "placements": {
+     "front": {
+      "x": 0.5641,
+      "y": 0.2389,
+      "width": 0.081,
+      "height": 0.0506
+     },
+     "back": {
+      "x": 0.3162,
+      "y": 0.231,
+      "width": 0.3675,
+      "height": 0.2694
+     }
+    },
+    "productId": "833eb5c7-3a8f-4b9a-ba99-34803ddabf4e"
+   }
+  },
+  "artworks": {
+   "front": 94823,
+   "back": 94824
+  }
+ }
+}

@@ -1000,6 +1000,52 @@ async function applyEcobagsPreco(sql) {
 }
 
 /**
+ * Low Cortisol Club (aprovada pelo dono em 09/12/2026: "Low Cortisol estou de acordo"), linha Clubs. Base 40 Oversized
+ * Classic, Off-White e Branca, custo R$ 30,63, R$ 119,90 sem "de". Arte em design/c09-clubs/low-cortisol (sem ®: a marca
+ * não tem registro no INPI). Fotos em product-photos.json (chave 4e04c6ac). Uma vez.
+ */
+async function applyLowCortisol(sql) {
+  const id = "product:c09-low-cortisol:v1";
+  const ydId = "4e04c6ac-bec4-49f4-88fb-52025913f07e";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const title = "Camiseta Low Cortisol Club — Oversized Classic";
+  const description = `Cortisol baixo, ritmo próprio. Nas costas, LOW CORTISOL CLUB escrito à mão em azul de caneta, como bilhete pregado na geladeira. No peito, do lado esquerdo, a assinatura LENTO Club na mesma letra.
+
+Tecido: malha Classic 100% algodão, oversized, de corte largo que mantém a forma.
+Estampa: DTF de alta definição nas costas e no peito.
+Cuidados: lave do avesso, em água fria, e não passe ferro sobre a estampa. Ela dura mais.
+
+Edição limitada da linha Clubs.`;
+  const cost = 3063;
+  const rows = [
+    ["Off-White", "#EFEFDC", "P", "kYjqNiAJ"], ["Off-White", "#EFEFDC", "M", "2kw2jRbk"], ["Off-White", "#EFEFDC", "G", "Yl11rcmi"],
+    ["Off-White", "#EFEFDC", "GG", "ay89DUD5"], ["Off-White", "#EFEFDC", "G1", "2ETvrnJs"], ["Off-White", "#EFEFDC", "G2", "PmE4o1v1"],
+    ["Branca", "#FFFFFF", "P", "jULygXxM"], ["Branca", "#FFFFFF", "M", "1otJY5Eg"], ["Branca", "#FFFFFF", "G", "Q3g1jDQy"],
+    ["Branca", "#FFFFFF", "GG", "1JKtS0jY"], ["Branca", "#FFFFFF", "G1", "19mC1Wrk"], ["Branca", "#FFFFFF", "G2", "uFYOAZmv"],
+  ];
+  await sql.begin(async (tx) => {
+    const categoryId = await findTshirtCategoryId(tx);
+    let [prod] = await tx`select id, slug from products where yd_product_id = ${ydId} order by id limit 1`;
+    if (!prod) {
+      const slug = await uniqueSlug(tx, title);
+      [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                        values (${title}, ${slug}, ${description}, ${categoryId}, 'active', 11990, null, true, ${ydId}, now(), 'Cor', 'Tamanho') returning id, slug`;
+    }
+    for (const [i, [color, hex, size, sku]] of rows.entries()) {
+      const [v] = await tx`select id from variants where product_id = ${prod.id} and yd_sku = ${sku} limit 1`;
+      if (v) continue;
+      await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+               values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+    }
+    // fora do "de R$ 179,90 por R$ 109,90" antigo (applyStorePatches)
+    await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] Low Cortisol Club ativa: /produto/${prod.slug} (${rows.length} variações, R$ 119,90).`);
+  });
+}
+
+/**
  * Popup "Entre pro clube" ligado já (dono, 09/12/2026: "liga, quero vender"), antes da sexta. Grava também a marca do
  * cron da sexta (club:popup-leve2) para ele não religar se for desligado no painel depois. Uma vez.
  */
@@ -1090,6 +1136,7 @@ try {
   await safeStep("ecobags", () => applyEcobags(sql));
   await safeStep("ecobags-preco", () => applyEcobagsPreco(sql));
   await safeStep("club-popup-agora", () => applyClubPopupAgora(sql));
+  await safeStep("low-cortisol", () => applyLowCortisol(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

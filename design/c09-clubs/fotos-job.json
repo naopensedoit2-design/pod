@@ -1,0 +1,129 @@
+{
+ "out": "fotos",
+ "items": [
+  {
+   "name": "lc-classic-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "low-cortisol/costas.png",
+   "placement": {
+    "x": 0.3162,
+    "y": 0.231,
+    "width": 0.3675,
+    "height": 0.2694
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "lc-classic-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "low-cortisol/peito-final.png",
+   "placement": {
+    "x": 0.5641,
+    "y": 0.2389,
+    "width": 0.081,
+    "height": 0.0506
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "lc-classic-off-white-3-detalhe-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "low-cortisol/costas.png",
+   "placement": {
+    "x": 0.3162,
+    "y": 0.231,
+    "width": 0.3675,
+    "height": 0.2694
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "lc-classic-off-white-4-detalhe-peito",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "low-cortisol/peito-final.png",
+   "placement": {
+    "x": 0.5641,
+    "y": 0.2389,
+    "width": 0.081,
+    "height": 0.0506
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "lc-classic-branca-1-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "low-cortisol/costas-branca.png",
+   "placement": {
+    "x": 0.3162,
+    "y": 0.231,
+    "width": 0.3675,
+    "height": 0.2694
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "lc-classic-branca-2-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "low-cortisol/peito-final-branca.png",
+   "placement": {
+    "x": 0.5641,
+    "y": 0.2389,
+    "width": 0.081,
+    "height": 0.0506
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "lc-classic-branca-3-detalhe-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "low-cortisol/costas-branca.png",
+   "placement": {
+    "x": 0.3162,
+    "y": 0.231,
+    "width": 0.3675,
+    "height": 0.2694
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "lc-classic-branca-4-detalhe-peito",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "low-cortisol/peito-final-branca.png",
+   "placement": {
+    "x": 0.5641,
+    "y": 0.2389,
+    "width": 0.081,
+    "height": 0.0506
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  }
+ ]
+}
