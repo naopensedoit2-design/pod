@@ -1127,6 +1127,47 @@ async function applyClubsC09(sql) {
 }
 
 /**
+ * Dopamine v2 na loja (dono, 10/12/2026): a versão bordô (Branca e Areia) foi excluída da YouDraw e o dono aumentou a
+ * estampa da versão de letra branca, que ganhou Areia e Mescla. Desativa as variações bordô (Branca e Areia antigas,
+ * sem apagar o histórico), cria Areia e Mescla com letra branca (src/data/c09-dopamine-v2.json) e troca as fotos pelos
+ * mockups atuais da YouDraw (product-photos.json, versão c09-v2). Uma vez.
+ */
+async function applyDopamineV2(sql) {
+  const id = "product:c09-dopamine:v2";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const data = JSON.parse(readFileSync(new URL("../src/data/c09-dopamine-v2.json", import.meta.url), "utf8"));
+  const photos = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"))[data.yd];
+  const bordo = ["Branca", "Areia Saint Tropez"];
+  await sql.begin(async (tx) => {
+    const [prod] = await tx`select id, slug from products where yd_product_id = ${data.yd} order by id limit 1`;
+    if (!prod) { console.log("[migrate] Dopamine v2: produto ainda não está na loja."); return; }
+    const novos = new Set(data.novos.map((r) => r[3]));
+    const off = await tx`update variants set is_active = false
+                         where product_id = ${prod.id} and option1 in ${tx(bordo)} and yd_sku not in ${tx([...novos])}
+                         returning id`;
+    const [{ max }] = await tx`select coalesce(max(sort_order), 0) as max from variants where product_id = ${prod.id}`;
+    for (const [i, [color, hex, size, sku, cost]] of data.novos.entries()) {
+      const [v] = await tx`select id from variants where product_id = ${prod.id} and yd_sku = ${sku} limit 1`;
+      if (v) continue;
+      await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+               values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${max + 1 + i})`;
+    }
+    if (photos?.images?.length) {
+      await tx`delete from product_images where product_id = ${prod.id}`;
+      for (const [i, img] of photos.images.entries()) {
+        await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt}, ${img.color}, ${i})`;
+      }
+      await tx`insert into data_patches (id) values (${`product-photos:${data.yd}:${photos.version}`}) on conflict do nothing`;
+    }
+    await tx`update products set description = replace(description, 'Letra branca nas cores fortes, bordô na branca e na areia, azul piscina na off white.', 'Letra branca em 9 cores e azul piscina na off white.'),
+                                 updated_at = now() where id = ${prod.id}`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] Dopamine v2: ${off.length} variações bordô desativadas, ${data.novos.length} novas (Areia e Mescla), fotos da YouDraw.`);
+  });
+}
+
+/**
  * Popup "Entre pro clube" ligado já (dono, 09/12/2026: "liga, quero vender"), antes da sexta. Grava também a marca do
  * cron da sexta (club:popup-leve2) para ele não religar se for desligado no painel depois. Uma vez.
  */
@@ -1220,6 +1261,7 @@ try {
   await safeStep("low-cortisol", () => applyLowCortisol(sql));
   await safeStep("low-cortisol-v2", () => applyLowCortisolV2(sql));
   await safeStep("clubs-c09", () => applyClubsC09(sql));
+  await safeStep("dopamine-v2", () => applyDopamineV2(sql));
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);
