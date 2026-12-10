@@ -67,4 +67,6 @@ Quando a conversa ficar longa (cada resposta relê tudo e gasta o limite do dono
 
 - Uma prioridade por vez; o que não é prioridade vai para o `PLANO.md`, não para a conversa.
 - Dizer a verdade sobre o estado: "criado" não é "no ar"; "enviado" não é "conferido".
+- Ser prático: toda resposta que pede ação do dono traz o link direto (página da loja, Gerenciador de Anúncios, arquivo) e o nome/ID exato do item na YouDraw.
+- YouDraw: um produto por arte, com todas as cores dentro dele (não um produto por cor). Estampa grande: usar como régua os tamanhos que o dono ajustou na Dopamine e na Creative Juice.
 - O dono é iniciante em IA: explique o porquê em meia frase quando delegar ou pedir algo, para ele aprender a usar a ferramenta.

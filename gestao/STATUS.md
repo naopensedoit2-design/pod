@@ -190,3 +190,5 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Higgsfield:** 13 créditos gastos em 10/12 (aprovado: até 12 + 2). Restam cerca de 42.
 - **Página do Facebook:** o campo "Site" mostrava lento-social-club.vercel.app. O dono troca para lentoclub.com.br em Editar Página.
 
+
+- **Low Cortisol duplicada na YouDraw:** e1f39bf8 (Off-White) e edf96a72 (Branca) são a mesma arte e a mesma tinta; a divisão foi da ferramenta (um produto por cor), não do design. Plano: dono acrescenta Branca na e1f39bf8, ajusta o peito, apaga edf96a72 (e as antigas 4e04c6ac e 833eb5c7); depois atualizo os SKUs e as fotos na loja.
