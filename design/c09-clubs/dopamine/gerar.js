@@ -8,7 +8,7 @@ const path = require("path");
 const { render, cm, T } = require("../../tools/lib.js");
 
 const INK = process.env.TINTA ?? "#FFFFFF";
-const WIDTH = cm(+(process.env.LARGURA ?? 32)); // largura de "CREATIVITY" (crítica 09/12: 26 → 32 cm)
+const WIDTH = cm(+(process.env.LARGURA ?? 33)); // largura de "CREATIVITY" (crítica 09/12: 26 → 32 cm)
 const D_FONT = process.argv[2] ?? "pinyon-script";
 
 (async () => {
@@ -50,13 +50,20 @@ const D_FONT = process.argv[2] ?? "pinyon-script";
   const D = T.text(script, "D", { x: dX, y: y + cap * 0.02, size: dSize });
   d += D.d;
 
-  // frase de apoio: grotesca bold, pequena, 15 cm abaixo do bloco (a piada precisa de pausa; crítica 09/12)
-  const tagSize = (cm(0.7) / capOf(sans)); // altura de maiúscula 7 mm
+  // v3 (dono, 10/12): a frase sobe para logo abaixo do DOPAMINE, na largura exata do "OPAMINE", e fecha com
+  // LENTO SOCIAL CLUB pequeno embaixo: o conjunto vira um bloco só, que ocupa melhor as costas.
   const blockBottom = Math.max(l3.bbox.y2, D.bbox.y2);
-  const tag = T.text(sans, "MAKE STUFF. TAKE NAPS.", { x: cx, y: blockBottom + cm(+(process.env.PAUSA ?? 15)) + capOf(sans) * tagSize, size: tagSize, tracking: 60, anchor: "middle" });
+  const tagW = l3.bbox.x2 - l3.bbox.x1;
+  const tag0 = T.text(sans, "MAKE STUFF. TAKE NAPS.", { size: 1000, tracking: 120 });
+  const tagSize = (tagW / tag0.width) * 1000;
+  const tag = T.text(sans, "MAKE STUFF. TAKE NAPS.", { x: l3.bbox.x1, y: blockBottom + cm(1.2) + capOf(sans) * tagSize, size: tagSize, tracking: 120 });
   d += tag.d;
+  const sigSize = (cm(0.42) / capOf(sans));
+  const sig = T.text(sans, "LENTO SOCIAL CLUB", { x: cx, y: tag.bbox.y2 + cm(+(process.env.PAUSA ?? 6)) + capOf(sans) * sigSize, size: sigSize, tracking: 300, anchor: "middle" });
+  d += process.env.SEM_ASSINATURA ? "" : sig.d;
+  const lastY = process.env.SEM_ASSINATURA ? tag.bbox.y2 : sig.bbox.y2;
 
-  const W = Math.ceil(margin * 2 + WIDTH + cm(4)), H = Math.ceil(tag.bbox.y2 + margin);
+  const W = Math.ceil(margin * 2 + WIDTH + cm(4)), H = Math.ceil(lastY + margin);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><path d="${d}" fill="${INK}"/></svg>`;
   const out = path.resolve(__dirname, process.env.SAIDA ?? "costas.png");
   const r = await render(svg, out);
