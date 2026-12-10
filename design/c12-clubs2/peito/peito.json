@@ -1,0 +1,76 @@
+{
+ "go-slow": {
+  "arte": "peito/go-slow.png",
+  "cm": [
+   7.51,
+   4.08
+  ],
+  "nota": "o atleta na rede, do oval das costas",
+  "placement": {
+   "x": 0.5638,
+   "y": 0.2367,
+   "width": 0.0815,
+   "height": 0.0443
+  }
+ },
+ "low-endurance-culture": {
+  "arte": "peito/low-endurance-culture.png",
+  "cm": [
+   7.02,
+   4.88
+  ],
+  "nota": "o selo Members Only com a rede entre coqueiros"
+ },
+ "long-coffee-zero-hurry": {
+  "arte": "peito/long-coffee-zero-hurry.png",
+  "cm": [
+   8.5,
+   3.78
+  ],
+  "nota": "Lento + Social Club, do topo das costas"
+ },
+ "espresso-yourself": {
+  "arte": "peito/espresso-yourself.png",
+  "cm": [
+   7.49,
+   7.29
+  ],
+  "nota": "a moça na xícara, em miniatura",
+  "placement": {
+   "x": 0.5639,
+   "y": 0.2367,
+   "width": 0.0814,
+   "height": 0.0792
+  }
+ },
+ "running-late-club": {
+  "arte": "peito/running-late-club.png",
+  "cm": [
+   8.48,
+   2.9
+  ],
+  "nota": "assinatura Lento em azul-marinho",
+  "placement": {
+   "x": 0.5585,
+   "y": 0.2367,
+   "width": 0.0921,
+   "height": 0.0314
+  }
+ },
+ "caipirinha": {
+  "arte": "peito/caipirinha.png",
+  "cm": [
+   8.48,
+   2.9
+  ],
+  "nota": "assinatura Lento no verde da estampa"
+ },
+ "creative-juice": {
+  "arte": "peito/creative-juice.png",
+  "cm": [
+   8.48,
+   2.9
+  ],
+  "nota": "assinatura Lento no azul da estampa"
+ }
+}

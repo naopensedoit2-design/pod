@@ -24,6 +24,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (dono) Apagar na YouDraw as 8 versões antigas (ver `STATUS.md`).
 
 ## Em seguida (P1)
+- [ ] (dono) Estampa no peito nas 7 camisetas só com costas (Go Slow, Low Endurance, Long Coffee, Espresso, Running Late, Caipirinha, Creative Juice): propostas em `design/c12-clubs2/peito/` (pedaço do próprio desenho ou assinatura Lento). Custo igual (R$ 30,63). A API da YouDraw não edita estampa: aplicar = recriar com frente e costas, trocar os SKUs na loja e apagar as antigas. Aguardando o "pode". Dopamine (Streetwear) fica para depois.
 - [ ] Checkout: pela Meta, 3 pessoas abriram o checkout e nenhuma enviou o pedido (funil desde 29/11). Investigar o formulário (campos, frete, confiança) antes de pôr mais verba. → `operador-loja`
 - [ ] (dono) Mescla para Go Slow e Running Late Club: só existe na Streetwear 30.1 (custo R$ 55,21, venda R$ 129,90). Aguardando o "pode".
 - [ ] (dono) Anúncio para os Clubs 2 (5 estampas novas): carrossel com as fotos novas, só com o "pode".
