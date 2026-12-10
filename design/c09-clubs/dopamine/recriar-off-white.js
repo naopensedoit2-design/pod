@@ -20,7 +20,7 @@ const placement = { x: Math.round((0.4995 - width / 2) * 10000) / 10000, y: 0.19
 (async () => {
   console.log("posição", JSON.stringify(placement));
   const prev = await M.previewOn("75", "Off White", "back", ART, placement);
-  fs.writeFileSync(path.join(__dirname, "previa-off-white-v2.png"), prev);
+  await sharp(prev).jpeg({ quality: 88 }).toFile(path.join(__dirname, "previa-off-white-v2.jpg"));
   if (!process.argv.includes("--create")) return;
   const idem = keyStore(path.join(__dirname, ".."));
   const p = await createProduct({
