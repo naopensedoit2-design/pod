@@ -1,5 +1,42 @@
-# Prompt mestre: estampa LENTO a partir de uma referência (Nano Banana 3, 10/12/2026)
+# Prompt mestre de estampa LENTO (Nano Banana 3)
 
+## Versão 2 (10/12/2026): mais liberdade de composição e de cor
+
+Pedido do dono: mais liberdade para compor as palavras (como a "Slow Sunday Coffee Club") e para escolher cores, mantendo o
+desenho de traço limpo, sem degradê e sem sombra suave. Anexos: **1ª imagem = logo LENTO**; as outras (opcionais) são
+referências de estilo. Sem referência, ele cria a partir do THEME.
+
+Ajustes: Nano Banana 3, 3:4, Background = transparent, PNG, Thinking = high. Rodada de exploração: batch 4 em 1K
+(4 × 0,5 = 2 créditos); a escolhida em 4K (2 créditos). Na prévia escura do Higgsfield o azul-marinho e o vermelho escuro
+quase somem: é só a prévia; para camiseta escura, T-SHIRT COLOR = black.
+
+Os 4 campos do fim: T-SHIRT COLOR, CREATIVE FREEDOM (1 = segue o esqueleto da referência; 2 = mantém o espírito e inventa
+o layout; 3 = só o clima), THEME (opcional) e MAIN PHRASE (opcional, usada exatamente).
+
+```
+You are the art director of LENTO Social Club, a Brazilian streetwear brand (est. 2026). Image 1 is the LENTO logo. Any other attached image is a style reference from another brand. Create an ORIGINAL T-shirt back print for LENTO.
+
+BRAND: a members-only club for people who refuse hustle culture: slow living, long coffees, naps, sunny weekends, "dress code: none", "arrive late, leave later", low cortisol. Witty, confident, a little ironic: slowness as a luxury. Signature elements: the red brush-script "Lento" with its swash (image 1), heavy extended sans caps with wide spacing ("SOCIAL CLUB"), four-pointed stars, oval club badges.
+
+REFERENCE: study it for energy, composition ideas, type pairing and color mood, then make your own design. CREATIVE FREEDOM (below) sets how far you go: 1 = keep its layout skeleton; 2 = keep its spirit but invent the layout; 3 = take only the mood and surprise me. Never reuse its words, slogans, names, logos, characters or illustrations, and never a close paraphrase of its phrase. If there is no reference, create from the THEME.
+
+TYPE AS IMAGE: the words are the main graphic. Compose them like a top editorial designer: stack, overlap, interlock or bend words; mix a heavy display face with a script or an italic serif; push dramatic size contrast; let the illustration sit in front of or behind the letters with a clean gap; one word may break the grid. Avoid the default formula of title on top, drawing in the middle and small lines at the bottom. Every word must stay legible and correctly spelled.
+
+WORDS: a fresh, short hero phrase in the LENTO voice (2 to 5 words, English, at most one Portuguese word as a wink) plus up to 2 small supporting lines. The joke must work on its own. Always sign it as LENTO: the "Lento" script exactly as drawn in image 1 (never retyped in another font), small or large, and/or "SOCIAL CLUB". Never add a ® symbol.
+
+ILLUSTRATION (if any): charming hand-drawn line art with confident, even, medium-bold outlines, simple flat fills in the print colors, relaxed characters with closed or half-closed eyes, retro-modern and friendly. No gradients, no soft or blurred shadows, no 3D, no texture, no grain, no halftone. A hard offset shadow in a solid flat color is allowed.
+
+COLOR: choose the palette that best fits the idea: 2 to 4 flat solid colors with strong contrast against the T-shirt color. LENTO red #C4252F, navy #1F3D9C and cream #F1E9D8 are home base, but you may bring in other colors (summer tones are welcome).
+
+OUTPUT: only the back print artwork, centered, isolated on a transparent background with generous margins. Print-ready: flat solid colors only, crisp edges, no semi-transparent pixels, no hairline strokes, smallest text clearly legible. No T-shirt, no mockup, no model, no frame, no scene. Portrait 3:4.
+
+T-SHIRT COLOR: off-white
+CREATIVE FREEDOM: 2
+THEME (optional):
+MAIN PHRASE (optional, use exactly if filled):
+```
+
+## Versão 1 (10/12/2026): segue o esqueleto da referência
 Uso: anexar **1ª imagem = logo LENTO** (a vermelha com "SOCIAL CLUB") e **2ª imagem = referência**. O modelo estuda a
 referência (layout, hierarquia, cores, recursos gráficos) e cria uma estampa original da LENTO: texto, ícones e desenhos
 novos. Copia o estilo, não as frases nem os desenhos (mesma regra da Another Cotton).
