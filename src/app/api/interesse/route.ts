@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { productEvents } from "@/db/schema";
+import { maybeSendCheckoutLeadReminders } from "@/lib/checkout-leads";
 import { maybeSendPaymentReminders } from "@/lib/payment-reminder";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 
@@ -80,7 +81,11 @@ export async function POST(req: Request) {
     console.error("[interesse] evento não gravado:", err);
     return reply(500);
   }
-  // lembrete de pedido não pago "de carona" nas visitas (no máximo a cada 10 min por instância)
-  after(() => maybeSendPaymentReminders(getBaseUrlFromRequest(req)));
+  // lembretes de pedido não pago e de checkout abandonado "de carona" nas visitas (no máximo a cada 10 min por instância)
+  after(async () => {
+    const base = getBaseUrlFromRequest(req);
+    await maybeSendPaymentReminders(base);
+    await maybeSendCheckoutLeadReminders(base);
+  });
   return reply(204);
 }

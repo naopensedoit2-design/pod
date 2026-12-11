@@ -50,6 +50,13 @@
       "when": 1796791872169,
       "tag": "0006_parched_korath",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796961882419,
+      "tag": "0007_checkout_leads",
+      "breakpoints": true
     }
   ]
 }

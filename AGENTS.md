@@ -15,6 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Ciclo do pedido (pagamento → YouDraw → status/rastreio → e-mails) em `src/lib/fulfillment.ts`.
 - Promoções: `src/lib/promo.ts` é a fonte única (fases com datas em horário de Brasília, Pix da fase, regra "leve 2", 1º slide do hero) para o servidor (`createOrderAction`, link da InfinitePay, `orders.promo`) e o navegador (`promo-client.tsx`, `promo-bar.tsx`). A virada é sozinha: o navegador troca na hora, o cache da tag `promo` vence na virada e o cron `/api/cron/promo` (00:01) invalida. Simulação só fora de produção: `PROMO_NOW=2026-12-11T12:00:00-03:00 next dev`. Contas: `npm run test:promo`.
 - Integrações: `src/lib/infinitepay.ts` (Checkout Integrado) e `src/lib/youdraw.ts` (API Comercial v1, idempotência obrigatória, webhooks HMAC).
+- Checkout abandonado: `src/lib/checkout-leads.ts`. O checkout grava o lead ao sair do campo de e-mail (`/api/carrinho/lead`); até 2 lembretes (~1 h; ~24 h com VOLTA10) pelo cron diário `/api/cron/carrinho` e "de carona" em `/api/interesse` (o Hobby só aceita cron diário); `/carrinho/[token]` refaz o carrinho e `/api/carrinho/parar` desliga. Sem provedor de e-mail em dev, `EMAIL_DEV_DIR` salva o HTML.
 - Banco: Drizzle (`src/db/schema.ts`). Após mudar o schema: `npm run db:generate` e `npm run db:migrate`.
 - Toda server action do painel deve começar com `await requireAdmin()`.
 
