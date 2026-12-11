@@ -34,7 +34,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 
 ## Em seguida (P1)
 - [~] Pós-venda e Clube com saldo que acumula (valores aprovados em 11/12):
-  - Fase 1 PUBLICADA em 11/12 (efb589f); falta o envio manual para o #1004 pelo painel: e-mail "A caminho, {nome}! E tem uma surpresa" com status, rastreio e o bilhete da pergunta "como ficou sabendo"; correção do rastreio que não avisava o cliente; botão no painel.
+  - Fase 1 PUBLICADA em 11/12 (efb589f); "a caminho" do #1004 enviado pelo dono no painel: e-mail "A caminho, {nome}! E tem uma surpresa" com status, rastreio e o bilhete da pergunta "como ficou sabendo"; correção do rastreio que não avisava o cliente; botão no painel.
   - Fase 2: saldo do clube.
     - Cupom pessoal cujo valor sobe: +R$ 10 pela resposta, +R$ 15 pela avaliação, +R$ 15 pela foto aprovada, +R$ 10 por pedido.
     - Teto de R$ 50.
@@ -55,7 +55,10 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (ok) Campanha de vendas: montar e disparar com o orçamento aprovado; relatório de 3 dias. → gerente
 
 ## Depois (P2)
-- [ ] (ok) Desconto progressivo no lugar do Leve 2: 2 peças 15% · 3 peças 20% + ecobag · 4+ 25% (proposta de 11/12).
+- [ ] Desconto progressivo APROVADO (11/12): 2 peças 15% · 3 peças 20% + ecobag · 4+ 25%, de 15/12 0h a 31/12 (sugestão aceita salvo aviso).
+  - Montar depois do branch `claude/confianca-carrinho`: regra em faixas no `promo.ts` + `test:promo`, barra no carrinho, banners e faixa.
+  - Em 15/12, trocar o anúncio "RMK A | Leve 2" por um do progressivo.
+  - Falar em "fim de ano", sem prometer entrega no Natal (prazo de cerca de 13 dias).
 - [ ] Operação fora do Brasil (só depois de vender bem aqui), em 3 passos:
   1. MEI e contador (regras de venda ao exterior).
   2. Escolher Portugal ou EUA e testar sem anúncio, com público de brasileiros no exterior.
