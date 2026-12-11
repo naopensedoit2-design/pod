@@ -283,3 +283,17 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Leve 2 atual:** a cada 2 peças, a mais barata sai com 30% (cerca de 15% no par); cupom não soma (vale o maior).
 - **Proposta ao dono (desconto progressivo):** 2 peças 15% · 3 peças 20% + ecobag · 4+ peças 25%, com barra no carrinho "falta 1 peça para…".
 
+## 11/12/2026 (manhã)
+- **No ar: confiança e carrinho** (e2a16fd), conferido ao vivo:
+  - "Chama no WhatsApp" e "Feita para você: chega em cerca de 10 a 15 dias úteis" no produto e no checkout; logo sem ®.
+  - Lembretes de checkout abandonado: ~1 h e ~24 h (o 2º com VOLTA10). Rodam no cron diário das 10:43 e "de carona" nas visitas.
+  - Política de Privacidade com a seção "Lembretes de compra".
+  - InfinitePay: não dá para gerar link só com Pix no valor do Pix (o cartão fica sempre ligado); segue a instrução na tela.
+  - Trava nova: o build de preview não migra o banco da produção (antes migrava).
+- **Vídeo V7, 15 camisetas, 1 por batida, nos fundos do V4** (o dono gostou), em duas versões com as músicas dele (`design/ads/v3/audio`):
+  - V7a "I Like It": 17 s, troca a cada 0,84 s.
+  - V7b "Chama Eterna": 23 s, troca a cada 1,3 s.
+  O fechamento ficou sem "Oversized com estampa nas costas" (pedido do dono). Arquivos `design/ads/v3/video-v7a-*` e `video-v7b-*`.
+- **Dopamine:** a página passou de 10 para 30 fotos (close da estampa e frente lisa em cada uma das 10 cores), sem crédito, commit e2798c4. Foto com a modelo oficial custa 1,25 crédito cada (saldo 29,45); aguardando o ok do dono.
+- **Desconto progressivo (15/12):** o operador bateu no limite de uso e foi retomado às 08:30 UTC no branch `claude/progressivo`.
+
