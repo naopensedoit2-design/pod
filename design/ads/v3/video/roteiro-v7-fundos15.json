@@ -1,0 +1,189 @@
+{
+ "_doc": "V7 'fundos 15' (pedido do dono em 11/12): mesmo estilo do V4 (fundos do v2 desfocados e escurecidos + camiseta recortada da foto da loja), agora com 15 camisetas, 1 s cada, fundos em pares pelo tema (café, praia, feira...). MÚSICA PROVISÓRIA (a do V4): o dono vai mandar a nova; aí medir as batidas com ritmo.py e encaixar os cortes.",
+ "id": "v7-fundos15",
+ "nome": "V7 · fundos 15 camisetas",
+ "fps": 30,
+ "fim": 18.27,
+ "musica": {
+  "arquivo": "../audio/alge-make-the-visible-invisible.mp3",
+  "titulo": "PROVISÓRIA: make the visible invisible — Alge (YouTube Audio Library)",
+  "inicio": 20.0,
+  "fade_in": 0.2,
+  "fade_out": 1.0,
+  "ganho_db": -3.0
+ },
+ "saida": {
+  "9x16": "video-v7-fundos15-9x16.mp4",
+  "4x5": "video-v7-fundos15-4x5.mp4",
+  "folha": "video-v7-folha.jpg"
+ },
+ "fecho": {
+  "linha1": "Oversized com estampa nas costas",
+  "linha2": "Frete grátis pra todo o Brasil",
+  "url": "lentoclub.com.br"
+ },
+ "cenas": [
+  {
+   "id": "abertura",
+   "tipo": "abertura-fundo",
+   "de": 0,
+   "fundo": "1-xadrez.png",
+   "zoom": "xadrez"
+  },
+  {
+   "id": "e07",
+   "tipo": "fundo",
+   "de": 1.0,
+   "fundo": "1-xadrez.png",
+   "zoom": "xadrez",
+   "recorte": "e07-preta.png",
+   "nome": "E07 Chess Dept.",
+   "cor": "Preta"
+  },
+  {
+   "id": "lc",
+   "tipo": "fundo",
+   "de": 2.0,
+   "fundo": "1-xadrez.png",
+   "zoom": "xadrez",
+   "recorte": "lc-off.png",
+   "nome": "Low Cortisol Club",
+   "cor": "Off-White"
+  },
+  {
+   "id": "e02",
+   "tipo": "fundo",
+   "de": 3.0,
+   "fundo": "3-skate.png",
+   "zoom": "skate",
+   "recorte": "e02-off.png",
+   "nome": "E02 Run Club",
+   "cor": "Off-White"
+  },
+  {
+   "id": "rlc",
+   "tipo": "fundo",
+   "de": 4.0,
+   "fundo": "3-skate.png",
+   "zoom": "skate",
+   "recorte": "rlc-off.png",
+   "nome": "Running Late Club",
+   "cor": "Off-White"
+  },
+  {
+   "id": "torra",
+   "tipo": "fundo",
+   "de": 5.0,
+   "fundo": "4-cafe.png",
+   "zoom": "cafe",
+   "recorte": "torra-preta.png",
+   "nome": "Torra Lenta",
+   "cor": "Preta"
+  },
+  {
+   "id": "lczh",
+   "tipo": "fundo",
+   "de": 6.0,
+   "fundo": "4-cafe.png",
+   "zoom": "cafe",
+   "recorte": "lczh-off.png",
+   "nome": "Long Coffee Zero Hurry",
+   "cor": "Off-White"
+  },
+  {
+   "id": "ey",
+   "tipo": "fundo",
+   "de": 7.0,
+   "fundo": "4-cafe.png",
+   "zoom": "cafe",
+   "recorte": "ey-off.png",
+   "nome": "Espresso Yourself",
+   "cor": "Off-White"
+  },
+  {
+   "id": "caip",
+   "tipo": "fundo",
+   "de": 8.0,
+   "fundo": "2-copacabana.png",
+   "zoom": "copa",
+   "recorte": "caip-off.png",
+   "nome": "Caipirinha Social Club",
+   "cor": "Off-White"
+  },
+  {
+   "id": "lec",
+   "tipo": "fundo",
+   "de": 9.0,
+   "fundo": "2-copacabana.png",
+   "zoom": "copa",
+   "recorte": "lec-off.png",
+   "nome": "Low Endurance Culture",
+   "cor": "Off-White"
+  },
+  {
+   "id": "mrb",
+   "tipo": "fundo",
+   "de": 10.0,
+   "fundo": "5-feira.png",
+   "zoom": "feira",
+   "recorte": "mrb-off.png",
+   "nome": "Manga Rosa Brasiliano",
+   "cor": "Off-White"
+  },
+  {
+   "id": "cj",
+   "tipo": "fundo",
+   "de": 11.0,
+   "fundo": "5-feira.png",
+   "zoom": "feira",
+   "recorte": "cj-off.png",
+   "nome": "Creative Juice",
+   "cor": "Off-White"
+  },
+  {
+   "id": "dop",
+   "tipo": "fundo",
+   "de": 12.0,
+   "fundo": "6-caramelo.png",
+   "zoom": "caramelo",
+   "recorte": "dop-amarelo.png",
+   "nome": "Creativity Is My New Dopamine",
+   "cor": "Amarelo Provençal"
+  },
+  {
+   "id": "caramelo",
+   "tipo": "fundo",
+   "de": 13.0,
+   "fundo": "6-caramelo.png",
+   "zoom": "caramelo",
+   "recorte": "caramelo-off.png",
+   "nome": "Caramelo",
+   "cor": "Off-White"
+  },
+  {
+   "id": "goslow",
+   "tipo": "fundo",
+   "de": 14.0,
+   "fundo": "7-boteco.png",
+   "zoom": "boteco",
+   "recorte": "goslow-off.png",
+   "nome": "Go Slow",
+   "cor": "Off-White"
+  },
+  {
+   "id": "sab",
+   "tipo": "fundo",
+   "de": 15.0,
+   "fundo": "7-boteco.png",
+   "zoom": "boteco",
+   "recorte": "sab-preta.png",
+   "nome": "Plano de Sábado",
+   "cor": "Preta"
+  },
+  {
+   "id": "fecho",
+   "tipo": "fecho",
+   "de": 16.0
+  }
+ ]
+}
