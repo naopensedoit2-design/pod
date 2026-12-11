@@ -297,3 +297,13 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Dopamine:** a página passou de 10 para 30 fotos (close da estampa e frente lisa em cada uma das 10 cores), sem crédito, commit e2798c4. Foto com a modelo oficial custa 1,25 crédito cada (saldo 29,45); aguardando o ok do dono.
 - **Desconto progressivo (15/12):** o operador bateu no limite de uso e foi retomado às 08:30 UTC no branch `claude/progressivo`.
 
+
+## 11/12/2026 (fim da manhã): fotos da Dopamine com modelo e vídeos V7 no remarketing
+- **Dopamine:** 2 fotos com a modelo oficial, vestindo de costas (2 créditos, GPT Image 2.6 média; saldo ~27,45):
+  - Azul Royal com calça creme;
+  - Amarelo Provençal com calça chumbo.
+  Texto da estampa conferido letra a letra. Cada uma entra logo depois da foto de costas da cor (manifesto `c09-v5`, commit 81850d4; arquivos em `design/c09-clubs/modelo-dop/`).
+- **Meta, remarketing (R$ 8/dia, sem aumento), em andamento:** o dono aprovou usar os dois vídeos V7. Plano: 2 anúncios no conjunto "Visitantes 30d | compra" (120257111304900321), ao lado do "RMK A | Leve 2":
+  - V7a "I Like It" e V7b "Chama Eterna", cada um com o 9:16 nos stories e reels e o 4:5 no feed;
+  - texto que vale até 31/12 sem troca: desconto a partir de 2 camisetas, Pix 10% e frete grátis;
+  - vídeos servidos de `public/ads/v7/` para a Meta importar pelo link (a ferramenta de envio direto ainda não liberou para a conta).
