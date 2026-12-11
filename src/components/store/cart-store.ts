@@ -79,9 +79,9 @@ export const useCart = create<CartState>()(
   ),
 );
 
-/** Linhas no formato do cálculo da promoção (src/lib/promo.ts). */
+/** Linhas no formato do cálculo da promoção (src/lib/promo.ts); o título decide se a peça conta (só camisetas). */
 export function promoLines(lines: CartLine[]) {
-  return lines.map((l) => ({ key: l.variantId, unitPriceCents: l.unitPriceCents, quantity: l.quantity }));
+  return lines.map((l) => ({ key: l.variantId, unitPriceCents: l.unitPriceCents, quantity: l.quantity, title: l.title }));
 }
 
 export function cartSubtotal(lines: CartLine[]): number {

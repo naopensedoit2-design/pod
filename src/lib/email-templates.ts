@@ -100,8 +100,8 @@ export type CheckoutReminderOffer = {
   /** "Frete grátis para todo o Brasil" ou "Frete grátis acima de R$ 90,00"; null quando não há frete grátis. */
   freeShipping: string | null;
   pixPercent: number;
-  /** Regra "leve N" da promoção em vigor (src/lib/promo.ts). */
-  bundle: { label: string; every: number; percentOff: number } | null;
+  /** Regra da promoção em vigor (src/lib/promo.ts, bundleRuleText): "a cada 2 peças, …" ou as faixas do progressivo. */
+  bundle: { label: string; text: string } | null;
   /** Só no 2º lembrete e só com o cupom valendo. */
   coupon: { code: string; percent: number } | null;
 };
@@ -134,7 +134,7 @@ export function checkoutReminderEmail(
     offer.freeShipping,
     "Troca grátis",
     offer.pixPercent > 0 ? `${offer.pixPercent}% OFF no Pix` : null,
-    offer.bundle ? `${offer.bundle.label}: a cada ${offer.bundle.every} peças, a de menor valor sai com ${offer.bundle.percentOff}% OFF` : null,
+    offer.bundle ? `${offer.bundle.label}: ${offer.bundle.text}` : null,
   ].filter((v): v is string => Boolean(v));
   const lista = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 4px;font-size:14px">${vantagens
     .map((v) => `<tr><td valign="top" style="padding:3px 10px 3px 0;color:${cor};font-weight:bold">&#10003;</td><td style="padding:3px 0">${esc(v)}</td></tr>`)

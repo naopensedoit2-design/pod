@@ -9,7 +9,7 @@ import { isEmailConfigured, redactEmails, sendEmail } from "@/lib/email";
 import { checkoutReminderEmail, type CheckoutReminderOffer } from "@/lib/email-templates";
 import { formatBRL, variantLabel } from "@/lib/format";
 import { pixPercentFor } from "@/lib/infinitepay";
-import { promoAt } from "@/lib/promo";
+import { bundleRuleText, promoAt } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
 import { getSettingsFresh } from "@/lib/settings";
 
@@ -201,7 +201,7 @@ async function candidates(stage: 1 | 2, now: number, limit: number): Promise<num
 
 type Context = { settings: Awaited<ReturnType<typeof getSettingsFresh>>; baseUrl: string; coupon: CheckoutReminderOffer["coupon"] | undefined };
 
-/** Frete grátis, Pix e Leve 2 de agora, na mesma regra do checkout (src/lib/shipping.ts, src/lib/promo.ts). */
+/** Frete grátis, Pix e regra da promoção de agora (Leve 2, progressivo), como no checkout (src/lib/shipping.ts, src/lib/promo.ts). */
 async function offerFor(ctx: Context, lines: CartLine[], stage: 1 | 2): Promise<CheckoutReminderOffer> {
   const { settings } = ctx;
   const promo = promoAt(promoNowServer());
@@ -219,7 +219,7 @@ async function offerFor(ctx: Context, lines: CartLine[], stage: 1 | 2): Promise<
   return {
     freeShipping: threshold > 0 ? (subtotal >= threshold ? "Frete grátis para todo o Brasil" : `Frete grátis acima de ${formatBRL(threshold)}`) : null,
     pixPercent: pixPercentFor(settings, promo),
-    bundle: promo?.bundle ? { label: promo.label, every: promo.bundle.every, percentOff: promo.bundle.percentOff } : null,
+    bundle: promo?.bundle ? { label: promo.label, text: bundleRuleText(promo.bundle) } : null,
     coupon,
   };
 }

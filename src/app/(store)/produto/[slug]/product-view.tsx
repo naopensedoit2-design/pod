@@ -14,7 +14,7 @@ import { PromoLine } from "@/components/store/promo-bar";
 import { usePricing } from "@/components/store/promo-client";
 import { WhatsAppHelp } from "@/components/store/whatsapp-help";
 import { cn, formatBRL, formatCep, pixPrice, variantLabel, whatsappHref } from "@/lib/format";
-import { GIFT } from "@/lib/promo";
+import { GIFT, isShirt } from "@/lib/promo";
 
 const SIZE_ERROR = "Selecione um tamanho.";
 
@@ -295,7 +295,7 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
                 {error}
               </p>
             )}
-            {!soldOut && <PromoLine className="mt-2.5" />}
+            {!soldOut && <PromoLine className="mt-2.5" shirt={isShirt(product.title)} />}
             <TrustLine pricing={pricing} price={price} />
             {delivery && !soldOut && (
               <p className="mt-3 flex items-center gap-2 text-[12px] leading-tight font-medium">
@@ -315,7 +315,7 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
             Mais formas de pagamento
           </button>
 
-          {GIFT && /^camiseta/i.test(product.title.trim()) && (
+          {GIFT && isShirt(product.title) && (
             <p className="my-4 bg-neutral-50 px-3 py-2 text-[13px]">
               🎁 Levando {GIFT.minUnits} camisetas, a <strong>{GIFT.title}</strong> vai de brinde no mesmo pacote.
             </p>

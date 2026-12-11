@@ -1,15 +1,21 @@
 "use client";
 
 import { cn } from "@/lib/format";
-import { GIFT, giftMissing, giftUnits } from "@/lib/promo";
+import { GIFT, bundleShowsGift, giftMissing, giftUnits } from "@/lib/promo";
+import { usePromo } from "./promo-client";
 
-/** Brinde no carrinho e no checkout: "faltam N camisetas" ou a linha da ecobag grátis (regra em src/lib/promo.ts). */
+/**
+ * Brinde no carrinho e no checkout: "faltam N camisetas" ou a linha da ecobag grátis (regra em src/lib/promo.ts). No
+ * progressivo o "faltam" fica com a barra das faixas ("Falta 1 peça para 20% OFF + ecobag de brinde"); aqui, só a linha.
+ */
 export function GiftNote({ lines, className }: { lines: readonly { title: string; quantity: number }[]; className?: string }) {
+  const promo = usePromo();
   if (!GIFT || !lines.length) return null;
   const units = giftUnits(lines);
   if (units === 0) return null;
   const missing = giftMissing(units);
   if (missing > 0) {
+    if (bundleShowsGift(promo?.bundle)) return null;
     return (
       <p className={cn("text-[13px]", className)}>
         🎁 Falta{missing > 1 ? "m" : ""} <strong>{missing} {missing === 1 ? "camiseta" : "camisetas"}</strong> para ganhar a <strong>{GIFT.title}</strong> de brinde.

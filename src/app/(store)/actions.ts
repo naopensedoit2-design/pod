@@ -162,7 +162,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     coupon = { code: c.coupon.code, label: c.label, discountCents: c.discountCents, freeShipping: c.freeShipping };
   }
   const q = quoteCart({
-    lines: lines.map((l) => ({ key: l.variantId ?? 0, unitPriceCents: l.unitPriceCents, quantity: l.quantity })),
+    lines: lines.map((l) => ({ key: l.variantId ?? 0, unitPriceCents: l.unitPriceCents, quantity: l.quantity, title: l.title })),
     promo,
     coupon,
     pixPercent,
@@ -194,7 +194,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   }
 
   // Brinde (src/lib/promo.ts): a partir de N camisetas, a ecobag vai junto, de graça, no mesmo pacote da YouDraw.
-  // Fica fora das contas: não entra no Leve 2, no cupom, no Pix nem no link de pagamento.
+  // Fica fora das contas: não entra na regra da fase (Leve 2, progressivo), no cupom, no Pix nem no link de pagamento.
   const giftLines: (typeof orderItems.$inferInsert)[] = [];
   if (GIFT && giftUnits(lines.map((l) => ({ title: l.title, quantity: l.quantity }))) >= GIFT.minUnits) {
     const g = await db.query.variants.findFirst({

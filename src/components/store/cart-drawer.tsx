@@ -53,7 +53,7 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
 
   const subtotal = cartSubtotal(lines);
   const count = cartCount(lines);
-  // Mesmo cálculo do servidor (src/lib/promo.ts): Leve 2 e Pix da promoção em vigor.
+  // Mesmo cálculo do servidor (src/lib/promo.ts): regra da fase (Leve 2, progressivo) e Pix da promoção em vigor.
   const q = quoteCart({ lines: promoLines(lines), promo, pixPercent: pricing.pixDiscountPercent });
   const bundleOn = q.bundleCents > 0;
   const threshold = pricing.freeShippingThresholdCents;
@@ -85,7 +85,7 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
 
         {promo?.bundle && lines.length > 0 ? (
           <div className="shrink-0 border-b bg-neutral-50 px-5 py-3">
-            <BundleProgress label={promo.label} rule={promo.bundle} units={q.bundle.units} discountedUnits={q.bundle.discountedUnits} />
+            <BundleProgress label={promo.label} rule={promo.bundle} bundle={q.bundle} />
           </div>
         ) : threshold > 0 && lines.length > 0 && (
           <div className="shrink-0 border-b bg-neutral-50 px-5 py-3">
@@ -145,7 +145,9 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
                           <p className="text-xs text-neutral-500">{l.variantLabel}</p>
                           {off && promo?.bundle && (
                             <p className="mt-1 text-[11px] font-semibold text-brand">
-                              {promo.label}: {off.units === 1 ? "1 peça" : `${off.units} peças`} com {promo.bundle.percentOff}% OFF
+                              {promo.bundle.kind === "tiers"
+                                ? `${promo.label}: ${q.bundle.percent}% OFF`
+                                : `${promo.label}: ${off.units === 1 ? "1 peça" : `${off.units} peças`} com ${q.bundle.percent}% OFF`}
                             </p>
                           )}
                         </div>
@@ -201,7 +203,7 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
                 </div>
                 <div className="flex justify-between font-semibold text-brand">
                   <dt>
-                    {promo.label} · {promo.bundle.percentOff}% OFF
+                    {promo.label} · {q.bundle.percent}% OFF
                   </dt>
                   <dd>− {formatBRL(q.bundleCents)}</dd>
                 </div>

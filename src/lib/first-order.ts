@@ -9,7 +9,8 @@ import type { StoreSettings } from "./settings-schema";
 /**
  * Cupom de primeira compra do "Entre pro clube" (pop-up e rodapé): cupom genérico (ex.: PRIMEIRA10) que não mora
  * na tabela de cupons. Só vale com a chave ligada no painel, sobre os produtos, no 1º pedido pago por e-mail/CPF.
- * Não acumula com promoção: o Leve 2 compete em quoteCart (vale o maior); na Black (Pix da fase) o cupom não entra.
+ * Não acumula com promoção: com regra de desconto (Leve 2, progressivo) compete em quoteCart (vale o maior); na Black
+ * (só o Pix da fase) o cupom não entra.
  */
 export function isFirstOrderCode(settings: StoreSettings, code: string) {
   return settings.club.popupEnabled && code.trim().toUpperCase() === settings.club.couponCode.trim().toUpperCase();

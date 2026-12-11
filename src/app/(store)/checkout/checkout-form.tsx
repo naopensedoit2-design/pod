@@ -68,7 +68,8 @@ export function CheckoutForm({
   const loaded = useRef(false);
 
   const subtotal = cartSubtotal(lines);
-  // Mesmo cálculo do servidor: Leve 2 (cupom não acumula, vale o maior desconto) e Pix só sobre os produtos.
+  // Mesmo cálculo do servidor: regra da fase, Leve 2 ou progressivo (cupom não acumula, vale o maior desconto), e Pix
+  // só sobre os produtos.
   const q = quoteCart({ lines: promoLines(lines), promo, coupon, pixPercent: pricing.pixDiscountPercent });
   const shipping = q.freeShippingCoupon ? 0 : (quote?.priceCents ?? 0);
   const total = Math.max(0, q.itemsCents + shipping);
@@ -467,7 +468,7 @@ export function CheckoutForm({
             {pricing.pixDiscountPercent > 0 && (
               <p>
                 <strong>Pix com {pricing.pixDiscountPercent}% OFF</strong>
-                {q.bundleCents > 0 && promo ? ` sobre o valor já com o desconto do ${promo.label}` : ""} — aprovação na hora.
+                {q.bundleCents > 0 && promo ? ` sobre o valor já com o ${promo.label}` : ""} — aprovação na hora.
               </p>
             )}
             <p>
@@ -494,7 +495,7 @@ export function CheckoutForm({
           <h2 className="font-wide mb-4 text-sm font-bold tracking-[0.16em] uppercase">Resumo</h2>
           {promo?.bundle && hydrated && lines.length > 0 && (
             <div className="mb-3 border-b pb-4">
-              <BundleProgress label={promo.label} rule={promo.bundle} units={q.bundle.units} discountedUnits={q.bundle.discountedUnits} />
+              <BundleProgress label={promo.label} rule={promo.bundle} bundle={q.bundle} />
               {bundleMissing(q.bundle.units, promo.bundle) > 0 && (
                 <Link href="/produtos" className="mt-2 inline-block text-xs font-semibold underline underline-offset-4">
                   Ver peças
@@ -579,7 +580,7 @@ export function CheckoutForm({
             {q.bundleCents > 0 && promo?.bundle && (
               <div className="flex justify-between font-semibold text-brand">
                 <dt>
-                  {promo.label} · {promo.bundle.percentOff}% OFF
+                  {promo.label} · {q.bundle.percent}% OFF
                 </dt>
                 <dd>− {formatBRL(q.bundleCents)}</dd>
               </div>
