@@ -5,6 +5,7 @@ import { BenefitsBar } from "@/components/store/benefits-bar";
 import { Breadcrumb } from "@/components/store/listing";
 import { ProductGrid } from "@/components/store/product-card";
 import { getActiveProductSlugs, getProductBySlug, listProducts, sortSizes } from "@/lib/catalog";
+import { deliveryRangeText } from "@/lib/format";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
 import { getProductReviews, getStoreReviews } from "@/lib/reviews";
@@ -101,6 +102,8 @@ async function ProductContent({ params }: { params: PageProps<"/produto/[slug]">
         sizeChart={product.sizeChart || settings.sizeChartDefault}
         rating={{ average: reviewData.average, count: reviewData.count }}
         storeRating={{ average: storeReviews.average, count: storeReviews.count }}
+        whatsapp={settings.company.whatsapp}
+        delivery={deliveryRangeText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax)}
       />
       <ReviewsSection productId={product.id} data={reviewData} />
       <StoreReviews data={storeReviews} />
