@@ -691,6 +691,17 @@ Acompanhe seu pedido a qualquer momento na página Rastreie seu pedido.`;
   console.log("[migrate] páginas sem 'sob demanda'.");
 }
 
+async function applyPrivacidadeLembretes(sql) {
+  const id = "paginas:privacidade-lembretes:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const secao = `Lembretes de compra
+Se você começar uma compra e informar seu e-mail no checkout, podemos enviar até 2 lembretes sobre as peças que ficaram no carrinho. Cada e-mail traz um link para parar os lembretes, e você também pode pedir isso a qualquer momento pelo nosso atendimento.`;
+  await sql`update pages set body = body || ${"\n\n" + secao} where slug = 'politica-de-privacidade' and body not like ${"%Lembretes de compra%"}`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] política de privacidade: seção de lembretes de compra.");
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -1412,6 +1423,12 @@ if (!url) {
   console.warn("[migrate] DATABASE_URL não definida — pulando migrações.");
   process.exit(0);
 }
+if (process.env.VERCEL_ENV === "preview") {
+  // O build de preview roda com o mesmo DATABASE_URL da produção: migração ou patch de um ramo ainda não aprovado
+  // mudaria o banco da loja. Só a produção migra.
+  console.log("[migrate] preview: migrações e patches pulados (o banco é o da produção).");
+  process.exit(0);
+}
 
 const sql = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
 try {
@@ -1459,6 +1476,7 @@ try {
   await safeStep("promo-por-fase", () => applyPromoPorFase(sql));
   await safeStep("hero-v2", () => applyHeroV2(sql));
   await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
+  await safeStep("privacidade-lembretes", () => applyPrivacidadeLembretes(sql));
   await safeStep("funil", () => reportFunil(sql));
   await safeStep("pedidos", () => reportPedidos(sql));
 } catch (err) {
