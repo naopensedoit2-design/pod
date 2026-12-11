@@ -303,7 +303,21 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
   - Azul Royal com calça creme;
   - Amarelo Provençal com calça chumbo.
   Texto da estampa conferido letra a letra. Cada uma entra logo depois da foto de costas da cor (manifesto `c09-v5`, commit 81850d4; arquivos em `design/c09-clubs/modelo-dop/`).
-- **Meta, remarketing (R$ 8/dia, sem aumento), em andamento:** o dono aprovou usar os dois vídeos V7. Plano: 2 anúncios no conjunto "Visitantes 30d | compra" (120257111304900321), ao lado do "RMK A | Leve 2":
-  - V7a "I Like It" e V7b "Chama Eterna", cada um com o 9:16 nos stories e reels e o 4:5 no feed;
-  - texto que vale até 31/12 sem troca: desconto a partir de 2 camisetas, Pix 10% e frete grátis;
-  - vídeos servidos de `public/ads/v7/` para a Meta importar pelo link (a ferramenta de envio direto ainda não liberou para a conta).
+- **Meta, remarketing (R$ 8/dia, sem aumento):** os dois vídeos V7 estão no ar e entregando, conferido ao vivo. Ficam no conjunto "Visitantes 30d | compra" (120257111304900321), ao lado do "RMK A | Leve 2":
+  - "RMK V7a | I Like It" 120257219250270321 (criativo 1144476078401813);
+  - "RMK V7b | Chama Eterna" 120257219250460321 (criativo 2624613514646165);
+  - cada um usa o 9:16 nos stories e reels e o 4:5 no feed e nos demais lugares;
+  - o texto vale até 31/12 sem troca: "Levando 2 ou mais camisetas, o desconto entra sozinho no carrinho. No Pix, mais 10% OFF. Frete grátis pra todo o Brasil e troca grátis.";
+  - a Meta importou os vídeos de `public/ads/v7/` pelo link, porque a ferramenta de envio direto ainda não está liberada para a conta;
+  - o aviso de "feito com IA" ficou desmarcado. Ele só vale fora do Brasil (Europa e alguns estados dos EUA).
+- **Lembrete de 15/12** (trig_01RDLHcsZkjQH7nUhtFvHFu5) atualizado: só pausar o "RMK A | Leve 2" e manter os dois V7, sem criar anúncio novo.
+- **Checagem dos anúncios (11/12):**
+  - Gasto: R$ 8,48 desde 11/12, sendo R$ 6,97 nas duas campanhas e R$ 1,51 da captação antes da pausa. Faltam ~R$ 91,50 dos R$ 100.
+  - Resultado: nenhum carrinho e nenhuma venda pelos anúncios.
+  - **Problema:** o remarketing quase não roda. Desde 04/12 gastou só R$ 6,94, tudo hoje, em 23 visualizações (~R$ 0,30 cada, CPM ~R$ 300). O catálogo teve 1 visualização desde 09/12.
+  - Causa provável: o público é pequeno demais para otimizar por compra.
+  - **Proposta ao dono (aguardando o "pode"):**
+    - otimizar o remarketing por visitas à página;
+    - somar ao público quem assistiu os vídeos dos anúncios;
+    - pausar o catálogo, que não entrega;
+    - sem aumentar o orçamento.

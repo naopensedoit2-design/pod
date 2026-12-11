@@ -14,6 +14,11 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 
 ## Agora (P0) — atualizado em 09/12
 - [x] Anúncios com caixa curto (11/12): prospecção pausada; remarketing R$ 8/dia + catálogo R$ 8/dia, teto de R$ 100 vigiado pela rotina.
+- [ ] (dono) Remarketing quase não entrega: desde 04/12 gastou R$ 6,94 em 23 visualizações (~R$ 0,30 cada), e o catálogo teve 1 visualização desde 09/12. Proposta, sem aumentar orçamento:
+  - otimizar o conjunto 120257111304900321 por visitas à página em vez de compra;
+  - somar ao público quem assistiu os vídeos dos anúncios;
+  - pausar o catálogo.
+  Aguardando o "pode". → gerente
 - [ ] (ok) Confiança no site → `operador-loja`:
   - botão de WhatsApp no produto e no checkout;
   - prazo de entrega na página do produto sem precisar de CEP;
@@ -46,7 +51,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] Checkout: pela Meta, 3 pessoas abriram o checkout e nenhuma enviou o pedido (funil desde 29/11). Investigar o formulário (campos, frete, confiança) antes de pôr mais verba. → `operador-loja`
 - [ ] (dono) Mescla para Go Slow e Running Late Club: só existe na Streetwear 30.1 (custo R$ 55,21, venda R$ 129,90). Aguardando o "pode".
 - [ ] (dono) Anúncio para os Clubs 2 (5 estampas novas): carrossel com as fotos novas, só com o "pode".
-- [ ] Vídeos novos dos anúncios (pedido do dono em 10/12): os de fundos e modelos com outra música e mais rápidos, mostrando mais modelos, incluindo a linha Clubs. → gerente
+- [x] Vídeos novos dos anúncios (pedido do dono em 10/12): V7a "I Like It" e V7b "Chama Eterna", com 15 camisetas, estão no ar no remarketing desde 11/12, com texto válido até 31/12.
 - [ ] (dono) Apagar na YouDraw os 2 produtos antigos da Low Cortisol (4e04c6ac, 833eb5c7).
 - [ ] (ok) Fotos com modelo que faltam (Torra Lenta Azul Marinho, Caramelo e Manga Rosa na Branca, Branco Gelo do E01): precisa liberar a geração na Higgsfield. → gerente
 - [ ] (ok) Refazer E02, E03, E07 a partir do PDF vetorial (300 DPI reais) e recriar os produtos. → `operador-youdraw`
@@ -57,7 +62,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 ## Depois (P2)
 - [x] Desconto progressivo PUBLICADO em 11/12 (be1b472). Liga sozinho em 15/12 0h e sai sozinho depois de 31/12: 2 peças 15% · 3 peças 20% + ecobag · 4+ 25%, com Pix 10% somando e cupom não somando.
   - Hero "Fim de ano · até 31/12", faixa, selo no produto e barra no carrinho e no checkout; `test:promo` com 75 conferências ok.
-  - Lembrete agendado para 15/12 9h10 (trig_01RDLHcsZkjQH7nUhtFvHFu5): conferir ao vivo e trocar o anúncio "RMK A | Leve 2" pelo do progressivo.
+  - Lembrete agendado para 15/12 9h10 (trig_01RDLHcsZkjQH7nUhtFvHFu5): conferir ao vivo e pausar o anúncio "RMK A | Leve 2". Os dois vídeos V7 continuam no ar, porque o texto deles vale para o progressivo.
 - [ ] Operação fora do Brasil (só depois de vender bem aqui), em 3 passos:
   1. MEI e contador (regras de venda ao exterior).
   2. Escolher Portugal ou EUA e testar sem anúncio, com público de brasileiros no exterior.
