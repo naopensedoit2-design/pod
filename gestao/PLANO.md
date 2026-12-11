@@ -13,7 +13,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 6. [~] Catálogo grátis: feeds `/api/feed/google` e `/api/feed/pinterest` no ar (09/12). Falta o dono criar as contas e mandar os códigos de verificação.
 
 ## Agora (P0) — atualizado em 09/12
-- [ ] (ok) Anúncios com caixa curto: pausar a prospecção fria e pôr os últimos R$ 100 só em remarketing (visitou, pôs no carrinho, interagiu no Instagram) durante o Leve 2, cerca de R$ 7/dia.
+- [x] Anúncios com caixa curto (11/12): prospecção pausada; remarketing R$ 8/dia + catálogo R$ 8/dia, teto de R$ 100 vigiado pela rotina.
 - [ ] (ok) Confiança no site → `operador-loja`:
   - botão de WhatsApp no produto e no checkout;
   - prazo de entrega na página do produto sem precisar de CEP;
@@ -33,8 +33,8 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (dono) Apagar na YouDraw as 8 versões antigas (ver `STATUS.md`).
 
 ## Em seguida (P1)
-- [~] Pós-venda e Clube com saldo que acumula (proposta de 10/12, aguardando ok dos valores):
-  - Fase 1, em andamento no branch `claude/pos-venda-dobradinha`: e-mail "A caminho, {nome}! E tem uma surpresa" com status, rastreio e o bilhete da pergunta "como ficou sabendo"; correção do rastreio que não avisava o cliente; botão no painel.
+- [~] Pós-venda e Clube com saldo que acumula (valores aprovados em 11/12):
+  - Fase 1 PUBLICADA em 11/12 (efb589f); falta o envio manual para o #1004 pelo painel: e-mail "A caminho, {nome}! E tem uma surpresa" com status, rastreio e o bilhete da pergunta "como ficou sabendo"; correção do rastreio que não avisava o cliente; botão no painel.
   - Fase 2: saldo do clube.
     - Cupom pessoal cujo valor sobe: +R$ 10 pela resposta, +R$ 15 pela avaliação, +R$ 15 pela foto aprovada, +R$ 10 por pedido.
     - Teto de R$ 50.
@@ -55,6 +55,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (ok) Campanha de vendas: montar e disparar com o orçamento aprovado; relatório de 3 dias. → gerente
 
 ## Depois (P2)
+- [ ] (ok) Desconto progressivo no lugar do Leve 2: 2 peças 15% · 3 peças 20% + ecobag · 4+ 25% (proposta de 11/12).
 - [ ] Operação fora do Brasil (só depois de vender bem aqui), em 3 passos:
   1. MEI e contador (regras de venda ao exterior).
   2. Escolher Portugal ou EUA e testar sem anúncio, com público de brasileiros no exterior.

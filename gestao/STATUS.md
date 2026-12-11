@@ -260,3 +260,26 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
   - relatório [funil] pesquisa e [cupons] no log do build.
   Conferido: o código, a prévia no celular e o commit. Falta: ok do dono para publicar, confirmar se o VOLTA10 existe e está ativo, e mandar para o #1004 pelo botão.
 
+## 11/12/2026 (madrugada): ok do dono para tudo e foco em recuperar carrinhos
+- O dono aprovou:
+  - publicar a fase 1 do pós-venda (ele conferiu que o VOLTA10 funciona);
+  - os valores do clube, com gasto mínimo bem definido;
+  - pausar a captação e reforçar quem já pôs no carrinho;
+  - as mudanças de confiança no site.
+  Pediu respostas mais resumidas.
+- **Meta:**
+  - prospecção 120257061461780321 PAUSADA (parou também os anúncios da Black, que acabou em 10/12);
+  - remarketing 120257111303030321 ATIVO a R$ 8/dia com o anúncio "RMK A | Leve 2" (os 2 "RMK B Black" pausados);
+  - público do remarketing ampliado com "LENTO | Engajou Página 90d" (120257210811430321), além dos visitantes 30d. Sem permissão para criar público a partir do Instagram;
+  - catálogo segue a R$ 8/dia, ainda sem entregar.
+  Teto: R$ 100 desde 11/12. A rotina de checagem foi atualizada com o novo arranjo e o teto, e pausa tudo ao chegar em R$ 100.
+- **Site:** pós-venda fase 1 publicado em main (efb589f). Falta o dono tocar em "Enviar 'a caminho' com pesquisa" no pedido #1004.
+- **Em andamento** (operador-loja, branch `claude/confianca-carrinho`):
+  - e-mails de checkout abandonado (1 h sem cupom; 24 h com VOLTA10);
+  - botão de WhatsApp no produto e no checkout;
+  - prazo de entrega no produto;
+  - tirar o ® do logo;
+  - investigar link Pix no valor do Pix.
+- **Leve 2 atual:** a cada 2 peças, a mais barata sai com 30% (cerca de 15% no par); cupom não soma (vale o maior).
+- **Proposta ao dono (desconto progressivo):** 2 peças 15% · 3 peças 20% + ecobag · 4+ peças 25%, com barra no carrinho "falta 1 peça para…".
+
