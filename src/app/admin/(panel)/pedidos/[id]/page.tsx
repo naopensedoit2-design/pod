@@ -10,11 +10,13 @@ import { Card, LinkButton, Notice, PageHeader, Pill, STATUS_TONE } from "@/compo
 import { formatBRL, formatCep, formatCpf, formatDateTime, formatPhone, onlyDigits, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
 import { isYouDrawConfigured } from "@/lib/youdraw";
 import { getOrderOrigin } from "@/lib/order-origin";
+import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO } from "@/lib/pos-venda";
 import { orderDiscountLabel } from "@/lib/promo";
 import {
   generatePixAction,
   markPaidManuallyAction,
   resendConfirmationAction,
+  sendOnTheWayAction,
   setStatusAction,
   submitToYouDrawAction,
   syncYouDrawAction,
@@ -41,6 +43,9 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
   const revenue = order.paidAmountCents ?? order.totalCents;
   const margin = order.ydCostCents != null ? revenue - order.ydCostCents : null;
   const origin = getOrderOrigin(order.utm);
+  // pós-venda: "a caminho" com o bilhete da pesquisa (automático na 1ª vez com rastreio; aqui dá para mandar à mão)
+  const podeACaminho = paid && Boolean(order.trackingCode) && A_CAMINHO_STATUS.includes(order.status);
+  const aCaminhoEm = order.events.find((e) => e.type === EVENTO_A_CAMINHO)?.createdAt ?? null;
 
   return (
     <>
@@ -193,6 +198,22 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
                     </a>
                   )}
                 </p>
+              )}
+
+              {podeACaminho && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <ActionButton
+                    action={sendOnTheWayAction.bind(null, order.id)}
+                    confirm={
+                      aCaminhoEm
+                        ? `O "a caminho" já foi enviado em ${formatDateTime(aCaminhoEm)}. Reenviar ao cliente?`
+                        : `Enviar ao cliente o e-mail "a caminho" com o rastreio e o bilhete da pesquisa?`
+                    }
+                  >
+                    {"Enviar 'a caminho' com pesquisa"}
+                  </ActionButton>
+                  <span className="text-xs text-neutral-400">{aCaminhoEm ? `1º envio em ${formatDateTime(aCaminhoEm)}` : "ainda não enviado"}</span>
+                </div>
               )}
 
               {paid && order.status !== "canceled" && order.status !== "refunded" && (

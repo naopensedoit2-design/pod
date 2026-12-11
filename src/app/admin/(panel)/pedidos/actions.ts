@@ -11,6 +11,7 @@ import {
   createProductionPix,
   markOrderPaid,
   processPaidOrder,
+  sendOnTheWayEmail,
   setOrderShipped,
   setOrderStatus,
   submitOrderToYouDraw,
@@ -100,4 +101,15 @@ export async function resendConfirmationAction(orderId: number): Promise<ActionR
   await addEvent(orderId, "email", r.ok ? "Confirmação reenviada ao cliente." : `Falha ao reenviar: ${r.error}`);
   refresh();
   return r.ok ? { ok: true, message: "E-mail reenviado." } : { ok: false, message: r.error ?? "Falha no envio." };
+}
+
+/** "A caminho" com o bilhete da pesquisa, enviado (ou reenviado) à mão: pedido pago, com rastreio e ainda não entregue. */
+export async function sendOnTheWayAction(orderId: number): Promise<ActionResult> {
+  await requireAdmin();
+  if (!Number.isInteger(orderId) || orderId <= 0) return { ok: false, message: "Pedido inválido." };
+  const r = await sendOnTheWayEmail(orderId, await getBaseUrl(), { origem: "painel", reenviar: true });
+  refresh();
+  if (r.status === "enviado") return { ok: true, message: "E-mail \"a caminho\" enviado." };
+  if (r.status === "falhou") return { ok: false, message: r.error ?? "Falha no envio." };
+  return { ok: false, message: "Só para pedido pago, com rastreio e ainda não entregue." };
 }

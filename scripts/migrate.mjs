@@ -547,6 +547,27 @@ async function reportFunil(sql) {
   for (const r of pedidos) console.log(`[funil] pedidos ${r.origem} ${r.status}: ${r.n} (últimas 48h: ${r.n48h})`);
   const [{ n }] = await sql`select count(*)::int as n from subscribers`;
   console.log(`[funil] lista do clube: ${n} e-mails`);
+  // Pós-venda: respostas do bilhete do e-mail "a caminho" (src/lib/pos-venda.ts), só a contagem por opção
+  const respostas = await sql`select data->>'resposta' as r, count(*)::int as n from order_events where type = 'pesquisa' group by 1`;
+  const porResposta = Object.fromEntries(respostas.map((x) => [x.r, x.n]));
+  const [{ enviados }] = await sql`select count(distinct order_id)::int as enviados from order_events where type = 'a_caminho'`;
+  console.log(
+    `[funil] pesquisa: ${["indicacao", "instagram", "anuncio", "google", "outro"].map((k) => `${k} ${porResposta[k] ?? 0}`).join(" · ")}` +
+      ` (pedidos com "a caminho": ${enviados})`,
+  );
+  // Cupons da recompensa da pesquisa e do clube: só o código e se está valendo
+  const [cfg] = await sql`select data->'sales'->>'thankYouCouponCode' as volta from settings where id = 'store'`;
+  const codigos = [...new Set(["VOLTA10", "MEMBRO10", (cfg?.volta ?? "").trim().toUpperCase()].filter(Boolean))];
+  const cupons = await sql`select upper(code) as code, is_active, starts_at, ends_at, max_uses, used_count from coupons where upper(code) in ${sql(codigos)}`;
+  const agora = new Date();
+  const estado = (c) =>
+    !c ? "não existe"
+    : !c.is_active ? "inativo"
+    : c.ends_at && c.ends_at < agora ? "inativo (vencido)"
+    : c.starts_at && c.starts_at > agora ? "inativo (ainda não começou)"
+    : c.max_uses != null && c.used_count >= c.max_uses ? "inativo (esgotado)"
+    : "ativo";
+  console.log(`[cupons] ${codigos.map((k) => `${k} ${estado(cupons.find((c) => c.code === k))}`).join(" · ")}`);
 }
 
 /** Pedidos um a um no log do build, SEM dados pessoais (nada de nome, e-mail, telefone, documento ou endereço; só a UF):

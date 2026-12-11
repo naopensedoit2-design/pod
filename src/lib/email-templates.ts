@@ -2,6 +2,7 @@ import "server-only";
 import { canonicalTrackingUrl, isJtTracking } from "@/lib/tracking-url";
 import type { Order, OrderItem } from "@/db/schema";
 import { formatBRL } from "./format";
+import { linkPesquisa, PESQUISA_OPCOES, type PosVendaConfig } from "./pos-venda";
 import { orderDiscountLabel } from "./promo";
 import type { StoreSettings } from "./settings-schema";
 
@@ -103,6 +104,90 @@ ${button(track, "Rastrear entrega", settings.theme.button)}
 ${isJtTracking(order.trackingUrl, order.carrier) ? `<p style="color:#555;font-size:14px">No site da J&amp;T, cole o código acima no campo de rastreio, toque em pesquisar e arraste a peça do quebra-cabeça para ver o caminho da sua encomenda.</p>` : ""}
 ${address(order)}`;
   return { subject: `Pedido #${order.number} enviado — acompanhe a entrega`, html: layout(settings, baseUrl, "Pedido enviado", body) };
+}
+
+const primeiroNome = (nome: string) => (nome.trim().split(/\s+/)[0] || "").replace(/^./, (c) => c.toUpperCase());
+const nomeProduto = (items: OrderItem[]) => {
+  const t = (items[0]?.title ?? "camiseta").split(" — ")[0].trim();
+  return items.length > 1 ? `${t} e mais ${items.length - 1} peça${items.length > 2 ? "s" : ""}` : t;
+};
+const absUrl = (baseUrl: string, u?: string | null) => (!u ? "" : u.startsWith("http") ? u : `${baseUrl}${u}`);
+/** Foto da peça no e-mail: as da loja são WebP, que o Outlook não mostra; vão em JPG pela rota das fotos do catálogo. */
+const fotoEmail = (baseUrl: string, u?: string | null) =>
+  u && /^\/products\/[\w\-./]+\.webp$/.test(u) && !u.includes("..") ? `${baseUrl}/api/feed/img?u=${encodeURIComponent(u)}` : absUrl(baseUrl, u);
+const preheader = (t: string) =>
+  `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(t)}</div>`;
+
+/** Concordância do "a caminho": camiseta, ecobag ou peça (pedido misto), no singular ou no plural (todas femininas). */
+function pecasDoPedido(items: OrderItem[]) {
+  const qtd = items.reduce((n, i) => n + i.quantity, 0);
+  const tipos = new Set(items.map((i) => (/^camiseta/i.test(i.title) ? "camiseta" : /^ecobag/i.test(i.title) ? "ecobag" : "peça")));
+  const nome = tipos.size === 1 ? [...tipos][0] : "peça";
+  return qtd > 1
+    ? { titulo: `suas ${nome}s estão a caminho`, despachada: "Já foram despachadas.", onde: "Ver onde elas estão", chegar: "Quando elas chegarem" }
+    : { titulo: `sua ${nome} está a caminho`, despachada: "Já foi despachada.", onde: "Ver onde ela está", chegar: "Quando ela chegar" };
+}
+
+/** Linha do tempo visual do pedido (sem depender do site da transportadora). */
+function statusLinha(atual: number) {
+  const passos = ["Pago", "Produzida", "A caminho", "Entregue"];
+  const cel = passos
+    .map((p, i) => {
+      const feito = i < atual, agora = i === atual;
+      const bg = feito ? "#C4252F" : agora ? "#1F3D9C" : "#fff";
+      const borda = feito ? "#C4252F" : agora ? "#1F3D9C" : "#ccc";
+      const marca = feito ? "&#10003;" : agora ? "&#9679;" : "";
+      const cor = feito || agora ? "#fff" : "#ccc";
+      return `<td align="center" width="25%" style="padding:0 2px"><div style="width:26px;height:26px;border-radius:50%;background:${bg};border:2px solid ${borda};color:${cor};font-size:13px;line-height:26px;margin:0 auto;font-weight:bold">${marca}</div>
+<div style="font-size:12px;margin-top:6px;color:${feito || agora ? "#111" : "#999"};${agora ? "font-weight:bold" : ""}">${p}</div></td>`;
+    })
+    .join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 6px"><tr>${cel}</tr></table>`;
+}
+
+function botaoPesquisa(href: string, label: string) {
+  return `<a href="${href}" style="display:inline-block;margin:0 6px 8px 0;padding:10px 14px;border:2px solid #111;background:#fff;color:#111;text-decoration:none;font-size:13px;font-weight:bold">${esc(label)}</a>`;
+}
+
+/** Bilhete com cara de ingresso: borda tracejada e picote pontilhado nas cores da marca, pergunta de 1 toque dentro. */
+function bilhete(settings: StoreSettings, baseUrl: string, order: Order, cfg: PosVendaConfig) {
+  const cor = settings.theme.primary;
+  const botoes = PESQUISA_OPCOES.map((o) => botaoPesquisa(linkPesquisa(baseUrl, order.token, o.chave), o.rotulo)).join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 0;border:2px dashed ${cor};border-radius:8px;background:${settings.theme.accent}">
+<tr><td style="padding:13px 18px 11px;border-bottom:2px dotted ${cor};color:${cor};font-size:12px;font-weight:bold;letter-spacing:.24em">SEU BILHETE ✦ ${cfg.surveyPercent}% OFF</td></tr>
+<tr><td style="padding:16px 18px 10px">
+<p style="margin:0 0 12px;font-size:17px;font-weight:bold;line-height:1.3">Como você ficou sabendo da LENTO?</p>
+<div>${botoes}</div>
+<p style="margin:6px 0 4px;color:#555;font-size:14px">Respondendo, o bilhete vira ${cfg.surveyPercent}% na próxima compra.</p>
+</td></tr></table>`;
+}
+
+/** "A caminho": status visual, rastreio e o bilhete (pesquisa de 1 toque; a recompensa vem de src/lib/pos-venda.ts). */
+export function orderOnTheWayEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[], cfg: PosVendaConfig) {
+  const nome = primeiroNome(order.name);
+  // a foto e o nome mostram a peça paga, não o brinde
+  const lista = [...items].sort((a, b) => Number(b.unitPriceCents > 0) - Number(a.unitPriceCents > 0) || a.id - b.id);
+  const vai = pecasDoPedido(lista);
+  const produto = nomeProduto(lista);
+  const variacao = lista.length === 1 ? lista[0].variantLabel : "";
+  const track = canonicalTrackingUrl(order.trackingUrl) || `${baseUrl}/pedido/${order.token}`;
+  const img = fotoEmail(baseUrl, lista[0]?.imageUrl);
+  const peca = `<strong>${esc(produto)}</strong>${variacao ? `<br><span style="color:#777;font-size:13px">${esc(variacao)}</span>` : ""}`;
+  const comeco = (order.number ?? 0) <= 1030;
+  const body = `${preheader(`Rastreio aqui dentro e um bilhete que vale ${cfg.surveyPercent}% OFF na próxima compra.`)}
+<h1 style="font-size:22px;margin:8px 0 6px">${esc(nome)}, ${vai.titulo}.</h1>
+<p style="margin:0 0 14px">${vai.despachada}</p>
+${img ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 8px"><tr><td style="padding-right:14px" valign="top"><img src="${img}" width="96" alt="" style="display:block;border:0;width:96px;background:#f4f2ee"></td><td valign="middle" style="font-size:15px">${peca}</td></tr></table>` : `<p style="font-size:15px">${peca}</p>`}
+${statusLinha(2)}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;margin:14px 0 0"><tr><td style="padding:14px 16px;font-size:14px">
+Código de rastreio${order.carrier ? ` (${esc(order.carrier)})` : ""}<br><strong style="font-size:18px;letter-spacing:.08em">${esc(order.trackingCode ?? "")}</strong></td></tr></table>
+${button(track, vai.onde, settings.theme.button)}
+${isJtTracking(order.trackingUrl, order.carrier) ? `<p style="color:#555;font-size:14px;margin:0">No site da J&amp;T, cole o código acima no campo de rastreio, toque em pesquisar e arraste a peça do quebra-cabeça para ver o caminho da sua encomenda.</p>` : ""}
+${bilhete(settings, baseUrl, order, cfg)}
+<p style="margin:24px 0 0">${vai.chegar}, tem mais uma surpresa.</p>
+<p style="margin-top:24px">A LENTO é uma marca pequena, feita com calma aqui no Brasil${comeco ? ", e o seu pedido foi um dos primeiros da loja" : ""}. Cada pedido é comemorado por aqui. Obrigado por confiar na gente.</p>
+<p>Com calma,<br><strong>${esc(cfg.assinatura)}</strong><br><span style="color:#777">LENTO Social Club</span></p>`;
+  return { subject: `A caminho, ${nome}! E tem uma surpresa pra você 🎁`, html: layout(settings, baseUrl, "Pedido a caminho", body) };
 }
 
 export function orderDeliveredEmail(settings: StoreSettings, baseUrl: string, order: Order) {

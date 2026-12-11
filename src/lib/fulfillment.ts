@@ -11,12 +11,31 @@ import * as tpl from "./email-templates";
 import { isYouDrawConfigured, youdraw, YouDrawError, type YdOrder, type YdOrderInput } from "./youdraw";
 import { getInfinitePayConfig, paymentCheck } from "./infinitepay";
 import { formatBRL, onlyDigits, YD_STATUS_LABEL, ORDER_STATUS_LABEL } from "./format";
+import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO, posVendaConfig } from "./pos-venda";
 
 /** Prefixo da referência externa enviada à YouDraw (ex.: LENTO-1001). */
 const REF_PREFIX = (process.env.ORDER_REF_PREFIX ?? "LENTO").toUpperCase();
 
 export async function addEvent(orderId: number, type: string, message: string, data?: unknown) {
   await db.insert(orderEvents).values({ orderId, type, message, data: (data ?? null) as never });
+}
+
+/**
+ * Grava o evento só se o pedido ainda não tiver um do mesmo tipo. A linha do pedido fica travada durante a checagem:
+ * duas chamadas ao mesmo tempo (webhook e cron, dois toques no link) não gravam duas vezes. true = gravou agora.
+ */
+export async function addEventOnce(orderId: number, type: string, message: string, data?: unknown): Promise<boolean> {
+  return db.transaction(async (tx) => {
+    await tx.select({ id: orders.id }).from(orders).where(eq(orders.id, orderId)).for("update");
+    const [ja] = await tx
+      .select({ id: orderEvents.id })
+      .from(orderEvents)
+      .where(and(eq(orderEvents.orderId, orderId), eq(orderEvents.type, type)))
+      .limit(1);
+    if (ja) return false;
+    await tx.insert(orderEvents).values({ orderId, type, message, data: (data ?? null) as never });
+    return true;
+  });
 }
 
 export async function getOrderWithItems(orderId: number) {
@@ -312,6 +331,31 @@ export async function createProductionPix(
 
 const RANK: Record<string, number> = { pending_payment: 0, paid: 1, in_production: 2, shipped: 3, delivered: 4 };
 
+// ----------------------------------------------------------------------------- pós-venda ("a caminho" com o bilhete)
+
+export type OnTheWayResult = { status: "enviado" | "falhou" | "ja_enviado" | "indisponivel"; error?: string };
+
+/**
+ * E-mail "a caminho" (rastreio + bilhete da pesquisa) para pedido pago, com rastreio e ainda não entregue.
+ * Automático: uma vez por pedido. O evento a_caminho é gravado antes de enviar (se o envio falhar, a falha fica no
+ * histórico e dá para reenviar pelo painel). reenviar: manda mesmo que já tenha ido (botão do painel).
+ */
+export async function sendOnTheWayEmail(orderId: number, baseUrl: string, opts: { origem: string; reenviar?: boolean }): Promise<OnTheWayResult> {
+  const order = await getOrderWithItems(orderId);
+  if (!order || order.paymentStatus !== "paid" || !order.trackingCode || !A_CAMINHO_STATUS.includes(order.status)) return { status: "indisponivel" };
+  const primeiro = await addEventOnce(orderId, EVENTO_A_CAMINHO, `Pós-venda: "a caminho" com o bilhete da pesquisa (${opts.origem}).`, { origem: opts.origem });
+  if (!primeiro && !opts.reenviar) return { status: "ja_enviado" };
+  const settings = await getSettingsFresh();
+  const mail = tpl.orderOnTheWayEmail(settings, baseUrl, order, order.items, posVendaConfig(settings));
+  const r = await sendEmail({ to: order.email, ...mail, replyTo: settings.company.email || undefined });
+  await addEvent(
+    orderId,
+    "email",
+    r.ok ? `E-mail "a caminho" (rastreio + bilhete da pesquisa) ${primeiro ? "enviado" : "reenviado"} ao cliente (${r.provider}).` : `Falha no e-mail "a caminho": ${r.error}`,
+  );
+  return r.ok ? { status: "enviado" } : { status: "falhou", error: r.error };
+}
+
 /** Aplica o estado de um pedido da YouDraw ao pedido da loja (status, rastreio, e-mails). */
 export async function applyYouDrawOrder(order: Order, yd: YdOrder, baseUrl: string) {
   const now = new Date();
@@ -366,8 +410,14 @@ export async function applyYouDrawOrder(order: Order, yd: YdOrder, baseUrl: stri
 
   const settings = await getSettingsFresh();
   const fresh = (await db.query.orders.findFirst({ where: eq(orders.id, order.id) }))!;
-  const alreadyShipped = order.status === "shipped" && !order.trackingCode && trackingNew;
-  if ((becameShipped && !becameDelivered) || alreadyShipped) {
+  // Rastreio chegou (mesmo com o pedido ainda "em produção"; antes o aviso só saía em "enviado" e o cliente ficava sem
+  // saber): "a caminho" com o bilhete, uma vez por pedido. Também quando um pedido que já tinha rastreio sem aviso vira
+  // "enviado". Se o "a caminho" já foi, não manda outro aviso de envio.
+  const comRastreio = order.paymentStatus === "paid" && Boolean(fresh.trackingCode) && A_CAMINHO_STATUS.includes(fresh.status);
+  if (comRastreio && (trackingNew || becameShipped)) {
+    await sendOnTheWayEmail(order.id, baseUrl, { origem: "rastreio da YouDraw" });
+  } else if (becameShipped && !becameDelivered && !fresh.trackingCode) {
+    // enviado ainda sem código: o aviso de envio de antes (o "a caminho" sai quando o código chegar)
     const r = await sendEmail({ to: fresh.email, ...tpl.orderShippedEmail(settings, baseUrl, fresh) });
     await addEvent(order.id, "email", r.ok ? "E-mail de envio (rastreio) enviado ao cliente." : `Falha no e-mail de envio: ${r.error}`);
   }
@@ -424,6 +474,10 @@ export async function setOrderShipped(
     .where(eq(orders.id, orderId));
   await addEvent(orderId, "status", `Marcado como enviado${data.trackingCode ? ` (rastreio ${data.trackingCode})` : ""}.`);
   if (notify) {
+    // 1º aviso com código: "a caminho" com o bilhete (uma vez por pedido). Sem código, ou com o "a caminho" já enviado
+    // (ex.: código corrigido), segue o e-mail de envio de antes.
+    const aCaminho = await sendOnTheWayEmail(orderId, baseUrl, { origem: "envio manual" });
+    if (aCaminho.status === "enviado" || aCaminho.status === "falhou") return;
     const settings = await getSettingsFresh();
     const order = (await db.query.orders.findFirst({ where: eq(orders.id, orderId) }))!;
     const r = await sendEmail({ to: order.email, ...tpl.orderShippedEmail(settings, baseUrl, order) });
