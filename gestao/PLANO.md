@@ -55,10 +55,9 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (ok) Campanha de vendas: montar e disparar com o orçamento aprovado; relatório de 3 dias. → gerente
 
 ## Depois (P2)
-- [ ] Desconto progressivo APROVADO (11/12): 2 peças 15% · 3 peças 20% + ecobag · 4+ 25%, de 15/12 0h a 31/12 (sugestão aceita salvo aviso).
-  - Montar depois do branch `claude/confianca-carrinho`: regra em faixas no `promo.ts` + `test:promo`, barra no carrinho, banners e faixa.
-  - Em 15/12, trocar o anúncio "RMK A | Leve 2" por um do progressivo.
-  - Falar em "fim de ano", sem prometer entrega no Natal (prazo de cerca de 13 dias).
+- [x] Desconto progressivo PUBLICADO em 11/12 (be1b472). Liga sozinho em 15/12 0h e sai sozinho depois de 31/12: 2 peças 15% · 3 peças 20% + ecobag · 4+ 25%, com Pix 10% somando e cupom não somando.
+  - Hero "Fim de ano · até 31/12", faixa, selo no produto e barra no carrinho e no checkout; `test:promo` com 75 conferências ok.
+  - Lembrete agendado para 15/12 9h10 (trig_01RDLHcsZkjQH7nUhtFvHFu5): conferir ao vivo e trocar o anúncio "RMK A | Leve 2" pelo do progressivo.
 - [ ] Operação fora do Brasil (só depois de vender bem aqui), em 3 passos:
   1. MEI e contador (regras de venda ao exterior).
   2. Escolher Portugal ou EUA e testar sem anúncio, com público de brasileiros no exterior.
