@@ -1741,12 +1741,17 @@
   ]
  },
  "4571a92e-a7fb-4e4c-b69f-61c68a8a3130": {
-  "version": "c09-v4",
+  "version": "c09-v5",
   "images": [
    {
     "url": "/products/c09/dop2-azul-royal-1-costas.webp",
     "color": "Azul Royal",
     "alt": "Camiseta Creativity Is My New Dopamine Azul Royal — costas"
+   },
+   {
+    "url": "/products/modelos/v4/dopamine-azul-royal-modelo-costas.webp",
+    "color": "Azul Royal",
+    "alt": "Camiseta Creativity Is My New Dopamine Azul Royal vestida — costas"
    },
    {
     "url": "/products/c09/dop2-azul-royal-2-detalhe.webp",
@@ -1792,6 +1797,11 @@
     "url": "/products/c09/dop2-amarelo-provencal-1-costas.webp",
     "color": "Amarelo Provençal",
     "alt": "Camiseta Creativity Is My New Dopamine Amarelo Provençal — costas"
+   },
+   {
+    "url": "/products/modelos/v4/dopamine-amarelo-provencal-modelo-costas.webp",
+    "color": "Amarelo Provençal",
+    "alt": "Camiseta Creativity Is My New Dopamine Amarelo Provençal vestida — costas"
    },
    {
     "url": "/products/c09/dop2-amarelo-provencal-2-detalhe.webp",
