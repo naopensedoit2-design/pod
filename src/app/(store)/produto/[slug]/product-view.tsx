@@ -12,7 +12,8 @@ import { RatingSummary } from "@/components/store/reviews";
 import { StoreRatingLink } from "@/components/store/store-reviews";
 import { PromoLine } from "@/components/store/promo-bar";
 import { usePricing } from "@/components/store/promo-client";
-import { cn, formatBRL, formatCep, pixPrice, variantLabel } from "@/lib/format";
+import { WhatsAppHelp } from "@/components/store/whatsapp-help";
+import { cn, formatBRL, formatCep, pixPrice, variantLabel, whatsappHref } from "@/lib/format";
 import { GIFT } from "@/lib/promo";
 
 const SIZE_ERROR = "Selecione um tamanho.";
@@ -25,9 +26,13 @@ type Props = {
   sizeChart: string;
   rating?: { average: number; count: number };
   storeRating?: { average: number; count: number };
+  /** WhatsApp da loja (Configurações → Empresa); vazio = sem o link de dúvida. */
+  whatsapp?: string;
+  /** Prazo sem CEP ("10 a 15"), das Configurações → Vendas e frete; null = não mostra. */
+  delivery?: string | null;
 };
 
-export function ProductView({ product, colors, sizes, pricing: basePricing, sizeChart, rating, storeRating }: Props) {
+export function ProductView({ product, colors, sizes, pricing: basePricing, sizeChart, rating, storeRating, whatsapp = "", delivery = null }: Props) {
   // Pix da promoção em vigor (src/lib/promo.ts); troca sozinho na virada da fase.
   const pricing = usePricing(basePricing);
   const hasColor = colors.length > 0;
@@ -61,6 +66,9 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
   const p = priceLines(price, pricing);
   const soldOut = !product.variants.some(isAvailable);
   const needSize = error === SIZE_ERROR;
+  // dúvida no WhatsApp já com o nome da peça (e a cor/tamanho escolhidos)
+  const escolha = [hasColor ? color : "", size].filter(Boolean).join(" / ");
+  const waHref = whatsappHref(whatsapp, `Oi! Vim pelo site da LENTO e tenho uma dúvida sobre esta peça: ${product.title}${escolha ? ` (${escolha})` : ""}.`);
 
   const images = useMemo(() => {
     const own = product.images.filter((i) => !i.color || i.color === color);
@@ -289,6 +297,18 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
             )}
             {!soldOut && <PromoLine className="mt-2.5" />}
             <TrustLine pricing={pricing} price={price} />
+            {delivery && !soldOut && (
+              <p className="mt-3 flex items-center gap-2 text-[12px] leading-tight font-medium">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden>
+                  <path d="M2.5 6.5h11v10h-11z" />
+                  <path d="M13.5 10h4l3 3v3.5h-7" />
+                  <circle cx="6.5" cy="17.5" r="1.8" />
+                  <circle cx="17" cy="17.5" r="1.8" />
+                </svg>
+                <span>Feita para você: chega em cerca de {delivery} dias úteis</span>
+              </p>
+            )}
+            {waHref && <WhatsAppHelp href={waHref} className="mt-3" />}
           </div>
 
           <button type="button" onClick={() => setModal("payments")} className="text-[11px] tracking-[0.12em] uppercase underline underline-offset-4">

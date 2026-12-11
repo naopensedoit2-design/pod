@@ -74,6 +74,6 @@ export function getSetupStatus(settings: StoreSettings) {
     { label: "Webhook da YouDraw", ok: Boolean(process.env.YOUDRAW_WEBHOOK_SECRET), detail: process.env.YOUDRAW_WEBHOOK_SECRET ? "Segredo configurado" : "Defina YOUDRAW_WEBHOOK_SECRET" },
     { label: "E-mails transacionais", ok: isEmailConfigured(), detail: isEmailConfigured() ? "Envio ativo" : "Defina SMTP_USER + SMTP_PASS (Gmail) ou RESEND_API_KEY" },
     { label: "Dados da empresa no rodapé", ok: Boolean(settings.company.legalName && settings.company.document), detail: "Razão social e CNPJ/CPF (obrigatório por lei)" },
-    { label: "WhatsApp de atendimento", ok: Boolean(settings.company.whatsapp), detail: "Ativa o botão Ajuda" },
+    { label: "WhatsApp de atendimento", ok: Boolean(settings.company.whatsapp), detail: "Ativa o botão Ajuda e o “Chama no WhatsApp” do produto e do checkout" },
   ];
 }

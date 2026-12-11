@@ -100,6 +100,10 @@ export const settingsSchema = z.object({
       flatShippingCents: z.number().int().min(0).default(1990),
       flatShippingDays: z.number().int().min(1).default(10),
       extraProductionDays: z.number().int().min(0).default(3),
+      // Prazo mostrado sem CEP (página do produto e checkout), em dias úteis. O cálculo pelo CEP dá cerca de 13
+      // (prazo da YouDraw + extraProductionDays). Máximo 0 = não mostra a linha.
+      deliveryDaysMin: z.number().int().min(0).max(60).default(10),
+      deliveryDaysMax: z.number().int().min(0).max(60).default(15),
       welcomeCouponCode: z.string().default("MEMBRO10"),
       thankYouCouponCode: z.string().default("VOLTA10"),
     })

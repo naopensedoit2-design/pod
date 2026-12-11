@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { StoreSettings } from "@/lib/settings-schema";
-import { onlyDigits } from "@/lib/format";
+import { whatsappHref } from "@/lib/format";
 import { NewsletterForm } from "./newsletter-form";
 
 export function StoreFooter({
@@ -13,7 +13,7 @@ export function StoreFooter({
   categories: { slug: string; name: string }[];
 }) {
   const { brand, company, home } = settings;
-  const wa = onlyDigits(company.whatsapp);
+  const wa = whatsappHref(company.whatsapp);
   return (
     <footer className="mt-16 bg-black text-neutral-300">
       <section id="membros" className="border-b border-white/10">
@@ -82,7 +82,7 @@ export function StoreFooter({
           <ul className="space-y-2 text-sm">
             {wa && (
               <li>
-                <a href={`https://wa.me/${wa.startsWith("55") ? wa : `55${wa}`}`} target="_blank" rel="noreferrer" className="hover:text-white">
+                <a href={wa} target="_blank" rel="noreferrer" className="hover:text-white">
                   WhatsApp
                 </a>
               </li>

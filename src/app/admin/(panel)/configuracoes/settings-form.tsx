@@ -289,6 +289,15 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
               <Field label="Prazo do frete fixo (dias úteis)">
                 <input type="number" min={1} value={s.sales.flatShippingDays} onChange={(e) => patch("sales", { flatShippingDays: Number(e.target.value) || 1 })} className={inputClass} />
               </Field>
+              <Field
+                label="Prazo mostrado sem CEP: de (dias úteis)"
+                hint="Página do produto e checkout: “chega em cerca de 10 a 15 dias úteis”. O cálculo pelo CEP costuma dar 13 (prazo da YouDraw + dias de produção)."
+              >
+                <input type="number" min={0} max={60} value={s.sales.deliveryDaysMin} onChange={(e) => patch("sales", { deliveryDaysMin: Math.min(60, Math.max(0, Number(e.target.value) || 0)) })} className={inputClass} />
+              </Field>
+              <Field label="Prazo mostrado sem CEP: até (dias úteis)" hint="0 = não mostra a linha.">
+                <input type="number" min={0} max={60} value={s.sales.deliveryDaysMax} onChange={(e) => patch("sales", { deliveryDaysMax: Math.min(60, Math.max(0, Number(e.target.value) || 0)) })} className={inputClass} />
+              </Field>
             </div>
           </Card>
           <Card title="Entre pro clube (pop-up + cupom de 1ª compra)">

@@ -45,6 +45,25 @@ export function onlyDigits(s: string | null | undefined): string {
   return (s ?? "").replace(/\D/g, "");
 }
 
+/**
+ * Link do WhatsApp (wa.me) com DDI 55 e mensagem pronta; null sem número. Número com 12+ dígitos começando com 55 já
+ * tem o DDI; com 10 ou 11 dígitos é DDD + número (inclusive o DDD 55).
+ */
+export function whatsappHref(number: string | null | undefined, text?: string): string | null {
+  const d = onlyDigits(number);
+  if (d.length < 10) return null;
+  const n = d.length >= 12 && d.startsWith("55") ? d : `55${d}`;
+  return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}
+
+/** Prazo estimado sem CEP, para "chega em cerca de {texto} dias úteis": "10 a 15" ou "13"; null quando desligado (máximo 0). */
+export function deliveryRangeText(min: number, max: number): string | null {
+  const hi = Math.max(0, Math.round(max));
+  if (!hi) return null;
+  const lo = Math.min(hi, Math.max(0, Math.round(min)));
+  return lo && lo < hi ? `${lo} a ${hi}` : String(hi);
+}
+
 export function formatCep(cep: string): string {
   const d = onlyDigits(cep).slice(0, 8);
   return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
