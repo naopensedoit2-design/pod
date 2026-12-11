@@ -10,7 +10,8 @@ import { GiftNote } from "@/components/store/gift-note";
 import { setServerNow, usePricing, usePromo } from "@/components/store/promo-client";
 import { readUtm, track, trackInterest } from "@/components/store/tracking";
 import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
-import { cn, formatBRL, formatCep, formatCpf, formatPhone, onlyDigits } from "@/lib/format";
+import { WhatsAppHelp } from "@/components/store/whatsapp-help";
+import { cn, formatBRL, formatCep, formatCpf, formatPhone, onlyDigits, whatsappHref } from "@/lib/format";
 import { bundleMissing, quoteCart, type QuoteCoupon } from "@/lib/promo";
 import { checkCouponAction, createOrderAction } from "../actions";
 
@@ -34,7 +35,21 @@ const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
 type Quote = { name: string; priceCents: number; days: number | null; free: boolean };
 type AppliedCoupon = QuoteCoupon;
 
-export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: PricingConfig; testMode: boolean }) {
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function CheckoutForm({
+  pricing: basePricing,
+  testMode,
+  whatsapp,
+  delivery,
+}: {
+  pricing: PricingConfig;
+  testMode: boolean;
+  /** WhatsApp da loja (Configurações → Empresa); vazio = sem o link de dúvida. */
+  whatsapp: string;
+  /** Prazo sem CEP ("10 a 15"), das Configurações → Vendas e frete; null = não mostra. */
+  delivery: string | null;
+}) {
   const router = useRouter();
   const promo = usePromo();
   // Pix da promoção em vigor (src/lib/promo.ts): o mesmo que o servidor coloca no link de pagamento.
@@ -100,13 +115,56 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
   }, []);
 
   useEffect(() => {
-    if (!loaded.current) return;
+    // o estado inicial (vazio) nunca é gravado: com os efeitos rodando duas vezes (StrictMode), ele apagaria o que foi
+    // salvo antes de ser carregado (ex.: e-mail preenchido pelo link "Finalizar compra" do lembrete)
+    if (!loaded.current || form === EMPTY) return;
     try {
       localStorage.setItem("loja-checkout", JSON.stringify(form));
     } catch {
       // ignore
     }
   }, [form]);
+
+  // Checkout abandonado (src/lib/checkout-leads.ts): com um e-mail válido, sair do campo (ou do nome, ou da página) grava
+  // o lead dos lembretes. Vai só o e-mail, o primeiro nome e as peças; o id do lead é aleatório e só deste navegador.
+  const leadSig = useRef("");
+  const submitted = useRef(false);
+  const saveLead = useCallback(
+    (beacon = false) => {
+      const email = form.email.trim().toLowerCase();
+      if (submitted.current || !EMAIL_RE.test(email) || !lines.length) return;
+      const name = form.name.trim().split(/\s+/)[0] ?? "";
+      const items = lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity }));
+      const sig = JSON.stringify([email, name, items]);
+      if (sig === leadSig.current) return;
+      try {
+        let cid = localStorage.getItem("loja-lead");
+        if (!cid) {
+          cid = crypto.randomUUID();
+          localStorage.setItem("loja-lead", cid);
+        }
+        const body = JSON.stringify({ cid, email, name, items });
+        leadSig.current = sig;
+        if (beacon && navigator.sendBeacon?.("/api/carrinho/lead", body)) return;
+        void fetch("/api/carrinho/lead", { method: "POST", body, keepalive: true }).catch(() => {});
+      } catch {
+        // sem armazenamento ou sem crypto: segue sem lembrete
+      }
+    },
+    [form.email, form.name, lines],
+  );
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden") saveLead(true);
+    };
+    const onPageHide = () => saveLead(true);
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [saveLead]);
 
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     let v = e.target.value;
@@ -207,6 +265,8 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!lines.length) return;
+    // enviou: a saída da página (ida para a InfinitePay) não grava lead
+    submitted.current = true;
     setSubmitting(true);
     setFormError("");
     setErrors({});
@@ -235,11 +295,14 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
         setErrors(res.fieldErrors ?? {});
         setFormError(res.error);
         setSubmitting(false);
+        submitted.current = false;
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
       try {
         localStorage.setItem("loja-ultimo-pedido", res.token);
+        // pedido criado: a próxima compra começa um lead novo
+        localStorage.removeItem("loja-lead");
       } catch {
         // ignore
       }
@@ -248,6 +311,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
     } catch {
       setFormError("Algo deu errado. Tente novamente.");
       setSubmitting(false);
+      submitted.current = false;
     }
   }
 
@@ -261,6 +325,13 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
       </div>
     );
   }
+
+  // Dúvida no WhatsApp com as peças já escritas na mensagem
+  const pecas = lines.slice(0, 3).map((l) => `${l.title.split(" — ")[0].trim()}${l.variantLabel ? ` (${l.variantLabel})` : ""}`);
+  const waHref = whatsappHref(
+    whatsapp,
+    `Oi! Estou finalizando uma compra no site da LENTO e tenho uma dúvida.${pecas.length ? ` ${pecas.length > 1 ? "Peças" : "Peça"}: ${pecas.join(", ")}${lines.length > 3 ? " e mais" : ""}.` : ""}`,
+  );
 
   const input = (k: keyof Form, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className={props.className}>
@@ -279,6 +350,7 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
           <h1 className="font-wide text-2xl font-extrabold tracking-[0.1em] uppercase">Finalizar compra</h1>
           <p className="mt-1 text-sm text-neutral-500">Compra 100% segura. Você paga no ambiente protegido da InfinitePay.</p>
           <PromoLine className="mt-3" />
+          {waHref && <WhatsAppHelp href={waHref} className="mt-3" />}
         </div>
 
         {hydrated && lines.length > 0 && (
@@ -316,8 +388,8 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
 
         <fieldset className="space-y-4">
           <legend className="font-wide mb-4 text-sm font-bold tracking-[0.16em] uppercase">1. Seus dados</legend>
-          {input("email", "E-mail", { type: "email", autoComplete: "email", required: true, inputMode: "email" })}
-          {input("name", "Nome completo", { autoComplete: "name", required: true })}
+          {input("email", "E-mail", { type: "email", autoComplete: "email", required: true, inputMode: "email", onBlur: () => saveLead() })}
+          {input("name", "Nome completo", { autoComplete: "name", required: true, onBlur: () => saveLead() })}
           <div className="grid gap-4 sm:grid-cols-2">
             {input("document", "CPF", { inputMode: "numeric", required: true, placeholder: "000.000.000-00" })}
             {input("phone", "Celular / WhatsApp", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true, placeholder: "(11) 99999-9999" })}
@@ -358,10 +430,18 @@ export function CheckoutForm({ pricing: basePricing, testMode }: { pricing: Pric
           <legend className="font-wide mb-4 text-sm font-bold tracking-[0.16em] uppercase">3. Frete</legend>
           {cepDigits.length !== 8 ? (
             <p className="text-sm text-neutral-500">
-              {freeShipping ? (
+              {freeShipping && (
                 <>
-                  <strong className="text-black">Frete grátis para todo o Brasil.</strong> Informe o CEP para ver o prazo de entrega.
+                  <strong className="text-black">Frete grátis para todo o Brasil.</strong>{" "}
                 </>
+              )}
+              {delivery ? (
+                <>
+                  Seu pedido é preparado para você e chega em cerca de <strong className="text-black">{delivery} dias úteis</strong>. Informe o CEP
+                  para ver o prazo exato{freeShipping ? "" : " e o frete"}.
+                </>
+              ) : freeShipping ? (
+                "Informe o CEP para ver o prazo de entrega."
               ) : (
                 "Informe o CEP para calcular o frete e o prazo."
               )}

@@ -545,6 +545,14 @@ async function reportFunil(sql) {
            count(*) filter (where created_at >= now() - interval '48 hours')::int as n48h
     from orders where created_at >= ${desde} group by 1, 2 order by 1, 2`;
   for (const r of pedidos) console.log(`[funil] pedidos ${r.origem} ${r.status}: ${r.n} (últimas 48h: ${r.n48h})`);
+  // Checkout abandonado (src/lib/checkout-leads.ts): só contagens. "Viraram pedido" = algum pedido com o e-mail criado depois do lead.
+  const [leads] = await sql`
+    select count(*)::int as total,
+           count(*) filter (where reminder1_at is not null)::int as l1,
+           count(*) filter (where reminder2_at is not null)::int as l2,
+           count(*) filter (where exists (select 1 from orders o where lower(o.email) = l.email and o.created_at >= l.created_at))::int as pedidos
+    from checkout_leads l`;
+  console.log(`[funil] leads de checkout: ${leads.total} · lembrete 1: ${leads.l1} · lembrete 2: ${leads.l2} · viraram pedido: ${leads.pedidos}`);
   const [{ n }] = await sql`select count(*)::int as n from subscribers`;
   console.log(`[funil] lista do clube: ${n} e-mails`);
   // Pós-venda: respostas do bilhete do e-mail "a caminho" (src/lib/pos-venda.ts), só a contagem por opção

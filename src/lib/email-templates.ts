@@ -1,7 +1,7 @@
 import "server-only";
 import { canonicalTrackingUrl, isJtTracking } from "@/lib/tracking-url";
-import type { Order, OrderItem } from "@/db/schema";
-import { formatBRL } from "./format";
+import type { CheckoutLeadItem, Order, OrderItem } from "@/db/schema";
+import { formatBRL, whatsappHref } from "./format";
 import { linkPesquisa, PESQUISA_OPCOES, type PosVendaConfig } from "./pos-venda";
 import { orderDiscountLabel } from "./promo";
 import type { StoreSettings } from "./settings-schema";
@@ -92,6 +92,76 @@ ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
   return {
     subject: `Seu pedido #${order.number} está te esperando ✦ ${settings.brand.name}`,
     html: layout(settings, baseUrl, "Pedido aguardando pagamento", body),
+  };
+}
+
+/** O que o lembrete de carrinho oferece além das peças: tudo calculado na hora do envio (src/lib/checkout-leads.ts). */
+export type CheckoutReminderOffer = {
+  /** "Frete grátis para todo o Brasil" ou "Frete grátis acima de R$ 90,00"; null quando não há frete grátis. */
+  freeShipping: string | null;
+  pixPercent: number;
+  /** Regra "leve N" da promoção em vigor (src/lib/promo.ts). */
+  bundle: { label: string; every: number; percentOff: number } | null;
+  /** Só no 2º lembrete e só com o cupom valendo. */
+  coupon: { code: string; percent: number } | null;
+};
+
+/**
+ * Checkout abandonado: 1º lembrete (cerca de 1 h depois, sem cupom) e 2º (cerca de 24 h depois, com o cupom).
+ * Mostra foto e nome das peças, o botão que refaz o carrinho e o link para parar os lembretes.
+ */
+export function checkoutReminderEmail(
+  settings: StoreSettings,
+  baseUrl: string,
+  input: { stage: 1 | 2; firstName: string; items: CheckoutLeadItem[]; restoreUrl: string; stopUrl: string; offer: CheckoutReminderOffer },
+) {
+  const { offer } = input;
+  const coupon = input.stage === 2 ? offer.coupon : null;
+  const nome = primeiroNome(input.firstName);
+  const cor = settings.theme.primary;
+  const shown = input.items.slice(0, 4);
+  const more = input.items.length - shown.length;
+  const pecas = shown
+    .map((i) => {
+      const img = fotoEmail(baseUrl, i.imageUrl);
+      const detalhe = [i.variantLabel, i.quantity > 1 ? `${i.quantity} peças` : ""].filter(Boolean).join(" · ");
+      return `<tr><td width="86" valign="top" style="padding:8px 14px 8px 0">${img ? `<img src="${img}" width="72" alt="" style="display:block;border:0;width:72px;background:#f4f2ee">` : ""}</td>
+<td valign="middle" style="padding:8px 0;font-size:15px"><strong>${esc(i.title.split(" — ")[0].trim())}</strong>${detalhe ? `<br><span style="color:#777;font-size:13px">${esc(detalhe)}</span>` : ""}</td></tr>`;
+    })
+    .join("");
+  const extra = more > 0 ? `<p style="margin:0 0 6px;color:#777;font-size:13px">e mais ${more} peça${more > 1 ? "s" : ""}</p>` : "";
+  const vantagens = [
+    offer.freeShipping,
+    "Troca grátis",
+    offer.pixPercent > 0 ? `${offer.pixPercent}% OFF no Pix` : null,
+    offer.bundle ? `${offer.bundle.label}: a cada ${offer.bundle.every} peças, a de menor valor sai com ${offer.bundle.percentOff}% OFF` : null,
+  ].filter((v): v is string => Boolean(v));
+  const lista = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 4px;font-size:14px">${vantagens
+    .map((v) => `<tr><td valign="top" style="padding:3px 10px 3px 0;color:${cor};font-weight:bold">&#10003;</td><td style="padding:3px 0">${esc(v)}</td></tr>`)
+    .join("")}</table>`;
+  const cupom = coupon
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 0;border:2px dashed ${cor};background:${settings.theme.accent}">
+<tr><td style="padding:14px 18px">
+<p style="margin:0 0 6px;font-size:17px;font-weight:bold;line-height:1.3">${coupon.percent}% para fechar hoje com o cupom <span style="color:${cor};letter-spacing:.12em">${esc(coupon.code)}</span></p>
+<p style="margin:0;color:#555;font-size:14px">Digite o cupom no checkout, antes de ir para o pagamento.${offer.bundle ? ` Não soma com o ${esc(offer.bundle.label)}: vale o maior desconto.` : ""}</p>
+</td></tr></table>`
+    : "";
+  const wa = whatsappHref(settings.company.whatsapp, "Oi! Recebi o e-mail da LENTO sobre a minha seleção e tenho uma dúvida.");
+  const body = `${preheader(coupon ? `Use o cupom ${coupon.code} e finalize com ${coupon.percent}% OFF.` : `Deixamos tudo pronto para você finalizar. ${vantagens.slice(0, 3).join(", ")}.`)}
+<h1 style="font-size:22px;margin:8px 0 10px">${nome ? `${esc(nome)}, sua` : "Sua"} seleção ainda está aqui.</h1>
+<p style="margin:0 0 10px">${
+    coupon
+      ? `${input.items.length > 1 ? "As peças que você escolheu continuam" : "A peça que você escolheu continua"} no carrinho. Para fechar hoje, tem um cupom de ${coupon.percent}% para você.`
+      : "Você começou uma compra na LENTO e ela ficou pela metade. Deixamos tudo pronto: é só tocar no botão para continuar de onde parou."
+  }</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0">${pecas}</table>
+${extra}${lista}${cupom}
+${button(input.restoreUrl, "Finalizar compra", settings.theme.button)}
+<p style="color:#555;font-size:14px;margin:0">Dúvida sobre tamanho ou entrega? É só responder este e-mail${wa ? ` ou <a href="${wa}" style="color:#111">chamar no WhatsApp</a>` : ""}.</p>
+<p style="color:#999;font-size:12px;margin:26px 0 0">Você recebeu porque começou uma compra na LENTO. <a href="${input.stopUrl}" style="color:#999">Parar os lembretes</a>.</p>`;
+  return {
+    subject: coupon ? `${coupon.percent}% para fechar hoje ✦ sua seleção ainda está aqui` : `Sua seleção ainda está aqui ✦ ${settings.brand.name}`,
+    html: layout(settings, baseUrl, "Sua seleção ainda está aqui", body),
   };
 }
 

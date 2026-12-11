@@ -366,6 +366,49 @@ export const productEvents = pgTable(
   (t) => [index("product_events_created_idx").on(t.createdAt), index("product_events_product_idx").on(t.productId, t.createdAt)],
 );
 
+/** Peça do carrinho guardada no lead de checkout: o e-mail mostra foto e nome; o link "Finalizar compra" refaz o carrinho com o preço atual. */
+export type CheckoutLeadItem = {
+  variantId: number;
+  productId: number;
+  quantity: number;
+  title: string;
+  variantLabel: string;
+  imageUrl: string | null;
+};
+
+/**
+ * Checkout abandonado (src/lib/checkout-leads.ts): a pessoa preencheu um e-mail válido no checkout e não enviou o pedido.
+ * No máximo 2 lembretes por lead (cerca de 1 h e 24 h depois), só se nenhum pedido com o e-mail for criado depois dele.
+ * O token vai nos links do e-mail (refazer o carrinho e parar os lembretes).
+ */
+export const checkoutLeads = pgTable(
+  "checkout_leads",
+  {
+    id: serial("id").primaryKey(),
+    token: text("token").notNull().unique(),
+    /** Id aleatório do navegador (localStorage "loja-lead"), só para atualizar o mesmo lead; sem ligação com o rastreio de interesse. */
+    clientId: uuid("client_id"),
+    /** Sempre em minúsculas. */
+    email: text("email").notNull(),
+    firstName: text("first_name").notNull().default(""),
+    items: jsonb("items").$type<CheckoutLeadItem[]>().notNull(),
+    createdAt: createdAt(),
+    /** Última vez que a pessoa mexeu no checkout: os lembretes contam a partir daqui. */
+    updatedAt: updatedAt(),
+    reminder1At: timestamp("reminder1_at", { withTimezone: true }),
+    reminder2At: timestamp("reminder2_at", { withTimezone: true }),
+    /** Pediu para parar os lembretes (link do e-mail): vale para o endereço, não só para este lead. */
+    stoppedAt: timestamp("stopped_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("checkout_leads_email_idx").on(t.email),
+    index("checkout_leads_client_idx").on(t.clientId),
+    index("checkout_leads_updated_idx").on(t.updatedAt),
+  ],
+);
+
+export type CheckoutLead = typeof checkoutLeads.$inferSelect;
+
 export const categoriesRelations = relations(categories, ({ many }) => ({
   products: many(products),
 }));

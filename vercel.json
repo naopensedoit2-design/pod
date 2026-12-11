@@ -3,6 +3,7 @@
   "regions": ["gru1"],
   "crons": [
     { "path": "/api/cron/sync", "schedule": "17 9 * * *" },
-    { "path": "/api/cron/promo", "schedule": "1 3 * * *" }
+    { "path": "/api/cron/promo", "schedule": "1 3 * * *" },
+    { "path": "/api/cron/carrinho", "schedule": "43 13 * * *" }
   ]
 }
