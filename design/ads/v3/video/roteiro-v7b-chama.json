@@ -1,0 +1,188 @@
+{
+ "_doc": "V7 'fundos 15' com a música 'Chama Eterna — Magnific' (enviada pelo dono em 11/12). Trecho a partir de 31.37s da música; a 1ª camiseta entra em 32.67s (virada/frase forte); troca a cada 2 batidas (1.300s, 92.3 BPM), cada corte ajustado ao ataque mais próximo (±50 ms). Fechamento sem a linha 'Oversized com estampa nas costas' (pedido do dono).",
+ "id": "v7b-chama",
+ "nome": "V7b · fundos 15 · Chama Eterna",
+ "fps": 30,
+ "fim": 23.394,
+ "musica": {
+  "arquivo": "../audio/magnific-chama-eterna.mp3",
+  "titulo": "Chama Eterna — Magnific (enviada pelo dono)",
+  "inicio": 31.37,
+  "fade_in": 0.05,
+  "fade_out": 0.8,
+  "ganho_db": -1.0
+ },
+ "saida": {
+  "9x16": "video-v7b-chama-9x16.mp4",
+  "4x5": "video-v7b-chama-4x5.mp4",
+  "folha": "video-v7b-folha.jpg"
+ },
+ "fecho": {
+  "linha1": "Frete grátis pra todo o Brasil",
+  "url": "lentoclub.com.br"
+ },
+ "cenas": [
+  {
+   "id": "abertura",
+   "tipo": "abertura-fundo",
+   "de": 0,
+   "fundo": "1-xadrez.png",
+   "zoom": "xadrez"
+  },
+  {
+   "id": "e07",
+   "tipo": "fundo",
+   "de": 1.242,
+   "fundo": "1-xadrez.png",
+   "zoom": "xadrez",
+   "recorte": "e07-preta.png",
+   "nome": "E07 Chess Dept.",
+   "cor": "Preta"
+  },
+  {
+   "id": "lc",
+   "tipo": "fundo",
+   "de": 2.543,
+   "fundo": "1-xadrez.png",
+   "zoom": "xadrez",
+   "recorte": "lc-off.png",
+   "nome": "Low Cortisol Club",
+   "cor": "Off-White"
+  },
+  {
+   "id": "e02",
+   "tipo": "fundo",
+   "de": 3.843,
+   "fundo": "3-skate.png",
+   "zoom": "skate",
+   "recorte": "e02-off.png",
+   "nome": "E02 Run Club",
+   "cor": "Off-White"
+  },
+  {
+   "id": "rlc",
+   "tipo": "fundo",
+   "de": 5.143,
+   "fundo": "3-skate.png",
+   "zoom": "skate",
+   "recorte": "rlc-off.png",
+   "nome": "Running Late Club",
+   "cor": "Off-White"
+  },
+  {
+   "id": "torra",
+   "tipo": "fundo",
+   "de": 6.444,
+   "fundo": "4-cafe.png",
+   "zoom": "cafe",
+   "recorte": "torra-preta.png",
+   "nome": "Torra Lenta",
+   "cor": "Preta"
+  },
+  {
+   "id": "lczh",
+   "tipo": "fundo",
+   "de": 7.756,
+   "fundo": "4-cafe.png",
+   "zoom": "cafe",
+   "recorte": "lczh-off.png",
+   "nome": "Long Coffee Zero Hurry",
+   "cor": "Off-White"
+  },
+  {
+   "id": "ey",
+   "tipo": "fundo",
+   "de": 9.068,
+   "fundo": "4-cafe.png",
+   "zoom": "cafe",
+   "recorte": "ey-off.png",
+   "nome": "Espresso Yourself",
+   "cor": "Off-White"
+  },
+  {
+   "id": "caip",
+   "tipo": "fundo",
+   "de": 10.356,
+   "fundo": "2-copacabana.png",
+   "zoom": "copa",
+   "recorte": "caip-off.png",
+   "nome": "Caipirinha Social Club",
+   "cor": "Off-White"
+  },
+  {
+   "id": "lec",
+   "tipo": "fundo",
+   "de": 11.668,
+   "fundo": "2-copacabana.png",
+   "zoom": "copa",
+   "recorte": "lec-off.png",
+   "nome": "Low Endurance Culture",
+   "cor": "Off-White"
+  },
+  {
+   "id": "mrb",
+   "tipo": "fundo",
+   "de": 12.969,
+   "fundo": "5-feira.png",
+   "zoom": "feira",
+   "recorte": "mrb-off.png",
+   "nome": "Manga Rosa Brasiliano",
+   "cor": "Off-White"
+  },
+  {
+   "id": "cj",
+   "tipo": "fundo",
+   "de": 14.269,
+   "fundo": "5-feira.png",
+   "zoom": "feira",
+   "recorte": "cj-off.png",
+   "nome": "Creative Juice",
+   "cor": "Off-White"
+  },
+  {
+   "id": "dop",
+   "tipo": "fundo",
+   "de": 15.581,
+   "fundo": "6-caramelo.png",
+   "zoom": "caramelo",
+   "recorte": "dop-amarelo.png",
+   "nome": "Creativity Is My New Dopamine",
+   "cor": "Amarelo Provençal"
+  },
+  {
+   "id": "caramelo",
+   "tipo": "fundo",
+   "de": 16.881,
+   "fundo": "6-caramelo.png",
+   "zoom": "caramelo",
+   "recorte": "caramelo-off.png",
+   "nome": "Caramelo",
+   "cor": "Off-White"
+  },
+  {
+   "id": "goslow",
+   "tipo": "fundo",
+   "de": 18.193,
+   "fundo": "7-boteco.png",
+   "zoom": "boteco",
+   "recorte": "goslow-off.png",
+   "nome": "Go Slow",
+   "cor": "Off-White"
+  },
+  {
+   "id": "sab",
+   "tipo": "fundo",
+   "de": 19.493,
+   "fundo": "7-boteco.png",
+   "zoom": "boteco",
+   "recorte": "sab-preta.png",
+   "nome": "Plano de Sábado",
+   "cor": "Preta"
+  },
+  {
+   "id": "fecho",
+   "tipo": "fecho",
+   "de": 20.794
+  }
+ ]
+}

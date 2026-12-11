@@ -185,6 +185,8 @@ def render(fmt):
             e = ease((r + 2) / 10)
             cam["fecho-f-emblema"].compor(fr, op=e, dy=10 * (1 - e), esc=0.97 + 0.03 * e)
             for k, atraso in (("f-l1", 3), ("f-l2", 5), ("f-regua", 7), ("f-url", 8)):
+                if f"fecho-{k}" not in cam:  # linha de texto que o roteiro deixou vazia
+                    continue
                 e = ease((r - atraso) / 10)
                 cam[f"fecho-{k}"].compor(fr, op=e, dy=16 * (1 - e))
             return fr

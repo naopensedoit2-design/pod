@@ -40,8 +40,8 @@ const fecho = (F) => {
   const [a0, a1] = F.area, [t1, t2, t3] = F.t, [g1, g2, g3, g4] = F.gap, x = ROT.fecho;
   return `<div style="position:absolute;left:0;right:0;top:${a0}px;height:${a1 - a0}px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
     <img id="f-emblema" src="${f('public/brand/lento-emblem.png')}" style="width:${F.emblema}px">
-    <div id="f-l1" style="${wide(t1, 800, 0.12)};color:${INK};margin-top:${g1}px;line-height:1.3;padding-top:4px;padding-bottom:4px">${x.linha1}</div>
-    <div id="f-l2" style="font-family:Inter;font-weight:450;font-size:${t2}px;color:#2B2B2B;margin-top:${g2}px;line-height:1.3;padding:4px 6px">${x.linha2}</div>
+    ${x.linha1 ? `<div id="f-l1" style="${wide(t1, 800, 0.12)};color:${INK};margin-top:${g1}px;line-height:1.3;padding-top:4px;padding-bottom:4px">${x.linha1}</div>` : ''}
+    ${x.linha2 ? `<div id="f-l2" style="font-family:Inter;font-weight:450;font-size:${t2}px;color:#2B2B2B;margin-top:${x.linha1 ? g2 : g1}px;line-height:1.3;padding:4px 6px">${x.linha2}</div>` : ''}
     <div id="f-regua" style="width:60px;height:2px;background:${RED};margin-top:${g3}px"></div>
     <div id="f-url" style="font-family:Archivo;font-stretch:125%;font-weight:800;letter-spacing:.12em;padding:4px 0 4px .12em;font-size:${t3}px;color:${RED};margin-top:${g4}px;line-height:1.3">${x.url}</div>
   </div>`;
@@ -78,7 +78,7 @@ async function camadas() {
     if (tipos.has('titulo')) await captura(b, F, titulo(F), ['el'], dir, 'titulo', layout);
     if (ROT.cenas.some((c) => c.tag)) await captura(b, F, tag(F), ['el'], dir, 'tag', layout);
     for (const c of ROT.cenas.filter((c) => c.nome)) await captura(b, F, legenda(F, c, c.tipo === 'fundo'), ['el'], dir, 'legenda-' + c.id, layout);
-    await captura(b, F, fecho(F), ['f-emblema', 'f-l1', 'f-l2', 'f-regua', 'f-url'], dir, 'fecho', layout);
+    await captura(b, F, fecho(F), ['f-emblema', ...(ROT.fecho.linha1 ? ['f-l1'] : []), ...(ROT.fecho.linha2 ? ['f-l2'] : []), 'f-regua', 'f-url'], dir, 'fecho', layout);
     fs.writeFileSync(path.join(dir, 'layout.json'), JSON.stringify(layout, null, 1));
     console.log(ROT.id, fmt, Object.keys(layout).length, 'camadas');
   }
