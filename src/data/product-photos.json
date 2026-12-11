@@ -1741,7 +1741,7 @@
   ]
  },
  "4571a92e-a7fb-4e4c-b69f-61c68a8a3130": {
-  "version": "c09-v3",
+  "version": "c09-v4",
   "images": [
    {
     "url": "/products/c09/dop2-azul-royal-1-costas.webp",
@@ -1749,9 +1749,29 @@
     "alt": "Camiseta Creativity Is My New Dopamine Azul Royal — costas"
    },
    {
+    "url": "/products/c09/dop2-azul-royal-2-detalhe.webp",
+    "color": "Azul Royal",
+    "alt": "Camiseta Creativity Is My New Dopamine Azul Royal — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-azul-royal-3-frente.webp",
+    "color": "Azul Royal",
+    "alt": "Camiseta Creativity Is My New Dopamine Azul Royal — frente"
+   },
+   {
     "url": "/products/c09/dop2-marinho-profundo-1-costas.webp",
     "color": "Marinho Profundo",
     "alt": "Camiseta Creativity Is My New Dopamine Marinho Profundo — costas"
+   },
+   {
+    "url": "/products/c09/dop2-marinho-profundo-2-detalhe.webp",
+    "color": "Marinho Profundo",
+    "alt": "Camiseta Creativity Is My New Dopamine Marinho Profundo — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-marinho-profundo-3-frente.webp",
+    "color": "Marinho Profundo",
+    "alt": "Camiseta Creativity Is My New Dopamine Marinho Profundo — frente"
    },
    {
     "url": "/products/c09/dop2-vermelho-carmine-1-costas.webp",
@@ -1759,9 +1779,29 @@
     "alt": "Camiseta Creativity Is My New Dopamine Vermelho Carmine — costas"
    },
    {
+    "url": "/products/c09/dop2-vermelho-carmine-2-detalhe.webp",
+    "color": "Vermelho Carmine",
+    "alt": "Camiseta Creativity Is My New Dopamine Vermelho Carmine — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-vermelho-carmine-3-frente.webp",
+    "color": "Vermelho Carmine",
+    "alt": "Camiseta Creativity Is My New Dopamine Vermelho Carmine — frente"
+   },
+   {
     "url": "/products/c09/dop2-amarelo-provencal-1-costas.webp",
     "color": "Amarelo Provençal",
     "alt": "Camiseta Creativity Is My New Dopamine Amarelo Provençal — costas"
+   },
+   {
+    "url": "/products/c09/dop2-amarelo-provencal-2-detalhe.webp",
+    "color": "Amarelo Provençal",
+    "alt": "Camiseta Creativity Is My New Dopamine Amarelo Provençal — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-amarelo-provencal-3-frente.webp",
+    "color": "Amarelo Provençal",
+    "alt": "Camiseta Creativity Is My New Dopamine Amarelo Provençal — frente"
    },
    {
     "url": "/products/c09/dop2-chumbo-cannes-1-costas.webp",
@@ -1769,9 +1809,29 @@
     "alt": "Camiseta Creativity Is My New Dopamine Chumbo Cannes — costas"
    },
    {
+    "url": "/products/c09/dop2-chumbo-cannes-2-detalhe.webp",
+    "color": "Chumbo Cannes",
+    "alt": "Camiseta Creativity Is My New Dopamine Chumbo Cannes — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-chumbo-cannes-3-frente.webp",
+    "color": "Chumbo Cannes",
+    "alt": "Camiseta Creativity Is My New Dopamine Chumbo Cannes — frente"
+   },
+   {
     "url": "/products/c09/dop2-marrom-monte-carlo-1-costas.webp",
     "color": "Marrom Monte Carlo",
     "alt": "Camiseta Creativity Is My New Dopamine Marrom Monte Carlo — costas"
+   },
+   {
+    "url": "/products/c09/dop2-marrom-monte-carlo-2-detalhe.webp",
+    "color": "Marrom Monte Carlo",
+    "alt": "Camiseta Creativity Is My New Dopamine Marrom Monte Carlo — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-marrom-monte-carlo-3-frente.webp",
+    "color": "Marrom Monte Carlo",
+    "alt": "Camiseta Creativity Is My New Dopamine Marrom Monte Carlo — frente"
    },
    {
     "url": "/products/c09/dop2-preto-1-costas.webp",
@@ -1779,9 +1839,29 @@
     "alt": "Camiseta Creativity Is My New Dopamine Preto — costas"
    },
    {
+    "url": "/products/c09/dop2-preto-2-detalhe.webp",
+    "color": "Preto",
+    "alt": "Camiseta Creativity Is My New Dopamine Preto — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-preto-3-frente.webp",
+    "color": "Preto",
+    "alt": "Camiseta Creativity Is My New Dopamine Preto — frente"
+   },
+   {
     "url": "/products/c09/dop2-areia-saint-tropez-1-costas.webp",
     "color": "Areia Saint Tropez",
     "alt": "Camiseta Creativity Is My New Dopamine Areia Saint Tropez — costas"
+   },
+   {
+    "url": "/products/c09/dop2-areia-saint-tropez-2-detalhe.webp",
+    "color": "Areia Saint Tropez",
+    "alt": "Camiseta Creativity Is My New Dopamine Areia Saint Tropez — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-areia-saint-tropez-3-frente.webp",
+    "color": "Areia Saint Tropez",
+    "alt": "Camiseta Creativity Is My New Dopamine Areia Saint Tropez — frente"
    },
    {
     "url": "/products/c09/dop2-mescla-1-costas.webp",
@@ -1789,9 +1869,29 @@
     "alt": "Camiseta Creativity Is My New Dopamine Mescla — costas"
    },
    {
+    "url": "/products/c09/dop2-mescla-2-detalhe.webp",
+    "color": "Mescla",
+    "alt": "Camiseta Creativity Is My New Dopamine Mescla — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-mescla-3-frente.webp",
+    "color": "Mescla",
+    "alt": "Camiseta Creativity Is My New Dopamine Mescla — frente"
+   },
+   {
     "url": "/products/c09/dop2-off-white-1-costas.webp",
     "color": "Off White",
     "alt": "Camiseta Creativity Is My New Dopamine Off White — costas"
+   },
+   {
+    "url": "/products/c09/dop2-off-white-2-detalhe.webp",
+    "color": "Off White",
+    "alt": "Camiseta Creativity Is My New Dopamine Off White — detalhe da estampa"
+   },
+   {
+    "url": "/products/c09/dop2-off-white-3-frente.webp",
+    "color": "Off White",
+    "alt": "Camiseta Creativity Is My New Dopamine Off White — frente"
    }
   ]
  },

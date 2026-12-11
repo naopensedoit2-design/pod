@@ -1,0 +1,315 @@
+{
+ "out": "fotos-dop2",
+ "items": [
+  {
+   "name": "dop2-azul-royal-2-detalhe",
+   "base": "75",
+   "color": "Azul Royal",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop2-azul-royal-3-frente",
+   "base": "75",
+   "color": "Azul Royal",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop2-marinho-profundo-2-detalhe",
+   "base": "75",
+   "color": "Marinho Profundo",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop2-marinho-profundo-3-frente",
+   "base": "75",
+   "color": "Marinho Profundo",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop2-vermelho-carmine-2-detalhe",
+   "base": "75",
+   "color": "Vermelho Carmine",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop2-vermelho-carmine-3-frente",
+   "base": "75",
+   "color": "Vermelho Carmine",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop2-amarelo-provencal-2-detalhe",
+   "base": "75",
+   "color": "Amarelo Provençal",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "dop2-amarelo-provencal-3-frente",
+   "base": "75",
+   "color": "Amarelo Provençal",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "dop2-chumbo-cannes-2-detalhe",
+   "base": "75",
+   "color": "Chumbo Cannes",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop2-chumbo-cannes-3-frente",
+   "base": "75",
+   "color": "Chumbo Cannes",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop2-marrom-monte-carlo-2-detalhe",
+   "base": "75",
+   "color": "Marrom Monte Carlo",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop2-marrom-monte-carlo-3-frente",
+   "base": "75",
+   "color": "Marrom Monte Carlo",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop2-preto-2-detalhe",
+   "base": "75",
+   "color": "Preto",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": true
+  },
+  {
+   "name": "dop2-preto-3-frente",
+   "base": "75",
+   "color": "Preto",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "dop2-areia-saint-tropez-2-detalhe",
+   "base": "75",
+   "color": "Areia Saint Tropez",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "dop2-areia-saint-tropez-3-frente",
+   "base": "75",
+   "color": "Areia Saint Tropez",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "dop2-mescla-2-detalhe",
+   "base": "75",
+   "color": "Mescla",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-branca.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "dop2-mescla-3-frente",
+   "base": "75",
+   "color": "Mescla",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "dop2-off-white-2-detalhe",
+   "base": "75",
+   "color": "Off White",
+   "side": "back",
+   "art": "artes-finais/dopamine-v3-costas-letra-azul-piscina.png",
+   "placement": {
+    "x": 0.2955,
+    "y": 0.199,
+    "width": 0.408,
+    "height": 0.3196
+   },
+   "kind": "detail",
+   "fill": 0.72,
+   "dark": false
+  },
+  {
+   "name": "dop2-off-white-3-frente",
+   "base": "75",
+   "color": "Off White",
+   "side": "front",
+   "art": "dopamine/vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.05,
+    "height": 0.05
+   },
+   "kind": "full",
+   "dark": false
+  }
+ ]
+}
