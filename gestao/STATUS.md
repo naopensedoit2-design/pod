@@ -321,3 +321,30 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
     - somar ao público quem assistiu os vídeos dos anúncios;
     - pausar o catálogo, que não entrega;
     - sem aumentar o orçamento.
+
+## 12/12/2026: anúncios só para o público quente
+- **Dados da conta desde o início** (R$ 395 gastos, 20 carrinhos vindos de anúncio, nenhuma venda por anúncio):
+  - os 20 carrinhos foram de homens; as mulheres levaram 52% da verba e não puseram nada no carrinho;
+  - todos os carrinhos vieram de 25 a 54 anos, e o melhor grupo é 35 a 54 (70% dos carrinhos com 1/3 da verba);
+  - 55 anos ou mais levaram 31% da verba e 18 a 24, 7%, ambos sem nenhum carrinho;
+  - o clique em SP saiu a R$ 0,99, e o RS levou 34% da verba com clique 2,5x mais caro.
+- **O dono aprovou** (12/12): campanha de visitas à página só para 25 a 54 anos, pausar o remarketing antigo e o catálogo, sem aumentar o orçamento.
+- **Meta agora:**
+  - ATIVA: "LENTO | Quente | visitas à página (25-54)" 120257228488620321, R$ 8/dia, objetivo Tráfego. Conjunto 120257235623700321: visitantes do site 30d + quem engajou com a Página 90d, sem expansão de público. Anúncio "Quente V7b | Chama Eterna" 120257235650980321 (vídeo 4:5 com o texto válido até 31/12).
+  - PAUSADAS: remarketing antigo 120257111303030321, catálogo 120257190988150321, prospecção 120257061461780321.
+  - Rascunhos que não devem ser publicados: campanha de vídeo 120257235623980321 e edições pendentes no remarketing antigo. Não gastam.
+  - Gasto desde 11/12: R$ 16,38 até a manhã de 12/12. O teto continua R$ 100.
+- **Não deu:**
+  - a campanha de vídeo de R$ 3/dia para homens 25-54, porque o mínimo da conta é R$ 5,62/dia por campanha e o dono não aprovou passar de R$ 8/dia no total;
+  - o público "quem assistiu os vídeos", porque a ferramenta da Meta não cria público de vídeo. Dá para criar à mão no Gerenciador (Públicos → Vídeo).
+- **Rotinas atualizadas:** a checagem dos anúncios (trig_01VNS7vzFa68P69qAKjMnV4G) e o lembrete de 15/12 (trig_01RDLHcsZkjQH7nUhtFvHFu5) já apontam para a campanha nova.
+- **WhatsApp do progressivo** pronto para o dono mandar em 15/12: `gestao/mensagens/whatsapp-progressivo.md`.
+- **Regras da Meta aprendidas, para não repetir:**
+  - o orçamento mínimo é R$ 5,62/dia por campanha (ou por conjunto, quando o orçamento é no conjunto);
+  - o objetivo e a janela de atribuição de um conjunto não mudam depois de criado: é preciso criar outro;
+  - numa campanha com orçamento único, todos os conjuntos precisam do mesmo objetivo;
+  - "visitas à página" só aceita a janela de 1 dia após o clique;
+  - desde 12/12, criar anúncio reaproveitando um criativo pronto (`creative_id`) dá erro de permissão, e duplicar não está liberado para a conta. O que funciona é montar o anúncio inteiro na hora (vídeo, texto e link);
+  - a Meta liga sozinha a expansão de público nos conjuntos novos de Tráfego: desligar quando o público tiver que ficar só no quente;
+  - a ferramenta não cria público de quem assistiu vídeo.
+- **Dono reclamou do gasto da sessão:** muitos pedidos de autorização (o modo automático tinha sido desligado) e erros por não conferir as regras da Meta antes de propor. Combinado: checar os limites antes e juntar as aprovações numa pergunta só.

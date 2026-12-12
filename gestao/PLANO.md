@@ -14,11 +14,8 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 
 ## Agora (P0) — atualizado em 09/12
 - [x] Anúncios com caixa curto (11/12): prospecção pausada; remarketing R$ 8/dia + catálogo R$ 8/dia, teto de R$ 100 vigiado pela rotina.
-- [ ] (dono) Remarketing quase não entrega: desde 04/12 gastou R$ 6,94 em 23 visualizações (~R$ 0,30 cada), e o catálogo teve 1 visualização desde 09/12. Proposta, sem aumentar orçamento:
-  - otimizar o conjunto 120257111304900321 por visitas à página em vez de compra;
-  - somar ao público quem assistiu os vídeos dos anúncios;
-  - pausar o catálogo.
-  Aguardando o "pode". → gerente
+- [x] Público quente (12/12): campanha de visitas à página 120257228488620321, só 25 a 54 anos, R$ 8/dia, com o vídeo Chama Eterna; remarketing antigo e catálogo pausados. Dados e regras da Meta no `STATUS.md`.
+- [ ] (dono, opcional) Criar no Gerenciador o público "assistiu 50% dos vídeos" (Públicos → Criar → Vídeo); depois eu somo à campanha quente.
 - [ ] (ok) Confiança no site → `operador-loja`:
   - botão de WhatsApp no produto e no checkout;
   - prazo de entrega na página do produto sem precisar de CEP;
@@ -30,7 +27,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 - [ ] (dono) Google Merchant Center e Pinterest Business: criar as contas, mandar os 2 códigos de verificação (eu coloco na Vercel) e cadastrar os feeds.
 - [ ] (dono) Agendar a semana 1 do Instagram no Business Suite (`INSTAGRAM.md`).
 - [ ] (dono) Gerar as estampas Run Club v2 com as referências dele (`design/c06-clube/prompts-run-club-v2.md`) e mandar os PNGs → vetor, arquivo de impressão, prévia. Produto só com ok.
-- [ ] (dono) WhatsApp para os clientes antigos (as 32 pessoas das avaliações "Antes do site"): última chamada da Black (10/12) e Leve 2 (11/12).
+- [ ] (dono) WhatsApp para os clientes antigos (as 32 pessoas das avaliações "Antes do site") e os 2 compradores, no dia 15/12, com o progressivo. Mensagem pronta: `gestao/mensagens/whatsapp-progressivo.md`.
 - [ ] (dono) Pedir foto vestindo e avaliação ao cliente do pedido #1004, em troca de cupom.
 - [x] (dono) **Primeiro pedido real: E02 Off-White para ele.** Teste de ponta a ponta (checkout, Pix, pedido na YouDraw). → `operador-loja` acompanha e confere.
 - [ ] (dono) Responder as perguntas curtas (regime tributário, conta de anúncio, etc.).
@@ -62,7 +59,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 ## Depois (P2)
 - [x] Desconto progressivo PUBLICADO em 11/12 (be1b472). Liga sozinho em 15/12 0h e sai sozinho depois de 31/12: 2 peças 15% · 3 peças 20% + ecobag · 4+ 25%, com Pix 10% somando e cupom não somando.
   - Hero "Fim de ano · até 31/12", faixa, selo no produto e barra no carrinho e no checkout; `test:promo` com 75 conferências ok.
-  - Lembrete agendado para 15/12 9h10 (trig_01RDLHcsZkjQH7nUhtFvHFu5): conferir ao vivo e pausar o anúncio "RMK A | Leve 2". Os dois vídeos V7 continuam no ar, porque o texto deles vale para o progressivo.
+  - Lembrete agendado para 15/12 9h10 (trig_01RDLHcsZkjQH7nUhtFvHFu5): conferir a loja ao vivo, ver se a campanha quente entrega e lembrar o dono do WhatsApp. O anúncio do Leve 2 já saiu do ar em 12/12, junto com o remarketing antigo.
 - [ ] Operação fora do Brasil (só depois de vender bem aqui), em 3 passos:
   1. MEI e contador (regras de venda ao exterior).
   2. Escolher Portugal ou EUA e testar sem anúncio, com público de brasileiros no exterior.
