@@ -756,6 +756,33 @@ Acompanhe seu pedido a qualquer momento na página Rastreie seu pedido.`;
   console.log("[migrate] prazo único de 12 dias úteis aplicado.");
 }
 
+/**
+ * Item e cupom só para o teste de compra do dono (14/12): produto de R$ 5,00, oculto (só pelo link /produto/teste-de-compra),
+ * sem ligação com a YouDraw (nada é produzido) e cupom TESTE de frete grátis (até 10 usos). Uma vez; apagar pelo painel depois.
+ */
+async function applyTesteDeCompra(sql) {
+  const id = "store:teste-de-compra:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql.begin(async (tx) => {
+    const [exists] = await tx`select id from products where slug = 'teste-de-compra'`;
+    if (!exists) {
+      const [prod] = await tx`
+        insert into products (title, slug, description, status, price_cents, option1_name)
+        values ('Teste de compra (não é produto)', 'teste-de-compra', 'Item interno para testar o pagamento. Não é enviado.', 'unlisted', 500, 'Tamanho')
+        returning id`;
+      await tx`insert into variants (product_id, option1, sku, sort_order) values (${prod.id}, 'Único', 'TESTE-COMPRA', 0)`;
+      await tx`insert into product_images (product_id, url, alt, color, sort_order)
+               select ${prod.id}, url, 'Teste de compra', '', 0 from product_images order by id limit 1`;
+    }
+    await tx`insert into coupons (code, type, value, max_uses, is_active, description)
+             values ('TESTE', 'free_shipping', 0, 10, true, 'Só para o teste de compra do dono')
+             on conflict (code) do nothing`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+  console.log("[migrate] item e cupom de teste de compra criados.");
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -1515,6 +1542,7 @@ try {
   await safeStep("promo-texto-curto", () => applyPromoTextoCurto(sql));
   await safeStep("pix-20", () => applyPix20(sql));
   await safeStep("prazo-12", () => applyPrazo12(sql));
+  await safeStep("teste-de-compra", () => applyTesteDeCompra(sql));
   await safeStep("category-fix", () => applyCategoryFix(sql));
   await safeStep("preco-por-tecido", () => applyPrecoPorTecido(sql));
   await safeStep("preco-de", () => applyPrecoDe(sql));
