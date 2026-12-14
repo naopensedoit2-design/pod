@@ -68,16 +68,16 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | 1 | ~~WhatsApp do progressivo para os 34 contatos quentes~~ | dono | R$ 0 | - | - | - | - | **descartado pelo dono em 14/12** |
 | 2 | ~~Auditoria de medição (pixel × banco)~~ | `operador-loja` | R$ 0 | - | - | - | - | **feita em 14/12** |
 | 3 | ~~Auditoria mobile do carrinho → checkout~~ | `operador-loja` | R$ 0 | - | - | - | - | **feita em 14/12** |
-| 4 | **Pacote 1: 11 consertos pequenos num deploy só** (medição: origem pelo `fbclid`, cookie de reserva, evento e pessoa lado a lado, ignorar tráfego de teste, compra contada uma vez, `InitiateCheckout` ao abrir o checkout; checkout no celular: letra de 16 px e preenchimento automático, barra fixa e teclado, largura da página, plano B para o CEP, alvos de toque maiores) | `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
+| 4 | **Pacote 1 (aprovado pelo dono em 14/12, em execução): 11 consertos pequenos num deploy só** (medição: origem pelo `fbclid`, cookie de reserva, evento e pessoa lado a lado, ignorar tráfego de teste, compra contada uma vez, `InitiateCheckout` ao abrir o checkout; checkout no celular: letra de 16 px e preenchimento automático, barra fixa e teclado, largura da página, plano B para o CEP, alvos de toque maiores) | `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
 | 5 | Foto vestindo e avaliação dos 2 compradores, publicadas na página (prova social real) | dono | R$ 0 | 3 | 3 | 1 | 1 | 4,5 |
 | 6 | Remarketing quente (visitas, 25 a 54 anos), R$ 8/dia: manter e medir | gerente | R$ 8/dia | 3 | 3 | 1 | 1 | 4,5 |
 | 7 | MEI (CNPJ) e e-mail da marca no rodapé (confiança e exigência legal) | dono | ~R$ 0 | 3 | 3 | 2 | 1 | 3,0 |
 | 8 | Lista semanal de checkouts abandonados com telefone, para o dono chamar no WhatsApp | `operador-loja` | R$ 0 | 3 | 3 | 2 | 2 | 2,3 |
 | 9 | Aumentar o ticket: sugestão da 2ª peça no carrinho (o progressivo e a barra já existem) | `operador-loja` | R$ 0 | 3 | 3 | 3 | 1 | 2,3 |
 | 10 | Vitrines grátis Google Merchant e Pinterest (compradores com intenção) | dono + gerente | R$ 0 | 3 | 2 | 2 | 1 | 2,0 |
-| 11 | CPF só depois do pagamento e links separados de Pix e cartão (depende de a YouDraw aceitar o pedido sem CPF na hora e da InfinitePay). Só depois do Pacote 1 e das primeiras medições | `operador-loja` | R$ 0 | 4 | 3 | 4 | 3 | 1,7 |
+| 11 | CPF só depois do pagamento e links separados de Pix e cartão (depende de a YouDraw aceitar o pedido sem CPF na hora e da InfinitePay). Decisão do gerente: manter o CPF nesta rodada; só entra se a YouDraw aceitar (ver `PLANO-CHECKOUT.md`) | `operador-loja` | R$ 0 | 4 | 3 | 4 | 3 | 1,7 |
 | 12 | Conteúdo orgânico como canal: 3 posts por semana com o vídeo V7 e bastidores, sempre com link e UTM. Medir visita, carrinho e pedido, não curtida | dono | R$ 0 | 3 | 2 | 3 | 1 | 1,5 |
-| 13 | Pop-up do clube: não abrir na 1ª visita à página do produto (tapa o botão Comprar). Troca captura de e-mail por conversão: decisão do dono | `operador-loja` | R$ 0 | 2 | 2 | 1 | 2 | 1,3 |
+| 13 | Pop-up do clube: não abrir na 1ª visita à página do produto (tapa o botão Comprar). Entra no Pacote 2 (abre na lista de produtos e na saída; o e-mail continua sendo captado) | `operador-loja` | R$ 0 | 2 | 2 | 1 | 2 | 1,3 |
 
 ## O que não fazer agora
 
@@ -89,6 +89,8 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - Usar "sob demanda" nos textos para clientes (regra da marca), mesmo que a auditoria tenha sugerido.
 
 ## Pendências que dependem de terceiros ou do dono
+
+- **Nova verba de anúncio na semana de 21/12** (valor a definir pelo dono): só entra se os critérios do checkout de `PLANO-CHECKOUT.md` passarem. Até lá, o teto de R$ 100 e só público quente.
 
 - **YouDraw:** perguntar se aceita criar o pedido sem CPF ou com o CPF informado depois (hoje o contrato exige `document`).
 - **InfinitePay:** abrir o link já em Pix ou mostrar o preço do Pix antes de escolher, e tirar o código de verificação.
@@ -107,4 +109,4 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | --- | --- | --- | --- | --- |
 | E-01 | O WhatsApp com o progressivo vende para quem já conhece a marca | 2 ou mais pedidos em 7 dias entre os 34 contatos (≥ 6%) | 15/12 | descartado pelo dono em 14/12 |
 | E-02 | Remarketing de visitas custa pouco por visita e traz de volta quem já viu | custo por visita ≤ R$ 0,25 e 1 ou mais pedido em 14 dias | 12/12 | rodando: R$ 0,05 por visualização, 3 visitas, 0 pedidos até 13/12 |
-| E-03 | Os 11 consertos do Pacote 1 reduzem o atrito do checkout no celular | checkouts abertos que chegam ao botão de pagar ≥ 30% (com 20 ou mais checkouts) e "sem origem" < 15% entre as sessões de dia de anúncio | após o deploy | aguardando aprovação do dono |
+| E-03 | Os 11 consertos do Pacote 1 reduzem o atrito do checkout no celular | checkouts abertos que chegam ao botão de pagar ≥ 30% (com 20 ou mais checkouts) e "sem origem" < 15% entre as sessões de dia de anúncio | após o deploy | Pacote 1 aprovado em 14/12 e em execução |

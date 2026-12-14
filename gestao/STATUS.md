@@ -371,3 +371,14 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Custo real por carrinho:** ≈ R$ 15 por pessoa com carrinho (e não R$ 8,62, que era por toque). O anúncio frio só empata com ~27% dos carrinhos virando pedido. Reforça a trava de verba.
 - **Atritos do checkout, por impacto:** formulário longo com CPF antes de pagar; zoom e preenchimento automático no iPhone; preço cheio e cadastro com código na InfinitePay; barra fixa e teclado; página mais larga que a tela em 360 a 375 px. Velocidade ok (LCP de 1 a 2 s).
 - **Proposta ao dono:** Pacote 1, 11 consertos pequenos num deploy só, sem custo. Ficam de fora, por risco: CPF depois do pagamento e links separados de Pix e cartão (dependem de YouDraw e InfinitePay) e o pop-up do clube (troca captura de e-mail por conversão). Aguardando o ok.
+
+## 14/12/2026 (noite): plano do checkout redondo
+- **Pedido do dono:** relatórios mais didáticos e mais assertivos; um plano para o checkout ficar fácil, prático e persuasivo no celular; compra de teste real; e o checkout "redondo" antes da nova rodada de anúncios (semana de 21/12, valor a definir).
+- **Aprovado pelo dono:** corrigir as coisas pequenas (Pacote 1). `operador-loja` está aplicando os 11 itens e vai conferir ao vivo.
+- **Criado:** `gestao/PLANO-CHECKOUT.md` (8 critérios de pronto, fases e datas, Pacote 2, Pacote 3 condicional, limites) e `gestao/TESTE-DE-COMPRA.md` (roteiro da compra real, feita só pelo dono).
+- **Decisões do gerente:**
+  - manter o CPF no checkout nesta rodada, porque a YouDraw o exige e um pedido pago sem CPF pararia a produção; só muda se a YouDraw aceitar receber depois;
+  - pop-up do clube sai da página do produto (entra no Pacote 2) e continua captando e-mail na lista de produtos e na saída;
+  - o preço do Pix passa a aparecer em toda tela do checkout.
+- **Dono faz:** responder "ok" ao plano, as compras de teste (15/12 e 18/12), mandar as perguntas à YouDraw e à InfinitePay (textos prontos em `PLANO-CHECKOUT.md`), MEI e e-mail da marca, foto e avaliação dos 2 compradores.
+- **Estilo de relatório (pedido do dono):** didático, com cada termo técnico explicado em meia frase, e assertivo: recomendar uma decisão com o porquê, em vez de listar opções soltas.
