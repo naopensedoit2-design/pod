@@ -412,3 +412,8 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Depende do dono:** aviso de Natal e datas de entrega; data da compra de teste nº 1; achar 3 pessoas de 55+ para um teste sem pagar (opcional).
 - **Em andamento:** `operador-loja` constrói o UX-1 numa branch isolada (`claude/ux-1`), valida localmente e NÃO publica. A publicação só depois da compra de teste nº 1.
 - **Cuidado de datas:** pedido de 21/12 chega entre 06/01 e 13/01 pelo prazo de 10 a 15 dias úteis; o pedido #1004 chegou em 9 dias corridos, então o prazo informado é conservador. Dizer "sem garantia de entrega antes do Natal" é mais exato do que "não chega antes do Natal".
+
+## 14/12/2026 (manhã): limite semanal de uso atingido
+- O plano do dono bateu no limite **semanal** de uso (reinicia às 00:00 UTC de 15/12, que são 21:00 de 14/12 em Brasília). O `operador-loja` que construía o UX-1 numa branch isolada parou logo no começo (só tinha instalado dependências; nada a recuperar). Nada no ar foi afetado: o site, os anúncios e o Pacote 1 seguem normais.
+- **Retomada:** lembrete agendado para logo depois do reinício, para continuar o UX-1 do ponto onde parou.
+- **Regra de economia até 18/12:** briefings enxutos, poucas conferências repetidas, sem reler arquivos grandes sem necessidade. Prioridade pelo impacto no checkout: (1) UX-1, o formulário; (2) pagamento claro, com o Pix à vista e "o que acontece agora" (UX-2 enxuto); (3) prazo com data e "Escolher tamanho" (UX-3 mínimo). Se apertar, cortar: cabeçalho e rodapé próprios do checkout, sugestão de correção do e-mail, teste com pessoas de 55+.
