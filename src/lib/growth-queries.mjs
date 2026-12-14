@@ -32,7 +32,7 @@ export async function marcarInicioDosPassos(sql) {
  * cada uma chegou. Cada sessão conta uma vez, no passo mais adiante que alcançou: só abriu, e-mail, nome, celular, CPF, CEP,
  * endereço ou tocou em pagar. Sessões de origem "teste" ficam de fora.
  * @param {import("postgres").Sql} sql
- * @param {{ desde?: Date | string | null }} [opts] só conta quem abriu o checkout a partir daqui (além do início da medição)
+ * @param {{ desde?: Date | string | null, dias?: number }} [opts] só conta quem abriu o checkout a partir de `desde` ou dos últimos `dias` dias (além do início da medição)
  * @returns {Promise<{ inicio: Date | null, total: number, degraus: { rotulo: string, n: number }[] }>}
  */
 export async function paradaNoCheckout(sql, opts = {}) {
@@ -44,7 +44,7 @@ export async function paradaNoCheckout(sql, opts = {}) {
     inicio = comoData(p?.t);
   }
   if (!inicio) return { inicio: null, total: 0, degraus: [] };
-  const pedido = comoData(opts.desde);
+  const pedido = comoData(opts.desde) ?? (opts.dias ? new Date(Date.now() - opts.dias * 86_400_000) : null);
   const desde = pedido && pedido.getTime() > inicio.getTime() ? pedido : inicio;
   const desdeIso = desde.toISOString();
 
@@ -71,4 +71,130 @@ export async function paradaNoCheckout(sql, opts = {}) {
   }
   const rotulos = ["só abriu", ...CHECKOUT_STEPS.map((s) => s.label), STEP_PAGAR.label];
   return { inicio: desde, total: sessoes.length, degraus: rotulos.map((rotulo, i) => ({ rotulo, n: contagem[i] })) };
+}
+
+// ----------------------------------------------------------------------------- painel "Crescimento" (admin)
+// As mesmas regras do relatório do build ([funil] e [pedidos]): pessoas = sessões anônimas distintas, por origem (utm_source);
+// pedido pago = payment_status 'paid'. Ficam FORA das contas os pedidos de teste (pagamento simulado) e tudo com origem "teste".
+
+/** Pedido que conta nas contas (alias "o"): não é simulação e não veio da origem "teste". */
+const contaPedido = (/** @type {import("postgres").Sql} */ sql) =>
+  sql`o.payment_provider <> 'teste' and coalesce(nullif(lower(o.utm->>'utm_source'), ''), 'sem-utm') <> 'teste'`;
+
+/**
+ * Vendas do período (últimos `dias` dias): pedidos pagos, receita (o que entrou de verdade, já com o desconto do Pix), ticket médio
+ * e os pedidos que estão aguardando pagamento.
+ * @param {import("postgres").Sql} sql
+ * @param {{ dias: number }} opts
+ * @returns {Promise<{ pagos: number, receitaCents: number, ticketCents: number, aguardando: number, aguardandoCents: number }>}
+ */
+export async function resumoVendas(sql, { dias }) {
+  const [pago] = await sql`
+    select count(*)::int as n, coalesce(sum(coalesce(o.paid_amount_cents, o.total_cents)), 0)::bigint as cents
+    from orders o
+    where o.payment_status = 'paid' and o.paid_at >= now() - make_interval(days => ${dias}::int) and ${contaPedido(sql)}`;
+  const [espera] = await sql`
+    select count(*)::int as n, coalesce(sum(o.total_cents), 0)::bigint as cents
+    from orders o
+    where o.payment_status = 'pending' and o.status = 'pending_payment'
+      and o.created_at >= now() - make_interval(days => ${dias}::int) and ${contaPedido(sql)}`;
+  const receitaCents = Number(pago?.cents ?? 0);
+  const pagos = Number(pago?.n ?? 0);
+  return {
+    pagos,
+    receitaCents,
+    ticketCents: pagos ? Math.round(receitaCents / pagos) : 0,
+    aguardando: Number(espera?.n ?? 0),
+    aguardandoCents: Number(espera?.cents ?? 0),
+  };
+}
+
+/** @typedef {{ viu: number, carrinho: number, checkoutAberto: number, enviou: number, pagos: number }} EtapasFunil */
+
+/**
+ * Funil em PESSOAS por origem, nos últimos `dias` dias: viram um produto, colocaram no carrinho, abriram o checkout, tocaram em pagar
+ * (sessões anônimas distintas) e pagaram (pedidos pagos da origem). `todas` conta as sessões uma vez só (a mesma sessão pode
+ * aparecer em duas origens, então não é a soma das linhas).
+ * @param {import("postgres").Sql} sql
+ * @param {{ dias: number }} opts
+ * @returns {Promise<{ origens: ({ origem: string } & EtapasFunil)[], todas: EtapasFunil }>}
+ */
+export async function funilPorOrigem(sql, { dias }) {
+  const eventos = await sql`
+    select coalesce(nullif(lower(utm_source), ''), 'sem-utm') as origem,
+           count(distinct session_id) filter (where type = 'view')::int as viu,
+           count(distinct session_id) filter (where type = 'add_to_cart')::int as carrinho,
+           count(distinct session_id) filter (where type = 'checkout_view')::int as checkout_aberto,
+           count(distinct session_id) filter (where type = 'checkout')::int as enviou
+    from product_events
+    where created_at >= now() - make_interval(days => ${dias}::int) and coalesce(nullif(lower(utm_source), ''), 'sem-utm') <> 'teste'
+    group by 1`;
+  const [soma] = await sql`
+    select count(distinct session_id) filter (where type = 'view')::int as viu,
+           count(distinct session_id) filter (where type = 'add_to_cart')::int as carrinho,
+           count(distinct session_id) filter (where type = 'checkout_view')::int as checkout_aberto,
+           count(distinct session_id) filter (where type = 'checkout')::int as enviou
+    from product_events
+    where created_at >= now() - make_interval(days => ${dias}::int) and coalesce(nullif(lower(utm_source), ''), 'sem-utm') <> 'teste'`;
+  const pagos = await sql`
+    select coalesce(nullif(lower(o.utm->>'utm_source'), ''), 'sem-utm') as origem, count(*)::int as n
+    from orders o
+    where o.payment_status = 'paid' and o.paid_at >= now() - make_interval(days => ${dias}::int) and ${contaPedido(sql)}
+    group by 1`;
+  /** @type {Map<string, { origem: string } & EtapasFunil>} */
+  const mapa = new Map();
+  const vazio = (/** @type {string} */ origem) => ({ origem, viu: 0, carrinho: 0, checkoutAberto: 0, enviou: 0, pagos: 0 });
+  for (const e of eventos) {
+    mapa.set(e.origem, { ...vazio(e.origem), viu: e.viu, carrinho: e.carrinho, checkoutAberto: e.checkout_aberto, enviou: e.enviou });
+  }
+  for (const p of pagos) mapa.set(p.origem, { ...(mapa.get(p.origem) ?? vazio(p.origem)), pagos: p.n });
+  const origens = [...mapa.values()].sort((a, b) => b.viu - a.viu || b.pagos - a.pagos || a.origem.localeCompare(b.origem));
+  const totalPagos = origens.reduce((s, o) => s + o.pagos, 0);
+  return {
+    origens,
+    todas: { viu: soma?.viu ?? 0, carrinho: soma?.carrinho ?? 0, checkoutAberto: soma?.checkout_aberto ?? 0, enviou: soma?.enviou ?? 0, pagos: totalPagos },
+  };
+}
+
+/**
+ * Cupons usados em pedidos PAGOS dos últimos `dias` dias: quantos pedidos e quanto de desconto o cupom deu (o valor vem do
+ * registro do pedido na criação; a promoção da fase não entra aqui).
+ * @param {import("postgres").Sql} sql
+ * @param {{ dias: number }} opts
+ * @returns {Promise<{ cupom: string, pedidos: number, descontoCents: number }[]>}
+ */
+export async function cuponsUsados(sql, { dias }) {
+  const linhas = await sql`
+    select upper(o.coupon_code) as cupom, count(*)::int as pedidos,
+           coalesce(sum(nullif(e.data->>'couponCents', '')::int), 0)::bigint as desconto
+    from orders o
+    left join lateral (select data from order_events where order_id = o.id and type = 'created' order by id limit 1) e on true
+    where o.payment_status = 'paid' and o.coupon_code is not null and o.coupon_code <> ''
+      and o.paid_at >= now() - make_interval(days => ${dias}::int) and ${contaPedido(sql)}
+    group by 1 order by 2 desc, 1`;
+  return linhas.map((l) => ({ cupom: l.cupom, pedidos: l.pedidos, descontoCents: Number(l.desconto) }));
+}
+
+/**
+ * Últimos pedidos (qualquer status), do mais novo para o mais antigo. Sem dado pessoal: número, data, valor, origem e situação.
+ * `teste` = pedido de teste (pagamento simulado ou origem "teste"): aparece na lista, mas fora das contas.
+ * @param {import("postgres").Sql} sql
+ * @param {{ limite?: number }} [opts]
+ * @returns {Promise<{ id: number, numero: number, criado: string, status: string, pagamento: string, totalCents: number, origem: Record<string, string> | null, teste: boolean }[]>}
+ */
+export async function ultimosPedidos(sql, { limite = 10 } = {}) {
+  const linhas = await sql`
+    select o.id, o.number, o.created_at, o.status, o.payment_status, o.total_cents, o.utm,
+           (o.payment_provider = 'teste' or coalesce(nullif(lower(o.utm->>'utm_source'), ''), 'sem-utm') = 'teste') as teste
+    from orders o order by o.created_at desc, o.id desc limit ${limite}::int`;
+  return linhas.map((l) => ({
+    id: l.id,
+    numero: l.number,
+    criado: String(l.created_at instanceof Date ? l.created_at.toISOString() : l.created_at),
+    status: l.status,
+    pagamento: l.payment_status,
+    totalCents: l.total_cents,
+    origem: l.utm ?? null,
+    teste: Boolean(l.teste),
+  }));
 }

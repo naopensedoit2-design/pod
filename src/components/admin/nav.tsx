@@ -13,6 +13,7 @@ import {
   LogOut,
   Menu,
   Package,
+  TrendingUp,
   Settings,
   ShoppingBag,
   Star,
@@ -27,6 +28,7 @@ import { cn } from "@/lib/format";
 
 const ITEMS = [
   { href: "/admin", label: "Painel", icon: BarChart3, exact: true },
+  { href: "/admin/crescimento", label: "Crescimento", icon: TrendingUp },
   { href: "/admin/pedidos", label: "Pedidos", icon: ShoppingBag },
   { href: "/admin/produtos", label: "Produtos", icon: Package },
   { href: "/admin/interesse", label: "Interesse", icon: Eye },
