@@ -28,7 +28,7 @@ A pergunta que decide tudo: **o que podemos fazer agora, com os recursos dispon�
 | Gasto desde 11/12 (teto R$ 100) | R$ 27,75 | sobram R$ 72,25 |
 | Prospecção, a única com carrinhos | 7.310 impressões → 182 cliques no link (2,5%) → 138 visitas → 20 toques em Comprar (≈ 11 a 12 pessoas) → 0 compras | R$ 0,95 por clique · R$ 1,25 por visita · R$ 8,62 por toque em Comprar · **≈ R$ 15 por pessoa com carrinho** (estimativa) |
 | Carrinho por visita | 14,5% contando toques, ≈ 8% contando pessoas | bom (loja nova costuma ter 5 a 8%) |
-| Funil da loja desde 05/12 (banco, pessoas) | ≈ 126 viram produto → 15 carrinhos → **7 abriram o checkout (47%)** → 1 enviou (provável teste interno) → **0 pagaram** | o rastreio do banco só existe desde 05/12 |
+| Funil da loja desde 05/12 (banco, pessoas) | ≈ 126 viram produto → 16 carrinhos → **7 abriram o checkout (44%)** → 1 enviou (provável teste interno) → **0 pagaram** | o rastreio do banco só existe desde 05/12 |
 | Pedidos pagos | 2 (01/12 e 04/12), 1 peça cada, Pix, **nenhum vindo de anúncio**; nenhum desde 05/12 | log do build de 13/12 |
 | CAC misto | R$ 99 (198,73 ÷ 2) | acima da MC de 1 peça |
 | CAC pago | indefinido | 0 compras atribuídas a anúncio |
@@ -42,8 +42,8 @@ A pergunta que decide tudo: **o que podemos fazer agora, com os recursos dispon�
    - a InfinitePay abre com o preço cheio (o do Pix só aparece depois de tocar em Pix) e pede cadastro com código;
    - a barra fixa de pagar esconde campos com o teclado aberto, e a página fica mais larga que a tela em celulares de 360 a 375 px.
    Velocidade não é o problema (carrega em 1 a 2 segundos em 4G lento).
-2. **Carrinho → checkout: 47% (7 de 15).** Não é o gargalo. (Eu tinha informado 15%: a conta misturava pessoas com toques.)
-3. **Medição.** Não há disparo duplo no código. A diferença entre o pixel (20) e o banco (12 pessoas) é cerca de 60% "toques × pessoas" e cerca de 40% origem perdida (quem chega só com o código `fbclid` fica "sem origem"). Também: a compra dispara 3 vezes no pixel, o tráfego de teste suja o pixel e o funil do banco só existe desde 05/12.
+2. **Carrinho → checkout: 44% (7 de 16).** Não é o gargalo. (Eu tinha informado 15%: a conta misturava pessoas com toques.)
+3. **Medição.** Não há disparo duplo no código. A diferença entre o pixel (20) e o banco (12 pessoas) é cerca de 60% "toques × pessoas" e cerca de 40% origem perdida (quem chega só com o código `fbclid` fica "sem origem"). Também: a compra disparava 3 vezes no pixel, o tráfego de teste sujava o pixel e o funil do banco só existe desde 05/12. **Depois do Pacote 1 (14/12):** o banco passou a contar eventos e pessoas lado a lado; carrinho de anúncio = 18 eventos na loja contra 20 no pixel (diferença de 10%, dentro dos 25% do portão 1); falta confirmar a compra contada uma vez, o que só a compra de teste mostra.
 4. **Confiança.** O rodapé mostra CPF pessoal, endereço e Gmail do dono, e não há avaliação real por produto.
 5. **Pouco tráfego.** Cerca de 126 pessoas viram produto em 9 dias. Qualquer taxa tem margem de erro grande: decidir com cautela e acumular dados.
 
@@ -68,7 +68,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | 1 | ~~WhatsApp do progressivo para os 34 contatos quentes~~ | dono | R$ 0 | - | - | - | - | **descartado pelo dono em 14/12** |
 | 2 | ~~Auditoria de medição (pixel × banco)~~ | `operador-loja` | R$ 0 | - | - | - | - | **feita em 14/12** |
 | 3 | ~~Auditoria mobile do carrinho → checkout~~ | `operador-loja` | R$ 0 | - | - | - | - | **feita em 14/12** |
-| 4 | **Pacote 1 (aprovado pelo dono em 14/12, em execução): 11 consertos pequenos num deploy só** (medição: origem pelo `fbclid`, cookie de reserva, evento e pessoa lado a lado, ignorar tráfego de teste, compra contada uma vez, `InitiateCheckout` ao abrir o checkout; checkout no celular: letra de 16 px e preenchimento automático, barra fixa e teclado, largura da página, plano B para o CEP, alvos de toque maiores) | `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
+| 4 | **Pacote 1 (**no ar em 14/12**, commit `aacf4d8`, conferido ao vivo): 11 consertos pequenos num deploy só** (medição: origem pelo `fbclid`, cookie de reserva, evento e pessoa lado a lado, ignorar tráfego de teste, compra contada uma vez, `InitiateCheckout` ao abrir o checkout; checkout no celular: letra de 16 px e preenchimento automático, barra fixa e teclado, largura da página, plano B para o CEP, alvos de toque maiores) | `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
 | 5 | Foto vestindo e avaliação dos 2 compradores, publicadas na página (prova social real) | dono | R$ 0 | 3 | 3 | 1 | 1 | 4,5 |
 | 6 | Remarketing quente (visitas, 25 a 54 anos), R$ 8/dia: manter e medir | gerente | R$ 8/dia | 3 | 3 | 1 | 1 | 4,5 |
 | 7 | MEI (CNPJ) e e-mail da marca no rodapé (confiança e exigência legal) | dono | ~R$ 0 | 3 | 3 | 2 | 1 | 3,0 |
@@ -78,6 +78,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | 11 | Links separados de Pix e cartão, para o preço do Pix aparecer já na InfinitePay (depende de a InfinitePay permitir). O CPF fica no checkout (decisão do dono, 14/12) | `operador-loja` | R$ 0 | 4 | 3 | 4 | 3 | 1,7 |
 | 12 | Conteúdo orgânico como canal: 3 posts por semana com o vídeo V7 e bastidores, sempre com link e UTM. Medir visita, carrinho e pedido, não curtida | dono | R$ 0 | 3 | 2 | 3 | 1 | 1,5 |
 | 13 | Pop-up do clube: não abrir na 1ª visita à página do produto (tapa o botão Comprar). Entra no Pacote 2 (abre na lista de produtos e na saída; o e-mail continua sendo captado) | `operador-loja` | R$ 0 | 2 | 2 | 1 | 2 | 1,3 |
+| 14 | **Robustez:** se o navegador recusar o acesso ao `localStorage` (modo privado, alguns navegadores internos), a loja inteira falha com "página não carregou" (achado do Pacote 1). Proteger o acesso e cair para a memória do navegador | `operador-loja` | R$ 0 | 3 | 2 | 1 | 1 | 3,0 |
 
 ## O que não fazer agora
 
@@ -109,4 +110,4 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | --- | --- | --- | --- | --- |
 | E-01 | O WhatsApp com o progressivo vende para quem já conhece a marca | 2 ou mais pedidos em 7 dias entre os 34 contatos (≥ 6%) | 15/12 | descartado pelo dono em 14/12 |
 | E-02 | Remarketing de visitas custa pouco por visita e traz de volta quem já viu | custo por visita ≤ R$ 0,25 e 1 ou mais pedido em 14 dias | 12/12 | rodando: R$ 0,05 por visualização, 3 visitas, 0 pedidos até 13/12 |
-| E-03 | Os 11 consertos do Pacote 1 reduzem o atrito do checkout no celular | checkouts abertos que chegam ao botão de pagar ≥ 30% (com 20 ou mais checkouts) e "sem origem" < 15% entre as sessões de dia de anúncio | após o deploy | Pacote 1 aprovado em 14/12 e em execução |
+| E-03 | Os 11 consertos do Pacote 1 reduzem o atrito do checkout no celular | checkouts abertos que chegam ao botão de pagar ≥ 30% (com 20 ou mais checkouts) e "sem origem" < 15% entre as sessões de dia de anúncio | após o deploy | Pacote 1 no ar em 14/12 (`aacf4d8`). O Pacote 2 muda o layout, então a medida vale para os dois juntos |
