@@ -332,14 +332,22 @@ ${bilhete(settings, baseUrl, order, cfg)}
   return { subject: `A caminho, ${nome}! E tem uma surpresa pra você 🎁`, html: layout(settings, baseUrl, "Pedido a caminho", body) };
 }
 
-export function orderDeliveredEmail(settings: StoreSettings, baseUrl: string, order: Order) {
+/**
+ * "Chegou!": agradece, pede avaliação da peça (prova social: a loja não tinha nenhuma) e uma foto vestindo (resposta ao
+ * e-mail cai no contato@), e entrega o cupom de recompra. `reviewUrl` = página do produto comprado, na seção de avaliações.
+ */
+export function orderDeliveredEmail(settings: StoreSettings, baseUrl: string, order: Order, reviewUrl?: string | null) {
   const coupon = settings.sales.thankYouCouponCode;
+  const avaliar = reviewUrl || `${baseUrl}/produtos`;
   const body = `<h1 style="font-size:22px;margin:8px 0 12px">Chegou! Bem-vindo ao clube.</h1>
 <p>O pedido <strong>#${order.number}</strong> foi entregue. Esperamos que você curta muito.</p>
-${coupon ? `<p>Como agradecimento, sua próxima compra tem desconto com o cupom:</p><p style="font-size:22px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:12px 18px;display:inline-block"><strong>${esc(coupon)}</strong></p>` : ""}
-${button(`${baseUrl}/produtos?novidades=1`, "Ver lançamentos", settings.theme.button)}
+<p style="margin-top:20px"><strong>Um favor que ajuda muito uma marca pequena:</strong> conta em uma frase o que achou da peça. Leva 30 segundos e ajuda quem ainda está em dúvida.</p>
+${button(avaliar, "Avaliar minha peça", settings.theme.button)}
+<p><strong>Tirou uma foto vestindo?</strong> Responda este e-mail com ela. Se você topar, a gente mostra no nosso Instagram.</p>
+${coupon ? `<p style="margin-top:20px">Como agradecimento, sua próxima compra tem desconto com o cupom:</p><p style="font-size:22px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:12px 18px;display:inline-block"><strong>${esc(coupon)}</strong></p>` : ""}
+${button(`${baseUrl}/produtos?novidades=1`, "Ver lançamentos", "#111")}
 <p style="color:#777;font-size:13px">Algum problema com o pedido? Responda este e-mail que a gente resolve.</p>`;
-  return { subject: `Chegou! Um presente para a próxima ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido entregue", body) };
+  return { subject: `Chegou! Conta pra gente o que achou ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido entregue", body) };
 }
 
 export function welcomeEmail(settings: StoreSettings, baseUrl: string) {

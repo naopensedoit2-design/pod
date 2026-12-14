@@ -51,6 +51,17 @@ function safeRevalidate(tag: string) {
   }
 }
 
+/** Página do produto comprado, na seção de avaliações (para o e-mail "Chegou!"). Sem produto, null. */
+async function reviewUrlFor(orderId: number, baseUrl: string): Promise<string | null> {
+  const [row] = await db
+    .select({ slug: products.slug })
+    .from(orderItems)
+    .innerJoin(products, eq(products.id, orderItems.productId))
+    .where(and(eq(orderItems.orderId, orderId), sql`${orderItems.unitPriceCents} > 0`))
+    .limit(1);
+  return row ? `${baseUrl}/produto/${row.slug}#avaliacoes` : null;
+}
+
 // ----------------------------------------------------------------------------- pagamento
 
 export type PaymentInfo = {
@@ -428,7 +439,7 @@ export async function applyYouDrawOrder(order: Order, yd: YdOrder, baseUrl: stri
     await addEvent(order.id, "email", r.ok ? "E-mail de envio (rastreio) enviado ao cliente." : `Falha no e-mail de envio: ${r.error}`);
   }
   if (becameDelivered) {
-    const r = await sendEmail({ to: fresh.email, ...tpl.orderDeliveredEmail(settings, baseUrl, fresh) });
+    const r = await sendEmail({ to: fresh.email, ...tpl.orderDeliveredEmail(settings, baseUrl, fresh, await reviewUrlFor(fresh.id, baseUrl)) });
     await addEvent(order.id, "email", r.ok ? "E-mail de entrega (com cupom de recompra) enviado." : `Falha no e-mail de entrega: ${r.error}`);
   }
   if ((yd.status === "canceled" || yd.status === "returned") && yd.status !== order.ydStatus) {
@@ -504,7 +515,7 @@ export async function setOrderStatus(orderId: number, status: string, baseUrl: s
   if (notify && status === "delivered") {
     const settings = await getSettingsFresh();
     const order = (await db.query.orders.findFirst({ where: eq(orders.id, orderId) }))!;
-    const r = await sendEmail({ to: order.email, ...tpl.orderDeliveredEmail(settings, baseUrl, order) });
+    const r = await sendEmail({ to: order.email, ...tpl.orderDeliveredEmail(settings, baseUrl, order, await reviewUrlFor(order.id, baseUrl)) });
     await addEvent(orderId, "email", r.ok ? "E-mail de entrega enviado." : `Falha no e-mail: ${r.error}`);
   }
 }
