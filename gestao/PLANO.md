@@ -12,6 +12,15 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 5. [x] Anúncios no ar: prospecção R$ 22/dia + catálogo (quem viu ou pôs no carrinho) R$ 8/dia; checagem automática 08:40 e 20:40.
 6. [~] Catálogo grátis: feeds `/api/feed/google` e `/api/feed/pinterest` no ar (09/12). Falta o dono criar as contas e mandar os códigos de verificação.
 
+## Crescimento: vendas como norte (diretriz do dono, 14/12)
+Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da ordem, por impacto em vendas ÷ esforço e risco:
+1. [ ] (dono) WhatsApp do progressivo para os 34 contatos quentes em 15/12 (`mensagens/whatsapp-progressivo.md`).
+2. [ ] Auditoria de medição: pixel conta 20 carrinhos, o banco da loja 5 (origem Meta) + 8 (sem origem). Resolver antes de otimizar. → `operador-loja`
+3. [ ] Auditoria mobile do carrinho → checkout (vaza: ~15% dos carrinhos chegam ao checkout; 1 pedido em 5 checkouts). → `operador-loja`
+4. [ ] (dono) Foto vestindo e avaliação dos 2 compradores, para a página.
+5. [x] Remarketing quente R$ 8/dia rodando; manter e medir.
+Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC não passarem (regras em `CRESCIMENTO.md`).
+
 ## Agora (P0) — atualizado em 09/12
 - [x] Anúncios com caixa curto (11/12): prospecção pausada; remarketing R$ 8/dia + catálogo R$ 8/dia, teto de R$ 100 vigiado pela rotina.
 - [x] Público quente (12/12): campanha de visitas à página 120257228488620321, só 25 a 54 anos, R$ 8/dia, com o vídeo Chama Eterna; remarketing antigo e catálogo pausados. Dados e regras da Meta no `STATUS.md`.

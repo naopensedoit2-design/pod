@@ -8,6 +8,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Norte: vender (vale para todo agente, rotina e estratégia)
+
+- O objetivo da LENTO é **vender mais, com margem saudável e CAC sustentável**. Seguidor, curtida, alcance e volume de conteúdo não são objetivo; conteúdo é canal de aquisição e de confiança, medido por visita, carrinho e pedido.
+- Toda decisão considera margem de contribuição, CAC, conversão, ticket médio, receita e ROI (`gestao/CRESCIMENTO.md`). Não se aumenta verba de aquisição enquanto os 3 portões de lá não passarem.
+- A pergunta que decide: **o que podemos fazer agora, com os recursos disponíveis, para gerar mais vendas?** O agente central de crescimento é a skill `.claude/skills/crescimento-lento/SKILL.md` (usada pelo gerente e pela rotina diária).
+- A conta de anúncios da Meta é compartilhada com outros negócios (campanhas ECL e Luminar): some só as campanhas da LENTO.
+
 ## Projeto: loja (Next.js 16 + Cache Components)
 
 - Loja em `src/app/(store)`, painel em `src/app/admin` (`instant = false`, sessão por cookie JWT em `src/lib/auth.ts`).

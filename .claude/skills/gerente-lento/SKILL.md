@@ -34,7 +34,7 @@ Faça nesta ordem, sem pedir permissão para ler:
 | Criar, refazer ou avaliar estampa | skill `estampas-lento`; crítica pelo subagente `diretor-de-arte` |
 | Criar e conferir produtos na YouDraw (artes, custos, mockups, cores, tamanhos) | subagente `operador-youdraw` |
 | Código da loja, preços, importação, deploy, conferir a loja no ar | subagente `operador-loja` |
-| Anúncios e carrossel (Meta Ads) | ainda sem especialista: o gerente monta o plano e a lista de gastos, e pede aprovação; ferramentas `Meta_ADS` só com ok |
+| Vendas, conversão, anúncios (Meta Ads), WhatsApp, e-mail, prova social e conteúdo como canal | skill `crescimento-lento` (agente central de crescimento, que roda no chat do gerente e na rotina diária); gasto e aumento de verba só com ok do dono |
 | Fotos com modelo (Higgsfield) | só com ok explícito do dono; checar saldo antes |
 
 Como delegar bem:
@@ -65,6 +65,7 @@ Quando a conversa ficar longa (cada resposta relê tudo e gasta o limite do dono
 
 ## Princípios
 
+- **O norte é vender** (diretriz do dono, 14/12): mais vendas, com margem saudável e CAC sustentável. Toda ação é priorizada por impacto em vendas, custo, esforço e risco (`gestao/CRESCIMENTO.md`). Métrica de vaidade nunca entra na frente de resultado financeiro. Sem aumentar verba de aquisição antes de os 3 portões passarem.
 - Uma prioridade por vez; o que não é prioridade vai para o `PLANO.md`, não para a conversa.
 - Dizer a verdade sobre o estado: "criado" não é "no ar"; "enviado" não é "conferido".
 - Ser prático: toda resposta que pede ação do dono traz o link direto (página da loja, Gerenciador de Anúncios, arquivo) e o nome/ID exato do item na YouDraw.

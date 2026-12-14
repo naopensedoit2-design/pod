@@ -348,3 +348,15 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
   - a Meta liga sozinha a expansão de público nos conjuntos novos de Tráfego: desligar quando o público tiver que ficar só no quente;
   - a ferramenta não cria público de quem assistiu vídeo.
 - **Dono reclamou do gasto da sessão:** muitos pedidos de autorização (o modo automático tinha sido desligado) e erros por não conferir as regras da Meta antes de propor. Combinado: checar os limites antes e juntar as aprovações numa pergunta só.
+
+## 14/12/2026: vendas como norte e correção dos números de anúncio
+- **Diretriz do dono:** o objetivo é vender mais, com margem saudável e CAC sustentável. Seguidor, engajamento e volume de conteúdo não são objetivo. Conteúdo é canal de aquisição e de confiança. Não aumentar verba de aquisição sem evidência de que a jornada converte.
+- **Montado:**
+  - `gestao/CRESCIMENTO.md`: indicadores e fórmulas, base de hoje, onde a jornada vaza, 3 portões para aumentar verba, fila priorizada por (impacto × confiança) ÷ (esforço + risco) e experimentos;
+  - skill `crescimento-lento`, o agente central (roda no chat do gerente e na rotina diária);
+  - o norte entrou no `AGENTS.md` e na skill `gerente-lento`.
+- **Correção importante:** os "R$ 395 gastos" que informei em 12/12 somavam duas campanhas de outros negócios da mesma conta (ECL, R$ 115,83, e Luminar, R$ 98,59). O gasto real da LENTO é **R$ 198,73** e o CAC misto, R$ 99. Também estavam misturadas as proporções por sexo, idade e estado:
+  - na prospecção da LENTO, mulheres levaram 33% da verba (e não 52%) e 55+ levaram 21% (e não 31%);
+  - segue valendo: os 20 carrinhos vieram todos de homens de 25 a 54 anos.
+- **Diagnóstico:** a prospecção custa R$ 8,62 por carrinho e 14,5% das visitas viram carrinho (bom). O anúncio empata se 16% dos carrinhos virarem pedido pago; em anúncio foram 0 de 20. O vazamento está em fechar a venda (carrinho → checkout → pagamento) e na medição (pixel 20 carrinhos × banco 5 + 8).
+- **Teto de R$ 100 desde 11/12:** gastos R$ 27,75, sobram R$ 72,25.
