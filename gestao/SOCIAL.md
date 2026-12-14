@@ -26,7 +26,7 @@ Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada d
 - **Nome:** LENTO Social Club
 - **Bio:** `Camisetas oversized com estampa nas costas.` / `Edição limitada. Frete grátis pro Brasil.` / `Pra quem não tem pressa 👇`
 - **Link:** https://lentoclub.com.br?utm_source=instagram&utm_medium=bio
-- **Foto:** `design/marca/perfil/lento-perfil-1-creme.png` (alternativas 2 e 3 na mesma pasta).
+- **Foto:** `design/marca/perfil/lento-perfil-1-creme-sem-r.png` (1080×1080, logo maior para caber bem no círculo). A original `lento-perfil-1-creme.png` tinha **®**: não usar. As alternativas 2 e 3 não foram conferidas quanto ao ®.
 - **Categoria:** Loja de roupas (conta Profissional, ligada à Página do Facebook).
 - **Destaques (capas com a logo, creme):** Como comprar · Prazo e frete · Avaliações · Clube · Promoção.
 
