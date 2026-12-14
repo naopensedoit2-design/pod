@@ -87,7 +87,8 @@ export function paymentReminderEmail(
   promo: { label: string; pixPercent: number; lastDay: string | null } | null,
 ) {
   const first = order.name.split(" ")[0];
-  const payUrl = order.checkoutUrl || `${baseUrl}/pedido/${order.token}`;
+  // O botão passa pela loja: ela leva ao link da InfinitePay que vale, ou refaz o link na hora (pedido sem link ou link vencido).
+  const payUrl = `${baseUrl}/pedido/${order.token}/pagar`;
   const pix =
     promo && promo.pixPercent > 0
       ? `<p style="margin:16px 0;padding:12px 14px;background:#ecfdf3;border:1px solid #a7f3d0;font-size:14px"><strong>${esc(promo.label)}:</strong> Pix com ${promo.pixPercent}% OFF${promo.lastDay ? ` até ${esc(promo.lastDay)}` : ""}. No Pix a aprovação é na hora.</p>`
@@ -119,7 +120,8 @@ export type PendingPaymentOffer = {
  */
 export function orderPendingPaymentEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[], offer: PendingPaymentOffer) {
   const nome = primeiroNome(order.name);
-  const payUrl = order.checkoutUrl || `${baseUrl}/pedido/${order.token}`;
+  // O botão passa pela loja: ela leva ao link da InfinitePay que vale, ou refaz o link na hora (pedido sem link ou link vencido).
+  const payUrl = `${baseUrl}/pedido/${order.token}/pagar`;
   const prazo = deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax);
   const freteGratis = order.shippingCents === 0;
   const wa = whatsappHref(settings.company.whatsapp, `Oi! Fiz o pedido #${order.number} na LENTO e tenho uma dúvida.`);

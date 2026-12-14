@@ -8,14 +8,16 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { orderEvents, orders, products } from "@/db/schema";
 import { isEmailConfigured } from "@/lib/email";
-import { isPaymentTestMode } from "@/lib/infinitepay";
+import { getInfinitePayConfig, isInfinitePayConfigured, isPaymentTestMode } from "@/lib/infinitepay";
+import { linkCreatedAt, linkState } from "@/lib/payment-link";
 import { getSettings } from "@/lib/settings";
 import type { StoreSettings } from "@/lib/settings-schema";
-import { cn, daysText, deliveryPromiseText, formatBRL, formatCep, formatDateTime } from "@/lib/format";
+import { cn, daysText, deliveryPromiseText, formatBRL, formatCep, formatDateTime, whatsappHref } from "@/lib/format";
 import { EVENTO_PESQUISA, recompensaDoEvento, recompensaVigente } from "@/lib/pos-venda";
 import { orderDiscountLabel } from "@/lib/promo";
 import { simulatePaymentAction } from "../../actions";
 import { OrderClientEffects } from "./order-effects";
+import { FinalizarPagamento } from "./pay-button";
 
 export const metadata: Metadata = { title: "Seu pedido", robots: { index: false } };
 
@@ -49,11 +51,20 @@ async function OrderContent({
   const order = await db.query.orders.findFirst({ where: eq(orders.token, token), with: { items: true } });
   if (!order) notFound();
   const settings = await getSettings();
-  const bilhete = (await searchParams).pesquisa === "1" ? await bilheteDestravado(order.id, settings) : null;
+  const query = await searchParams;
+  const bilhete = query.pesquisa === "1" ? await bilheteDestravado(order.id, settings) : null;
   const testMode = isPaymentTestMode(settings);
   const paid = order.paymentStatus === "paid";
   const canceled = order.status === "canceled" || order.status === "refunded";
   const current = Math.max(0, STEPS.findIndex((s) => s.key === order.status));
+  // Pagamento: com o link da InfinitePay valendo, "Pagar agora" leva direto a ele. Sem link (a criação falhou) ou com o link
+  // vencido, "Finalizar pagamento" pede um novo ao servidor na hora, sem criar pedido novo (src/lib/payment-link.ts).
+  const payOpen = !paid && !canceled;
+  const configured = isInfinitePayConfigured(settings) && order.paymentProvider !== "teste";
+  const estadoLink = payOpen ? linkState(order, await linkCreatedAt(order.id, order.createdAt), Boolean(getInfinitePayConfig(settings).apiKey)) : "fresh";
+  const pagarAgora = payOpen && Boolean(order.checkoutUrl) && (estadoLink === "fresh" || !configured);
+  const finalizar = payOpen && configured && !pagarAgora;
+  const waAjuda = whatsappHref(settings.company.whatsapp, `Oi! Meu pedido #${order.number} da LENTO ainda está aguardando pagamento e preciso de ajuda.`);
   // O prazo é o prometido nas Configurações (o mesmo do produto e do checkout); sem ele, o que foi calculado no pedido.
   const prazo = deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax) ?? (order.shippingDays ? `até ${daysText(order.shippingDays)}` : null);
   // slugs dos produtos pagos (sem brinde) = item_group_id do catálogo da Meta: o anúncio de catálogo sabe o que já foi comprado
@@ -98,11 +109,12 @@ async function OrderContent({
 
       {!paid && !canceled && (
         <div className="mt-6 space-y-3">
-          {order.checkoutUrl && (
+          {pagarAgora && order.checkoutUrl && (
             <a href={order.checkoutUrl} className="font-wide inline-flex h-12 items-center bg-btn px-8 text-xs font-bold tracking-[0.2em] text-btn-ink uppercase">
               Pagar agora
             </a>
           )}
+          {finalizar && <FinalizarPagamento token={order.token} whatsappHref={waAjuda} falhou={query.pagamento === "falhou"} />}
           {testMode && (
             <div className="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
               <p className="font-semibold">Modo de teste</p>

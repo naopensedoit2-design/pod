@@ -8,7 +8,17 @@ import type { StoreSettings } from "./settings-schema";
  * - API Key (inchk_...) é opcional e fica só no servidor (INFINITEPAY_API_KEY). Com ela dá para
  *   aplicar desconto no Pix, parcelas sem juros, link de pagamento único e validade.
  */
-const API_URL = "https://api.checkout.infinitepay.io";
+const REAL_API_URL = "https://api.checkout.infinitepay.io";
+/**
+ * Só fora da produção da Vercel, INFINITEPAY_API_URL troca o endereço da API por um servidor falso local
+ * (scripts/mock-infinitepay.mjs), para testar link que falha, link vencido e repetição sem tocar na InfinitePay de verdade.
+ * Na produção da Vercel vale sempre o endereço real (mesma regra do PROMO_NOW).
+ */
+const API_URL =
+  process.env.INFINITEPAY_API_URL && process.env.VERCEL_ENV !== "production" ? process.env.INFINITEPAY_API_URL.replace(/\/$/, "") : REAL_API_URL;
+
+/** Quanto tempo o link de pagamento vale na InfinitePay (valid_until, só com a API Key). */
+export const LINK_VALID_HOURS = 48;
 
 export type InfinitePayConfig = { handle: string; apiKey: string };
 
@@ -93,7 +103,7 @@ export async function createCheckoutLink(
       require_delivery_address: false,
       payment_methods_enabled: ["credit_card", "pix"],
       assured_installments: input.installmentsNoInterest,
-      valid_until: new Date(Date.now() + (input.validHours ?? 48) * 3600_000).toISOString(),
+      valid_until: new Date(Date.now() + (input.validHours ?? LINK_VALID_HOURS) * 3600_000).toISOString(),
     };
     if (input.pixDiscountPercent > 0) options.discounts = { pix: input.pixDiscountPercent };
     body.options = options;

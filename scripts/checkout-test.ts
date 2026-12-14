@@ -3,8 +3,9 @@
 // Uso: npm run test:checkout   (sai com erro se alguma conta não bater)
 import { strict as assert } from "node:assert";
 import type { Order, OrderItem } from "../src/db/schema";
-import { orderOnTheWayEmail, orderPendingPaymentEmail } from "../src/lib/email-templates";
+import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminderEmail } from "../src/lib/email-templates";
 import { daysText, deliveryPromiseText } from "../src/lib/format";
+import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
 import { posVendaConfig } from "../src/lib/pos-venda";
 import { createSafeStorage } from "../src/lib/safe-storage";
 import { parseSettings } from "../src/lib/settings-schema";
@@ -133,7 +134,8 @@ const URGENCY = /últimas|ultimas|corra|só hoje|so hoje|acaba|reservad|garanta 
   check("e-mail pendente: peça, tamanho e quantidade", [t.includes("Camiseta E02 Run Club Off-White"), t.includes("Off-White / P · 1x")], [true, true]);
   check("e-mail pendente: total no Pix e no cartão", [t.includes("Total no Pix") && t.includes("R$ 107,91"), t.includes("Total no cartão") && t.includes("R$ 119,90")], [true, true]);
   check("e-mail pendente: parcelas", t.includes("em até 3x de R$ 39,97 sem juros"), true);
-  check("e-mail pendente: botão leva ao link do pagamento", m.html.includes('href="https://pagar.exemplo/abc"') && t.includes("Finalizar pagamento"), true);
+  // o botão passa pela loja (que leva ao link que vale ou refaz o link), nunca direto pela InfinitePay: o link vence em 48 h
+  check("e-mail pendente: botão passa pela loja, não direto pela InfinitePay", m.html.includes(`href="${BASE}/pedido/tok123/pagar"`) && !m.html.includes("pagar.exemplo") && t.includes("Finalizar pagamento"), true);
   check("e-mail pendente: as três garantias", [t.includes("Frete grátis para todo o Brasil"), t.includes("Chega em até 12 dias úteis"), t.includes("Troca de tamanho grátis em até 30 dias")], [true, true, true]);
   check("e-mail pendente: compra segura, já pagou e dúvidas", [t.includes("Compra segura pela InfinitePay."), t.includes("Já pagou? Pode ignorar este e-mail: a confirmação chega em instantes."), t.includes("Dúvidas? Responda este e-mail ou chame no WhatsApp.")], [true, true, true]);
   check("e-mail pendente: WhatsApp é link", m.html.includes("https://wa.me/5511900000000"), true);
@@ -148,7 +150,7 @@ const URGENCY = /últimas|ultimas|corra|só hoje|so hoje|acaba|reservad|garanta 
   const semLink = { ...order, checkoutUrl: null } as unknown as Order;
   const semWa = parseSettings({});
   const m = orderPendingPaymentEmail(semWa, BASE, semLink, items, { pix, installments: 3 });
-  check("e-mail pendente: sem link, vai para a página do pedido", m.html.includes(`href="${BASE}/pedido/tok123"`), true);
+  check("e-mail pendente: pedido sem link usa o mesmo botão da loja", m.html.includes(`href="${BASE}/pedido/tok123/pagar"`), true);
   check("e-mail pendente: sem WhatsApp cadastrado", [m.html.includes("wa.me"), text(m.html).includes("Dúvidas? Responda este e-mail.")], [false, true]);
 }
 {
@@ -166,10 +168,51 @@ const URGENCY = /últimas|ultimas|corra|só hoje|so hoje|acaba|reservad|garanta 
   check("e-mail pendente: prazo desligado some", text(orderPendingPaymentEmail(sem, BASE, order, items, { pix, installments: 3 }).html).includes("Chega em"), false);
 }
 {
+  // lembrete de 1 a 48 h: o botão também passa pela loja (pedido sem link ou com o link vencido continua funcionando)
+  const m = paymentReminderEmail(settings, BASE, { ...order, checkoutUrl: null } as unknown as Order, items, { label: "Desconto progressivo", pixPercent: 10, lastDay: "31/12" });
+  check("lembrete: botão passa pela loja", m.html.includes(`href="${BASE}/pedido/tok123/pagar"`) && text(m.html).includes("Finalizar pagamento"), true);
+  const com = paymentReminderEmail(settings, BASE, order, items, null);
+  check("lembrete: com link salvo, o botão continua o da loja", com.html.includes(`href="${BASE}/pedido/tok123/pagar"`) && !com.html.includes("pagar.exemplo"), true);
+}
+{
   // "a caminho": o passo "Produzida" virou "Em preparo"
   const m = orderOnTheWayEmail(settings, BASE, { ...order, trackingCode: "AB123", carrier: "J&T", trackingUrl: null } as unknown as Order, items, posVendaConfig(settings));
   const t = text(m.html);
   check("e-mail 'a caminho': passo 'Em preparo' (sem 'Produzida')", [t.includes("Em preparo"), /produzid/i.test(t)], [true, false]);
+}
+
+// --- link de pagamento (src/lib/payment-link.ts): a mesma montagem na criação do pedido e ao refazer o link
+const linhas = [{ title: "Camiseta Plano de Sábado — Oversized Classic", variantLabel: "Off-White / P", quantity: 1, unitPriceCents: 11990 }];
+const baseOrder = { number: 1010, token: "tok", name: "Maria de Teste", email: "m@example.com", phone: "11900000000", cep: "01310100", street: "Av Paulista", streetNumber: "1000", complement: "", neighborhood: "Bela Vista", city: "São Paulo", state: "SP", totalCents: 13980, shippingCents: 1990, discountCents: 0 };
+const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof paymentLinkInput>[0]> = {}) =>
+  paymentLinkInput({ order: { ...baseOrder, ...o }, lines: linhas, gift: false, promoLabel: null, pixPercent: 10, installmentsNoInterest: 3, baseUrl: BASE, ...extra });
+{
+  const a = mk({});
+  check("link: sem desconto vai peça por peça + linha de frete", a.items, [
+    { description: "Plano de Sábado · Off-White / P", quantity: 1, priceCents: 11990 },
+    { description: "Frete", quantity: 1, priceCents: 1990 },
+  ]);
+  check("link: Pix só sobre os produtos (8,57% do total com frete)", a.pixDiscountPercent, 8.57);
+  check("link: número do pedido, retorno e aviso", [a.orderNsu, a.redirectUrl, a.webhookUrl], ["1010", `${BASE}/api/pagamento/retorno?t=tok`, `${BASE}/api/webhooks/infinitepay`]);
+  check("link: celular com +55", a.customer.phone, "+5511900000000");
+  const d = mk({ discountCents: 3597, totalCents: 20383, shippingCents: 0 }, { lines: [{ ...linhas[0], quantity: 2 }], gift: true, promoLabel: "Leve 2" });
+  check("link: com desconto vira um item só, com promoção e brinde no nome", d.items, [{ description: "2x Plano de Sábado · Off-White / P + ecobag de brinde (Leve 2)", quantity: 1, priceCents: 20383 }]);
+  check("link: Pix inteiro quando o frete é grátis", d.pixDiscountPercent, 10);
+  check("link: sem Pix, sem desconto", mk({}, { pixPercent: 0 }).pixDiscountPercent, 0);
+  check("pixPercentOnProductsOnly: arredonda para baixo e protege contra zero", [pixPercentOnProductsOnly(10, 11990, 13980), pixPercentOnProductsOnly(10, 0, 100), pixPercentOnProductsOnly(0, 100, 100)], [8.57, 0, 0]);
+}
+{
+  const H = 3600_000;
+  const agora = Date.parse("2026-12-14T12:00:00-03:00");
+  const em = (h: number) => new Date(agora - h * H);
+  const url = { checkoutUrl: "https://pagar.exemplo/x" };
+  check("link vale: sem link", linkState({ checkoutUrl: null }, em(0), true, agora), "none");
+  check("link vale: criado há 1 h", linkState(url, em(1), true, agora), "fresh");
+  check("link vale: criado há 46 h", linkState(url, em(46), true, agora), "fresh");
+  check("link vale: criado há 47 h (folga de 1 h antes de vencer)", linkState(url, em(47), true, agora), "stale");
+  check("link vale: criado há 49 h", linkState(url, em(49), true, agora), "stale");
+  check("link vale: sem API Key não há validade, nunca vence", linkState(url, em(500), false, agora), "fresh");
+  check("link vale: sem link, mesmo sem validade, é 'none'", linkState({ checkoutUrl: null }, em(500), false, agora), "none");
 }
 
 console.log(`\n${n} conferências ok.`);

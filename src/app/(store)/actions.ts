@@ -22,6 +22,7 @@ import {
 } from "@/lib/infinitepay";
 import { GIFT, giftUnits, promoAt, quoteCart, type QuoteCoupon } from "@/lib/promo";
 import { sendOrderPendingEmail } from "@/lib/order-created-email";
+import { ensurePaymentLink, paymentLinkInput } from "@/lib/payment-link";
 import { promoNowServer } from "@/lib/promo-server";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
@@ -280,47 +281,35 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
 
   try {
     const config = getInfinitePayConfig(settings);
-    // A página da InfinitePay só mostra a descrição (sem foto) e corta em ~50 letras: nome curto + cor/tamanho
-    // primeiro, para o cliente ver o que está pagando; o brinde aparece escrito.
-    const short = (l: { title: string; variantLabel?: string | null }) =>
-      `${l.title.replace(/^camiseta\s+/i, "").replace(/\s+—\s+oversized\s+\S+$/i, "")}${l.variantLabel ? ` · ${l.variantLabel}` : ""}`;
-    const giftNote = giftLines.length ? " + ecobag de brinde" : "";
-    const itemsForLink =
-      discount > 0
-        ? [
-            {
-              description: `${lines.map((l) => `${l.quantity > 1 ? `${l.quantity}x ` : ""}${short(l)}`).join(" + ")}${giftNote}${promoId && promo ? ` (${promo.label})` : ""}`,
-              quantity: 1,
-              priceCents: total,
-            },
-          ]
-        : [
-            ...lines.map((l, i) => ({
-              description: `${short(l)}${i === lines.length - 1 ? giftNote : ""}`,
-              quantity: l.quantity,
-              priceCents: l.unitPriceCents,
-            })),
-            ...(shipping > 0 ? [{ description: "Frete", quantity: 1, priceCents: shipping }] : []),
-          ];
-    const link = await createCheckoutLink(config, {
-      orderNsu: String(order.number),
-      items: itemsForLink,
-      redirectUrl: `${baseUrl}/api/pagamento/retorno?t=${token}`,
-      webhookUrl: `${baseUrl}/api/webhooks/infinitepay`,
-      customer: { name: data.name, email: data.email, phone: `+55${data.phone.replace(/^55(?=\d{10,11}$)/, "")}` },
-      address: {
-        cep: data.cep,
-        street: data.street,
-        number: data.number,
-        neighborhood: data.neighborhood,
-        city: data.city,
-        state: data.state,
-        complement: data.complement,
-      },
-      // a InfinitePay aplica o % sobre o total do link (frete incluso): ajusta para o desconto cair só nos produtos
-      pixDiscountPercent: pixPercentOnProductsOnly(pixPercent, total - shipping, total),
-      installmentsNoInterest: settings.sales.installmentsNoInterest,
-    });
+    // Mesma montagem usada para refazer o link de um pedido (src/lib/payment-link.ts): nome curto da peça, promoção, brinde, Pix.
+    const link = await createCheckoutLink(
+      config,
+      paymentLinkInput({
+        order: {
+          number: order.number,
+          token,
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          cep: data.cep,
+          street: data.street,
+          streetNumber: data.number,
+          complement: data.complement,
+          neighborhood: data.neighborhood,
+          city: data.city,
+          state: data.state,
+          totalCents: total,
+          shippingCents: shipping,
+          discountCents: discount,
+        },
+        lines,
+        gift: giftLines.length > 0,
+        promoLabel: promoId && promo ? promo.label : null,
+        pixPercent,
+        installmentsNoInterest: settings.sales.installmentsNoInterest,
+        baseUrl,
+      }),
+    );
     await db.update(orders).set({ checkoutUrl: link.url }).where(eq(orders.id, order.id));
     await addEvent(order.id, "checkout", "Link de pagamento InfinitePay criado.");
     queuePendingEmail();
@@ -332,10 +321,28 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   }
 }
 
-/** % equivalente sobre o total do link para que o desconto do Pix incida só nos produtos (nunca no frete). Arredonda para baixo. */
-function pixPercentOnProductsOnly(percent: number, productsCents: number, totalCents: number): number {
-  if (percent <= 0 || totalCents <= 0 || productsCents <= 0) return 0;
-  return Math.floor((percent * productsCents * 100) / totalCents) / 100;
+// ----------------------------------------------------------------------------- pagar um pedido que já existe
+
+/**
+ * Botão "Finalizar pagamento" da página do pedido: devolve o link da InfinitePay, refazendo-o na hora se o pedido ficou sem
+ * link (a criação falhou) ou se o link venceu. Não cria pedido novo e é idempotente (src/lib/payment-link.ts).
+ */
+export async function ensurePaymentLinkAction(token: string): Promise<{ ok: true; url: string } | { ok: false; error: string; paid?: boolean }> {
+  const t = typeof token === "string" ? token.slice(0, 64) : "";
+  const order = t ? await db.query.orders.findFirst({ where: eq(orders.token, t), columns: { id: true } }) : null;
+  if (!order) return { ok: false, error: "Pedido não encontrado." };
+  const r = await ensurePaymentLink(order.id, await getBaseUrl());
+  if (r.ok) return { ok: true, url: r.url };
+  return {
+    ok: false,
+    paid: r.code === "paid",
+    error:
+      r.code === "failed"
+        ? "Não conseguimos abrir o pagamento agora. Tente de novo em instantes ou fale com a gente."
+        : r.code === "not_configured"
+          ? "O pagamento ainda não está disponível. Fale com a gente pelo WhatsApp."
+          : r.error,
+  };
 }
 
 // ----------------------------------------------------------------------------- pagamento simulado (modo teste)
