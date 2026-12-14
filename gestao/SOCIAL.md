@@ -2,17 +2,29 @@
 
 Este arquivo é a memória das redes. A rotina semanal lê aqui, decide, atualiza e agenda. Entradas novas no "Diário" em cima.
 Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada de compra de seguidor, bot ou engajamento falso.
+**Regra do dono (14/12): zero assinatura paga** (nada de Metricool, Planoly etc.). Só ferramentas grátis.
 
 ## Estado (14/12/2026)
-- Perfil `@lento.oficial` criado pelo dono em 14/12. Ainda não ligado a ferramenta de agendamento.
-- Metricool: só existe a marca "Eu Casei de Lafer" (outro negócio). **Falta o dono criar a marca LENTO no Metricool** (se o plano não aceitar 2ª marca, usamos o Business Suite) e conectar `@lento.oficial`.
-- Meta/anúncios: o Instagram novo precisa estar ligado à Página (id 1458534154017273) para impulsionar posts e para o Instagram Shopping.
-- Higgsfield: dono tem 20 créditos e pode gastar 10 (confirmar quando renovam os 100 mensais). **Plano de conteúdo sem gerar nada novo**: usa só o que já existe. Gasto de crédito = pergunta antes.
+- Perfil `@lento.oficial` criado pelo dono em 14/12. Ainda **não aparece** na conta de anúncios da Meta (só `play.teste8` e `eucaseidelafer`): falta ser conta Profissional, ligada à Página "LENTO Social Club" e ao portfólio BM Leonardo.
+- **Não existe conector oficial da Meta para postar** (busca de 14/12). O conector Meta ADS só cuida de anúncios (ler posts, impulsionar). Todos os que "postam pelo Claude" são serviços de terceiros (Metricool, Planoly, Blotato, PostFast, Zernio, Windsor.ai); preços não verificados e o dono não quer pagar.
+- Metricool: descartado. A conta dele só tem a marca "Eu Casei de Lafer" (outro negócio): **não mexer**.
+- Higgsfield (conferido em 14/12): plano Lite anual, **27,45 créditos** (de 100 no mês). "Renews December 1, 2027" é a renovação anual do plano, não a do crédito mensal. Provável recarga dia 01/01/2027 (assinou em 01/12), **não confirmado**: o dono olha o ícone (i) ao lado de "Monthly credits left". Dono autorizou gastar até 10 créditos; **perguntar antes de cada geração**.
+
+## Como publicamos (grátis)
+**Fase 1 (agora): o dono agenda no Meta Business Suite (app) ou no próprio app do Instagram.**
+- Eu preparo o pacote (mídia numerada + legendas). Pacote de abertura: 9 posts, `LEGENDAS.txt` dentro do zip.
+- Dono leva ~15 min para agendar tudo de uma vez.
+
+**Fase 2 (opcional, só se o volume crescer): publicar pela API oficial do Instagram** (grátis, sem assinatura).
+- Lê-se na documentação da Meta (`developers.facebook.com/docs/instagram-platform/content-publishing`): publica imagem, vídeo/Reels, carrossel e Stories; exige conta profissional; a mídia precisa estar em URL pública na hora; **não há parâmetro de horário**, quem chama publica na hora desejada; limite de 24 h entre 50 e 100 posts (a página se contradiz; vale `content_publishing_limit`).
+- Permissões (login do Instagram): `instagram_business_basic` e `instagram_business_content_publish`.
+- Não confirmado nas páginas: se um app em modo desenvolvimento publica na própria conta sem a revisão da Meta (as páginas de níveis de acesso sugerem que sim, para quem tem papel no app), e quanto dura o token e como renovar.
+- Setup do dono (~30 min, uma vez): criar app em developers.facebook.com, adicionar `@lento.oficial` como testador, gerar o token e salvar no formulário seguro (eu nunca vejo a chave). Publicar nos horários: tarefa agendada ou cron diário da loja (Hobby só aceita 1 por dia).
+- Só começar com o "pode" do dono, depois de 1 semana de Fase 1.
 
 ## Perfil (copiar e colar)
 - **Nome:** LENTO Social Club
-- **Bio (cabe nos 150 caracteres):**
-  `Camisetas oversized com estampa nas costas.\nEdição limitada. Frete grátis pro Brasil.\nPra quem não tem pressa 👇`
+- **Bio:** `Camisetas oversized com estampa nas costas.` / `Edição limitada. Frete grátis pro Brasil.` / `Pra quem não tem pressa 👇`
 - **Link:** https://lentoclub.com.br?utm_source=instagram&utm_medium=bio
 - **Foto:** `design/marca/perfil/lento-perfil-1-creme.png` (alternativas 2 e 3 na mesma pasta).
 - **Categoria:** Loja de roupas (conta Profissional, ligada à Página do Facebook).
@@ -24,125 +36,47 @@ Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada d
 3. **Prova social** (20%): avaliações, fotos de clientes, "como ficou sabendo". Dá confiança.
 4. **Oferta** (15%): só a promoção vigente, com data e regra clara.
 
-Regra de ouro: todo post termina com uma ação (link na bio, "comenta CLUBE", "salva pra escolher depois").
+Regra de ouro: todo post termina com uma ação (link na bio, "marca um amigo", "salva pra escolher depois").
 
-## Posts de abertura (9 posts, 14 a 17/12)
-Mídia já existe. Horários em Brasília. Todos "Feed + Story" ou Reels conforme a linha.
+## Posts de abertura (9 posts, 14 a 17/12) — conferidos em 14/12
+Horários de Brasília. Legendas em `LEGENDAS.txt` (no zip) e abaixo no resumo. Fotos 4:5 (1080×1350), Reels 9:16 (1080×1920, 12 a 23 s).
 
-| # | Quando | Formato | Mídia | Pilar |
+| # | Quando | Formato | Origem da mídia | Pilar |
 | --- | --- | --- | --- | --- |
-| 1 | seg 14/12, 18h | Reels | `design/ads/v3/video-v4-fundos-9x16.mp4` (6 estampas) | Estampa |
-| 2 | seg 14/12, 20h | Feed | `design/ads/v3/capa-v5.jpg` | Estampa |
+| 1 | seg 14/12, 18h | Reels | `design/ads/v3/video-v4-fundos-9x16.mp4` **sem o ®** (comando abaixo) | Estampa |
+| 2 | seg 14/12, 20h | Feed | `design/ads/v3/capa-v5.jpg` recortada em 4:5 (y 270 a 1620) | Estampa |
 | 3 | ter 15/12, 9h | Feed (fixar) | `public/banners/hero-1-progressivo-mobile.jpg` | Oferta |
-| 4 | ter 15/12, 12h | Feed | ecobag: `public/products/eco/ecobag-sabadin-1.webp` (4:5) | Oferta |
+| 4 | ter 15/12, 12h | Feed | `public/products/eco/ecobag-sabadin-1.webp` recortada 4:5 | Oferta |
 | 5 | ter 15/12, 19h | Reels | `design/ads/v3/video-v5-texture-9x16.mp4` | Estampa |
 | 6 | qua 16/12, 12h | Carrossel (4) | `design/ads/v3/carrossel-1..4` | Estampa |
-| 7 | qua 16/12, 19h | Reels | `design/ads/v3/video-v7a-ilikeit-9x16.mp4` | Estampa |
-| 8 | qui 17/12, 12h | Carrossel (6) | `public/ads/c09b/1..6` (os Clubs) | Clube |
+| 7 | qua 16/12, 19h | Reels | `design/ads/v3/video-v7a-ilikeit-9x16.mp4` | Clube |
+| 8 | qui 17/12, 12h | Carrossel (6) | `public/ads/c09b/1..6` | Clube |
 | 9 | qui 17/12, 19h | Reels | `design/ads/v3/video-v7b-chama-9x16.mp4` | Clube |
 
-Conferir antes de agendar: o vídeo `v4` fala de datas? Se falar de Black ou Leve 2, não usar.
-
-### Legendas
-
-**1 · Reels, seg 18h**
+Conferência dos vídeos (14/12, quadros extraídos e vistos): nenhum cita Black, Leve 2 ou datas; só "Frete grátis pra todo o Brasil" e lentoclub.com.br.
+**Achado:** `video-v4-fundos` e `video-v7-fundos15` mostram **"Lento®"** no 1º segundo (a marca não tem registro no INPI; o plano já manda tirar o ®). v5, v7a e v7b estão limpos. Não usar v7-fundos15 sem limpar.
+Cópia limpa do v4 (o ® só aparece em t < 1,6 s):
 ```
-Seis estampas, um ritmo só: devagar.
-Qual vai pro seu armário? Comenta o número.
-
-Oversized, estampa nas costas, edição limitada.
-Link na bio.
-#lentosocialclub #streetwearbrasil #camisetaoversized #oversized
+ffmpeg -i design/ads/v3/video-v4-fundos-9x16.mp4 -vf "delogo=x=734:y=766:w=48:h=44:enable='lt(t,1.6)'" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart saida.mp4
 ```
+Música: v4 e v5 = Alge (YouTube Audio Library); v7a e v7b = faixas Magnific do dono (`design/ads/v3/audio/LICENCA.md`). Se o Instagram avisar de direitos, trocar pelo som da biblioteca do app.
+Evitei "comenta CLUBE e eu mando o link": exigiria resposta manual a cada comentário. Usar "marca quem vai com você" até ter como responder.
 
-**2 · Feed, seg 20h**
-```
-Malha encorpada, caimento largo, estampa nas costas.
-É assim que a gente faz camiseta.
-
-Salva pra escolher com calma. Link na bio.
-#lentosocialclub #streetwearbrasil #camisetaoversized
-```
-
-**3 · Feed, ter 9h (fixar no perfil)**
-```
-Desconto de fim de ano começou, até 31/12:
-2 peças: 15% off · 3 peças: 20% off + ecobag de brinde · 4 ou mais: 25% off.
-No Pix, ainda tem mais 10%. Frete grátis pra todo o Brasil.
-
-Link na bio.
-#lentosocialclub #streetwearbrasil #camisetaoversized
-```
-
-**4 · Feed, ter 12h**
-```
-Levando 3 camisetas, a Ecobag Sabadin vai de graça no mesmo pacote.
-Pra levar o pão, o café e o domingo.
-
-Desconto de fim de ano até 31/12. Link na bio.
-#lentosocialclub #ecobag #streetwearbrasil
-```
-
-**5 · Reels, ter 19h**
-```
-E01 Texture: malha de 300 g/m², quatro cores e as regras do clube nas costas.
-01. Dress code: none. 02. Membership: for life. 03. Arrive late, leave later.
-
-Link na bio.
-#lentosocialclub #streetwearbrasil #camisetaoversized
-```
-
-**6 · Carrossel, qua 12h**
-```
-Quatro jeitos de usar o E01 e a Manga Rosa.
-Arrasta e escolhe a sua. Comenta qual cor você levaria.
-
-Desconto de fim de ano até 31/12. Link na bio.
-#lentosocialclub #streetwearbrasil #oversized
-```
-
-**7 · Reels, qua 19h**
-```
-I like it slow.
-Quinze camisetas, um ritmo só.
-
-Link na bio.
-#lentosocialclub #streetwearbrasil #camisetaoversized
-```
-
-**8 · Carrossel, qui 12h**
-```
-Os Clubs: Low Cortisol, Dopamine, Caipirinha, Creative Juice.
-Pra quem faz parte de algum. Marca aí quem é do clube com você.
-
-Link na bio.
-#lentosocialclub #streetwearbrasil #camisetaoversized
-```
-
-**9 · Reels, qui 19h**
-```
-Chama eterna: o clube não acaba no sábado.
-
-Comenta CLUBE que a gente te manda o link e o cupom da primeira compra.
-#lentosocialclub #streetwearbrasil #camisetaoversized
-```
-
-Stories (todo dia, 2 a 3, sem produção nova): repostar o post do dia com figurinha de link; enquete "qual cor?"; caixinha de perguntas "tamanho e caimento".
-
-## Rotina semanal (domingo)
-1. Puxar do Metricool: alcance, visitas ao perfil, cliques no link, salvamentos, melhor horário.
-2. Puxar da loja: sessões de origem Instagram (`utm_source=instagram`), carrinhos e pedidos (Termômetro / `[funil]` do build).
+## Rotina semanal (domingo) — sem ferramenta paga
+1. Métricas do perfil: dono manda 1 print do Insights (alcance, visitas ao perfil, cliques no link, posts que mais salvaram) **ou** eu leio pelo conector Meta ADS (`ads_get_ig_media`) quando `@lento.oficial` aparecer na conta de anúncios (a testar).
+2. Loja: sessões de origem Instagram (`utm_source=instagram`), carrinhos e pedidos (Termômetro do painel e linhas `[funil]` do build). Esta é a medida que importa: visita que vira carrinho.
 3. Ranking: qual post/pilar levou gente à loja (não só curtida). Repetir o que levou, cortar o que não levou, testar 1 a 2 formatos novos.
-4. Escrever a semana seguinte (5 a 7 posts), agendar no Metricool como "para revisão", e o dono aprova com um toque.
-5. Atualizar o Diário abaixo e `gestao/STATUS.md`.
-6. Se um post passar de 2x o alcance médio e levar visitas: propor impulsionar (R$ 8 a 10/dia, 3 dias), só com o "pode" do dono.
+4. Escrever a semana seguinte (5 a 7 posts) em um pacote numerado para o dono agendar.
+5. Atualizar o Diário e `gestao/STATUS.md`.
+6. Post que passar de 2x o alcance médio e levar visitas: propor impulsionar (R$ 8 a 10/dia, 3 dias) com `ads_boost_ig_post`, só com o "pode" do dono.
 
 ## Ideias para testar (por ordem)
-- "Comenta CLUBE" → link e cupom no direct (captura público qualificado).
 - Pedir foto vestindo aos compradores (#1003 e #1004) em troca de cupom → post de prova social.
-- Instagram Shopping com o catálogo `2544741019354301`.
-- Reels de "o que está escrito nas costas" (uma estampa por vídeo).
-- Colaboração com 3 a 5 microcorredores/baristas locais (peça em troca de post), só com o "pode".
+- Instagram Shopping com o catálogo `2544741019354301` (exige a conta ligada à Página e ao catálogo).
+- Reels "o que está escrito nas costas" (uma estampa por vídeo).
+- "Comenta CLUBE" → link no direct, só quando houver quem responda (ou uma automação grátis).
+- Parcerias com 3 a 5 microcorredores/baristas locais (peça em troca de post), só com o "pode".
+- Higgsfield (até 10 créditos, 1 por imagem em 1k): 6 a 8 fotos de estilo de vida (corrida, café, sábado) vestindo a peça real, pelo método da Manga Rosa. Só depois do "pode" do dono e de confirmar a data da recarga.
 
 ## Diário
-- **14/12/2026**: perfil criado (@lento.oficial); plano e 9 posts de abertura montados com mídia existente. Pendente do dono: criar marca LENTO no Metricool, ligar perfil à Página do Facebook, conferir o plano de créditos.
+- **14/12/2026**: perfil criado (@lento.oficial). Plano e 9 posts de abertura montados com mídia existente e conferidos (4:5 e 9:16 certos; ® achado e removido do v4; capa 9:16 virou 4:5). Metricool descartado (sem assinatura). Conector oficial de Instagram não existe; Fase 1 = Business Suite, Fase 2 opcional = API oficial. Higgsfield: 27,45 créditos. Pendente do dono: conta Profissional + Página + portfólio, agendar o pacote, confirmar recarga dos créditos.
