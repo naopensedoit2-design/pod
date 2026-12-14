@@ -27,7 +27,9 @@ Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada d
 - **Nome:** LENTO Social Club
 - **Bio:** `Camisetas oversized com estampa nas costas.` / `Edição limitada. Frete grátis pro Brasil.` / `Pra quem não tem pressa 👇`
 - **Link:** https://lentoclub.com.br?utm_source=instagram&utm_medium=bio
-- **Foto:** `design/marca/perfil/lento-perfil-1-creme-sem-r.png` (1080×1080, logo maior para caber bem no círculo). A original `lento-perfil-1-creme.png` tinha **®**: não usar. As alternativas 2 e 3 não foram conferidas quanto ao ®.
+- **Foto (pedido do dono em 14/12: fundo branco, logo vermelho, sem dúvida sobre "Social Club"):** `design/marca/perfil/lento-perfil-branco.png` (só "Lento", vermelho #C4252F sobre branco, 1080×1080, feita do vetor `public/brand/lento-logo.svg`). Alternativa com o texto: `lento-perfil-branco-social-club.png`. As antigas (`lento-perfil-1-creme*.png`, 2 e 3) saíram de uso; a `1-creme` original tinha **®**.
+- **Dúvida do dono (14/12): "não sei se curto essa coisa do social club".** Ainda não decidiu se é só o texto no logo ou o nome. O nome "Social Club" está na loja, na Página, nas camisetas e nas hashtags: decisão de marca é dele. Enquanto isso, foto só com "Lento" (serve de qualquer jeito) e o campo Nome do perfil pode ser trocado quando ele decidir.
+- **Nota técnica:** `public/brand/lento-logo.svg` tem a ponta do traço cortada pela `viewBox` (as PNGs com o traço terminando reto vêm daí). Renderizar com `viewBox="0 0 120 70"` mostra a ponta afinando de verdade.
 - **Categoria:** Loja de roupas (conta Profissional, ligada à Página do Facebook).
 - **Destaques (capas com a logo, creme):** Como comprar · Prazo e frete · Avaliações · Clube · Promoção.
 
