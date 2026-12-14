@@ -34,6 +34,34 @@ type Form = {
 const EMPTY: Form = { email: "", name: "", phone: "", document: "", cep: "", street: "", number: "", complement: "", neighborhood: "", city: "", state: "" };
 const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
 /** Campos na ordem em que aparecem na tela: o primeiro com erro é o que a tela mostra de novo. */
+/** Mesmas regras do servidor (createOrderAction): quem passa aqui passa lá. Devolve só os campos com problema. */
+function localFieldErrors(f: Record<string, string>): Record<string, string> {
+  const e: Record<string, string> = {};
+  const v = (k: string) => (f[k] ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) e.email = "Informe um e-mail válido.";
+  if (v("name").length < 5 || v("name").split(/\s+/).length < 2) e.name = "Informe nome e sobrenome.";
+  const phone = onlyDigits(f.phone ?? "").length;
+  if (phone < 10 || phone > 13) e.phone = "Informe o celular com DDD.";
+  if (!onlyDigits(f.document ?? "").length) e.document = "Falta o CPF. Preencha aqui para continuar.";
+  else if (!isValidCpf(f.document ?? "")) e.document = "O CPF não parece certo. Confira os 11 números.";
+  if (onlyDigits(f.cep ?? "").length !== 8) e.cep = "Informe o CEP com 8 números.";
+  if (v("street").length < 2) e.street = "Informe a rua.";
+  if (!v("number")) e.number = "Informe o número.";
+  if (v("neighborhood").length < 2) e.neighborhood = "Informe o bairro.";
+  if (v("city").length < 2) e.city = "Informe a cidade.";
+  if (!/^[A-Za-z]{2}$/.test(v("state"))) e.state = "Escolha o estado.";
+  return e;
+}
+
+/** Leva a tela até o campo e põe o cursor nele. */
+function goToField(key: string) {
+  const target = document.getElementById(key);
+  if (!target) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+  target.focus({ preventScroll: true });
+}
+
 const FIELD_ORDER = ["email", "name", "phone", "document", "cep", "street", "number", "complement", "neighborhood", "city", "state"] as const;
 
 /** Sem resposta do servidor por tanto tempo: o aviso "está demorando" aparece. */
@@ -427,6 +455,16 @@ export function CheckoutForm({
   /** Cria o pedido e leva à InfinitePay. Também é o "Tentar de novo": roda de novo do começo, com os valores da tela. */
   async function send() {
     if (!lines.length || inFlight.current) return;
+    // Falta dado? Avisa e leva a tela ao campo na hora (sem esperar o servidor), com as mesmas regras do servidor.
+    const local = localFieldErrors(form);
+    const firstLocal = FIELD_ORDER.find((k) => local[k]);
+    if (firstLocal) {
+      setFailure(null);
+      setErrors(local);
+      setFormError(Object.keys(local).length === 1 ? local[firstLocal] : "Confira os campos destacados em vermelho.");
+      goToField(firstLocal);
+      return;
+    }
     inFlight.current = true;
     const attempt = ++attemptRef.current;
     // enviou: a saída da página (ida para a InfinitePay) não grava lead
@@ -506,12 +544,7 @@ export function CheckoutForm({
     if (firstKey) {
       setErrors(res.fieldErrors ?? {});
       setFormError(res.error);
-      const target = document.getElementById(firstKey);
-      if (target) {
-        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        target.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
-        target.focus({ preventScroll: true });
-      }
+      goToField(firstKey);
       return;
     }
     // Erro geral: o aviso aparece em cima do botão, onde a pessoa está olhando, com "Tentar de novo" quando adianta.
