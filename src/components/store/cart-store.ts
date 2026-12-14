@@ -1,7 +1,8 @@
 "use client";
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { safeLocal } from "@/lib/safe-storage";
 
 export type CartLine = {
   variantId: number;
@@ -70,6 +71,9 @@ export const useCart = create<CartState>()(
     }),
     {
       name: "loja-carrinho",
+      // Armazenamento que nunca lança (src/lib/safe-storage.ts): se o navegador recusar o localStorage, o carrinho segue
+      // valendo na memória da aba em vez de derrubar a loja (sem isso o persist some e `persist.rehydrate` quebra).
+      storage: createJSONStorage(() => safeLocal),
       skipHydration: true,
       partialize: (s) => ({ lines: s.lines }),
       onRehydrateStorage: () => () => {

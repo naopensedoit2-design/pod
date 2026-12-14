@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useCart, type CartLine } from "@/components/store/cart-store";
+import { safeLocal } from "@/lib/safe-storage";
 
 /**
  * Link "Finalizar compra" do e-mail de checkout abandonado: junta as peças ao carrinho deste navegador (sem apagar o que
@@ -26,10 +27,12 @@ export function RestoreCart({ lines, email }: { lines: CartLine[]; email: string
       }
       useCart.setState({ lines: merged, open: false });
       try {
-        const saved = JSON.parse(localStorage.getItem("loja-checkout") ?? "{}") as Record<string, string>;
-        if (!saved.email) localStorage.setItem("loja-checkout", JSON.stringify({ ...saved, email }));
+        const saved = JSON.parse(safeLocal.getItem("loja-checkout") ?? "{}") as Record<string, string>;
+        // o CPF nunca fica no aparelho (versões antigas do checkout gravavam): sai junto
+        delete saved.document;
+        if (!saved.email) safeLocal.setItem("loja-checkout", JSON.stringify({ ...saved, email }));
       } catch {
-        // armazenamento indisponível: o cliente digita o e-mail
+        // dado quebrado no armazenamento: o cliente digita o e-mail
       }
       router.replace("/checkout");
     })();

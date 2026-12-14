@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { safeLocal } from "@/lib/safe-storage";
 import { useCart } from "./cart-store";
 import { NewsletterForm } from "./newsletter-form";
 
@@ -11,7 +12,7 @@ const DAYS = 7;
 function seen() {
   try {
     if (document.cookie.includes(`${KEY}=1`)) return true;
-    const t = Number(localStorage.getItem(KEY) ?? 0);
+    const t = Number(safeLocal.getItem(KEY) ?? 0);
     return t > 0 && Date.now() - t < DAYS * 864e5;
   } catch {
     return false;
@@ -19,11 +20,7 @@ function seen() {
 }
 
 function markSeen() {
-  try {
-    localStorage.setItem(KEY, String(Date.now()));
-  } catch {
-    // armazenamento bloqueado: fica só o cookie
-  }
+  safeLocal.setItem(KEY, String(Date.now())); // bloqueado: fica na memória da aba e no cookie
   document.cookie = `${KEY}=1; max-age=${DAYS * 86400}; path=/; samesite=lax`;
 }
 

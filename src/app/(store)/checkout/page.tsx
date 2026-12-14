@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
 import { isPaymentTestMode } from "@/lib/infinitepay";
-import { deliveryRangeText } from "@/lib/format";
+import { deliveryPromiseText } from "@/lib/format";
 import { CheckoutForm } from "./checkout-form";
 
 export const metadata: Metadata = { title: "Finalizar compra", robots: { index: false } };
@@ -14,7 +14,7 @@ export default async function CheckoutPage() {
       pricing={getPricing(settings)}
       testMode={isPaymentTestMode(settings)}
       whatsapp={settings.company.whatsapp}
-      delivery={deliveryRangeText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax)}
+      delivery={deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax)}
     />
   );
 }

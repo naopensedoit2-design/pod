@@ -56,12 +56,21 @@ export function whatsappHref(number: string | null | undefined, text?: string): 
   return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 
-/** Prazo estimado sem CEP, para "chega em cerca de {texto} dias úteis": "10 a 15" ou "13"; null quando desligado (máximo 0). */
-export function deliveryRangeText(min: number, max: number): string | null {
+/** "1 dia útil", "12 dias úteis". */
+export function daysText(n: number): string {
+  return n === 1 ? "1 dia útil" : `${n} dias úteis`;
+}
+
+/**
+ * Prazo prometido ao cliente (Configurações → Vendas e frete), para "chega em {texto}": "até 12 dias úteis" quando o
+ * início é 0 ou igual ao fim, "10 a 15 dias úteis" quando há intervalo; null com o máximo em 0 (linha desligada).
+ * É o mesmo texto no produto, no checkout, na página do pedido e nos e-mails.
+ */
+export function deliveryPromiseText(min: number, max: number): string | null {
   const hi = Math.max(0, Math.round(max));
   if (!hi) return null;
   const lo = Math.min(hi, Math.max(0, Math.round(min)));
-  return lo && lo < hi ? `${lo} a ${hi}` : String(hi);
+  return lo > 0 && lo < hi ? `${lo} a ${daysText(hi)}` : `até ${daysText(hi)}`;
 }
 
 export function formatCep(cep: string): string {

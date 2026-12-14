@@ -100,10 +100,11 @@ export const settingsSchema = z.object({
       flatShippingCents: z.number().int().min(0).default(1990),
       flatShippingDays: z.number().int().min(1).default(10),
       extraProductionDays: z.number().int().min(0).default(3),
-      // Prazo mostrado sem CEP (página do produto e checkout), em dias úteis. O cálculo pelo CEP dá cerca de 13
-      // (prazo da YouDraw + extraProductionDays). Máximo 0 = não mostra a linha.
-      deliveryDaysMin: z.number().int().min(0).max(60).default(10),
-      deliveryDaysMax: z.number().int().min(0).max(60).default(15),
+      // Prazo prometido ao cliente (produto, checkout, página do pedido e e-mails), em dias úteis: "chega em até 12 dias
+      // úteis" quando o início é 0 ou igual ao fim, "chega em 10 a 15 dias úteis" com intervalo (deliveryPromiseText).
+      // É um número só, igual em todo o Brasil: vale no lugar do cálculo da YouDraw. Máximo 0 = não mostra o prazo.
+      deliveryDaysMin: z.number().int().min(0).max(60).default(0),
+      deliveryDaysMax: z.number().int().min(0).max(60).default(12),
       welcomeCouponCode: z.string().default("MEMBRO10"),
       thankYouCouponCode: z.string().default("VOLTA10"),
     })

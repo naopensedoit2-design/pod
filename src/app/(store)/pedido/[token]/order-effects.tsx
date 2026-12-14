@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useCart } from "@/components/store/cart-store";
 import { track } from "@/components/store/tracking";
+import { safeLocal } from "@/lib/safe-storage";
 
 /** O evento de compra só sai nas primeiras 6 h depois do pagamento (quem abre o link do pedido depois não conta de novo). */
 const PURCHASE_WINDOW_MS = 6 * 3600_000;
@@ -28,10 +29,10 @@ export function OrderClientEffects({
 
   useEffect(() => {
     try {
-      if (localStorage.getItem("loja-ultimo-pedido") === token) {
+      if (safeLocal.getItem("loja-ultimo-pedido") === token) {
         void useCart.persist.rehydrate();
         clear();
-        localStorage.removeItem("loja-ultimo-pedido");
+        safeLocal.removeItem("loja-ultimo-pedido");
       }
     } catch {
       // ignore
@@ -44,9 +45,9 @@ export function OrderClientEffects({
     if (!paid || paidAtMs == null || Date.now() - paidAtMs > PURCHASE_WINDOW_MS) return;
     try {
       const key = `loja-compra-${token}`;
-      if (!localStorage.getItem(key)) {
+      if (!safeLocal.getItem(key)) {
         track("Purchase", { value: totalCents, contentIds, contentType: "product_group" });
-        localStorage.setItem(key, "1");
+        safeLocal.setItem(key, "1");
       }
     } catch {
       // ignore

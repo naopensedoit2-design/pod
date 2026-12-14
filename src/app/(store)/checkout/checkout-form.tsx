@@ -11,9 +11,10 @@ import { setServerNow, usePricing, usePromo } from "@/components/store/promo-cli
 import { readUtm, track, trackInterest } from "@/components/store/tracking";
 import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
 import { WhatsAppHelp } from "@/components/store/whatsapp-help";
-import { cn, formatBRL, formatCep, formatCpf, formatPhone, onlyDigits, whatsappHref } from "@/lib/format";
+import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf, onlyDigits, whatsappHref } from "@/lib/format";
 import { bundleMissing, quoteCart, type QuoteCoupon } from "@/lib/promo";
-import { checkCouponAction, createOrderAction } from "../actions";
+import { safeLocal } from "@/lib/safe-storage";
+import { checkCouponAction, createOrderAction, type CheckoutResult } from "../actions";
 
 type Form = {
   email: string;
@@ -32,7 +33,29 @@ type Form = {
 const EMPTY: Form = { email: "", name: "", phone: "", document: "", cep: "", street: "", number: "", complement: "", neighborhood: "", city: "", state: "" };
 const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
 /** Campos na ordem em que aparecem na tela: o primeiro com erro é o que a tela mostra de novo. */
-const FIELD_ORDER = ["email", "name", "document", "phone", "cep", "street", "number", "complement", "neighborhood", "city", "state"] as const;
+const FIELD_ORDER = ["email", "name", "phone", "document", "cep", "street", "number", "complement", "neighborhood", "city", "state"] as const;
+
+/** Sem resposta do servidor por tanto tempo: o aviso "está demorando" aparece. */
+const SLOW_AFTER_MS = 8_000;
+/** Sem resposta por tanto tempo: a tela libera o "Tentar de novo" (se a resposta chegar depois, ela ainda vale). */
+const GIVE_UP_AFTER_MS = 30_000;
+
+/** Falha no envio do pedido que não é de um campo: o que mostrar e se o "Tentar de novo" adianta. */
+type Failure = { kind: "offline" | "slow" | "changed" | "link" | "server" | "other"; message: string; retry: boolean };
+
+const FAILURE_TEXT = {
+  offline: "Sem conexão agora. Seus dados continuam aqui: toque em “Tentar de novo” quando a internet voltar.",
+  slow: "O pagamento está demorando para abrir. Seus dados continuam aqui: toque em “Tentar de novo”.",
+  changed: "Os valores do seu pedido mudaram (promoção ou preço). O novo total já está na tela: confira e toque em “Tentar de novo”.",
+  link: "Não conseguimos abrir o pagamento agora. Seus dados estão salvos: toque em “Tentar de novo” ou fale com a gente.",
+} as const;
+
+/** O CPF nunca fica gravado no aparelho (celular compartilhado): tudo o mais do formulário segue como estava. */
+function withoutCpf(form: Partial<Form>): Partial<Form> {
+  const copy = { ...form };
+  delete copy.document;
+  return copy;
+}
 
 type Quote = { name: string; priceCents: number; days: number | null; free: boolean };
 type AppliedCoupon = QuoteCoupon;
@@ -73,6 +96,60 @@ async function lookupCep(cep: string): Promise<CepAddress | null> {
   return null;
 }
 
+/** Aviso de falha no envio, logo acima do botão de pagar: diz o que houve e o que fazer. "Valores mudaram" é aviso neutro, não erro. */
+function SubmitFailure({
+  failure,
+  waHref,
+  busy,
+  onRetry,
+  ref,
+}: {
+  failure: Failure;
+  waHref: string | null;
+  busy: boolean;
+  onRetry: () => void;
+  ref?: React.Ref<HTMLDivElement>;
+}) {
+  const neutral = failure.kind === "changed";
+  const showWhatsApp = Boolean(waHref) && !neutral;
+  return (
+    <div
+      ref={ref}
+      role="alert"
+      className={cn(
+        "mt-4 scroll-mt-24 scroll-mb-28 border-l-4 px-3 py-3 text-sm leading-snug",
+        neutral ? "border-sky-700 bg-sky-50 text-sky-950" : "border-red-700 bg-red-50 text-red-900",
+      )}
+    >
+      <p>{failure.message}</p>
+      {(failure.retry || showWhatsApp) && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {failure.retry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              disabled={busy}
+              className="font-wide h-11 bg-btn px-5 text-xs font-bold tracking-[0.14em] text-btn-ink uppercase disabled:opacity-50"
+            >
+              Tentar de novo
+            </button>
+          )}
+          {showWhatsApp && waHref && (
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 items-center border border-neutral-900 bg-white px-4 text-sm font-semibold text-neutral-900"
+            >
+              Chamar no WhatsApp
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const isField = (el: EventTarget | null) => el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement;
 
 export function CheckoutForm({
@@ -102,7 +179,13 @@ export function CheckoutForm({
   const [couponInput, setCouponInput] = useState("");
   const [couponError, setCouponError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [slowNotice, setSlowNotice] = useState(false);
   const [formError, setFormError] = useState("");
+  const [failure, setFailure] = useState<Failure | null>(null);
+  const failureRef = useRef<HTMLDivElement>(null);
+  /** Número da tentativa de envio: uma resposta atrasada de uma tentativa antiga não pisa na mais nova. */
+  const attemptRef = useRef(0);
+  const inFlight = useRef(false);
   const loaded = useRef(false);
 
   const subtotal = cartSubtotal(lines);
@@ -149,10 +232,11 @@ export function CheckoutForm({
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("loja-checkout");
-      if (saved) setForm((f) => ({ ...f, ...JSON.parse(saved) }));
+      const saved = safeLocal.getItem("loja-checkout");
+      // versões antigas do checkout gravavam o CPF: ele não volta (e some do aparelho na próxima gravação, logo abaixo)
+      if (saved) setForm((f) => ({ ...f, ...withoutCpf(JSON.parse(saved) as Partial<Form>) }));
     } catch {
-      // ignore
+      // dado quebrado no armazenamento: começa com o formulário vazio
     }
     loaded.current = true;
   }, []);
@@ -161,11 +245,7 @@ export function CheckoutForm({
     // o estado inicial (vazio) nunca é gravado: com os efeitos rodando duas vezes (StrictMode), ele apagaria o que foi
     // salvo antes de ser carregado (ex.: e-mail preenchido pelo link "Finalizar compra" do lembrete)
     if (!loaded.current || form === EMPTY) return;
-    try {
-      localStorage.setItem("loja-checkout", JSON.stringify(form));
-    } catch {
-      // ignore
-    }
+    safeLocal.setItem("loja-checkout", JSON.stringify(withoutCpf(form)));
   }, [form]);
 
   // Checkout abandonado (src/lib/checkout-leads.ts): com um e-mail válido, sair do campo (ou do nome, ou da página) grava
@@ -181,10 +261,10 @@ export function CheckoutForm({
       const sig = JSON.stringify([email, name, items]);
       if (sig === leadSig.current) return;
       try {
-        let cid = localStorage.getItem("loja-lead");
+        let cid = safeLocal.getItem("loja-lead");
         if (!cid) {
           cid = crypto.randomUUID();
-          localStorage.setItem("loja-lead", cid);
+          safeLocal.setItem("loja-lead", cid);
         }
         const body = JSON.stringify({ cid, email, name, items });
         leadSig.current = sig;
@@ -208,6 +288,20 @@ export function CheckoutForm({
       window.removeEventListener("pagehide", onPageHide);
     };
   }, [saveLead]);
+
+  // Falha no envio: rola até o aviso (fica em cima do botão de pagar), para a pessoa ver o que fazer.
+  useEffect(() => {
+    if (!failure) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    failureRef.current?.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+  }, [failure]);
+
+  // Esperando a resposta há mais de 8 s: avisa que está demorando, para a tela não parecer travada.
+  useEffect(() => {
+    if (!submitting) return;
+    const t = window.setTimeout(() => setSlowNotice(true), SLOW_AFTER_MS);
+    return () => window.clearTimeout(t);
+  }, [submitting]);
 
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     let v = e.target.value;
@@ -302,13 +396,27 @@ export function CheckoutForm({
     } else setCouponError(r.error);
   }
 
-  async function submit(e: React.FormEvent) {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!lines.length) return;
+    void send();
+  }
+
+  /** Mostra uma falha que não é de campo, perto do botão (o efeito abaixo rola até ela). */
+  function showFailure(kind: Failure["kind"], message: string, retry: boolean) {
+    setFailure({ kind, message, retry });
+  }
+
+  /** Cria o pedido e leva à InfinitePay. Também é o "Tentar de novo": roda de novo do começo, com os valores da tela. */
+  async function send() {
+    if (!lines.length || inFlight.current) return;
+    inFlight.current = true;
+    const attempt = ++attemptRef.current;
     // enviou: a saída da página (ida para a InfinitePay) não grava lead
     submitted.current = true;
     setSubmitting(true);
+    setSlowNotice(false);
     setFormError("");
+    setFailure(null);
     setErrors({});
     // Clique em pagar: AddPaymentInfo na Meta e "checkout" (enviou) no banco. O InitiateCheckout já saiu ao abrir a página.
     track("AddPaymentInfo", {
@@ -317,8 +425,25 @@ export function CheckoutForm({
       contentType: "product_group",
       items: lines.map((l) => ({ productId: l.productId, variantId: l.variantId })),
     });
+    // Sem resposta por muito tempo: libera o "Tentar de novo". A resposta que chegar depois ainda vale (abaixo), a não ser
+    // que a pessoa já tenha começado outra tentativa.
+    const giveUp = window.setTimeout(() => {
+      if (attemptRef.current !== attempt) return;
+      inFlight.current = false;
+      submitted.current = false;
+      setSubmitting(false);
+      showFailure("slow", FAILURE_TEXT.slow, true);
+    }, GIVE_UP_AFTER_MS);
+    const stale = () => attemptRef.current !== attempt;
+    const finish = () => {
+      window.clearTimeout(giveUp);
+      inFlight.current = false;
+      submitted.current = false;
+      setSubmitting(false);
+    };
+    let res: CheckoutResult;
     try {
-      const res = await createOrderAction({
+      res = await createOrderAction({
         ...form,
         couponCode: coupon?.code ?? "",
         items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
@@ -326,44 +451,55 @@ export function CheckoutForm({
         // o que está na tela: o servidor confere antes de criar o pedido e o link
         expected: { itemsCents: q.itemsCents, pixPercent: pricing.pixDiscountPercent, shippingCents: quote ? shipping : null },
       });
-      if (!res.ok) {
-        if (res.refresh) {
-          // a promoção virou ou um preço mudou: acerta o relógio e os preços; o resumo se recalcula sozinho
-          setServerNow(res.refresh.serverNow);
-          useCart.getState().reprice(res.refresh.prices);
-          if (cepDigits.length === 8) void fetchQuote(cepDigits);
-        }
-        setErrors(res.fieldErrors ?? {});
-        setFormError(res.error);
-        setSubmitting(false);
-        submitted.current = false;
-        // Erro de campo: a tela vai ao primeiro campo com erro (na ordem da tela), não ao topo, onde ele pode estar a
-        // 3 ou 4 telas de distância. Erro geral (sem campo): o aviso fica no topo.
-        const firstKey = FIELD_ORDER.find((k) => res.fieldErrors?.[k]);
-        const target = firstKey ? document.getElementById(firstKey) : null;
-        if (target) {
-          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          target.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
-          target.focus({ preventScroll: true });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        return;
-      }
-      try {
-        localStorage.setItem("loja-ultimo-pedido", res.token);
-        // pedido criado: a próxima compra começa um lead novo
-        localStorage.removeItem("loja-lead");
-      } catch {
-        // ignore
-      }
+    } catch (err) {
+      window.clearTimeout(giveUp);
+      if (stale()) return;
+      finish();
+      // sem rede o navegador lança TypeError ("Failed to fetch", "Load failed"); outro erro é do servidor
+      const offline = !navigator.onLine || err instanceof TypeError;
+      if (offline) showFailure("offline", FAILURE_TEXT.offline, true);
+      else showFailure("server", FAILURE_TEXT.link, true);
+      return;
+    }
+    window.clearTimeout(giveUp);
+    if (stale()) return; // veio atrasada e a pessoa já tentou de novo: vale a tentativa mais nova
+
+    if (res.ok) {
+      safeLocal.setItem("loja-ultimo-pedido", res.token);
+      // pedido criado: a próxima compra começa um lead novo
+      safeLocal.removeItem("loja-lead");
+      setFailure(null);
+      setSubmitting(true); // a página está saindo: nada de segundo toque (vale também para a resposta que chegou depois da espera)
       if (res.external) window.location.href = res.redirectUrl;
       else router.push(res.redirectUrl);
-    } catch {
-      setFormError("Algo deu errado. Tente novamente.");
-      setSubmitting(false);
-      submitted.current = false;
+      return;
     }
+
+    finish();
+    if (res.refresh) {
+      // a promoção virou ou um preço mudou: acerta o relógio e os preços; o resumo se recalcula sozinho
+      setServerNow(res.refresh.serverNow);
+      useCart.getState().reprice(res.refresh.prices);
+      if (cepDigits.length === 8) void fetchQuote(cepDigits);
+    }
+    // Erro de campo: a tela vai ao primeiro campo com erro (na ordem da tela), não ao topo, onde ele pode estar a
+    // 3 ou 4 telas de distância.
+    const firstKey = FIELD_ORDER.find((k) => res.fieldErrors?.[k]);
+    if (firstKey) {
+      setErrors(res.fieldErrors ?? {});
+      setFormError(res.error);
+      const target = document.getElementById(firstKey);
+      if (target) {
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+        target.focus({ preventScroll: true });
+      }
+      return;
+    }
+    // Erro geral: o aviso aparece em cima do botão, onde a pessoa está olhando, com "Tentar de novo" quando adianta.
+    if (res.refresh) showFailure("changed", FAILURE_TEXT.changed, true);
+    else if (res.kind === "link") showFailure("link", FAILURE_TEXT.link, true);
+    else showFailure("other", res.error, false);
   }
 
   if (hydrated && lines.length === 0 && !submitting) {
@@ -384,8 +520,16 @@ export function CheckoutForm({
     `Oi! Estou finalizando uma compra no site da LENTO e tenho uma dúvida.${pecas.length ? ` ${pecas.length > 1 ? "Peças" : "Peça"}: ${pecas.join(", ")}${lines.length > 3 ? " e mais" : ""}.` : ""}`,
   );
 
+  // CPF: erra-se aqui, antes de tocar em pagar. Só avisa com o CPF digitado e errado (campo vazio não é erro enquanto a pessoa digita).
+  function checkCpf() {
+    if (onlyDigits(form.document).length > 0 && !isValidCpf(form.document)) {
+      setErrors((er) => ({ ...er, document: "O CPF não parece certo. Confira os 11 números." }));
+    }
+  }
+
   // enterKeyHint "next": a tecla do celular diz "Próximo" (e onKeyDown, abaixo, faz o Enter ir para o campo seguinte).
-  const input = (k: keyof Form, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+  // `hint`: frase curta de apoio embaixo do campo (por que pedimos o dado).
+  const input = (k: keyof Form, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, hint?: string) => (
     <div className={props.className}>
       <label htmlFor={k} className="label">
         {label}
@@ -399,8 +543,18 @@ export function CheckoutForm({
         {...props}
         className={cn("field", errors[k] && "field-error")}
         aria-invalid={Boolean(errors[k])}
+        aria-describedby={cn(hint && `${k}-hint`, errors[k] && `${k}-error`) || undefined}
       />
-      {errors[k] && <p className="mt-1 text-xs text-red-600">{errors[k]}</p>}
+      {hint && (
+        <p id={`${k}-hint`} className="mt-1 text-sm text-neutral-600">
+          {hint}
+        </p>
+      )}
+      {errors[k] && (
+        <p id={`${k}-error`} className="mt-1 text-sm font-medium text-red-700">
+          {errors[k]}
+        </p>
+      )}
     </div>
   );
 
@@ -409,6 +563,12 @@ export function CheckoutForm({
   function onFormKeyDown(e: React.KeyboardEvent<HTMLFormElement>) {
     const el = e.target;
     if (e.key !== "Enter" || e.nativeEvent.isComposing || !(el instanceof HTMLInputElement) || !el.classList.contains("field")) return;
+    // CPF: a tecla do teclado é "Concluir" (enterKeyHint="done"). Só fecha o teclado: não envia o pedido nem pula de campo.
+    if (el.id === "document") {
+      e.preventDefault();
+      el.blur();
+      return;
+    }
     const fields = [...e.currentTarget.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".field")].filter((f) => !f.disabled);
     const next = fields[fields.indexOf(el) + 1];
     if (!next) return;
@@ -418,7 +578,7 @@ export function CheckoutForm({
 
   return (
     <form
-      onSubmit={submit}
+      onSubmit={onSubmit}
       onKeyDown={onFormKeyDown}
       onFocus={(e) => isField(e.target) && setTyping(true)}
       onBlur={(e) => {
@@ -473,11 +633,16 @@ export function CheckoutForm({
           {input("email", "E-mail", { type: "email", autoComplete: "email", required: true, inputMode: "email", onBlur: () => saveLead() })}
           {input("name", "Nome completo", { autoComplete: "name", required: true, onBlur: () => saveLead() })}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {/* CPF e número não têm código padrão de preenchimento automático: "off" evita que o navegador ponha ali o
-                telefone ou a rua inteira (e que o CPF fique guardado no histórico de campos do aparelho). O próprio
-                formulário já guarda o que a pessoa digitou (loja-checkout). */}
-            {input("document", "CPF", { inputMode: "numeric", autoComplete: "off", required: true, placeholder: "000.000.000-00" })}
             {input("phone", "Celular / WhatsApp", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true, placeholder: "(11) 99999-9999" })}
+            {/* CPF e número não têm código padrão de preenchimento automático: "off" evita que o navegador ponha ali o
+                telefone ou a rua inteira (e que o CPF fique guardado no histórico de campos do aparelho). O formulário guarda
+                o que a pessoa digitou (loja-checkout), menos o CPF. A tecla do teclado é "Concluir": fecha o teclado e não envia. */}
+            {input(
+              "document",
+              "CPF",
+              { inputMode: "numeric", autoComplete: "off", enterKeyHint: "done", required: true, placeholder: "000.000.000-00", onBlur: checkCpf },
+              "Para registrar o envio no seu nome.",
+            )}
           </div>
         </fieldset>
 
@@ -507,6 +672,7 @@ export function CheckoutForm({
                   </option>
                 ))}
               </select>
+              {errors.state && <p className="mt-1 text-sm font-medium text-red-700">{errors.state}</p>}
             </div>
           </div>
         </fieldset>
@@ -522,8 +688,8 @@ export function CheckoutForm({
               )}
               {delivery ? (
                 <>
-                  Seu pedido é preparado para você e chega em cerca de <strong className="text-black">{delivery} dias úteis</strong>. Informe o CEP
-                  para ver o prazo exato{freeShipping ? "" : " e o frete"}.
+                  Seu pedido é preparado para você e chega em <strong className="text-black">{delivery}</strong>. Informe o CEP para{" "}
+                  {freeShipping ? "confirmar a entrega" : "ver o frete"}.
                 </>
               ) : freeShipping ? (
                 "Informe o CEP para ver o prazo de entrega."
@@ -539,7 +705,7 @@ export function CheckoutForm({
             <div className="flex items-center justify-between border-2 border-black px-4 py-3">
               <div>
                 <p className="text-sm font-semibold">{quote.name}</p>
-                {quote.days && <p className="text-xs text-neutral-500">Produção + entrega: até {quote.days} dias úteis</p>}
+                {quote.days && <p className="text-sm text-neutral-600">Entrega: até {daysText(quote.days)}</p>}
               </div>
               <p className="text-sm font-bold">{quote.free || coupon?.freeShipping ? "Grátis" : formatBRL(quote.priceCents)}</p>
             </div>
@@ -692,7 +858,8 @@ export function CheckoutForm({
           </dl>
 
           {p.hasPix && <PixHighlight pixCents={pixTotal} savingsCents={Math.max(0, total - pixTotal)} percent={pricing.pixDiscountPercent} className="mt-4" />}
-          {quote?.days && cepDigits.length === 8 && <p className="mt-3 text-center text-[13px] font-semibold">Chega em até {quote.days} dias úteis</p>}
+          {quote?.days && cepDigits.length === 8 && <p className="mt-3 text-center text-[13px] font-semibold">Chega em até {daysText(quote.days)}</p>}
+          {failure && <SubmitFailure ref={failureRef} failure={failure} waHref={waHref} busy={submitting} onRetry={() => void send()} />}
           <button
             ref={mainPayRef}
             type="submit"
@@ -704,6 +871,11 @@ export function CheckoutForm({
           >
             {submitting ? "Abrindo pagamento…" : "Ir para o pagamento"}
           </button>
+          {submitting && slowNotice && (
+            <p role="status" className="mt-2 text-center text-sm font-medium text-neutral-800">
+              Está demorando um pouco mais. Aguarde só mais um instante.
+            </p>
+          )}
           {p.hasPix && (
             <p className="mt-2 text-center text-[12px] text-neutral-600">
               Na próxima tela, escolha <strong>Pix</strong> para pagar {formatBRL(pixTotal)}.

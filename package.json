@@ -9,6 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test:promo": "tsx scripts/promo-test.ts",
+    "test:checkout": "tsx --conditions react-server scripts/checkout-test.ts",
+    "smoke:checkout": "node scripts/smoke-checkout.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/migrate.mjs",
     "db:studio": "drizzle-kit studio",

@@ -11,7 +11,7 @@ import { isEmailConfigured } from "@/lib/email";
 import { isPaymentTestMode } from "@/lib/infinitepay";
 import { getSettings } from "@/lib/settings";
 import type { StoreSettings } from "@/lib/settings-schema";
-import { cn, formatBRL, formatCep, formatDateTime } from "@/lib/format";
+import { cn, daysText, deliveryPromiseText, formatBRL, formatCep, formatDateTime } from "@/lib/format";
 import { EVENTO_PESQUISA, recompensaDoEvento, recompensaVigente } from "@/lib/pos-venda";
 import { orderDiscountLabel } from "@/lib/promo";
 import { simulatePaymentAction } from "../../actions";
@@ -22,7 +22,7 @@ export const metadata: Metadata = { title: "Seu pedido", robots: { index: false 
 const STEPS = [
   { key: "pending_payment", label: "Pedido recebido" },
   { key: "paid", label: "Pagamento aprovado" },
-  { key: "in_production", label: "Em produção" },
+  { key: "in_production", label: "Em preparo" },
   { key: "shipped", label: "Enviado" },
   { key: "delivered", label: "Entregue" },
 ];
@@ -54,6 +54,8 @@ async function OrderContent({
   const paid = order.paymentStatus === "paid";
   const canceled = order.status === "canceled" || order.status === "refunded";
   const current = Math.max(0, STEPS.findIndex((s) => s.key === order.status));
+  // O prazo é o prometido nas Configurações (o mesmo do produto e do checkout); sem ele, o que foi calculado no pedido.
+  const prazo = deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax) ?? (order.shippingDays ? `até ${daysText(order.shippingDays)}` : null);
   // slugs dos produtos pagos (sem brinde) = item_group_id do catálogo da Meta: o anúncio de catálogo sabe o que já foi comprado
   const paidProductIds = [...new Set(order.items.flatMap((it) => (it.productId && it.unitPriceCents > 0 ? [it.productId] : [])))];
   const contentIds =
@@ -104,7 +106,7 @@ async function OrderContent({
           {testMode && (
             <div className="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
               <p className="font-semibold">Modo de teste</p>
-              <p className="mt-1">A InfinitePay ainda não está configurada. Simule a aprovação para testar o fluxo completo (e-mails, painel e produção).</p>
+              <p className="mt-1">A InfinitePay ainda não está configurada. Simule a aprovação para testar o fluxo completo (e-mails, painel e envio).</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <form action={simulatePaymentAction.bind(null, order.token, "pix")}>
                   <button className="bg-black px-4 py-2 text-xs font-bold tracking-wider text-white uppercase">Simular Pix aprovado</button>
@@ -218,7 +220,7 @@ async function OrderContent({
             <br />
             CEP {formatCep(order.cep)}
           </p>
-          {order.shippingDays && <p className="mt-2 text-neutral-500">Prazo estimado: até {order.shippingDays} dias úteis após a aprovação.</p>}
+          {prazo && <p className="mt-2 text-neutral-500">Prazo estimado: {prazo} após a aprovação.</p>}
         </div>
         <div>
           <h2 className="font-wide mb-2 text-xs font-bold tracking-[0.16em] uppercase">Pagamento</h2>

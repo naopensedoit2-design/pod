@@ -13,7 +13,7 @@ import { StoreRatingLink } from "@/components/store/store-reviews";
 import { PromoLine } from "@/components/store/promo-bar";
 import { usePricing } from "@/components/store/promo-client";
 import { WhatsAppHelp } from "@/components/store/whatsapp-help";
-import { cn, formatBRL, formatCep, pixPrice, variantLabel, whatsappHref } from "@/lib/format";
+import { cn, daysText, formatBRL, formatCep, pixPrice, variantLabel, whatsappHref } from "@/lib/format";
 import { GIFT, isShirt } from "@/lib/promo";
 
 const SIZE_ERROR = "Selecione um tamanho.";
@@ -28,7 +28,7 @@ type Props = {
   storeRating?: { average: number; count: number };
   /** WhatsApp da loja (Configurações → Empresa); vazio = sem o link de dúvida. */
   whatsapp?: string;
-  /** Prazo sem CEP ("10 a 15"), das Configurações → Vendas e frete; null = não mostra. */
+  /** Prazo prometido ("até 12 dias úteis" ou "10 a 15 dias úteis"), das Configurações → Vendas e frete; null = não mostra. */
   delivery?: string | null;
 };
 
@@ -305,7 +305,7 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
                   <circle cx="6.5" cy="17.5" r="1.8" />
                   <circle cx="17" cy="17.5" r="1.8" />
                 </svg>
-                <span>Feita para você: chega em cerca de {delivery} dias úteis</span>
+                <span>Feita para você: chega em {delivery}</span>
               </p>
             )}
             {waHref && <WhatsAppHelp href={waHref} className="mt-3" />}
@@ -537,7 +537,7 @@ function ShippingCalculator({ variantId, freeAbove, priceCents }: { variantId?: 
       else
         setState({
           loading: false,
-          result: `${data.quote.name}: ${data.quote.free ? "Grátis" : formatBRL(data.quote.priceCents)}${data.quote.days ? ` · até ${data.quote.days} dias úteis` : ""}`,
+          result: `${data.quote.name}: ${data.quote.free ? "Grátis" : formatBRL(data.quote.priceCents)}${data.quote.days ? ` · até ${daysText(data.quote.days)}` : ""}`,
         });
     } catch {
       setState({ loading: false, error: "Não foi possível calcular agora." });

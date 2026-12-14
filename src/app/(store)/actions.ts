@@ -60,7 +60,7 @@ const checkoutSchema = z.object({
     .string()
     .transform(onlyDigits)
     .refine((v) => v.length >= 10 && v.length <= 13, "Telefone inválido."),
-  document: z.string().transform(onlyDigits).refine(isValidCpf, "CPF inválido."),
+  document: z.string().transform(onlyDigits).refine(isValidCpf, "O CPF não parece certo. Confira os 11 números."),
   cep: z
     .string()
     .transform(onlyDigits)
@@ -100,6 +100,8 @@ export type CheckoutResult =
       fieldErrors?: Record<string, string>;
       /** Valores do servidor para a tela se atualizar (hora para a promoção e preço atual de cada variação). */
       refresh?: { serverNow: number; prices: Record<number, number> };
+      /** "link": o pedido foi criado, mas a InfinitePay não devolveu o link de pagamento (a tela oferece "Tentar de novo"). */
+      kind?: "link";
     };
 
 export async function createOrderAction(input: CheckoutInput): Promise<CheckoutResult> {
@@ -314,7 +316,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   } catch (err) {
     console.error("[checkout] InfinitePay", err);
     await addEvent(order.id, "checkout_error", `Falha ao criar link de pagamento: ${(err as Error).message}`);
-    return { ok: false, error: "Não conseguimos abrir o pagamento agora. Tente novamente em instantes." };
+    return { ok: false, kind: "link", error: "Não conseguimos abrir o pagamento agora. Tente novamente em instantes." };
   }
 }
 

@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import { safeLocal } from "@/lib/safe-storage";
 
 type Win = Window & {
   fbq?: (...args: unknown[]) => void;
@@ -59,21 +60,9 @@ function getCookie(name: string): string | null {
   return null;
 }
 
-function getLocal(key: string): string | null {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null; // localStorage bloqueado
-  }
-}
-
-function setLocal(key: string, value: string) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // localStorage bloqueado ou cheio
-  }
-}
+// localStorage bloqueado ou cheio: o safeLocal guarda na memória da aba (src/lib/safe-storage.ts) e nunca lança.
+const getLocal = (key: string): string | null => safeLocal.getItem(key);
+const setLocal = (key: string, value: string) => safeLocal.setItem(key, value);
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 /** Sem localStorage e sem cookie, a sessão vale só até a página recarregar (melhor que perder o evento). */

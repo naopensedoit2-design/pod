@@ -83,5 +83,8 @@ export async function quoteShipping(params: {
   if (sales.freeShippingThresholdCents > 0 && params.subtotalCents >= sales.freeShippingThresholdCents) {
     quote = { ...quote, priceCents: 0, free: true };
   }
+  // O prazo que o cliente vê é um só: o teto das Configurações ("até 12 dias úteis"), igual em todo o Brasil. O cálculo da
+  // YouDraw não é dado real por região; ele só vale quando o prazo prometido está desligado (máximo 0).
+  if (sales.deliveryDaysMax > 0) quote = { ...quote, days: sales.deliveryDaysMax };
   return { ok: true, quote };
 }

@@ -200,7 +200,7 @@ function pecasDoPedido(items: OrderItem[]) {
 
 /** Linha do tempo visual do pedido (sem depender do site da transportadora). */
 function statusLinha(atual: number) {
-  const passos = ["Pago", "Produzida", "A caminho", "Entregue"];
+  const passos = ["Pago", "Em preparo", "A caminho", "Entregue"];
   const cel = passos
     .map((p, i) => {
       const feito = i < atual, agora = i === atual;
