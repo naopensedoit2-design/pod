@@ -6,7 +6,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 - **Meta:** campanha Frio `120257261654170321` ativa (vendas, otimizada para carrinho, R$ 10/dia até 22/12), anúncios V6 curto e V7a (aprovados). Campanha Quente `120257228488620321` pausada a pedido do dono para o teste rodar 7 dias dentro do teto de R$ 100.
 - **Medição:** a compra paga de teste (#1009) não chegou à Meta (o pixel só contava se a pessoa voltasse à página do pedido). Feito: envio da compra pelo servidor no pagamento (API de Conversões), com o mesmo id do navegador (commit `b8f4ac5`). **Falta o dono criar o token** no Gerenciador de Eventos e pôr em `META_CAPI_TOKEN` na Vercel; sem ele o código não faz nada.
 - Botão "Ir para o pagamento" fica visível enquanto digita (conferido no ar).
-- E-mail "Chegou!" com pedido de avaliação e foto: pronto e mostrado ao dono, **não publicado** (esperando o ok).
+- E-mail "Chegou!" com pedido de avaliação (botão para as avaliações do produto) e foto vestindo: aprovado pelo dono e publicado (commit `2ab341b`).
 
 ## 14/12/2026 (tarde/noite) — compra de teste paga e provada
 - **Pedido #1009 (item de teste R$ 5 + frete, Pix):** pago, e-mail de confirmação ao cliente (de pedidos@, reply-to contato@), aviso interno ao dono (2 endereços; aparece duplicado no Gmail "Todas as caixas" por serem 2 contas dele), recibos da InfinitePay. Resposta ao e-mail chegou em contato@. Cupom TESTE (frete grátis) funcionou. Aviso "falha YouDraw" no e-mail interno é esperado para item sem SKU.
