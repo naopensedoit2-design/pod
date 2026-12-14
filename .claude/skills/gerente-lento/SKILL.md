@@ -65,6 +65,7 @@ Quando a conversa ficar longa (cada resposta relê tudo e gasta o limite do dono
 
 ## Princípios
 
+- **Palavras proibidas nos textos para clientes** (decisão do dono, 14/12): "sob demanda", "sob encomenda", "produção", "produzida" e "®". O cliente não precisa saber como a peça é feita: falar em "preparada para você", "em preparo", "enviada" e "chega em até 12 dias úteis". Vale também para e-mails, páginas e anúncios.
 - **O norte é vender** (diretriz do dono, 14/12): mais vendas, com margem saudável e CAC sustentável. Toda ação é priorizada por impacto em vendas, custo, esforço e risco (`gestao/CRESCIMENTO.md`). Métrica de vaidade nunca entra na frente de resultado financeiro. Sem aumentar verba de aquisição antes de os 3 portões passarem.
 - Uma prioridade por vez; o que não é prioridade vai para o `PLANO.md`, não para a conversa.
 - Dizer a verdade sobre o estado: "criado" não é "no ar"; "enviado" não é "conferido".

@@ -6,6 +6,21 @@ Criado em 14/12/2026, a pedido do dono, e **aprovado por ele no mesmo dia**. **P
 
 Desde 05/12, 7 pessoas abriram o checkout e nenhuma tocou em "pagar". Cada pessoa com carrinho custou cerca de R$ 15 em anúncio. Se o checkout continuar assim, mais verba só traz mais gente que desiste no mesmo lugar.
 
+## Plano enxuto (decisão de 14/12, depois da compra de teste do dono)
+
+O dono fez a compra de teste nº 1 no iPhone: a experiência foi tranquila, a InfinitePay ofereceu Apple Pay, e ele comparou com os checkouts da Nike e da Gymshark e achou o nosso bom. Direção dele: **só evitar erros na hora da compra.** O Pacote 1 já tirou os atritos medidos. O desenho completo do especialista (`UX-CHECKOUT.md`, pacotes UX-1, UX-2 e UX-3) fica **guardado**: só se reabre se, com 20 ou mais checkouts abertos, menos de 30% chegarem a pagar.
+
+**Pacote Enxuto (E1): sem erro e sem a palavra "produção"**
+1. **Prazo "até 12 dias úteis"** (decisão do dono) no produto, no checkout e na página do pedido. O número vem das Configurações (hoje 13, fixo; não é dado real por região). Ajustar a frase para "chega em até 12 dias úteis". Acompanhar as primeiras entregas: se alguma passar de 12, subir o número.
+2. **Tirar "produção/produzida" dos textos para clientes:** no checkout ("Produção + entrega" vira "Entrega: até 12 dias úteis"), na página do pedido ("Em produção" vira "Em preparo"), no e-mail ("Produzida" vira "Em preparo"), nos Termos de uso ("pagamento, produção, entrega" vira "pagamento, preparo, entrega") e na Política de Privacidade ("a empresa de produção" vira "o parceiro que prepara e envia o pedido"; continua dizendo a verdade sobre o compartilhamento de dados). As duas páginas se editam no painel.
+3. **Robustez:** acesso seguro ao armazenamento do navegador (hoje, se o navegador recusar, a loja inteira falha); mensagens claras quando algo falha no envio (sem internet, demora, valores mudaram, falha ao criar o link de pagamento) com botão "Tentar de novo"; o erro leva ao campo certo.
+4. **CPF indolor:** frase "Para registrar o envio no seu nome.", tecla "Concluir" (não envia o pedido) e CPF não guardado no aparelho.
+5. **Teste de fumaça do checkout, só leitura:** um script que abre produto, escolhe tamanho, compra, vai ao carrinho e ao checkout, digita um CEP público e confere que o botão de pagar existe, **sem pagar**. Roda depois de cada publicação para pegar erro antes do cliente.
+
+**Pendências que dependem do dono:** compra de teste **paga** (para provar pagamento, aviso da InfinitePay, e-mail de confirmação e pedido na YouDraw); chave Pix que aparece na InfinitePay (hoje é o e-mail pessoal antigo); MEI.
+
+**Resultado da compra de teste nº 1 (14/12, 01:05 e 01:12 de Brasília):** os pedidos #1006 e #1007 foram criados e levaram à InfinitePay, mas ficaram "Aguardando pagamento": **ninguém pagou**. Por isso não houve e-mail: hoje **não existe e-mail na criação do pedido**; o "pedido confirmado" só sai depois do pagamento, e o lembrete de pedido não pago sai de 1 a 48 horas depois. A origem "teste" foi gravada (a medição de origem funciona). Os dois pedidos de teste ficam fora das contas de conversão.
+
 ## O que significa "redondo" (critérios de pronto)
 
 O checkout só está pronto quando os 8 itens passam. Cada um se mede, não é opinião.
@@ -59,7 +74,7 @@ O checkout só está pronto quando os 8 itens passam. Cada um se mede, não é o
 
 Mensagem pronta para o dono mandar ao suporte da InfinitePay:
 
-> "Uso o Checkout Integrado por API. 1) É possível abrir o link já na aba Pix, ou limitar o link ao Pix? 2) Dá para mostrar o preço do Pix antes de o cliente escolher o método? 3) Como evitar o cadastro e o código de verificação quando já mando nome, e-mail e telefone?"
+> "Uso o Checkout Integrado por API. 1) É possível abrir o link já na aba Pix, ou limitar o link ao Pix? 2) Dá para mostrar o preço do Pix antes de o cliente escolher o método? 3) Como evitar o cadastro e o código de verificação quando já mando nome, e-mail e telefone? 4) Na tela de pagamento aparece a chave Pix da minha conta (um e-mail pessoal antigo). Como trocar por um e-mail da empresa ou mostrar o nome da marca?"
 
 ## Limites (o gerente executa sem pedir de novo, exceto nestes casos)
 

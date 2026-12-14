@@ -86,6 +86,8 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - Gastar créditos de IA em mais fotos e estampas sem tráfego para mostrá-las.
 - Postar sem link, sem UTM e sem pergunta de negócio por trás.
 - Otimizar curtida, alcance ou seguidor.
+- Redesenho completo do checkout (UX-1, UX-2 e UX-3): guardado em `UX-CHECKOUT.md`. O dono achou o checkout bom na compra de teste e pediu foco em evitar erros (Pacote Enxuto em `PLANO-CHECKOUT.md`). Só reabrir se, com 20 ou mais checkouts abertos, menos de 30% pagarem.
+- Anúncio que promete presente de Natal: o prazo é de até 12 dias úteis, sem garantia de chegar antes do Natal.
 - WhatsApp para a lista de 34 contatos (32 depoimentos de antes do site e 2 compradores): descartado pelo dono em 14/12. Só voltar ao assunto com um fato novo.
 - Usar "sob demanda" nos textos para clientes (regra da marca), mesmo que a auditoria tenha sugerido.
 
