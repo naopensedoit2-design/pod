@@ -62,7 +62,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 
 | # | Ação | Quem | Custo | Impacto | Conf. | Esforço | Risco | Prior. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | WhatsApp do desconto progressivo para os 34 contatos quentes (15/12; mensagem em `mensagens/whatsapp-progressivo.md`) | dono | R$ 0 | 4 | 3 | 1 | 1 | 6,0 |
+| 1 | ~~WhatsApp do progressivo para os 34 contatos quentes~~ | dono | R$ 0 | - | - | - | - | **descartado pelo dono em 14/12** |
 | 2 | Auditoria de medição: pixel × banco, origem que acompanha o pedido, disparo duplo do pixel | `operador-loja` | R$ 0 | 4 | 4 | 2 | 1 | 5,3 |
 | 3 | Auditoria mobile do carrinho → checkout (3 tamanhos de tela) com lista de atritos e medidas | `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
 | 4 | Foto vestindo e avaliação dos 2 compradores, publicadas na página (prova social real) | dono | R$ 0 | 3 | 3 | 1 | 1 | 4,5 |
@@ -80,6 +80,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - Gastar créditos de IA em mais fotos e estampas sem tráfego para mostrá-las.
 - Postar sem link, sem UTM e sem pergunta de negócio por trás.
 - Otimizar curtida, alcance ou seguidor.
+- WhatsApp para a lista de 34 contatos (32 depoimentos de antes do site e 2 compradores): descartado pelo dono em 14/12. Só voltar ao assunto com um fato novo.
 
 ## Ritmo e fontes de dados
 
@@ -92,5 +93,5 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 
 | # | Hipótese | Medida de sucesso | Início | Resultado |
 | --- | --- | --- | --- | --- |
-| E-01 | O WhatsApp com o progressivo vende para quem já conhece a marca | 2 ou mais pedidos em 7 dias entre os 34 contatos (≥ 6%) | 15/12 | pendente |
+| E-01 | O WhatsApp com o progressivo vende para quem já conhece a marca | 2 ou mais pedidos em 7 dias entre os 34 contatos (≥ 6%) | 15/12 | descartado pelo dono em 14/12 |
 | E-02 | Remarketing de visitas custa pouco por visita e traz de volta quem já viu | custo por visita ≤ R$ 0,25 e 1 ou mais pedido em 14 dias | 12/12 | rodando: R$ 0,05 por visualização, 3 visitas, 0 pedidos até 13/12 |

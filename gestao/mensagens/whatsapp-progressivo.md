@@ -1,4 +1,6 @@
-# WhatsApp do desconto progressivo (mandar em 15/12)
+# WhatsApp do desconto progressivo
+
+> **DESCARTADO pelo dono em 14/12.** Não usar nem sugerir de novo sem um fato novo. O texto fica só como registro.
 
 Para os clientes antigos (as 32 pessoas das avaliações "Antes do site") e os 2 compradores do site. Troque [nome] e [seu nome].
 
