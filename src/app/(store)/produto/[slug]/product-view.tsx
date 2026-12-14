@@ -147,7 +147,7 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
   }
 
   return (
-    <div className="mx-auto grid max-w-[1600px] gap-6 pt-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(360px,1fr)] lg:gap-8 lg:px-8">
+    <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 pt-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(360px,1fr)] lg:gap-8 lg:px-8">
       {/* Galeria */}
       <div>
         <div className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto lg:hidden">
@@ -562,11 +562,15 @@ function ShippingCalculator({ variantId, freeAbove, priceCents }: { variantId?: 
           value={cep}
           onChange={(e) => setCep(formatCep(e.target.value))}
           inputMode="numeric"
+          autoComplete="postal-code"
+          enterKeyHint="go"
           placeholder="CEP DE ENTREGA"
           aria-label="CEP de entrega"
-          className="min-w-0 flex-1 border border-neutral-300 px-3 py-2.5 text-sm tracking-wide outline-none focus:border-black"
+          // text-base (16 px): abaixo disso o iPhone dá zoom ao tocar. w-0 + flex-1: encolhe com a linha, sem empurrar a página
+          // além da tela em celulares de 360 a 375 px. h-11: alvo de toque de 44 px.
+          className="h-11 w-0 min-w-0 flex-1 border border-neutral-300 px-3 text-base tracking-wide outline-none focus:border-black"
         />
-        <button type="submit" disabled={state.loading} className="bg-neutral-200 px-5 text-[12px] font-medium tracking-[0.12em] uppercase hover:bg-neutral-300">
+        <button type="submit" disabled={state.loading} className="h-11 bg-neutral-200 px-5 text-[12px] font-medium tracking-[0.12em] uppercase hover:bg-neutral-300">
           {state.loading ? "..." : "Calcular"}
         </button>
       </form>

@@ -5,15 +5,21 @@ import { useEffect } from "react";
 import { useCart } from "@/components/store/cart-store";
 import { track } from "@/components/store/tracking";
 
+/** O evento de compra só sai nas primeiras 6 h depois do pagamento (quem abre o link do pedido depois não conta de novo). */
+const PURCHASE_WINDOW_MS = 6 * 3600_000;
+
 /** Limpa o carrinho do pedido recém-criado, dispara o evento de compra e atualiza a página enquanto o pagamento não chega. */
 export function OrderClientEffects({
   token,
   paid,
+  paidAtMs,
   totalCents,
   contentIds,
 }: {
   token: string;
   paid: boolean;
+  /** Quando o pagamento foi aprovado (ms desde 1970); null = sem data. */
+  paidAtMs: number | null;
   totalCents: number;
   contentIds: string[];
 }) {
@@ -32,8 +38,10 @@ export function OrderClientEffects({
     }
   }, [token, clear]);
 
+  // Purchase uma vez por pedido: só se o pagamento é de menos de 6 h (o link do pedido também abre em outro aparelho ou
+  // navegador, dias depois, e cada abertura virava uma compra a mais no pixel) e uma vez por navegador (localStorage).
   useEffect(() => {
-    if (!paid) return;
+    if (!paid || paidAtMs == null || Date.now() - paidAtMs > PURCHASE_WINDOW_MS) return;
     try {
       const key = `loja-compra-${token}`;
       if (!localStorage.getItem(key)) {
@@ -43,7 +51,7 @@ export function OrderClientEffects({
     } catch {
       // ignore
     }
-  }, [paid, token, totalCents, contentIds]);
+  }, [paid, paidAtMs, token, totalCents, contentIds]);
 
   useEffect(() => {
     if (paid) return;

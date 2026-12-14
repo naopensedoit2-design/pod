@@ -49,10 +49,16 @@ export function NewsletterForm({
           type="email"
           name="email"
           required
+          autoComplete="email"
+          inputMode="email"
+          enterKeyHint="send"
           placeholder="seu@email.com"
           aria-label="Seu e-mail"
           className={cn(
-            "min-w-0 flex-1 bg-transparent px-4 py-3 text-sm outline-none",
+            // text-base (16 px): abaixo disso o iPhone dá zoom ao tocar. w-0 + flex-1: o campo encolhe com a linha em vez de
+            // empurrar a página para além da tela em celulares de 360 a 375 px (no empilhado, abaixo de 480 px, ele ocupa a linha).
+            "min-w-0 flex-1 bg-transparent px-4 py-3 text-base outline-none",
+            stack ? "w-full min-[480px]:w-0" : "w-0",
             dark ? "text-cream placeholder:text-cream/60" : "placeholder:text-neutral-400",
           )}
         />

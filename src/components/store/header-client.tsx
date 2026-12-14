@@ -19,14 +19,15 @@ export function CartButton() {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="relative p-1 transition-opacity hover:opacity-60"
+      // alvo de toque de 44 px no celular (32 px no desktop, como antes)
+      className="relative flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-60 lg:h-8 lg:w-8"
       aria-label={`Abrir carrinho (${hydrated ? count : 0} itens)`}
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
         <path d="M5 8h14l-1 13H6L5 8z" strokeLinejoin="round" />
         <path d="M9 8V6a3 3 0 0 1 6 0v2" />
       </svg>
-      <span className="absolute -top-1.5 -right-2 min-w-[22px] rounded-[3px] bg-brand px-1 text-center text-[11px] leading-[18px] font-bold text-white tabular-nums">
+      <span className="absolute top-2 right-1.5 min-w-[22px] rounded-[3px] bg-brand px-1 text-center text-[11px] leading-[18px] font-bold text-white tabular-nums lg:-top-1.5 lg:-right-2">
         {String(hydrated ? count : 0).padStart(2, "0")}
       </span>
     </button>
@@ -48,7 +49,12 @@ export function SearchButton() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="p-1 transition-opacity hover:opacity-60" aria-label="Buscar">
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-60 lg:h-8 lg:w-8"
+        aria-label="Buscar"
+      >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-4-4" strokeLinecap="round" />
@@ -102,7 +108,7 @@ export function MobileMenu({ menu, utilityLinks }: { menu: MenuItem[]; utilityLi
   }, [open]);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="-ml-1 p-1" aria-label="Abrir menu">
+      <button type="button" onClick={() => setOpen(true)} className="-ml-2 flex h-11 w-11 items-center justify-center" aria-label="Abrir menu">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <path d="M3 7h18M3 12h18M3 17h18" strokeLinecap="round" />
         </svg>
@@ -119,7 +125,7 @@ export function MobileMenu({ menu, utilityLinks }: { menu: MenuItem[]; utilityLi
         >
           <div className="flex h-16 items-center justify-between border-b px-5">
             <span className="font-wide text-xs font-bold tracking-[0.2em] uppercase">Menu</span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Fechar menu" className="p-1 text-2xl leading-none">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Fechar menu" className="-mr-2.5 flex h-11 w-11 items-center justify-center text-2xl leading-none">
               ×
             </button>
           </div>

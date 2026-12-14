@@ -25,7 +25,7 @@ export function SortSelect() {
           else next.delete("ordem");
           router.push(`${pathname}${next.size ? `?${next}` : ""}`);
         }}
-        className="border border-neutral-300 bg-white px-3 py-2 text-sm text-black outline-none focus:border-black"
+        className="border border-neutral-300 bg-white px-3 py-2 text-base text-black outline-none focus:border-black"
       >
         {OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>

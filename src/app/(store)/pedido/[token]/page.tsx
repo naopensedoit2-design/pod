@@ -63,7 +63,13 @@ async function OrderContent({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 lg:py-14">
-      <OrderClientEffects token={order.token} paid={paid} totalCents={order.paidAmountCents ?? order.totalCents} contentIds={contentIds} />
+      <OrderClientEffects
+        token={order.token}
+        paid={paid}
+        paidAtMs={order.paidAt?.getTime() ?? null}
+        totalCents={order.paidAmountCents ?? order.totalCents}
+        contentIds={contentIds}
+      />
       {bilhete && (
         <div role="status" className="mb-8 flex flex-wrap items-center justify-between gap-3 border-2 border-dashed border-brand bg-cream px-4 py-3.5 sm:px-5">
           <p className="text-sm leading-relaxed sm:text-[15px]">

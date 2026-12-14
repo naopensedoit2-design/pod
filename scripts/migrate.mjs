@@ -530,16 +530,37 @@ async function applyDespesasIniciais(sql) {
   console.log("[migrate] despesas iniciais lançadas.");
 }
 
-/** Relatório do funil no log do build (só números, sem dados pessoais): sessões por etapa e pedidos, por origem. */
+/** "86 sessões / 120 eventos": sessões (pessoas/navegadores distintos) e eventos lado a lado. O pixel da Meta conta
+ * eventos (cada toque em Comprar), então é o número de eventos que se compara com ele; sessões dizem quantas pessoas. */
+function sessoesEventos(r) {
+  const s = r?.sessoes ?? 0;
+  const e = r?.eventos ?? 0;
+  return `${s} ${s === 1 ? "sessão" : "sessões"} / ${e} ${e === 1 ? "evento" : "eventos"}`;
+}
+
+/** As quatro etapas do funil de uma origem (ou do dia), cada uma com sessões e eventos. t = { view, add_to_cart, ... }. */
+function linhaEtapas(t, semCheckoutView = "0 sessões / 0 eventos") {
+  return (
+    `viu ${sessoesEventos(t.view)} · carrinho ${sessoesEventos(t.add_to_cart)} · ` +
+    `abriu checkout ${t.checkout_view ? sessoesEventos(t.checkout_view) : semCheckoutView} · enviou checkout ${sessoesEventos(t.checkout)}`
+  );
+}
+
+/** Relatório do funil no log do build (só números, sem dados pessoais): sessões e eventos por etapa e pedidos, por origem. */
 async function reportFunil(sql) {
   const desde = "2026-11-29T00:00:00-03:00";
   const etapas = await sql`
-    select coalesce(nullif(utm_source, ''), 'sem-utm') as origem, type, count(distinct session_id)::int as sessoes
+    select coalesce(nullif(utm_source, ''), 'sem-utm') as origem, type,
+           count(distinct session_id)::int as sessoes, count(*)::int as eventos
     from product_events where created_at >= ${desde} group by 1, 2 order by 1, 2`;
   const porOrigem = {};
-  for (const r of etapas) (porOrigem[r.origem] ??= {})[r.type] = r.sessoes;
-  for (const [origem, t] of Object.entries(porOrigem))
-    console.log(`[funil] ${origem}: viu ${t.view ?? 0} · carrinho ${t.add_to_cart ?? 0} · abriu checkout ${t.checkout_view ?? "-"} · enviou checkout ${t.checkout ?? 0}`);
+  for (const r of etapas) (porOrigem[r.origem] ??= {})[r.type] = r;
+  for (const [origem, t] of Object.entries(porOrigem)) console.log(`[funil] ${origem}: ${linhaEtapas(t, "-")}`);
+  // Todas as origens juntas (a mesma sessão pode aparecer em duas origens, então as sessões não são a soma das linhas acima)
+  const totais = await sql`
+    select type, count(distinct session_id)::int as sessoes, count(*)::int as eventos
+    from product_events where created_at >= ${desde} group by 1`;
+  console.log(`[funil] todas as origens: ${linhaEtapas(Object.fromEntries(totais.map((r) => [r.type, r])), "-")}`);
   const pedidos = await sql`
     select coalesce(nullif(utm->>'utm_source', ''), 'sem-utm') as origem, status, count(*)::int as n,
            count(*) filter (where created_at >= now() - interval '48 hours')::int as n48h
@@ -614,12 +635,12 @@ async function reportPedidos(sql) {
     );
   }
   const dias = await sql`
-    select to_char(created_at at time zone 'America/Sao_Paulo', 'DD/MM') as dia, type, count(distinct session_id)::int as s
+    select to_char(created_at at time zone 'America/Sao_Paulo', 'DD/MM') as dia, type,
+           count(distinct session_id)::int as sessoes, count(*)::int as eventos
     from product_events where created_at >= now() - interval '10 days' group by 1, 2 order by 1, 2`;
   const porDia = {};
-  for (const r of dias) (porDia[r.dia] ??= {})[r.type] = r.s;
-  for (const [dia, t] of Object.entries(porDia))
-    console.log(`[funil-dia] ${dia}: viu ${t.view ?? 0} · carrinho ${t.add_to_cart ?? 0} · abriu checkout ${t.checkout_view ?? 0} · enviou ${t.checkout ?? 0}`);
+  for (const r of dias) (porDia[r.dia] ??= {})[r.type] = r;
+  for (const [dia, t] of Object.entries(porDia)) console.log(`[funil-dia] ${dia}: ${linhaEtapas(t)}`);
 }
 
 /** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).

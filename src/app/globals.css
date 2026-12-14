@@ -135,9 +135,11 @@ body {
   }
 }
 
-/* Campos do painel e do checkout */
+/* Campos do checkout e do rastreio de pedido. Letra de 16 px: com menos que isso o Safari do iPhone dá zoom na tela
+   ao tocar no campo. scroll-margin: ao focar ou rolar até o campo, sobra espaço acima (cabeçalho fixo) e abaixo (barra
+   fixa de pagar), para ele não ficar escondido atrás deles. */
 .field {
-  @apply block w-full rounded-none border border-neutral-300 bg-white px-3 py-2.5 text-[15px] text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-900;
+  @apply block w-full scroll-mt-24 scroll-mb-28 rounded-none border border-neutral-300 bg-white px-3 py-2.5 text-[16px] text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-900;
 }
 .field-error {
   @apply border-red-600 focus:border-red-600;

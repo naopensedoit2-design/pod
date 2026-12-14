@@ -31,11 +31,49 @@ type Form = {
 
 const EMPTY: Form = { email: "", name: "", phone: "", document: "", cep: "", street: "", number: "", complement: "", neighborhood: "", city: "", state: "" };
 const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+/** Campos na ordem em que aparecem na tela: o primeiro com erro é o que a tela mostra de novo. */
+const FIELD_ORDER = ["email", "name", "document", "phone", "cep", "street", "number", "complement", "neighborhood", "city", "state"] as const;
 
 type Quote = { name: string; priceCents: number; days: number | null; free: boolean };
 type AppliedCoupon = QuoteCoupon;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+type CepAddress = { street: string; neighborhood: string; city: string; state: string };
+
+async function getJson(url: string, timeoutMs: number): Promise<unknown> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: ctl.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Endereço do CEP: ViaCEP e, se ele falhar (fora do ar, lento, resposta quebrada ou CEP que ele não acha), a BrasilAPI.
+ * null = nenhum dos dois respondeu: o cliente preenche rua, bairro, cidade e UF à mão.
+ */
+async function lookupCep(cep: string): Promise<CepAddress | null> {
+  try {
+    const d = (await getJson(`https://viacep.com.br/ws/${cep}/json/`, 5000)) as { erro?: unknown; logradouro?: string; bairro?: string; localidade?: string; uf?: string };
+    if (d && !d.erro && (d.uf || d.localidade)) return { street: d.logradouro ?? "", neighborhood: d.bairro ?? "", city: d.localidade ?? "", state: d.uf ?? "" };
+  } catch {
+    // ViaCEP fora do ar, lento ou sem CORS: tenta a BrasilAPI
+  }
+  try {
+    const d = (await getJson(`https://brasilapi.com.br/api/cep/v1/${cep}`, 6000)) as { street?: string; neighborhood?: string; city?: string; state?: string };
+    if (d && (d.state || d.city)) return { street: d.street ?? "", neighborhood: d.neighborhood ?? "", city: d.city ?? "", state: d.state ?? "" };
+  } catch {
+    // os dois fora do ar: preenchimento manual
+  }
+  return null;
+}
+
+const isField = (el: EventTarget | null) => el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement;
 
 export function CheckoutForm({
   pricing: basePricing,
@@ -81,14 +119,18 @@ export function CheckoutForm({
   const itemCount = lines.reduce((n, l) => n + l.quantity, 0);
   const mainPayRef = useRef<HTMLButtonElement>(null);
   const [mainPayVisible, setMainPayVisible] = useState(false);
+  // Um campo está com o cursor (teclado aberto): a barra fixa de pagar sai do caminho.
+  const [typing, setTyping] = useState(false);
   const viewedCheckout = useRef(false);
 
-  // Rastreio próprio: a sessão abriu o checkout (mede carrinho → checkout → envio → pagamento).
+  // A sessão abriu o checkout, uma vez por carga da página. Banco: checkout_view (mede carrinho → checkout → envio →
+  // pagamento). Meta: InitiateCheckout, sem `items` de propósito: o "checkout" do banco é o clique em pagar (AddPaymentInfo).
   useEffect(() => {
     if (!hydrated || !lines.length || viewedCheckout.current) return;
     viewedCheckout.current = true;
     trackInterest("checkout_view", lines.map((l) => ({ productId: l.productId, variantId: l.variantId })));
-  }, [hydrated, lines]);
+    track("InitiateCheckout", { value: total, contentIds: lines.map((l) => l.slug), contentType: "product_group" });
+  }, [hydrated, lines, total]);
 
   // Celular: barra fixa de pagamento, que some quando o botão do resumo aparece; o "Ajuda" flutuante sai do caminho.
   useEffect(() => {
@@ -202,7 +244,7 @@ export function CheckoutForm({
     [lines],
   );
 
-  // CEP completo: busca endereço (ViaCEP) e calcula o frete.
+  // CEP completo: busca endereço (ViaCEP, com a BrasilAPI de plano B) e calcula o frete.
   const cepDigits = onlyDigits(form.cep);
   useEffect(() => {
     if (cepDigits.length !== 8) {
@@ -211,21 +253,18 @@ export function CheckoutForm({
     }
     let cancelled = false;
     (async () => {
-      try {
-        const r = await fetch(`https://viacep.com.br/ws/${cepDigits}/json/`);
-        const d = await r.json();
-        if (!cancelled && !d.erro) {
-          setForm((f) => ({
-            ...f,
-            street: d.logradouro || f.street,
-            neighborhood: d.bairro || f.neighborhood,
-            city: d.localidade || f.city,
-            state: d.uf || f.state,
-          }));
-        }
-      } catch {
-        // ViaCEP fora do ar: o cliente preenche manualmente
-      }
+      const a = await lookupCep(cepDigits);
+      if (cancelled || !a) return; // sem resposta dos dois: o cliente preenche manualmente
+      setForm((f) => ({
+        ...f,
+        street: a.street || f.street,
+        neighborhood: a.neighborhood || f.neighborhood,
+        city: a.city || f.city,
+        state: a.state || f.state,
+      }));
+      // O cliente ainda está no CEP: leva o cursor para o que falta, o número (ou a rua, se o CEP não traz rua). Quem já
+      // foi para outro campo, ou abriu a página com o CEP salvo, não tem o foco tirado do lugar.
+      if (document.activeElement?.id === "cep") document.getElementById(a.street ? "number" : "street")?.focus();
     })();
     void fetchQuote(cepDigits);
     return () => {
@@ -271,7 +310,8 @@ export function CheckoutForm({
     setSubmitting(true);
     setFormError("");
     setErrors({});
-    track("InitiateCheckout", {
+    // Clique em pagar: AddPaymentInfo na Meta e "checkout" (enviou) no banco. O InitiateCheckout já saiu ao abrir a página.
+    track("AddPaymentInfo", {
       value: total,
       contentIds: lines.map((l) => l.slug),
       contentType: "product_group",
@@ -297,7 +337,17 @@ export function CheckoutForm({
         setFormError(res.error);
         setSubmitting(false);
         submitted.current = false;
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        // Erro de campo: a tela vai ao primeiro campo com erro (na ordem da tela), não ao topo, onde ele pode estar a
+        // 3 ou 4 telas de distância. Erro geral (sem campo): o aviso fica no topo.
+        const firstKey = FIELD_ORDER.find((k) => res.fieldErrors?.[k]);
+        const target = firstKey ? document.getElementById(firstKey) : null;
+        if (target) {
+          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+          target.focus({ preventScroll: true });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
         return;
       }
       try {
@@ -334,18 +384,49 @@ export function CheckoutForm({
     `Oi! Estou finalizando uma compra no site da LENTO e tenho uma dúvida.${pecas.length ? ` ${pecas.length > 1 ? "Peças" : "Peça"}: ${pecas.join(", ")}${lines.length > 3 ? " e mais" : ""}.` : ""}`,
   );
 
+  // enterKeyHint "next": a tecla do celular diz "Próximo" (e onKeyDown, abaixo, faz o Enter ir para o campo seguinte).
   const input = (k: keyof Form, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className={props.className}>
       <label htmlFor={k} className="label">
         {label}
       </label>
-      <input id={k} name={k} value={form[k]} onChange={set(k)} {...props} className={cn("field", errors[k] && "field-error")} aria-invalid={Boolean(errors[k])} />
+      <input
+        id={k}
+        name={k}
+        value={form[k]}
+        onChange={set(k)}
+        enterKeyHint="next"
+        {...props}
+        className={cn("field", errors[k] && "field-error")}
+        aria-invalid={Boolean(errors[k])}
+      />
       {errors[k] && <p className="mt-1 text-xs text-red-600">{errors[k]}</p>}
     </div>
   );
 
+  // Enter num campo vai para o próximo, em vez de enviar o pedido com o formulário pela metade (no iPhone a tecla
+  // "Próximo" manda um Enter; no Android ela já troca de campo sozinha). No último campo, o Enter envia como antes.
+  function onFormKeyDown(e: React.KeyboardEvent<HTMLFormElement>) {
+    const el = e.target;
+    if (e.key !== "Enter" || e.nativeEvent.isComposing || !(el instanceof HTMLInputElement) || !el.classList.contains("field")) return;
+    const fields = [...e.currentTarget.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".field")].filter((f) => !f.disabled);
+    const next = fields[fields.indexOf(el) + 1];
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+  }
+
   return (
-    <form onSubmit={submit} className="mx-auto max-w-6xl px-4 pt-8 pb-28 lg:grid lg:grid-cols-[1fr_400px] lg:gap-12 lg:py-12" noValidate>
+    <form
+      onSubmit={submit}
+      onKeyDown={onFormKeyDown}
+      onFocus={(e) => isField(e.target) && setTyping(true)}
+      onBlur={(e) => {
+        if (!isField(e.relatedTarget)) setTyping(false);
+      }}
+      className="mx-auto max-w-6xl px-4 pt-8 pb-28 lg:grid lg:grid-cols-[1fr_400px] lg:gap-12 lg:py-12"
+      noValidate
+    >
       <div className="space-y-10">
         <div>
           <h1 className="font-wide text-2xl font-extrabold tracking-[0.1em] uppercase">Finalizar compra</h1>
@@ -391,31 +472,34 @@ export function CheckoutForm({
           <legend className="font-wide mb-4 text-sm font-bold tracking-[0.16em] uppercase">1. Seus dados</legend>
           {input("email", "E-mail", { type: "email", autoComplete: "email", required: true, inputMode: "email", onBlur: () => saveLead() })}
           {input("name", "Nome completo", { autoComplete: "name", required: true, onBlur: () => saveLead() })}
-          <div className="grid gap-4 sm:grid-cols-2">
-            {input("document", "CPF", { inputMode: "numeric", required: true, placeholder: "000.000.000-00" })}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {/* CPF e número não têm código padrão de preenchimento automático: "off" evita que o navegador ponha ali o
+                telefone ou a rua inteira (e que o CPF fique guardado no histórico de campos do aparelho). O próprio
+                formulário já guarda o que a pessoa digitou (loja-checkout). */}
+            {input("document", "CPF", { inputMode: "numeric", autoComplete: "off", required: true, placeholder: "000.000.000-00" })}
             {input("phone", "Celular / WhatsApp", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true, placeholder: "(11) 99999-9999" })}
           </div>
         </fieldset>
 
         <fieldset className="space-y-4">
           <legend className="font-wide mb-4 text-sm font-bold tracking-[0.16em] uppercase">2. Entrega</legend>
-          <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[180px_1fr]">
             {input("cep", "CEP", { inputMode: "numeric", autoComplete: "postal-code", required: true, placeholder: "00000-000" })}
             <div className="hidden sm:block" />
           </div>
-          <div className="grid gap-4 sm:grid-cols-[1fr_140px]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_140px]">
             {input("street", "Rua", { autoComplete: "address-line1", required: true })}
-            {input("number", "Número", { required: true })}
+            {input("number", "Número", { autoComplete: "off", required: true })}
           </div>
           {input("complement", "Complemento (opcional)", { autoComplete: "address-line2" })}
-          <div className="grid gap-4 sm:grid-cols-[1fr_1fr_110px]">
-            {input("neighborhood", "Bairro", { required: true })}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_1fr_110px]">
+            {input("neighborhood", "Bairro", { autoComplete: "address-level3", required: true })}
             {input("city", "Cidade", { autoComplete: "address-level2", required: true })}
             <div>
               <label htmlFor="state" className="label">
                 UF
               </label>
-              <select id="state" value={form.state} onChange={set("state")} className={cn("field", errors.state && "field-error")}>
+              <select id="state" name="state" autoComplete="address-level1" value={form.state} onChange={set("state")} className={cn("field", errors.state && "field-error")}>
                 <option value="">—</option>
                 {UFS.map((u) => (
                   <option key={u} value={u}>
@@ -561,7 +645,12 @@ export function CheckoutForm({
                     }}
                     placeholder="Cupom de desconto"
                     aria-label="Cupom de desconto"
-                    className="min-w-0 flex-1 border border-neutral-300 px-3 py-2 text-sm uppercase outline-none focus:border-black"
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="go"
+                    className="w-0 min-w-0 flex-1 border border-neutral-300 px-3 py-2.5 text-base uppercase outline-none focus:border-black"
                   />
                   <button type="button" onClick={applyCoupon} className="bg-neutral-900 px-4 text-xs font-bold tracking-wider text-white uppercase">
                     Aplicar
@@ -643,23 +732,28 @@ export function CheckoutForm({
         <div
           className={cn(
             "fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] transition-transform lg:hidden",
-            mainPayVisible && "translate-y-full",
+            // some quando o botão do resumo está na tela e enquanto um campo tem o cursor (o teclado já ocupa o lugar)
+            (mainPayVisible || typing) && "translate-y-full",
           )}
         >
           <div className="flex items-center gap-3">
+            {/* uma linha só, com o valor real: "R$ 107,91 no Pix" (ou o total, sem Pix) */}
             <div className="min-w-0 flex-1 leading-tight">
-              <p className="text-base font-bold">
+              <p className="text-[15px] font-bold whitespace-nowrap">
                 {formatBRL(p.hasPix ? pixTotal : total)}
-                {p.hasPix && <span className="ml-1 text-xs font-semibold text-green-700">no Pix</span>}
+                {p.hasPix && (
+                  <>
+                    {" "}
+                    <span className="text-xs font-semibold text-green-700">no Pix</span>
+                  </>
+                )}
               </p>
-              <p className="truncate text-[11px] text-neutral-500">
-                {p.hasPix ? `ou ${formatBRL(total)} no cartão` : freeShipping ? "frete grátis" : "frete pelo CEP"}
-              </p>
+              {!p.hasPix && <p className="truncate text-[11px] text-neutral-500">{freeShipping ? "frete grátis" : "frete pelo CEP"}</p>}
             </div>
             <button
               type="submit"
               disabled={submitting || !hydrated || !lines.length}
-              className="font-wide h-12 shrink-0 bg-btn px-4 text-[11px] font-bold tracking-[0.14em] text-btn-ink uppercase disabled:opacity-50"
+              className="font-wide h-12 shrink-0 bg-btn px-3 text-[11px] font-bold tracking-[0.08em] text-btn-ink uppercase disabled:opacity-50 max-[339px]:px-2.5 max-[339px]:text-[10px] max-[339px]:tracking-normal"
             >
               {submitting ? "Abrindo…" : "Ir para o pagamento"}
             </button>

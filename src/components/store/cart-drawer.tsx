@@ -78,7 +78,13 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b px-5">
           <h2 className="font-wide text-sm font-bold tracking-[0.18em] uppercase">Carrinho ({hydrated ? count : 0})</h2>
-          <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="p-1 text-3xl leading-none" aria-label="Fechar carrinho">
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={() => setOpen(false)}
+            className="-mr-2.5 flex h-11 w-11 items-center justify-center text-3xl leading-none"
+            aria-label="Fechar carrinho"
+          >
             ×
           </button>
         </div>
@@ -151,19 +157,23 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
                             </p>
                           )}
                         </div>
-                        <button type="button" onClick={() => remove(l.variantId)} className="h-fit text-xs text-neutral-500 underline hover:text-black">
+                        <button
+                          type="button"
+                          onClick={() => remove(l.variantId)}
+                          className="-mt-3 -mr-2 inline-flex h-11 min-w-11 shrink-0 items-center justify-center px-2 text-xs text-neutral-500 underline hover:text-black"
+                        >
                           Remover
                         </button>
                       </div>
                       <div className="mt-auto flex items-center justify-between pt-3">
                         <div className="flex items-center border">
-                          <button type="button" className="h-8 w-8 text-lg" onClick={() => setQuantity(l.variantId, l.quantity - 1)} aria-label="Diminuir">
+                          <button type="button" className="h-11 w-11 text-xl" onClick={() => setQuantity(l.variantId, l.quantity - 1)} aria-label="Diminuir">
                             −
                           </button>
-                          <span className="w-8 text-center text-sm tabular-nums">{l.quantity}</span>
+                          <span className="w-6 text-center text-sm tabular-nums">{l.quantity}</span>
                           <button
                             type="button"
-                            className="h-8 w-8 text-lg disabled:opacity-30"
+                            className="h-11 w-11 text-xl disabled:opacity-30"
                             disabled={l.maxQuantity != null && l.quantity >= l.maxQuantity}
                             onClick={() => setQuantity(l.variantId, l.quantity + 1)}
                             aria-label="Aumentar"
@@ -171,14 +181,15 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
                             +
                           </button>
                         </div>
+                        {/* cada preço numa peça só ("R$ 109,90" não quebra no meio em telas estreitas) */}
                         <span className="text-right text-sm font-semibold">
                           {off ? (
                             <>
-                              <s className="mr-1.5 font-normal text-neutral-400">{formatBRL(l.unitPriceCents * l.quantity)}</s>
-                              {formatBRL(l.unitPriceCents * l.quantity - off.discountCents)}
+                              <s className="mr-1.5 font-normal whitespace-nowrap text-neutral-400">{formatBRL(l.unitPriceCents * l.quantity)}</s>
+                              <span className="whitespace-nowrap">{formatBRL(l.unitPriceCents * l.quantity - off.discountCents)}</span>
                             </>
                           ) : (
-                            formatBRL(l.unitPriceCents * l.quantity)
+                            <span className="whitespace-nowrap">{formatBRL(l.unitPriceCents * l.quantity)}</span>
                           )}
                         </span>
                       </div>
@@ -226,7 +237,7 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
             </Link>
             <TrustSeals freeShipping={missing === 0} freeShippingFromCents={threshold} className="mt-2.5" />
             <PromoLine compact bundle={false} className="mt-2 justify-center" />
-            <button type="button" onClick={() => setOpen(false)} className="mt-2 w-full py-1.5 text-center text-xs tracking-wide text-neutral-600 underline">
+            <button type="button" onClick={() => setOpen(false)} className="mt-1 h-11 w-full text-center text-xs tracking-wide text-neutral-600 underline">
               Continuar comprando
             </button>
           </div>

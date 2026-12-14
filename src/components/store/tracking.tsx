@@ -9,27 +9,98 @@ type Win = Window & {
   ttq?: { track: (event: string, data?: unknown) => void; page: () => void };
 };
 
-type TrackEvent = "AddToCart" | "InitiateCheckout" | "Purchase" | "ViewContent" | "Lead";
+type TrackEvent = "AddToCart" | "InitiateCheckout" | "AddPaymentInfo" | "Purchase" | "ViewContent" | "Lead";
 type InterestItem = { productId: number; variantId?: number };
 
-const INTEREST: Partial<Record<TrackEvent, string>> = { ViewContent: "view", AddToCart: "add_to_cart", InitiateCheckout: "checkout" };
+/**
+ * O que o rastreio próprio grava no banco. "checkout" = enviou o pedido (clique em pagar), que o pixel chama de
+ * AddPaymentInfo. InitiateCheckout (abrir o checkout) fica de fora de propósito: a abertura já entra como
+ * checkout_view (trackInterest), então mapeá-lo aqui contaria a mesma etapa duas vezes.
+ */
+const INTEREST: Partial<Record<TrackEvent, string>> = { ViewContent: "view", AddToCart: "add_to_cart", AddPaymentInfo: "checkout" };
+
+/**
+ * Tráfego interno: navegador automatizado (Playwright, Selenium, robô que se anuncia em navigator.webdriver) ou a
+ * loja rodando na máquina de quem desenvolve. Não entra no pixel nem no funil (sujava o pixel com testes). A mesma
+ * regra está escrita à mão no texto do script do pixel, mais abaixo.
+ */
+function isInternalTraffic(): boolean {
+  try {
+    return navigator.webdriver === true || location.hostname === "localhost";
+  } catch {
+    return false;
+  }
+}
+
+// ------------------------------------------------------------------------------------------ armazenamento
+// A origem (loja-utm) e a sessão (loja-sid) ficam no localStorage e, como reserva, num cookie com o mesmo nome:
+// alguns navegadores embutidos (apps) bloqueiam ou zeram o localStorage, e sem ele nenhum evento chegava ao banco.
+// O cookie é só do navegador (a loja não o lê no servidor) e dura os mesmos 30 dias da origem.
+
+const THIRTY_DAYS_S = 30 * 24 * 3600;
+
+function setCookie(name: string, value: string) {
+  try {
+    document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${THIRTY_DAYS_S}; path=/; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
+  } catch {
+    // cookies bloqueados: segue sem a reserva
+  }
+}
+
+function getCookie(name: string): string | null {
+  try {
+    for (const part of document.cookie.split("; ")) {
+      const i = part.indexOf("=");
+      if (i > 0 && part.slice(0, i) === name) return decodeURIComponent(part.slice(i + 1));
+    }
+  } catch {
+    // cookies bloqueados ou valor quebrado
+  }
+  return null;
+}
+
+function getLocal(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null; // localStorage bloqueado
+  }
+}
+
+function setLocal(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // localStorage bloqueado ou cheio
+  }
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+/** Sem localStorage e sem cookie, a sessão vale só até a página recarregar (melhor que perder o evento). */
+let memorySid: string | undefined;
+
+/** Sessão anônima do navegador (uuid aleatório): localStorage, com o cookie de reserva. */
+function getSessionId(): string {
+  const saved = [getLocal("loja-sid"), getCookie("loja-sid")].find((v): v is string => Boolean(v && UUID_RE.test(v)));
+  const sid = saved ?? (memorySid ??= crypto.randomUUID());
+  // grava de novo o que faltar em um dos dois lugares (visitante antigo, que só tinha o localStorage)
+  if (getLocal("loja-sid") !== sid) setLocal("loja-sid", sid);
+  if (getCookie("loja-sid") !== sid) setCookie("loja-sid", sid);
+  return sid;
+}
 
 /**
  * Rastreio próprio de interesse por produto (/admin/interesse), sem dados pessoais: a sessão é um uuid aleatório
  * guardado no navegador. Vai por sendBeacon (ou fetch keepalive), sem atrasar a navegação.
  */
 function sendInterest(type: string, items: InterestItem[]) {
+  if (isInternalTraffic()) return;
   try {
-    let sid = localStorage.getItem("loja-sid");
-    if (!sid) {
-      sid = crypto.randomUUID();
-      localStorage.setItem("loja-sid", sid);
-    }
     const utm = readUtm();
-    const body = JSON.stringify({ type, sid, items, utmSource: utm?.utm_source, utmCampaign: utm?.utm_campaign, utmContent: utm?.utm_content });
+    const body = JSON.stringify({ type, sid: getSessionId(), items, utmSource: utm?.utm_source, utmCampaign: utm?.utm_campaign, utmContent: utm?.utm_content });
     if (!navigator.sendBeacon?.("/api/interesse", body)) void fetch("/api/interesse", { method: "POST", body, keepalive: true }).catch(() => {});
   } catch {
-    // armazenamento ou rede indisponível: ignore
+    // criptografia ou rede indisponível: ignore
   }
 }
 
@@ -51,7 +122,7 @@ export function track(
     items?: InterestItem[];
   } = {},
 ) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || isInternalTraffic()) return;
   const interest = INTEREST[event];
   if (interest && data.items?.length) sendInterest(interest, data.items);
   const w = window as Win;
@@ -59,17 +130,19 @@ export function track(
   const payload = { value, currency: "BRL", content_ids: data.contentIds?.map(String), content_name: data.contentName, content_type: data.contentType ?? "product" };
   try {
     w.fbq?.("track", event, payload);
-    const ga: Record<string, string> = {
+    const ga: Record<TrackEvent, string> = {
       AddToCart: "add_to_cart",
       InitiateCheckout: "begin_checkout",
+      AddPaymentInfo: "add_payment_info",
       Purchase: "purchase",
       ViewContent: "view_item",
       Lead: "generate_lead",
     };
     w.gtag?.("event", ga[event], { value, currency: "BRL" });
-    const tt: Record<string, string> = {
+    const tt: Record<TrackEvent, string> = {
       AddToCart: "AddToCart",
       InitiateCheckout: "InitiateCheckout",
+      AddPaymentInfo: "AddPaymentInfo",
       Purchase: "CompletePayment",
       ViewContent: "ViewContent",
       Lead: "SubmitForm",
@@ -80,19 +153,30 @@ export function track(
   }
 }
 
-/** Guarda a origem da visita (utm_*) para atribuir a venda no pedido. */
-export function readUtm(): Record<string, string> | undefined {
+type StoredUtm = { at: number; data: Record<string, string> };
+
+function parseUtm(raw: string | null): StoredUtm | null {
+  if (!raw) return null;
   try {
-    const raw = localStorage.getItem("loja-utm");
-    if (!raw) return undefined;
-    const parsed = JSON.parse(raw) as { at: number; data: Record<string, string> };
-    if (Date.now() - parsed.at > 30 * 24 * 3600_000) return undefined;
-    return { ...parsed.data, at: String(parsed.at) };
+    const p = JSON.parse(raw) as StoredUtm;
+    return p && typeof p.at === "number" && p.data && typeof p.data === "object" ? p : null;
   } catch {
-    return undefined;
+    return null;
   }
 }
 
+/** Origem da visita (utm_*, fbclid...) para atribuir a venda no pedido e nos eventos. Vale 30 dias. */
+export function readUtm(): Record<string, string> | undefined {
+  for (const raw of [getLocal("loja-utm"), getCookie("loja-utm")]) {
+    const p = parseUtm(raw);
+    if (!p) continue;
+    if (Date.now() - p.at > THIRTY_DAYS_S * 1000) return undefined;
+    return { ...p.data, at: String(p.at) };
+  }
+  return undefined;
+}
+
+/** Guarda a origem da visita (utm_*) para atribuir a venda no pedido. */
 function UtmCapture() {
   useEffect(() => {
     try {
@@ -102,13 +186,25 @@ function UtmCapture() {
         const v = params.get(key);
         if (v) data[key] = v.slice(0, 200);
       }
-      if (Object.keys(data).length) localStorage.setItem("loja-utm", JSON.stringify({ at: Date.now(), data }));
+      if (!Object.keys(data).length) return;
+      // Só o fbclid (anúncio sem UTM ou link do Instagram/Facebook): a origem é a Meta. O pedido já tratava assim
+      // (src/lib/order-origin.ts); agora o evento do banco também. utm_medium "fbclid" marca que a origem foi deduzida.
+      if (data.fbclid && !data.utm_source) {
+        data.utm_source = "meta";
+        data.utm_medium ??= "fbclid";
+      }
+      const raw = JSON.stringify({ at: Date.now(), data });
+      setLocal("loja-utm", raw);
+      setCookie("loja-utm", raw);
     } catch {
       // armazenamento indisponível
     }
   }, []);
   return null;
 }
+
+/** Condição (em JavaScript puro, para o texto dos scripts abaixo) de quem NÃO é tráfego interno. Espelha isInternalTraffic(). */
+const NOT_INTERNAL = "!navigator.webdriver&&location.hostname!=='localhost'";
 
 export function TrackingScripts({ metaPixelId, ga4Id, tiktokPixelId }: { metaPixelId: string; ga4Id: string; tiktokPixelId: string }) {
   const meta = metaPixelId.replace(/\D/g, "");
@@ -119,7 +215,7 @@ export function TrackingScripts({ metaPixelId, ga4Id, tiktokPixelId }: { metaPix
       <UtmCapture />
       {meta && (
         <Script id="meta-pixel" strategy="afterInteractive">
-          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${meta}');fbq('track','PageView');`}
+          {`if(${NOT_INTERNAL}){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${meta}');fbq('track','PageView');}`}
         </Script>
       )}
       {ga && (

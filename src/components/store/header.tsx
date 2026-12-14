@@ -49,9 +49,14 @@ export function StoreHeader({ settings }: { settings: StoreSettings }) {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center justify-end gap-3 sm:gap-5 lg:ml-6">
+          {/* ícones com alvo de toque de 44 px: o -mr-1.5 e o gap menor mantêm o desenho no lugar de antes */}
+          <div className="-mr-1.5 flex items-center justify-end gap-0 sm:gap-2 lg:mr-0 lg:ml-6 lg:gap-5">
             <SearchButton />
-            <Link href="/rastreio" aria-label="Meus pedidos" className="hidden p-1 transition-opacity hover:opacity-60 sm:block">
+            <Link
+              href="/rastreio"
+              aria-label="Meus pedidos"
+              className="hidden h-11 w-11 items-center justify-center transition-opacity hover:opacity-60 sm:flex lg:h-8 lg:w-8"
+            >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" strokeLinecap="round" />
