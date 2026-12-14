@@ -19,7 +19,7 @@ Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da or
 3. [x] Auditoria do celular (14/12): carrinho → checkout é 47% (7 de 15). O vazamento é checkout aberto → pagar: 7 abriram, 0 pagaram desde 05/12.
 4. [x] **Pacote 1: 11 consertos pequenos** (medição e checkout no celular, sem custo), no ar em 14/12 (`aacf4d8`) e conferido ao vivo pelo `operador-loja` e pelo gerente. Falta só confirmar na compra de teste que a compra é contada uma vez.
 4b. [~] **Plano do checkout redondo** (`PLANO-CHECKOUT.md`, a pedido do dono): compra de teste do dono em 15/12, Pacote 2 em 16 e 17/12, compra de teste final em 18/12, congelar em 19 e 20/12. A nova verba de anúncio (semana de 21/12) só entra se os critérios do plano passarem. Roteiro da compra: `TESTE-DE-COMPRA.md`.
-4c. [~] **Especificação de UX do checkout** (`especialista-ux`, em andamento): entrega `UX-CHECKOUT.md`, que guia o Pacote 2 (16 e 17/12). O CPF fica (decisão do dono, 14/12).
+4c. [x] **Especificação de UX do checkout** entregue em 14/12 (`UX-CHECKOUT.md`). Pacotes: UX-1 formulário (em construção numa branch isolada, sem publicar até depois da compra de teste nº 1), UX-2 pagamento, barra e confiança, UX-3 produto, gaveta e volta do pagamento. O CPF fica (decisão do dono).
 5. [ ] (dono) Foto vestindo e avaliação dos 2 compradores, para a página. O pedido #1004 foi entregue em 13/12: é a hora.
 5b. [x] E-mail da marca no Resend, pronto em 14/12 (`EMAIL-DA-MARCA.md`): `contato@lentoclub.com.br` recebe (testado pelo dono) e o rodapé, o checkout, as páginas e os produtos já o mostram. Falta conferir o "responder para" na compra de teste.
 6. [x] Remarketing quente R$ 8/dia rodando; manter e medir.
@@ -35,7 +35,7 @@ Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC nã
   - link de pagamento já no valor do Pix, se a InfinitePay permitir;
   - tirar o ® do logo;
   - CNPJ e e-mail da marca no rodapé quando existirem.
-- [ ] (dono) Abrir MEI (CNPJ) no gov.br, para trocar o CPF e o endereço pessoais do rodapé. (O e-mail da marca, `contato@lentoclub.com.br`, já está pronto.)
+- [ ] (dono) Abrir MEI (CNPJ) no gov.br, para o rodapé mostrar o CNPJ no lugar do CPF pessoal. O endereço continua: a lei (Decreto 7.962/2013) exige identificação e endereço do fornecedor. O e-mail da marca já está pronto.
 - [ ] (dono) Perguntar aos 2 compradores (#1003 e #1004) como conheceram a LENTO e o que fez comprar; pedir foto vestindo em troca de cupom.
 - [ ] (dono) Google Merchant Center e Pinterest Business: criar as contas, mandar os 2 códigos de verificação (eu coloco na Vercel) e cadastrar os feeds.
 - [ ] (dono) Agendar a semana 1 do Instagram no Business Suite (`INSTAGRAM.md`).

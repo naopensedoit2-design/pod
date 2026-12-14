@@ -26,7 +26,7 @@ O checkout só está pronto quando os 8 itens passam. Cada um se mede, não é o
 | Fase | Quando | O que acontece |
 | --- | --- | --- |
 | 1. Pacote 1 | 14 a 15/12 | 11 consertos pequenos (medição e checkout no celular) publicados num deploy só, com conferência ao vivo. **Aprovado pelo dono.** |
-| 2. Especificação de UX | 14 a 15/12 (em paralelo) | o `especialista-ux` estuda as telas e entrega o desenho do checkout em `UX-CHECKOUT.md`: fluxo, wireframes, textos, medidas e como testar |
+| 2. Especificação de UX | **feita em 14/12** | o `especialista-ux` entregou `UX-CHECKOUT.md` (1.253 linhas): fluxo, 20 wireframes, textos, medidas, 21 conferências e 3 pacotes (UX-1, UX-2 e UX-3) |
 | 3. Compra de teste nº 1 | 15/12 | o dono faz uma compra real de teste (`TESTE-DE-COMPRA.md`); o gerente confere todo o caminho por trás |
 | 4. Pacote 2: checkout enxuto | 16 a 17/12 | o `operador-loja` implementa o desenho do especialista, em pacotes pequenos, cada um testado antes de publicar |
 | 5. Compra de teste nº 2 | 18/12 | a versão final, mais a auditoria final nos 3 tamanhos de tela. Resultado: "pronto" ou "não pronto" para cada critério |
@@ -45,6 +45,16 @@ O checkout só está pronto quando os 8 itens passam. Cada um se mede, não é o
 ## Decisões fechadas
 
 - **CPF fica no checkout.** O dono confirmou em 14/12: é o padrão em qualquer compra no Brasil, e a YouDraw o exige para criar o pedido de produção. O trabalho é deixá-lo indolor (uma frase de explicação, teclado numérico, máscara).
+- **Decisões do gerente sobre a especificação de UX** (`UX-CHECKOUT.md`, 14/12), todas conferidas:
+  - Ordem dos campos: e-mail, CEP, endereço automático, número, complemento, nome, celular, CPF (o nome no meio do endereço quebrava o salto do cursor para o Número).
+  - Frase do CPF: "Para registrar o envio no seu nome." Sem "nota fiscal", porque a loja não emite nota hoje e prometer o que não existe é informação enganosa.
+  - Tecla do CPF vira "Concluir" (fecha o teclado, não envia o pedido). O CPF deixa de ser guardado no aparelho (privacidade).
+  - Frases de confiança só como a política de trocas (conferida na página ao vivo): "Troca de tamanho grátis em até 30 dias" e "Pode desistir em até 7 dias depois de receber".
+  - Botão: "Ir para o pagamento", com o preço do Pix colado em cima (enquanto o link da InfinitePay for um só). "Pagar com Pix" só se a InfinitePay abrir já em Pix.
+  - Checkout com cabeçalho e rodapé próprios, sem faixa de promoção, menu, busca nem carrinho (menos saídas num funil onde 7 abriram e 0 pagaram). Plano B se der problema com o pixel ou os preços.
+  - Entrega: mostrar "previsão" com data, usando o teto de 15 dias úteis. A frase sobre o Natal depende do dono (pergunta feita em 14/12).
+  - Modo 2 (links separados de Pix e cartão): escrito e desligado (`CHECKOUT_PAYMENT_MODE`). Só se decide testar depois da compra de teste nº 1, que mostra a tela real da InfinitePay.
+  - Rodapé: não é só apagar. O Decreto 7.962/2013 (art. 2º) exige nome empresarial, CPF ou CNPJ e endereço físico e eletrônico em local de destaque. Com o MEI, o CPF vira CNPJ e o endereço continua. Conferir com o contador.
 - **Pix e cartão em links separados**, para o cliente ver o preço certo já na InfinitePay. Hoje o link abre com o preço cheio e o desconto do Pix só aparece depois de tocar em Pix. A auditoria diz que a documentação da InfinitePay talvez permita; uma investigação anterior concluiu que não. O `operador-loja` relê a documentação (sem criar nenhum link nem cobrança). Se não der, o preço do Pix já fica visível na nossa tela (item 1 do Pacote 2).
 
 Mensagem pronta para o dono mandar ao suporte da InfinitePay:
