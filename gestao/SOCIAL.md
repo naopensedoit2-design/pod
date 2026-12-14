@@ -53,7 +53,7 @@ O agendamento manual (Business Suite) vira só contingência. Tudo nativo e grá
 
 Regra de ouro: todo post termina com uma ação (link na bio, "marca um amigo", "salva pra escolher depois").
 
-## Posts de abertura (9 posts, 14 a 17/12) — conferidos em 14/12
+## Posts de abertura (9 posts, 14 a 17/12) — conferidos em 14/12 (horários originais; valem os do calendário revisado abaixo)
 Horários de Brasília. Legendas em `LEGENDAS.txt` (no zip) e abaixo no resumo. Fotos 4:5 (1080×1350), Reels 9:16 (1080×1920, 12 a 23 s).
 
 | # | Quando | Formato | Origem da mídia | Pilar |
@@ -67,6 +67,21 @@ Horários de Brasília. Legendas em `LEGENDAS.txt` (no zip) e abaixo no resumo. 
 | 7 | qua 16/12, 19h | Reels | `design/ads/v3/video-v7a-ilikeit-9x16.mp4` | Clube |
 | 8 | qui 17/12, 12h | Carrossel (6) | `public/ads/c09b/1..6` | Clube |
 | 9 | qui 17/12, 19h | Reels | `design/ads/v3/video-v7b-chama-9x16.mp4` | Clube |
+
+### Calendário revisado (14/12, 20h34 Brasília) — publicado pela API, 1 a 2 posts por dia
+Os posts 1 e 2 já passaram do horário. Primeiro vão os que **já estão em endereço público** da loja (`https://lentoclub.com.br/...`); os outros dependem de `public/social/abertura/` ir para a `main`.
+| Quando | Post | Mídia (URL pública) | Hospedagem |
+| --- | --- | --- | --- |
+| seg 14/12, 21h | Reels "I like it slow" (legenda do 7) | `/ads/v7/video-v7a-ilikeit-9x16.mp4` | pronta |
+| ter 15/12, 9h | Feed desconto de fim de ano (legenda do 3) | `/banners/hero-1-progressivo-mobile.jpg` | pronta |
+| ter 15/12, 12h | Feed ecobag (4) | `/social/abertura/feed-ecobag-sabadin.jpg` | precisa de deploy |
+| ter 15/12, 19h | Reels E01 Texture (5) | `/social/abertura/reels-e01-texture.mp4` | precisa de deploy |
+| qua 16/12, 12h | Carrossel Clubs (8) | `/ads/c09b/1..6-*.jpg` | pronta |
+| qua 16/12, 19h | Reels 6 estampas, sem ® (1) | `/social/abertura/reels-seis-estampas.mp4` | precisa de deploy |
+| qui 17/12, 12h | Carrossel E01 + Manga Rosa (6) | `/social/abertura/carrossel-e01-manga-1..4.jpg` | precisa de deploy |
+| qui 17/12, 19h | Reels Chama eterna (9) | `/ads/v7/video-v7b-chama-9x16.mp4` | pronta |
+| sex 18/12, 12h | Feed E01 Texture Azul (2) | `/social/abertura/feed-e01-texture-azul.jpg` | precisa de deploy |
+Obs.: a API não fixa post no perfil (o "fixar" do post 3 fica de fora) e a ecobag `.webp` da loja não serve (a API só aceita JPEG; usar a cópia JPEG).
 
 Conferência dos vídeos (14/12, quadros extraídos e vistos): nenhum cita Black, Leve 2 ou datas; só "Frete grátis pra todo o Brasil" e lentoclub.com.br.
 **Achado:** `video-v4-fundos` e `video-v7-fundos15` mostram **"Lento®"** no 1º segundo (a marca não tem registro no INPI; o plano já manda tirar o ®). v5, v7a e v7b estão limpos. Não usar v7-fundos15 sem limpar.
@@ -96,3 +111,4 @@ Evitei "comenta CLUBE e eu mando o link": exigiria resposta manual a cada coment
 ## Diário
 - **14/12/2026**: perfil criado (@lento.oficial). Plano e 9 posts de abertura montados com mídia existente e conferidos (4:5 e 9:16 certos; ® achado e removido do v4; capa 9:16 virou 4:5). Metricool descartado (sem assinatura). Conector oficial de Instagram não existe; Fase 1 = Business Suite, Fase 2 opcional = API oficial. Higgsfield: 27,45 créditos. Pendente do dono: conta Profissional + Página + portfólio, agendar o pacote, confirmar recarga dos créditos.
 - **14/12/2026 (depois)**: dono virou o perfil em Profissional e ligou à Página LENTO Social Club; conferido pela Meta (aparece na conta de anúncios, leitura de posts responde). Próximo: dono agenda os 9 posts no Business Suite (pacote enviado no chat) e põe foto (`lento-perfil-1-creme-sem-r.png`), bio e link.
+- **14/12/2026 (20h)**: token do app "LENTO posts" (login unificado, usuário do sistema, nunca expira) salvo no formulário seguro para `graph.facebook.com`; **testado só com leituras**: `/me/assigned_instagram_accounts` devolve `lento.oficial` (id `17841474429553402`); perfil lido (0 seguidores, 0 posts; nome "Lento Clothing.", bio "CALMA, CRL. made in 🇧🇷", **sem link no campo site**: o dono precisa pôr o link da bio, a API não edita perfil); `content_publishing_limit` = 100 por 24 h, usado 0; insights de alcance respondem. Nada foi publicado ainda. Falta a autorização durável do dono (publicar sozinho + levar só `public/social/` para a `main`).
