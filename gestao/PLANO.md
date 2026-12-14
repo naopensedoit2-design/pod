@@ -23,6 +23,8 @@ Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da or
 5. [ ] (dono) Foto vestindo e avaliação dos 2 compradores, para a página. O pedido #1004 foi entregue em 13/12: é a hora.
 5b. [x] E-mail da marca no Resend, pronto em 14/12 (`EMAIL-DA-MARCA.md`): `contato@lentoclub.com.br` recebe (testado pelo dono) e o rodapé, o checkout, as páginas e os produtos já o mostram. Falta conferir o "responder para" na compra de teste.
 6. [x] Remarketing quente R$ 8/dia rodando; manter e medir.
+7. [x] E1, E2 e E3 no ar em 14/12: prazo e palavras, robustez, CPF, teste de fumaça, e-mail "falta só o pagamento", botão "Finalizar pagamento" para pedido sem link, "último passo" do checkout e painel `/admin/crescimento`.
+8. [ ] (dono, de manhã) Configurações → Vendas e frete: prazo de 0 até 12; Termos de uso e Privacidade sem "produção"; ok para trocar o texto do anúncio ("troca grátis").
 Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC não passarem (regras em `CRESCIMENTO.md`).
 
 ## Agora (P0) — atualizado em 09/12

@@ -104,7 +104,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - **Diário, 08:40** (rotina): trava de verba (teto R$ 100), números do dia da campanha ativa e UMA ação da fila. Relatório de até 5 linhas.
 - **Semanal, domingo:** relatório de 10 linhas com receita, pedidos, ticket, MC, CAC, gasto, ROI, funil por etapa, experimento da semana e decisão sobre os portões.
 - **Anúncios:** ferramentas Meta (conta 3765004703782009). Sempre separar as campanhas da LENTO das de outros negócios da conta.
-- **Pedidos, funil, leads e cupons:** só aparecem no log do build da Vercel (`[pedidos]`, `[funil]`, `[funil-dia]`, `[cupons]`, `[funil] leads de checkout`). Dado novo exige um deploy. Sem acesso ao banco de produção.
+- **Pedidos, funil, leads e cupons:** só aparecem no log do build da Vercel (`[pedidos]`, `[funil]`, `[funil-dia]`, `[cupons]`, `[funil] leads de checkout`). Dado novo exige um deploy. Sem acesso ao banco de produção. O dono vê os mesmos números no painel `/admin/crescimento` (7 e 30 dias, no celular); o gerente não acessa o painel. O `[funil]` agora também traz a linha "checkout parou em: ...".
 
 ## Experimentos
 

@@ -8,7 +8,7 @@ Desde 05/12, 7 pessoas abriram o checkout e nenhuma tocou em "pagar". Cada pesso
 
 ## Plano enxuto (decisão de 14/12, depois da compra de teste do dono)
 
-**Status (14/12, madrugada): E1 e E2 no ar** (commits `18ec915` e `dacef5c`), conferidos ao vivo pelo `operador-loja` e pelo gerente: prazo sem "cerca de", sem "produção" nas páginas públicas, teste de fumaça (`npm run smoke:checkout`) passando em produção. Faltam as edições do dono nas Configurações (prazo de 0 até 12) e nos Termos e na Privacidade. Lote E3 em andamento: pedido sem link de pagamento, "último passo" do checkout e painel "Crescimento" no admin.
+**Status (14/12, madrugada): E1 e E2 no ar** (commits `18ec915` e `dacef5c`), conferidos ao vivo pelo `operador-loja` e pelo gerente: prazo sem "cerca de", sem "produção" nas páginas públicas, teste de fumaça (`npm run smoke:checkout`) passando em produção. Faltam as edições do dono nas Configurações (prazo de 0 até 12) e nos Termos e na Privacidade. **Lote E3 também no ar** (`82564ce`, `341f18c`, `9e37f42`): botão "Finalizar pagamento" para pedido sem link ou com link vencido, "último passo" do checkout no `[funil]` e painel "Crescimento" em `/admin/crescimento`.
 
 O dono fez a compra de teste nº 1 no iPhone: a experiência foi tranquila, a InfinitePay ofereceu Apple Pay, e ele comparou com os checkouts da Nike e da Gymshark e achou o nosso bom. Direção dele: **só evitar erros na hora da compra.** O Pacote 1 já tirou os atritos medidos. O desenho completo do especialista (`UX-CHECKOUT.md`, pacotes UX-1, UX-2 e UX-3) fica **guardado**: só se reabre se, com 20 ou mais checkouts abertos, menos de 30% chegarem a pagar.
 
