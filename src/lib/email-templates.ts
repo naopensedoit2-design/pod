@@ -204,7 +204,7 @@ export function checkoutReminderEmail(
   const extra = more > 0 ? `<p style="margin:0 0 6px;color:#777;font-size:13px">e mais ${more} peça${more > 1 ? "s" : ""}</p>` : "";
   const vantagens = [
     offer.freeShipping,
-    "Troca grátis",
+    "Troca de tamanho grátis",
     offer.pixPercent > 0 ? `${offer.pixPercent}% OFF no Pix` : null,
     offer.bundle ? `${offer.bundle.label}: ${offer.bundle.text}` : null,
   ].filter((v): v is string => Boolean(v));

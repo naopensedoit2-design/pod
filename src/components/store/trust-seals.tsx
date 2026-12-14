@@ -21,7 +21,7 @@ export function TrustSeals({ freeShipping, freeShippingFromCents, className }: {
           <path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5" />
           <path d="M4 20v-4.5h4.5" />
         </svg>
-        Troca grátis
+        Troca de tamanho grátis
       </li>
       <li className="flex items-center gap-1">
         <svg {...icon}>

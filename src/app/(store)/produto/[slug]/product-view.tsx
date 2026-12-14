@@ -375,7 +375,7 @@ function TrustLine({ pricing, price }: { pricing: PricingConfig; price: number }
   const items = [
     pricing.pixDiscountPercent > 0 && `Pix com ${pricing.pixDiscountPercent}% off`,
     n > 1 && `Parcele em ${n}x sem juros`,
-    "Troca grátis",
+    "Troca de tamanho grátis",
     "Edição limitada",
   ].filter((t): t is string => Boolean(t));
   return (
