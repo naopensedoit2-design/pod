@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import type { CheckoutStepKey } from "@/lib/checkout-steps.mjs";
 import { safeLocal } from "@/lib/safe-storage";
 
 type Win = Window & {
@@ -93,8 +94,8 @@ function sendInterest(type: string, items: InterestItem[]) {
   }
 }
 
-/** Só o rastreio próprio (sem pixel), para etapas sem evento padrão, como abrir o checkout. */
-export function trackInterest(type: "checkout_view", items: InterestItem[]) {
+/** Só o rastreio próprio (sem pixel), para etapas sem evento padrão: abrir o checkout e cada passo dele (src/lib/checkout-steps.mjs). */
+export function trackInterest(type: "checkout_view" | `checkout_passo_${CheckoutStepKey}`, items: InterestItem[]) {
   if (typeof window === "undefined" || !items.length) return;
   sendInterest(type, items);
 }

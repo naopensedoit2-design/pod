@@ -7,6 +7,9 @@ import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminderEmail } fr
 import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
 import { posVendaConfig } from "../src/lib/pos-venda";
+import { CHECKOUT_STEPS, CHECKOUT_STEP_TYPES, STEP_PAGAR, stepOfField, stepsFromForm } from "../src/lib/checkout-steps.mjs";
+import { comoData } from "../src/lib/growth-queries.mjs";
+import { isValidCpf } from "../src/lib/format";
 import { createSafeStorage } from "../src/lib/safe-storage";
 import { parseSettings } from "../src/lib/settings-schema";
 
@@ -213,6 +216,21 @@ const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof payme
   check("link vale: criado há 49 h", linkState(url, em(49), true, agora), "stale");
   check("link vale: sem API Key não há validade, nunca vence", linkState(url, em(500), false, agora), "fresh");
   check("link vale: sem link, mesmo sem validade, é 'none'", linkState({ checkoutUrl: null }, em(500), false, agora), "none");
+}
+
+// --- "último passo" do checkout (src/lib/checkout-steps.mjs)
+{
+  check("passos: ordem da tela e tipo de evento de cada um", CHECKOUT_STEPS.map((x) => x.type), ["checkout_passo_email", "checkout_passo_nome", "checkout_passo_celular", "checkout_passo_cpf", "checkout_passo_cep", "checkout_passo_endereco"]);
+  check("passos: o degrau final é o 'checkout' de sempre", [STEP_PAGAR.type, CHECKOUT_STEP_TYPES.includes("checkout")], ["checkout", false]);
+  check("campo → passo", ["email", "name", "phone", "document", "cep", "street", "number", "complement", "neighborhood", "city", "state", "couponInput"].map((id) => stepOfField(id)), ["email", "nome", "celular", "cpf", "cep", "endereco", "endereco", "endereco", "endereco", "endereco", "endereco", null]);
+  const vazio = { email: "", name: "", phone: "", document: "", cep: "", street: "", number: "" };
+  check("formulário vazio não cumpre passo nenhum", stepsFromForm(vazio, isValidCpf), []);
+  check("e-mail sem final, nome de uma palavra, celular curto, CPF errado: nada", stepsFromForm({ ...vazio, email: "maria@gmail", name: "Maria", phone: "(11) 9000", document: "111.444.777-34", cep: "01310-10" }, isValidCpf), []);
+  check("tudo certo cumpre todos os passos", stepsFromForm({ email: "maria@example.com", name: "Maria de Teste", phone: "(11) 90000-0000", document: "111.444.777-35", cep: "01310-100", street: "Av Paulista", number: "1000" }, isValidCpf), ["email", "nome", "celular", "cpf", "cep", "endereco"]);
+  check("endereço só vale com rua E número", [stepsFromForm({ ...vazio, street: "Av Paulista" }, isValidCpf).length, stepsFromForm({ ...vazio, number: "10" }, isValidCpf).length], [0, 0]);
+  // o que sai do navegador é só o tipo: nenhum valor digitado entra na lista de passos
+  check("passos devolvidos são só nomes de passo (nunca o valor digitado)", stepsFromForm({ ...vazio, email: "maria@example.com" }, isValidCpf), ["email"]);
+  check("comoData aceita Date e texto do banco, e recusa lixo", [comoData(new Date("2026-12-14T05:46:53.980Z"))?.toISOString(), comoData("2026-12-14T05:46:53.980Z")?.toISOString(), comoData("2026-12-14 05:46:53.98+00")?.toISOString(), comoData(null), comoData("lixo")], ["2026-12-14T05:46:53.980Z", "2026-12-14T05:46:53.980Z", "2026-12-14T05:46:53.980Z", null, null]);
 }
 
 console.log(`\n${n} conferências ok.`);

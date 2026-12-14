@@ -4,10 +4,12 @@ import { z } from "zod";
 import { db } from "@/db";
 import { productEvents } from "@/db/schema";
 import { maybeSendCheckoutLeadReminders } from "@/lib/checkout-leads";
+import { CHECKOUT_STEP_TYPES } from "@/lib/checkout-steps.mjs";
 import { maybeSendPaymentReminders } from "@/lib/payment-reminder";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 
 // Interesse por produto (/admin/interesse): recebe view, add_to_cart, checkout_view (abriu o checkout) e checkout (enviou) via sendBeacon.
+// Também o "último passo" do checkout (checkout_passo_*, src/lib/checkout-steps.mjs): até que campo a pessoa chegou.
 // Sem dados pessoais: só ids de produto, a sessão anônima do navegador e as utm da visita.
 
 const MAX_BYTES = 4096;
@@ -16,7 +18,7 @@ const BOT_UA = /(^|[^u])bot|crawl|spider|slurp|headless|lighthouse|facebookexter
 
 const utm = z.string().trim().max(200).optional();
 const bodySchema = z.object({
-  type: z.enum(["view", "add_to_cart", "checkout", "checkout_view"]),
+  type: z.enum(["view", "add_to_cart", "checkout", "checkout_view", ...(CHECKOUT_STEP_TYPES as [string, ...string[]])]),
   sid: z.uuid(),
   items: z
     .array(z.object({ productId: z.number().int().positive(), variantId: z.number().int().positive().optional() }))
@@ -61,14 +63,14 @@ export async function POST(req: Request) {
           select 1 from product_events
           where type = 'view' and session_id = ${sid}::uuid and product_id = ${productId}::int
             and created_at >= date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo')`);
-    } else if (type === "checkout_view") {
-      // abriu o checkout: uma vez por sessão a cada 6 horas (recarregar a página não conta de novo)
+    } else if (type === "checkout_view" || type.startsWith("checkout_passo_")) {
+      // abriu o checkout, ou chegou a um campo dele (último passo): uma vez por sessão a cada 6 horas, por tipo (recarregar a página não conta de novo)
       await db.execute(sql`
         insert into product_events (product_id, type, session_id, utm_source, utm_campaign, utm_content)
-        select ${items[0].productId}::int, 'checkout_view', ${sid}::uuid, ${utmSource}::text, ${utmCampaign}::text, ${utmContent}::text
+        select ${items[0].productId}::int, ${type}::text, ${sid}::uuid, ${utmSource}::text, ${utmCampaign}::text, ${utmContent}::text
         where not exists (
           select 1 from product_events
-          where type = 'checkout_view' and session_id = ${sid}::uuid and created_at >= now() - interval '6 hours')`);
+          where type = ${type}::text and session_id = ${sid}::uuid and created_at >= now() - interval '6 hours')`);
     } else {
       const unique = [...new Map(items.map((i) => [`${i.productId}:${i.variantId ?? ""}`, i])).values()];
       await db.insert(productEvents).values(

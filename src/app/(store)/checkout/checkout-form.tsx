@@ -10,6 +10,7 @@ import { GiftNote } from "@/components/store/gift-note";
 import { setServerNow, usePricing, usePromo } from "@/components/store/promo-client";
 import { readUtm, track, trackInterest } from "@/components/store/tracking";
 import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
+import { stepOfField, stepsFromForm, type CheckoutStepKey } from "@/lib/checkout-steps.mjs";
 import { WhatsAppHelp } from "@/components/store/whatsapp-help";
 import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf, onlyDigits, whatsappHref } from "@/lib/format";
 import { bundleMissing, quoteCart, type QuoteCoupon } from "@/lib/promo";
@@ -205,6 +206,17 @@ export function CheckoutForm({
   // Um campo está com o cursor (teclado aberto): a barra fixa de pagar sai do caminho.
   const [typing, setTyping] = useState(false);
   const viewedCheckout = useRef(false);
+  // "Último passo" do checkout (src/lib/checkout-steps.mjs): até que campo a pessoa chegou, sem dado pessoal (só o passo, o id
+  // anônimo da sessão e o produto). Cada passo sai uma vez por carga da página; o servidor também guarda um por sessão a cada 6 h.
+  const stepsSent = useRef(new Set<CheckoutStepKey>());
+  const reach = useCallback(
+    (step: CheckoutStepKey) => {
+      if (stepsSent.current.has(step) || !lines.length) return;
+      stepsSent.current.add(step);
+      trackInterest(`checkout_passo_${step}`, lines.map((l) => ({ productId: l.productId, variantId: l.variantId })));
+    },
+    [lines],
+  );
 
   // A sessão abriu o checkout, uma vez por carga da página. Banco: checkout_view (mede carrinho → checkout → envio →
   // pagamento). Meta: InitiateCheckout, sem `items` de propósito: o "checkout" do banco é o clique em pagar (AddPaymentInfo).
@@ -214,6 +226,12 @@ export function CheckoutForm({
     trackInterest("checkout_view", lines.map((l) => ({ productId: l.productId, variantId: l.variantId })));
     track("InitiateCheckout", { value: total, contentIds: lines.map((l) => l.slug), contentType: "product_group" });
   }, [hydrated, lines, total]);
+
+  // Passos já cumpridos sem o cursor ter passado (preenchimento automático do celular, dados guardados no aparelho).
+  useEffect(() => {
+    if (!hydrated || !lines.length) return;
+    for (const step of stepsFromForm(form, isValidCpf)) reach(step);
+  }, [hydrated, lines.length, form, reach]);
 
   // Celular: barra fixa de pagamento, que some quando o botão do resumo aparece; o "Ajuda" flutuante sai do caminho.
   useEffect(() => {
@@ -580,7 +598,12 @@ export function CheckoutForm({
     <form
       onSubmit={onSubmit}
       onKeyDown={onFormKeyDown}
-      onFocus={(e) => isField(e.target) && setTyping(true)}
+      onFocus={(e) => {
+        if (!isField(e.target)) return;
+        setTyping(true);
+        const step = stepOfField(e.target.id);
+        if (step) reach(step);
+      }}
       onBlur={(e) => {
         if (!isField(e.relatedTarget)) setTyping(false);
       }}

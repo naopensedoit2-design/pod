@@ -8,6 +8,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { seedFreshDatabase } from "./seed-data.mjs";
 import { buildImport, importBlocker, productPhotosFor, slugify } from "./catalog-sync.mjs";
+import { marcarInicioDosPassos, paradaNoCheckout } from "../src/lib/growth-queries.mjs";
 
 /**
  * Aplica as fotos (e cores das bolinhas) de src/data/product-photos.json aos produtos importados
@@ -561,6 +562,16 @@ async function reportFunil(sql) {
     select type, count(distinct session_id)::int as sessoes, count(*)::int as eventos
     from product_events where created_at >= ${desde} group by 1`;
   console.log(`[funil] todas as origens: ${linhaEtapas(Object.fromEntries(totais.map((r) => [r.type, r])), "-")}`);
+  // Onde as pessoas pararam no checkout: o passo mais adiante que cada sessão alcançou (src/lib/checkout-steps.mjs). Só contagens.
+  const parou = await paradaNoCheckout(sql, { desde });
+  if (!parou.inicio) console.log("[funil] checkout parou em: ainda sem dados (a medição por passo começou agora)");
+  else {
+    const quando = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(parou.inicio);
+    console.log(
+      `[funil] checkout parou em: ${parou.degraus.map((d) => `${d.rotulo} ${d.n}`).join(" · ")}` +
+        ` (de ${parou.total} ${parou.total === 1 ? "sessão que abriu" : "sessões que abriram"} o checkout desde ${quando}; origem teste fora)`,
+    );
+  }
   const pedidos = await sql`
     select coalesce(nullif(utm->>'utm_source', ''), 'sem-utm') as origem, status, count(*)::int as n,
            count(*) filter (where created_at >= now() - interval '48 hours')::int as n48h
@@ -1498,6 +1509,7 @@ try {
   await safeStep("hero-v2", () => applyHeroV2(sql));
   await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
   await safeStep("privacidade-lembretes", () => applyPrivacidadeLembretes(sql));
+  await safeStep("checkout-passos", () => marcarInicioDosPassos(sql));
   await safeStep("funil", () => reportFunil(sql));
   await safeStep("pedidos", () => reportPedidos(sql));
 } catch (err) {
