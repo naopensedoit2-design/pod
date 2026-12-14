@@ -2,6 +2,12 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 14/12/2026 (noite) — anúncio sem "troca grátis", prazo único e painel simples
+- **Meta:** anúncio novo `120257252740770321` ("| sem troca": mesmo vídeo V7b, texto sem "troca grátis", UTM `v7b-chama-sem-troca`) ativo, **em análise**. O antigo `120257235650980321` segue ativo até o novo ser aprovado; aí pausar o antigo. Sem mudança de verba.
+- **Loja:** painel Configurações → "Entrega e frete" simplificado (prazo prometido + frete grátis a partir de; resto em "Avançado"). Ajuste único (`store:prazo-12:v1`) pôs o prazo em "até 12 dias úteis" e reescreveu a página Prazos e entregas. Conferido ao vivo no produto e na página.
+- Selo "Troca grátis" virou "Troca de tamanho grátis" (produto, carrinho/checkout, e-mail); commit `30fa846`, conferir no ar.
+- Dono vai fazer o teste de compra depois. Ainda do dono: Termos e Privacidade ("produção" → "preparo"), compra paga de teste, pedido de teste sem pagar (ver e-mail "falta só o pagamento"), abrir /admin/crescimento, MEI.
+
 ## 03/12/2026 — domínio próprio
 - **lentoclub.com.br** no ar (Registro.br → Vercel; www redireciona). `NEXT_PUBLIC_SITE_URL=https://lentoclub.com.br`: links, e-mails, retorno do pagamento e feed da Meta usam o domínio novo. Desde 10/12 as **páginas** do `lento-social-club.vercel.app` redirecionam (308) para lentoclub.com.br (`next.config.ts`); **/api** continua respondendo no .vercel.app (webhooks da YouDraw e da InfinitePay, feed do catálogo da Meta, cron) — não redirecionar /api.
 - Painel → Despesas criado; páginas sem notas internas e sem "sob demanda"; Sobre o clube reescrito.
