@@ -12,12 +12,15 @@ const PURCHASE_WINDOW_MS = 6 * 3600_000;
 /** Limpa o carrinho do pedido recém-criado, dispara o evento de compra e atualiza a página enquanto o pagamento não chega. */
 export function OrderClientEffects({
   token,
+  orderNumber,
   paid,
   paidAtMs,
   totalCents,
   contentIds,
 }: {
   token: string;
+  /** Número do pedido: o evento de compra usa "pedido-<número>", o mesmo id do servidor. */
+  orderNumber: number | null;
   paid: boolean;
   /** Quando o pagamento foi aprovado (ms desde 1970); null = sem data. */
   paidAtMs: number | null;
@@ -46,13 +49,13 @@ export function OrderClientEffects({
     try {
       const key = `loja-compra-${token}`;
       if (!safeLocal.getItem(key)) {
-        track("Purchase", { value: totalCents, contentIds, contentType: "product_group" });
+        track("Purchase", { value: totalCents, contentIds, contentType: "product_group", eventId: `pedido-${orderNumber ?? token}` });
         safeLocal.setItem(key, "1");
       }
     } catch {
       // ignore
     }
-  }, [paid, paidAtMs, token, totalCents, contentIds]);
+  }, [paid, paidAtMs, token, orderNumber, totalCents, contentIds]);
 
   useEffect(() => {
     if (paid) return;

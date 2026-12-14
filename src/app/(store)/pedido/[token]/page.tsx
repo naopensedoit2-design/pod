@@ -78,6 +78,7 @@ async function OrderContent({
     <div className="mx-auto max-w-3xl px-4 py-10 lg:py-14">
       <OrderClientEffects
         token={order.token}
+        orderNumber={order.number}
         paid={paid}
         paidAtMs={order.paidAt?.getTime() ?? null}
         totalCents={order.paidAmountCents ?? order.totalCents}

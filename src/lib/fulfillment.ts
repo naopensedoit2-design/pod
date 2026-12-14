@@ -12,6 +12,7 @@ import { isYouDrawConfigured, youdraw, YouDrawError, type YdOrder, type YdOrderI
 import { getInfinitePayConfig, paymentCheck } from "./infinitepay";
 import { formatBRL, onlyDigits, YD_STATUS_LABEL, ORDER_STATUS_LABEL } from "./format";
 import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO, posVendaConfig } from "./pos-venda";
+import { sendPurchaseToMeta } from "./meta-capi";
 
 /** Prefixo da referência externa enviada à YouDraw (ex.: LENTO-1001). */
 const REF_PREFIX = (process.env.ORDER_REF_PREFIX ?? "LENTO").toUpperCase();
@@ -199,6 +200,11 @@ export async function processPaidOrder(orderId: number, baseUrl: string) {
   } else if (order.items.some((i) => i.ydSku)) {
     extra = `<p>Produção: envie o pedido para a YouDraw pelo painel.</p>`;
   }
+
+  // Compra na Meta pelo servidor (API de Conversões): conta mesmo se a pessoa não voltar à página do pedido.
+  const capi = await sendPurchaseToMeta(order, settings, baseUrl).catch(() => ({ ok: false, error: "falha inesperada" }) as const);
+  if (capi.ok) await addEvent(orderId, "meta", "Compra enviada à Meta (API de Conversões).");
+  else if ("error" in capi && capi.error) await addEvent(orderId, "meta", `Falha ao enviar a compra à Meta: ${capi.error}`);
 
   const admin = adminNotifyEmail(settings);
   if (admin) {

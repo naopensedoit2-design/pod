@@ -110,6 +110,8 @@ export function track(
     contentName?: string;
     contentType?: "product" | "product_group";
     items?: InterestItem[];
+    /** Mesmo id do evento enviado pelo servidor (API de Conversões): a Meta conta uma vez só. */
+    eventId?: string;
   } = {},
 ) {
   if (typeof window === "undefined" || isInternalTraffic()) return;
@@ -119,7 +121,8 @@ export function track(
   const value = data.value != null ? Number((data.value / 100).toFixed(2)) : undefined;
   const payload = { value, currency: "BRL", content_ids: data.contentIds?.map(String), content_name: data.contentName, content_type: data.contentType ?? "product" };
   try {
-    w.fbq?.("track", event, payload);
+    if (data.eventId) w.fbq?.("track", event, payload, { eventID: data.eventId });
+    else w.fbq?.("track", event, payload);
     const ga: Record<TrackEvent, string> = {
       AddToCart: "add_to_cart",
       InitiateCheckout: "begin_checkout",
