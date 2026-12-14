@@ -1,0 +1,170 @@
+{
+ "iphone-se/produto": [
+  {
+   "loadMs": 3104,
+   "lcp": {
+    "t": 1432,
+    "size": 175511,
+    "tag": "IMG",
+    "url": "https://lentoclub.com.br/_next/image?url=%2Fproducts%2Fc02%2Fv1%2Fcamiseta-e02-run-club-off-white-off-white-1-costas.webp&w=750&q=90",
+    "id": null
+   },
+   "fcp": 904,
+   "ttfb": 206,
+   "dcl": 952,
+   "loadEv": 3101,
+   "cls": 0,
+   "hydrated": true,
+   "kb": 583,
+   "reqs": 34,
+   "byTypeKb": {
+    "Document": 23,
+    "Script": 193,
+    "Stylesheet": 13,
+    "Image": 184,
+    "Font": 136,
+    "Fetch": 34
+   }
+  }
+ ],
+ "iphone-se/checkout": [
+  {
+   "loadMs": 2279,
+   "lcp": {
+    "t": 872,
+    "size": 11396,
+    "tag": "P",
+    "url": null,
+    "id": null
+   },
+   "fcp": 872,
+   "ttfb": 207,
+   "dcl": 901,
+   "loadEv": 2275,
+   "cls": 0,
+   "hydrated": true,
+   "kb": 519,
+   "reqs": 35,
+   "byTypeKb": {
+    "Document": 12,
+    "Script": 200,
+    "Stylesheet": 13,
+    "Image": 123,
+    "Font": 136,
+    "Fetch": 34
+   }
+  }
+ ],
+ "iphone-13/produto": [
+  {
+   "loadMs": 3879,
+   "lcp": {
+    "t": 1776,
+    "size": 163758,
+    "tag": "IMG",
+    "url": "https://lentoclub.com.br/_next/image?url=%2Fproducts%2Fc02%2Fv1%2Fcamiseta-e02-run-club-off-white-off-white-1-costas.webp&w=1200&q=90",
+    "id": null
+   },
+   "fcp": 812,
+   "ttfb": 205,
+   "dcl": 861,
+   "loadEv": 3877,
+   "cls": 0.005,
+   "hydrated": true,
+   "kb": 656,
+   "reqs": 35,
+   "byTypeKb": {
+    "Document": 23,
+    "Script": 193,
+    "Stylesheet": 13,
+    "Image": 257,
+    "Font": 136,
+    "Fetch": 35
+   }
+  }
+ ],
+ "iphone-13/checkout": [
+  {
+   "loadMs": 2365,
+   "lcp": {
+    "t": 940,
+    "size": 11396,
+    "tag": "P",
+    "url": null,
+    "id": null
+   },
+   "fcp": 940,
+   "ttfb": 245,
+   "dcl": 1006,
+   "loadEv": 2360,
+   "cls": 0.073,
+   "hydrated": true,
+   "kb": 519,
+   "reqs": 35,
+   "byTypeKb": {
+    "Document": 12,
+    "Script": 200,
+    "Stylesheet": 13,
+    "Image": 123,
+    "Font": 136,
+    "Fetch": 34
+   }
+  }
+ ],
+ "pixel-7/produto": [
+  {
+   "loadMs": 3514,
+   "lcp": {
+    "t": 1760,
+    "size": 226117,
+    "tag": "IMG",
+    "url": "https://lentoclub.com.br/_next/image?url=%2Fproducts%2Fc02%2Fv1%2Fcamiseta-e02-run-club-off-white-off-white-1-costas.webp&w=1200&q=90",
+    "id": null
+   },
+   "fcp": 948,
+   "ttfb": 205,
+   "dcl": 1046,
+   "loadEv": 3506,
+   "cls": 0.003,
+   "hydrated": true,
+   "kb": 655,
+   "reqs": 34,
+   "byTypeKb": {
+    "Document": 23,
+    "Script": 193,
+    "Stylesheet": 13,
+    "Image": 257,
+    "Font": 136,
+    "Fetch": 34
+   }
+  }
+ ],
+ "pixel-7/checkout": [
+  {
+   "loadMs": 2395,
+   "lcp": {
+    "t": 1020,
+    "size": 13875,
+    "tag": "P",
+    "url": null,
+    "id": null
+   },
+   "fcp": 1020,
+   "ttfb": 305,
+   "dcl": 1062,
+   "loadEv": 2390,
+   "cls": 0.071,
+   "hydrated": true,
+   "kb": 519,
+   "reqs": 35,
+   "byTypeKb": {
+    "Document": 12,
+    "Script": 200,
+    "Stylesheet": 13,
+    "Image": 123,
+    "Font": 136,
+    "Fetch": 34
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Crescimento da LENTO: vendas como norte
 
-Atualizado em 14/12/2026. Quem lê: o gerente (chat), a rotina diária e qualquer especialista.
+Atualizado em 14/12/2026, depois da auditoria (`auditoria-jornada-14-12.md`). Quem lê: o gerente (chat), a rotina diária e qualquer especialista.
 
 ## A regra
 
@@ -15,9 +15,10 @@ A pergunta que decide tudo: **o que podemos fazer agora, com os recursos dispon�
 - **Margem de contribuição (MC) por pedido:** receita do pedido − custo de produção − imposto (4%) − taxa de pagamento (Pix 1%, cartão ~6%) − frete pago pela loja.
   - Estimativa de hoje (`PRECOS-MARGENS.md`, Pix 10%, frete grátis ~R$ 12 a 15): **R$ 45 a 60 em pedido de 1 peça e R$ 65 a 100 em pedido de 2 peças**. Confirmar com as taxas reais da InfinitePay.
 - **Conversão:** pedidos pagos ÷ visitas. Acompanhar por etapa: visita → carrinho → checkout aberto → pedido enviado → pago.
+- **Unidade importa:** o pixel da Meta conta *toques* (cada toque em Comprar é um evento) e o banco da loja conta *pessoas* (sessões). Nunca dividir um pelo outro. Para taxa de conversão, usar sempre pessoas.
 - **CAC:** gasto em anúncio ÷ clientes novos pagos. "Misto" conta todo cliente novo; "pago" conta só os atribuídos ao anúncio.
 - **ROI:** (MC atribuída − gasto) ÷ gasto. Decide-se pela MC, nunca pela receita.
-- **Equilíbrio:** o CAC máximo é a MC por pedido. Se o carrinho custa R$ X, o anúncio empata quando X ÷ MC dos carrinhos viram pedido pago.
+- **Equilíbrio:** o CAC máximo é a MC por pedido. Se cada pessoa com carrinho custa R$ X, o anúncio empata quando X ÷ MC dos carrinhos viram pedido pago.
 
 ## Base de 14/12/2026
 
@@ -25,33 +26,35 @@ A pergunta que decide tudo: **o que podemos fazer agora, com os recursos dispon�
 | --- | --- | --- |
 | Gasto em anúncios da LENTO | R$ 198,73 | prospecção 172,49 · remarketing 15,08 · catálogo 0,12 · quente 11,04. As campanhas ECL e Luminar, da mesma conta, são de outros negócios e não entram |
 | Gasto desde 11/12 (teto R$ 100) | R$ 27,75 | sobram R$ 72,25 |
-| Prospecção, a única com carrinhos | 7.310 impressões → 182 cliques no link (2,5%) → 138 visitas → 20 carrinhos → 0 compras | R$ 0,95 por clique · R$ 1,25 por visita · **R$ 8,62 por carrinho** |
-| Carrinho por visita | 14,5% | muito bom (loja nova costuma ter 5 a 8%) |
-| Pedidos pagos | 2 (01/12 e 04/12), 1 peça cada, Pix, **nenhum vindo de anúncio** | pedidos conferidos só até 10/12 |
+| Prospecção, a única com carrinhos | 7.310 impressões → 182 cliques no link (2,5%) → 138 visitas → 20 toques em Comprar (≈ 11 a 12 pessoas) → 0 compras | R$ 0,95 por clique · R$ 1,25 por visita · R$ 8,62 por toque em Comprar · **≈ R$ 15 por pessoa com carrinho** (estimativa) |
+| Carrinho por visita | 14,5% contando toques, ≈ 8% contando pessoas | bom (loja nova costuma ter 5 a 8%) |
+| Funil da loja desde 05/12 (banco, pessoas) | ≈ 126 viram produto → 15 carrinhos → **7 abriram o checkout (47%)** → 1 enviou (provável teste interno) → **0 pagaram** | o rastreio do banco só existe desde 05/12 |
+| Pedidos pagos | 2 (01/12 e 04/12), 1 peça cada, Pix, **nenhum vindo de anúncio**; nenhum desde 05/12 | log do build de 13/12 |
 | CAC misto | R$ 99 (198,73 ÷ 2) | acima da MC de 1 peça |
 | CAC pago | indefinido | 0 compras atribuídas a anúncio |
-| Quem põe no carrinho (prospecção) | homens de 25 a 54 anos: **20 de 20 carrinhos** | mulheres (R$ 56,74, 48 visitas), 18-24 (R$ 18,88) e 55+ (R$ 35,46): 0 carrinhos. Amostra pequena |
+| Quem põe no carrinho (prospecção) | homens de 25 a 54 anos: **20 de 20 toques** | mulheres (R$ 56,74, 48 visitas), 18-24 (R$ 18,88) e 55+ (R$ 35,46): 0 carrinhos. Amostra pequena |
 
 ## Onde a jornada vaza
 
-1. **Medição não confiável.** O pixel contou 20 carrinhos de anúncio. O banco da loja, até 10/12, registrou 5 com origem Meta e 8 sem origem. Pode ser perda da origem (UTM) ou pixel disparando em dobro. Sem resolver isso, não dá para saber o que otimizar.
-2. **Carrinho → checkout:** cerca de 15% (3 aberturas de checkout para 20 carrinhos).
-3. **Checkout → pedido:** 1 pedido em 5 checkouts abertos (a maioria sem enviar).
-4. **Atritos que já vemos no código** (`checkout-form.tsx`):
-   - 6 campos para digitar mesmo com o CEP automático (e-mail, nome, CPF, celular, CEP, número);
-   - CPF obrigatório antes de pagar;
-   - sai do site para a InfinitePay, que mostra o preço cheio até a pessoa tocar em Pix;
-   - nenhuma avaliação de cliente real na página.
-5. **Pouco tráfego:** cerca de 120 visitas rastreadas em 2 semanas. Qualquer taxa tem margem de erro enorme. Decidir com cautela e acumular dados.
+1. **Checkout aberto → botão de pagar: o maior vazamento.** 7 abriram o checkout e nenhum cliente de verdade tocou em pagar desde 05/12. Atritos, por impacto provável (`auditoria-jornada-14-12.md`):
+   - formulário longo, com CPF antes de pagar (10 campos obrigatórios, 6 digitados, 3 a 4 telas de rolagem);
+   - no iPhone, a letra de 15 px faz a tela dar zoom e o preenchimento automático falha;
+   - a InfinitePay abre com o preço cheio (o do Pix só aparece depois de tocar em Pix) e pede cadastro com código;
+   - a barra fixa de pagar esconde campos com o teclado aberto, e a página fica mais larga que a tela em celulares de 360 a 375 px.
+   Velocidade não é o problema (carrega em 1 a 2 segundos em 4G lento).
+2. **Carrinho → checkout: 47% (7 de 15).** Não é o gargalo. (Eu tinha informado 15%: a conta misturava pessoas com toques.)
+3. **Medição.** Não há disparo duplo no código. A diferença entre o pixel (20) e o banco (12 pessoas) é cerca de 60% "toques × pessoas" e cerca de 40% origem perdida (quem chega só com o código `fbclid` fica "sem origem"). Também: a compra dispara 3 vezes no pixel, o tráfego de teste suja o pixel e o funil do banco só existe desde 05/12.
+4. **Confiança.** O rodapé mostra CPF pessoal, endereço e Gmail do dono, e não há avaliação real por produto.
+5. **Pouco tráfego.** Cerca de 126 pessoas viram produto em 9 dias. Qualquer taxa tem margem de erro grande: decidir com cautela e acumular dados.
 
-**Equilíbrio hoje:** com R$ 8,62 por carrinho e MC de ~R$ 55, o anúncio empata se **16% dos carrinhos virarem pedido pago**. Em anúncio foram 0 de 20. No orgânico, 1 a 2 de 8 (12 a 25%). O anúncio já traz interesse barato; **falta fechar a venda**.
+**Equilíbrio hoje:** com ≈ R$ 15 por pessoa com carrinho e MC de ~R$ 55, o anúncio frio só empata se **cerca de 27% dos carrinhos virarem pedido pago**. Em anúncio foram 0 de ≈ 12 pessoas. No orgânico, 1 a 2 de 8 (12 a 25%). Conclusão: anúncio frio não se paga hoje, e **fechar o checkout vem antes de qualquer verba nova**.
 
 ## Portões: quando aumentar a aquisição
 
 Só se aumenta verba de aquisição quando os três passam. Antes disso, a verba fica no teto aprovado (R$ 100 desde 11/12), só em público quente.
 
-1. **Medição confiável:** carrinhos do pixel e da loja diferem no máximo 25% em 7 dias, e a origem (UTM) acompanha a pessoa até o pedido.
-2. **Jornada fechando:** em 14 dias, pelo menos 30 carrinhos, com 15% ou mais virando pedido pago (no mínimo 5 pedidos) e 35% ou mais dos checkouts abertos pagos.
+1. **Medição confiável:** eventos do pixel e eventos do banco diferem no máximo 25% em 7 dias (na mesma unidade), a origem (UTM) acompanha a pessoa até o pedido, e as compras do pixel batem com os pedidos pagos.
+2. **Jornada fechando:** em 14 dias, pelo menos 30 pessoas com carrinho, com 15% ou mais virando pedido pago (no mínimo 5 pedidos) e 35% ou mais dos checkouts abertos pagos.
 3. **Conta fechando:** CAC pago (gasto ÷ pedidos novos atribuídos) de até 70% da MC por pedido nesses mesmos 14 dias.
 
 Passando os três: subir a verba em degraus de +50% a cada 7 dias. Se o CAC passar de 100% da MC por 3 dias seguidos, voltar um degrau.
@@ -63,16 +66,18 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | # | Ação | Quem | Custo | Impacto | Conf. | Esforço | Risco | Prior. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ~~WhatsApp do progressivo para os 34 contatos quentes~~ | dono | R$ 0 | - | - | - | - | **descartado pelo dono em 14/12** |
-| 2 | Auditoria de medição: pixel × banco, origem que acompanha o pedido, disparo duplo do pixel | `operador-loja` | R$ 0 | 4 | 4 | 2 | 1 | 5,3 |
-| 3 | Auditoria mobile do carrinho → checkout (3 tamanhos de tela) com lista de atritos e medidas | `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
-| 4 | Foto vestindo e avaliação dos 2 compradores, publicadas na página (prova social real) | dono | R$ 0 | 3 | 3 | 1 | 1 | 4,5 |
-| 5 | Remarketing quente (visitas, 25 a 54 anos), R$ 8/dia: manter e medir | gerente | R$ 8/dia | 3 | 3 | 1 | 1 | 4,5 |
-| 6 | MEI (CNPJ) e e-mail da marca no rodapé (confiança e exigência legal) | dono | ~R$ 0 | 3 | 3 | 2 | 1 | 3,0 |
-| 7 | Lista semanal de checkouts abandonados com telefone, para o dono chamar no WhatsApp | `operador-loja` | R$ 0 | 3 | 3 | 2 | 2 | 2,3 |
-| 8 | Aumentar o ticket: sugestão da 2ª peça no carrinho (o progressivo e a barra já existem) | `operador-loja` | R$ 0 | 3 | 3 | 3 | 1 | 2,3 |
-| 9 | Vitrines grátis Google Merchant e Pinterest (compradores com intenção) | dono + gerente | R$ 0 | 3 | 2 | 2 | 1 | 2,0 |
-| 10 | Conteúdo orgânico como canal: 3 posts por semana com o vídeo V7 e bastidores, sempre com link e UTM. Medir visita, carrinho e pedido, não curtida | dono | R$ 0 | 3 | 2 | 3 | 1 | 1,5 |
-| 11 | Testar CPF depois do pagamento ou menos campos, se a InfinitePay e a YouDraw permitirem (depende das ações 2 e 3) | `operador-loja` | R$ 0 | 4 | 2 | 3 | 3 | 1,3 |
+| 2 | ~~Auditoria de medição (pixel × banco)~~ | `operador-loja` | R$ 0 | - | - | - | - | **feita em 14/12** |
+| 3 | ~~Auditoria mobile do carrinho → checkout~~ | `operador-loja` | R$ 0 | - | - | - | - | **feita em 14/12** |
+| 4 | **Pacote 1: 11 consertos pequenos num deploy só** (medição: origem pelo `fbclid`, cookie de reserva, evento e pessoa lado a lado, ignorar tráfego de teste, compra contada uma vez, `InitiateCheckout` ao abrir o checkout; checkout no celular: letra de 16 px e preenchimento automático, barra fixa e teclado, largura da página, plano B para o CEP, alvos de toque maiores) | `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
+| 5 | Foto vestindo e avaliação dos 2 compradores, publicadas na página (prova social real) | dono | R$ 0 | 3 | 3 | 1 | 1 | 4,5 |
+| 6 | Remarketing quente (visitas, 25 a 54 anos), R$ 8/dia: manter e medir | gerente | R$ 8/dia | 3 | 3 | 1 | 1 | 4,5 |
+| 7 | MEI (CNPJ) e e-mail da marca no rodapé (confiança e exigência legal) | dono | ~R$ 0 | 3 | 3 | 2 | 1 | 3,0 |
+| 8 | Lista semanal de checkouts abandonados com telefone, para o dono chamar no WhatsApp | `operador-loja` | R$ 0 | 3 | 3 | 2 | 2 | 2,3 |
+| 9 | Aumentar o ticket: sugestão da 2ª peça no carrinho (o progressivo e a barra já existem) | `operador-loja` | R$ 0 | 3 | 3 | 3 | 1 | 2,3 |
+| 10 | Vitrines grátis Google Merchant e Pinterest (compradores com intenção) | dono + gerente | R$ 0 | 3 | 2 | 2 | 1 | 2,0 |
+| 11 | CPF só depois do pagamento e links separados de Pix e cartão (depende de a YouDraw aceitar o pedido sem CPF na hora e da InfinitePay). Só depois do Pacote 1 e das primeiras medições | `operador-loja` | R$ 0 | 4 | 3 | 4 | 3 | 1,7 |
+| 12 | Conteúdo orgânico como canal: 3 posts por semana com o vídeo V7 e bastidores, sempre com link e UTM. Medir visita, carrinho e pedido, não curtida | dono | R$ 0 | 3 | 2 | 3 | 1 | 1,5 |
+| 13 | Pop-up do clube: não abrir na 1ª visita à página do produto (tapa o botão Comprar). Troca captura de e-mail por conversão: decisão do dono | `operador-loja` | R$ 0 | 2 | 2 | 1 | 2 | 1,3 |
 
 ## O que não fazer agora
 
@@ -81,6 +86,13 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - Postar sem link, sem UTM e sem pergunta de negócio por trás.
 - Otimizar curtida, alcance ou seguidor.
 - WhatsApp para a lista de 34 contatos (32 depoimentos de antes do site e 2 compradores): descartado pelo dono em 14/12. Só voltar ao assunto com um fato novo.
+- Usar "sob demanda" nos textos para clientes (regra da marca), mesmo que a auditoria tenha sugerido.
+
+## Pendências que dependem de terceiros ou do dono
+
+- **YouDraw:** perguntar se aceita criar o pedido sem CPF ou com o CPF informado depois (hoje o contrato exige `document`).
+- **InfinitePay:** abrir o link já em Pix ou mostrar o preço do Pix antes de escolher, e tirar o código de verificação.
+- **Meta:** ligar a "correspondência avançada automática" no Gerenciador de Eventos. É decisão do dono porque envia dados do cliente em formato protegido (hash) à Meta; só vale a pena quando voltarmos a otimizar anúncio por compra.
 
 ## Ritmo e fontes de dados
 
@@ -95,3 +107,4 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | --- | --- | --- | --- | --- |
 | E-01 | O WhatsApp com o progressivo vende para quem já conhece a marca | 2 ou mais pedidos em 7 dias entre os 34 contatos (≥ 6%) | 15/12 | descartado pelo dono em 14/12 |
 | E-02 | Remarketing de visitas custa pouco por visita e traz de volta quem já viu | custo por visita ≤ R$ 0,25 e 1 ou mais pedido em 14 dias | 12/12 | rodando: R$ 0,05 por visualização, 3 visitas, 0 pedidos até 13/12 |
+| E-03 | Os 11 consertos do Pacote 1 reduzem o atrito do checkout no celular | checkouts abertos que chegam ao botão de pagar ≥ 30% (com 20 ou mais checkouts) e "sem origem" < 15% entre as sessões de dia de anúncio | após o deploy | aguardando aprovação do dono |

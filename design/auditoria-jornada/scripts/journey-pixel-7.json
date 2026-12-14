@@ -1,0 +1,1841 @@
+{
+ "device": "Pixel 7",
+ "viewport": {
+  "width": 412,
+  "height": 839
+ },
+ "taps": [
+  "tamanho P",
+  "Comprar",
+  "Finalizar compra",
+  "campo CEP"
+ ],
+ "stages": {
+  "produto": {
+   "vh": 839,
+   "headerBottom": 112,
+   "imageTop": 250,
+   "imageH": 549,
+   "titleTop": 823,
+   "priceTop": 921,
+   "priceText": "R$ 107,91 no pix",
+   "colorTop": 1079,
+   "colorCount": 1,
+   "sizeTop": 1167,
+   "sizeLabels": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "comprarTop": 1295,
+   "comprarBottom": 1347,
+   "ajuda": {
+    "top": 0,
+    "left": 0,
+    "w": 0,
+    "h": 0
+   },
+   "deliveryText": "chega em cerca de 10 a 15 dias úteis",
+   "pageH": 4906,
+   "audit": {
+    "viewport": {
+     "w": 412,
+     "h": 839,
+     "dpr": 2.625
+    },
+    "pageHeight": 4906,
+    "scrollY": 0,
+    "small": [
+     {
+      "tag": "button[button]",
+      "text": "Abrir menu",
+      "w": 36,
+      "h": 36,
+      "top": 59,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Buscar",
+      "w": 32,
+      "h": 32,
+      "top": 62,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Abrir carrinho (0 itens)",
+      "w": 32,
+      "h": 32,
+      "top": 62,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "HOME",
+      "w": 39,
+      "h": 17,
+      "top": 124,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "CAMISETAS",
+      "w": 77,
+      "h": 17,
+      "top": 124,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "★ 4,7 · 32 avaliações da loja",
+      "w": 176,
+      "h": 20,
+      "top": 987,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Off-White",
+      "w": 36,
+      "h": 36,
+      "top": 1079,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Dúvida sobre tamanho ou entrega? Chama no WhatsA",
+      "w": 362,
+      "h": 17,
+      "top": 1463,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "MAIS FORMAS DE PAGAMENTO",
+      "w": 199,
+      "h": 17,
+      "top": 1511,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "NÃO SEI MEU CEP",
+      "w": 102,
+      "h": 15,
+      "top": 1653,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "input[text]",
+      "text": "CEP de entrega",
+      "w": 264,
+      "h": 42,
+      "top": 1678,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[submit]",
+      "text": "CALCULAR",
+      "w": 116,
+      "h": 42,
+      "top": 1678,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "summary",
+      "text": "TECIDO E CUIDADOS",
+      "w": 380,
+      "h": 18,
+      "top": 1791,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "input[checkbox]",
+      "text": "consent",
+      "w": 13,
+      "h": 13,
+      "top": 3953,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Camisetas",
+      "w": 69,
+      "h": 17,
+      "top": 4230,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Acessórios",
+      "w": 74,
+      "h": 17,
+      "top": 4258,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Lançamentos",
+      "w": 89,
+      "h": 17,
+      "top": 4286,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Ver tudo",
+      "w": 56,
+      "h": 17,
+      "top": 4314,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Rastreie seu pedido",
+      "w": 131,
+      "h": 17,
+      "top": 4406,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Trocas e devoluções",
+      "w": 137,
+      "h": 17,
+      "top": 4434,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Prazos e entregas",
+      "w": 119,
+      "h": 17,
+      "top": 4462,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Política de privacidade",
+      "w": 150,
+      "h": 17,
+      "top": 4490,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Termos de uso",
+      "w": 98,
+      "h": 17,
+      "top": 4518,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Sobre o clube",
+      "w": 92,
+      "h": 17,
+      "top": 4546,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "WhatsApp",
+      "w": 69,
+      "h": 17,
+      "top": 4639,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "naopensedoit@gmail.com",
+      "w": 172,
+      "h": 17,
+      "top": 4667,
+      "inline": true,
+      "small": true
+     }
+    ],
+    "targets": 44,
+    "cut": [
+     {
+      "text": "10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁ",
+      "clientW": 412,
+      "scrollW": 4990
+     },
+     {
+      "text": "10% OFF no Pix · Parcele em até 3x sem juros · Edição limitada & troca",
+      "clientW": 1,
+      "scrollW": 806
+     }
+    ],
+    "fields": [
+     {
+      "id": "CEP DE ENTREGA",
+      "type": "text",
+      "required": false,
+      "autocomplete": null,
+      "inputmode": "numeric",
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 42
+     },
+     {
+      "id": "email",
+      "type": "email",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 44
+     },
+     {
+      "id": "consent",
+      "type": "checkbox",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 12,
+      "h": 13
+     }
+    ],
+    "fixed": [
+     {
+      "text": "R$ 107,91 no pix 3x de R$ 39,97 sem juros COMPRAR",
+      "top": 766,
+      "h": 73,
+      "w": 412,
+      "bottom": 839,
+      "left": 0,
+      "right": 412
+     }
+    ]
+   }
+  },
+  "tamanho": {
+   "chosen": "P",
+   "scrollY": 769,
+   "audit": {
+    "viewport": {
+     "w": 412,
+     "h": 839,
+     "dpr": 2.625
+    },
+    "pageHeight": 4906,
+    "scrollY": 769,
+    "small": [
+     {
+      "tag": "button[button]",
+      "text": "Abrir menu",
+      "w": 36,
+      "h": 36,
+      "top": 784,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Buscar",
+      "w": 32,
+      "h": 32,
+      "top": 787,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Abrir carrinho (0 itens)",
+      "w": 32,
+      "h": 32,
+      "top": 787,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "HOME",
+      "w": 39,
+      "h": 17,
+      "top": 124,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "CAMISETAS",
+      "w": 77,
+      "h": 17,
+      "top": 124,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "★ 4,7 · 32 avaliações da loja",
+      "w": 176,
+      "h": 20,
+      "top": 987,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Off-White",
+      "w": 36,
+      "h": 36,
+      "top": 1079,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Dúvida sobre tamanho ou entrega? Chama no WhatsA",
+      "w": 362,
+      "h": 17,
+      "top": 1463,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "MAIS FORMAS DE PAGAMENTO",
+      "w": 199,
+      "h": 17,
+      "top": 1511,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "NÃO SEI MEU CEP",
+      "w": 102,
+      "h": 15,
+      "top": 1653,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "input[text]",
+      "text": "CEP de entrega",
+      "w": 264,
+      "h": 42,
+      "top": 1678,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[submit]",
+      "text": "CALCULAR",
+      "w": 116,
+      "h": 42,
+      "top": 1678,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "summary",
+      "text": "TECIDO E CUIDADOS",
+      "w": 380,
+      "h": 18,
+      "top": 1791,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "input[checkbox]",
+      "text": "consent",
+      "w": 13,
+      "h": 13,
+      "top": 3953,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Camisetas",
+      "w": 69,
+      "h": 17,
+      "top": 4230,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Acessórios",
+      "w": 74,
+      "h": 17,
+      "top": 4258,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Lançamentos",
+      "w": 89,
+      "h": 17,
+      "top": 4286,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Ver tudo",
+      "w": 56,
+      "h": 17,
+      "top": 4314,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Rastreie seu pedido",
+      "w": 131,
+      "h": 17,
+      "top": 4406,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Trocas e devoluções",
+      "w": 137,
+      "h": 17,
+      "top": 4434,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Prazos e entregas",
+      "w": 119,
+      "h": 17,
+      "top": 4462,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Política de privacidade",
+      "w": 150,
+      "h": 17,
+      "top": 4490,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Termos de uso",
+      "w": 98,
+      "h": 17,
+      "top": 4518,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Sobre o clube",
+      "w": 92,
+      "h": 17,
+      "top": 4546,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "WhatsApp",
+      "w": 69,
+      "h": 17,
+      "top": 4639,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "naopensedoit@gmail.com",
+      "w": 172,
+      "h": 17,
+      "top": 4667,
+      "inline": true,
+      "small": true
+     }
+    ],
+    "targets": 44,
+    "cut": [
+     {
+      "text": "10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁ",
+      "clientW": 412,
+      "scrollW": 4990
+     },
+     {
+      "text": "10% OFF no Pix · Parcele em até 3x sem juros · Edição limitada & troca",
+      "clientW": 1,
+      "scrollW": 806
+     }
+    ],
+    "fields": [
+     {
+      "id": "CEP DE ENTREGA",
+      "type": "text",
+      "required": false,
+      "autocomplete": null,
+      "inputmode": "numeric",
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 42
+     },
+     {
+      "id": "email",
+      "type": "email",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 44
+     },
+     {
+      "id": "consent",
+      "type": "checkbox",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 12,
+      "h": 13
+     }
+    ],
+    "fixed": [
+     {
+      "text": "Ajuda",
+      "top": 777,
+      "h": 47,
+      "w": 83,
+      "bottom": 823,
+      "left": 313,
+      "right": 396
+     }
+    ]
+   }
+  },
+  "gaveta": {
+   "text": "CARRINHO (1) | × | Adicione mais 1 peça e ganhe 30% OFF na de menor valor | 🎁 Faltam 2 camisetas para ganhar a Ecobag Sabadin de brinde. | Camiseta E02 Run Club Off-White — Oversized Classic | Off-White / P | Remover | − | 1 | + | R$ 119,90 | COMPLETE O PEDIDO | Camiseta E01 Social Club — Oversized Texture | R$ 249,90R$ 167,63 no pix | VER | Camiseta E01 Social Club — Oversized Suedine | R$ 125,91 no pix | VER | Subtotal | R$ 119,90 | ou 3x de R$ 39,97 sem juros | NO PIX · 10% OFF | Você economiza R$ 11,99 | R$ 107,91 | FINALIZAR COMPRA | Pagamento seguro InfinitePay | Troca grátis | Frete grátis | Continuar comprando",
+   "audit": {
+    "viewport": {
+     "w": 412,
+     "h": 839,
+     "dpr": 2.625
+    },
+    "pageHeight": 4906,
+    "scrollY": 769,
+    "small": [
+     {
+      "tag": "button[button]",
+      "text": "Abrir menu",
+      "w": 36,
+      "h": 36,
+      "top": 784,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Buscar",
+      "w": 32,
+      "h": 32,
+      "top": 787,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Abrir carrinho (1 itens)",
+      "w": 32,
+      "h": 32,
+      "top": 787,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "HOME",
+      "w": 39,
+      "h": 17,
+      "top": 124,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "CAMISETAS",
+      "w": 77,
+      "h": 17,
+      "top": 124,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "★ 4,7 · 32 avaliações da loja",
+      "w": 176,
+      "h": 20,
+      "top": 987,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Off-White",
+      "w": 36,
+      "h": 36,
+      "top": 1079,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Dúvida sobre tamanho ou entrega? Chama no WhatsA",
+      "w": 362,
+      "h": 17,
+      "top": 1463,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "MAIS FORMAS DE PAGAMENTO",
+      "w": 199,
+      "h": 17,
+      "top": 1511,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "NÃO SEI MEU CEP",
+      "w": 102,
+      "h": 15,
+      "top": 1653,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "input[text]",
+      "text": "CEP de entrega",
+      "w": 264,
+      "h": 42,
+      "top": 1678,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[submit]",
+      "text": "CALCULAR",
+      "w": 116,
+      "h": 42,
+      "top": 1678,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "summary",
+      "text": "TECIDO E CUIDADOS",
+      "w": 380,
+      "h": 18,
+      "top": 1791,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "input[checkbox]",
+      "text": "consent",
+      "w": 13,
+      "h": 13,
+      "top": 3953,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Camisetas",
+      "w": 69,
+      "h": 17,
+      "top": 4230,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Acessórios",
+      "w": 74,
+      "h": 17,
+      "top": 4258,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Lançamentos",
+      "w": 89,
+      "h": 17,
+      "top": 4286,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Ver tudo",
+      "w": 56,
+      "h": 17,
+      "top": 4314,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Rastreie seu pedido",
+      "w": 131,
+      "h": 17,
+      "top": 4406,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Trocas e devoluções",
+      "w": 137,
+      "h": 17,
+      "top": 4434,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Prazos e entregas",
+      "w": 119,
+      "h": 17,
+      "top": 4462,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Política de privacidade",
+      "w": 150,
+      "h": 17,
+      "top": 4490,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Termos de uso",
+      "w": 98,
+      "h": 17,
+      "top": 4518,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Sobre o clube",
+      "w": 92,
+      "h": 17,
+      "top": 4546,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "WhatsApp",
+      "w": 69,
+      "h": 17,
+      "top": 4639,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "naopensedoit@gmail.com",
+      "w": 172,
+      "h": 17,
+      "top": 4667,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Fechar carrinho",
+      "w": 28,
+      "h": 38,
+      "top": 782,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Remover",
+      "w": 50,
+      "h": 16,
+      "top": 993,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Diminuir",
+      "w": 32,
+      "h": 32,
+      "top": 1072,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Aumentar",
+      "w": 32,
+      "h": 32,
+      "top": 1072,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Continuar comprando",
+      "w": 372,
+      "h": 28,
+      "top": 1560,
+      "inline": false,
+      "small": true
+     }
+    ],
+    "targets": 53,
+    "cut": [
+     {
+      "text": "10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁ",
+      "clientW": 412,
+      "scrollW": 4990
+     },
+     {
+      "text": "10% OFF no Pix · Parcele em até 3x sem juros · Edição limitada & troca",
+      "clientW": 1,
+      "scrollW": 806
+     },
+     {
+      "text": "Camiseta E02 Run Club Off-White — Oversized Classic",
+      "clientW": 210,
+      "scrollW": 367
+     }
+    ],
+    "fields": [
+     {
+      "id": "CEP DE ENTREGA",
+      "type": "text",
+      "required": false,
+      "autocomplete": null,
+      "inputmode": "numeric",
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 42
+     },
+     {
+      "id": "email",
+      "type": "email",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 44
+     },
+     {
+      "id": "consent",
+      "type": "checkbox",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 12,
+      "h": 13
+     }
+    ],
+    "fixed": [
+     {
+      "text": "Ajuda",
+      "top": 777,
+      "h": 47,
+      "w": 83,
+      "bottom": 823,
+      "left": 313,
+      "right": 396
+     }
+    ]
+   }
+  },
+  "checkoutAntesCep": {
+   "topResumo": "Seu pedido · 1 peça ver | R$ 107,91 | no Pix · R$ 119,90 no cartão",
+   "freteBloco": "3. FRETE | Frete grátis para todo o Brasil. Seu pedido é preparado para você e chega em cerca de 10 a 15 dias úteis. Informe o CEP para ver o prazo exato.",
+   "pagamentoBloco": "4. PAGAMENTO | Pix com 10% OFF — aprovação na hora. | Cartão de crédito em até 12x (3x sem juros). | Ao continuar, você vai para o checkout seguro da InfinitePay e volta para cá depois do pagamento. | Na tela da InfinitePay, toque em Pix: o total aparece cheio até você escolher, e o desconto entra na hora (R$ 107,91).",
+   "barraFixa": "R$ 107,91no Pix | ou R$ 119,90 no cartão | IR PARA O PAGAMENTO",
+   "asideText": "RESUMO | Adicione mais 1 peça e ganhe 30% OFF na de menor valor | Ver peças | 1 | Camiseta E02 Run Club Off-White — Oversized Classic | Off-White / P | R$ 119,90 | 🎁 Faltam 2 camisetas para ganhar a Ecobag Sabadin de brinde. | APLICAR | Subtotal | R$ 119,90 | Frete | Grátis | Total | R$ 119,90 | ou 3x de R$ 39,97 sem juros | NO PIX · 10% OFF | Você economiza R$ 11,99 | R$ 107,91 | IR PARA O PAGAMENTO | Na próxima tela, escolha Pix para pagar R$ 107,91. | Pagamento seguro InfinitePay | Troca grátis | Frete grátis | Ao finalizar você concorda com nossos termos e a política de trocas.",
+   "h1": "FINALIZAR COMPRA",
+   "pageH": 4016,
+   "mainPayTop": 2461,
+   "vh": 839,
+   "requiredAttr": [
+    "email",
+    "name",
+    "document",
+    "phone",
+    "cep",
+    "street",
+    "number",
+    "neighborhood",
+    "city"
+   ],
+   "allFields": [
+    "email",
+    "name",
+    "document",
+    "phone",
+    "cep",
+    "street",
+    "number",
+    "complement",
+    "neighborhood",
+    "city",
+    "state",
+    "Cupom de desconto"
+   ],
+   "audit": {
+    "viewport": {
+     "w": 412,
+     "h": 839,
+     "dpr": 2.625
+    },
+    "pageHeight": 4016,
+    "scrollY": 0,
+    "small": [
+     {
+      "tag": "button[button]",
+      "text": "Abrir menu",
+      "w": 36,
+      "h": 36,
+      "top": 59,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Buscar",
+      "w": 32,
+      "h": 32,
+      "top": 62,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Abrir carrinho (1 itens)",
+      "w": 32,
+      "h": 32,
+      "top": 62,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Dúvida sobre tamanho ou entrega? Chama no WhatsA",
+      "w": 362,
+      "h": 17,
+      "top": 258,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "select[select-one]",
+      "text": "— AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB P",
+      "w": 380,
+      "h": 43,
+      "top": 1351,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Ver peças",
+      "w": 58,
+      "h": 16,
+      "top": 1962,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "input[text]",
+      "text": "Cupom de desconto",
+      "w": 250,
+      "h": 38,
+      "top": 2204,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "APLICAR",
+      "w": 88,
+      "h": 38,
+      "top": 2204,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "termos",
+      "w": 36,
+      "h": 14,
+      "top": 2596,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "política de trocas",
+      "w": 178,
+      "h": 31,
+      "top": 2596,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "input[checkbox]",
+      "text": "consent",
+      "w": 13,
+      "h": 13,
+      "top": 3064,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Camisetas",
+      "w": 69,
+      "h": 17,
+      "top": 3340,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Acessórios",
+      "w": 74,
+      "h": 17,
+      "top": 3368,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Lançamentos",
+      "w": 89,
+      "h": 17,
+      "top": 3396,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Ver tudo",
+      "w": 56,
+      "h": 17,
+      "top": 3424,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Rastreie seu pedido",
+      "w": 131,
+      "h": 17,
+      "top": 3517,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Trocas e devoluções",
+      "w": 137,
+      "h": 17,
+      "top": 3545,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Prazos e entregas",
+      "w": 119,
+      "h": 17,
+      "top": 3573,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Política de privacidade",
+      "w": 150,
+      "h": 17,
+      "top": 3601,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Termos de uso",
+      "w": 98,
+      "h": 17,
+      "top": 3629,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Sobre o clube",
+      "w": 92,
+      "h": 17,
+      "top": 3657,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "WhatsApp",
+      "w": 69,
+      "h": 17,
+      "top": 3749,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "naopensedoit@gmail.com",
+      "w": 172,
+      "h": 17,
+      "top": 3777,
+      "inline": true,
+      "small": true
+     }
+    ],
+    "targets": 40,
+    "cut": [
+     {
+      "text": "Camiseta E02 Run Club Off-White — Oversized Classic",
+      "clientW": 194,
+      "scrollW": 367
+     }
+    ],
+    "fields": [
+     {
+      "id": "email",
+      "type": "email",
+      "required": true,
+      "autocomplete": "email",
+      "inputmode": "email",
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "name",
+      "type": "text",
+      "required": true,
+      "autocomplete": "name",
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "document",
+      "type": "text",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": "numeric",
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "phone",
+      "type": "tel",
+      "required": true,
+      "autocomplete": "tel",
+      "inputmode": "tel",
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "cep",
+      "type": "text",
+      "required": true,
+      "autocomplete": "postal-code",
+      "inputmode": "numeric",
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "street",
+      "type": "text",
+      "required": true,
+      "autocomplete": "address-line1",
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "number",
+      "type": "text",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "complement",
+      "type": "text",
+      "required": false,
+      "autocomplete": "address-line2",
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "neighborhood",
+      "type": "text",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "city",
+      "type": "text",
+      "required": true,
+      "autocomplete": "address-level2",
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "state",
+      "type": "select-one",
+      "required": false,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 43
+     },
+     {
+      "id": "Cupom de desconto",
+      "type": "text",
+      "required": false,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 38
+     },
+     {
+      "id": "email",
+      "type": "email",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 44
+     },
+     {
+      "id": "consent",
+      "type": "checkbox",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 12,
+      "h": 13
+     }
+    ],
+    "fixed": [
+     {
+      "text": "R$ 107,91no Pix ou R$ 119,90 no cartão IR PARA O PAGAMENTO",
+      "top": 766,
+      "h": 73,
+      "w": 412,
+      "bottom": 839,
+      "left": 0,
+      "right": 412
+     }
+    ]
+   }
+  },
+  "checkoutDepoisCep": {
+   "street": "Avenida Paulista",
+   "neighborhood": "Bela Vista",
+   "city": "São Paulo",
+   "state": "SP",
+   "number": "",
+   "freteBloco": "3. FRETE | Entrega padrão | Produção + entrega: até 13 dias úteis | Grátis",
+   "resumo": "RESUMO | Adicione mais 1 peça e ganhe 30% OFF na de menor valor | Ver peças | 1 | Camiseta E02 Run Club Off-White — Oversized Classic | Off-White / P | R$ 119,90 | 🎁 Faltam 2 camisetas para ganhar a Ecobag Sabadin de brinde. | APLICAR | Subtotal | R$ 119,90 | Frete | Grátis | Total | R$ 119,90 | ou 3x de R$ 39,97 sem juros | NO PIX · 10% OFF | Você economiza R$ 11,99 | R$ 107,91 | Chega em até 13 dias úteis | IR PARA O PAGAMENTO | Na próxima tela, escolha Pix para pagar R$ 107,91. | Pagamento seguro InfinitePay | Troca grátis | Frete grátis | Ao finalizar você concorda com nossos termos e a política de trocas.",
+   "barraFixa": "R$ 107,91no Pix | ou R$ 119,90 no cartão | IR PARA O PAGAMENTO",
+   "msAteEndereco": 440
+  },
+  "fimDaPagina": {
+   "vh": 839,
+   "mainPay": {
+    "top": -715,
+    "bottom": -663,
+    "h": 52
+   },
+   "mainPayText": "IR PARA O PAGAMENTO",
+   "bar": {
+    "top": 766,
+    "bottom": 839,
+    "h": 73
+   },
+   "barClasses": false,
+   "audit": {
+    "viewport": {
+     "w": 412,
+     "h": 839,
+     "dpr": 2.625
+    },
+    "pageHeight": 4047,
+    "scrollY": 3208,
+    "small": [
+     {
+      "tag": "button[button]",
+      "text": "Abrir menu",
+      "w": 36,
+      "h": 36,
+      "top": 3223,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Buscar",
+      "w": 32,
+      "h": 32,
+      "top": 3226,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "Abrir carrinho (1 itens)",
+      "w": 32,
+      "h": 32,
+      "top": 3226,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Dúvida sobre tamanho ou entrega? Chama no WhatsA",
+      "w": 362,
+      "h": 17,
+      "top": 258,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "select[select-one]",
+      "text": "— AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB P",
+      "w": 380,
+      "h": 43,
+      "top": 1351,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Ver peças",
+      "w": 58,
+      "h": 16,
+      "top": 1966,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "input[text]",
+      "text": "Cupom de desconto",
+      "w": 250,
+      "h": 38,
+      "top": 2208,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "button[button]",
+      "text": "APLICAR",
+      "w": 88,
+      "h": 38,
+      "top": 2208,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "termos",
+      "w": 36,
+      "h": 14,
+      "top": 2628,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "política de trocas",
+      "w": 178,
+      "h": 31,
+      "top": 2628,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "input[checkbox]",
+      "text": "consent",
+      "w": 13,
+      "h": 13,
+      "top": 3095,
+      "inline": false,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Camisetas",
+      "w": 69,
+      "h": 17,
+      "top": 3372,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Acessórios",
+      "w": 74,
+      "h": 17,
+      "top": 3400,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Lançamentos",
+      "w": 89,
+      "h": 17,
+      "top": 3428,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Ver tudo",
+      "w": 56,
+      "h": 17,
+      "top": 3456,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Rastreie seu pedido",
+      "w": 131,
+      "h": 17,
+      "top": 3548,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Trocas e devoluções",
+      "w": 137,
+      "h": 17,
+      "top": 3576,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Prazos e entregas",
+      "w": 119,
+      "h": 17,
+      "top": 3604,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Política de privacidade",
+      "w": 150,
+      "h": 17,
+      "top": 3632,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Termos de uso",
+      "w": 98,
+      "h": 17,
+      "top": 3660,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "Sobre o clube",
+      "w": 92,
+      "h": 17,
+      "top": 3688,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "WhatsApp",
+      "w": 69,
+      "h": 17,
+      "top": 3781,
+      "inline": true,
+      "small": true
+     },
+     {
+      "tag": "a",
+      "text": "naopensedoit@gmail.com",
+      "w": 172,
+      "h": 17,
+      "top": 3809,
+      "inline": true,
+      "small": true
+     }
+    ],
+    "targets": 40,
+    "cut": [
+     {
+      "text": "Camiseta E02 Run Club Off-White — Oversized Classic",
+      "clientW": 194,
+      "scrollW": 367
+     }
+    ],
+    "fields": [
+     {
+      "id": "email",
+      "type": "email",
+      "required": true,
+      "autocomplete": "email",
+      "inputmode": "email",
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "name",
+      "type": "text",
+      "required": true,
+      "autocomplete": "name",
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "document",
+      "type": "text",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": "numeric",
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "phone",
+      "type": "tel",
+      "required": true,
+      "autocomplete": "tel",
+      "inputmode": "tel",
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "cep",
+      "type": "text",
+      "required": true,
+      "autocomplete": "postal-code",
+      "inputmode": "numeric",
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "street",
+      "type": "text",
+      "required": true,
+      "autocomplete": "address-line1",
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "number",
+      "type": "text",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "complement",
+      "type": "text",
+      "required": false,
+      "autocomplete": "address-line2",
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "neighborhood",
+      "type": "text",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "city",
+      "type": "text",
+      "required": true,
+      "autocomplete": "address-level2",
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 45
+     },
+     {
+      "id": "state",
+      "type": "select-one",
+      "required": false,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 15,
+      "h": 43
+     },
+     {
+      "id": "Cupom de desconto",
+      "type": "text",
+      "required": false,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 38
+     },
+     {
+      "id": "email",
+      "type": "email",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 14,
+      "h": 44
+     },
+     {
+      "id": "consent",
+      "type": "checkbox",
+      "required": true,
+      "autocomplete": null,
+      "inputmode": null,
+      "enterkeyhint": null,
+      "fontPx": 12,
+      "h": 13
+     }
+    ],
+    "fixed": [
+     {
+      "text": "R$ 107,91no Pix ou R$ 119,90 no cartão IR PARA O PAGAMENTO",
+      "top": 766,
+      "h": 73,
+      "w": 412,
+      "bottom": 839,
+      "left": 0,
+      "right": 412
+     }
+    ]
+   },
+   "submitBlocked": 0
+  }
+ },
+ "taps_total": 4,
+ "tapList": [
+  "tamanho P",
+  "Comprar",
+  "Finalizar compra",
+  "campo CEP"
+ ],
+ "console": [
+  "error: Failed to load resource: net::ERR_FAILED"
+ ],
+ "failedRequests": [
+  "https://connect.facebook.net/en_US/fbevents.js"
+ ],
+ "serverActionsAborted": 0,
+ "blocked": [
+  "terceiro GET https://connect.facebook.net/en_US/fbevents.js"
+ ]
+}

@@ -15,10 +15,11 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 ## Crescimento: vendas como norte (diretriz do dono, 14/12)
 Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da ordem, por impacto em vendas ÷ esforço e risco:
 1. [-] WhatsApp para os 34 contatos quentes: descartado pelo dono em 14/12.
-2. [ ] Auditoria de medição: pixel conta 20 carrinhos, o banco da loja 5 (origem Meta) + 8 (sem origem). Resolver antes de otimizar. → `operador-loja`
-3. [ ] Auditoria mobile do carrinho → checkout (vaza: ~15% dos carrinhos chegam ao checkout; 1 pedido em 5 checkouts). → `operador-loja`
-4. [ ] (dono) Foto vestindo e avaliação dos 2 compradores, para a página.
-5. [x] Remarketing quente R$ 8/dia rodando; manter e medir.
+2. [x] Auditoria de medição (14/12, `auditoria-jornada-14-12.md`): não há disparo duplo; o pixel conta toques e o banco conta pessoas (~60% da diferença) e ~40% perde a origem.
+3. [x] Auditoria do celular (14/12): carrinho → checkout é 47% (7 de 15). O vazamento é checkout aberto → pagar: 7 abriram, 0 pagaram desde 05/12.
+4. [ ] (ok) **Pacote 1: 11 consertos pequenos num deploy só** (medição e checkout no celular, sem custo). Aguardando o ok do dono. → `operador-loja`
+5. [ ] (dono) Foto vestindo e avaliação dos 2 compradores, para a página.
+6. [x] Remarketing quente R$ 8/dia rodando; manter e medir.
 Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC não passarem (regras em `CRESCIMENTO.md`).
 
 ## Agora (P0) — atualizado em 09/12
