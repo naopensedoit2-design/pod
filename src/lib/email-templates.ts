@@ -1,7 +1,7 @@
 import "server-only";
 import { canonicalTrackingUrl, isJtTracking } from "@/lib/tracking-url";
 import type { CheckoutLeadItem, Order, OrderItem } from "@/db/schema";
-import { formatBRL, whatsappHref } from "./format";
+import { deliveryPromiseText, formatBRL, whatsappHref } from "./format";
 import { linkPesquisa, PESQUISA_OPCOES, type PosVendaConfig } from "./pos-venda";
 import { orderDiscountLabel } from "./promo";
 import type { StoreSettings } from "./settings-schema";
@@ -34,17 +34,26 @@ function button(href: string, label: string, color = "#111") {
   return `<p style="margin:24px 0"><a href="${href}" style="display:inline-block;background:${color};color:#fff;text-decoration:none;padding:14px 26px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;font-size:13px">${esc(label)}</a></p>`;
 }
 
-function itemsTable(items: OrderItem[], order: Order) {
-  const rows = items
+/** Uma linha por peça: nome, variação · quantidade e o valor. */
+function itemRows(items: OrderItem[]) {
+  return items
     .map(
       (i) => `<tr><td style="padding:8px 0;border-bottom:1px solid #eee">${esc(i.title)}<br><span style="color:#777;font-size:13px">${esc(i.variantLabel)} · ${i.quantity}x</span></td>
 <td align="right" style="padding:8px 0;border-bottom:1px solid #eee;white-space:nowrap">${formatBRL(i.totalCents)}</td></tr>`,
     )
     .join("");
+}
+
+/** Linha de resumo do pedido ("Frete   Grátis"); `label` e `value` já vêm escapados. */
+function summaryLine(label: string, value: string, bold = false) {
+  return `<tr><td style="padding:4px 0;${bold ? "font-weight:bold" : "color:#555"}">${label}</td><td align="right" style="padding:4px 0;${bold ? "font-weight:bold" : ""}">${value}</td></tr>`;
+}
+
+function itemsTable(items: OrderItem[], order: Order) {
+  const rows = itemRows(items);
   // pago no Pix com desconto: mostra a diferença para a conta fechar (subtotal − descontos + frete = total)
   const pixSavings = order.captureMethod === "pix" && order.paidAmountCents != null ? Math.max(0, order.totalCents - order.paidAmountCents) : 0;
-  const line = (label: string, value: string, bold = false) =>
-    `<tr><td style="padding:4px 0;${bold ? "font-weight:bold" : "color:#555"}">${label}</td><td align="right" style="padding:4px 0;${bold ? "font-weight:bold" : ""}">${value}</td></tr>`;
+  const line = summaryLine;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">${rows}
 ${line("Subtotal", formatBRL(order.subtotalCents))}
 ${order.discountCents ? line(esc(orderDiscountLabel(order)), `− ${formatBRL(order.discountCents)}`) : ""}
@@ -92,6 +101,67 @@ ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
   return {
     subject: `Seu pedido #${order.number} está te esperando ✦ ${settings.brand.name}`,
     html: layout(settings, baseUrl, "Pedido aguardando pagamento", body),
+  };
+}
+
+/** O que o e-mail "falta só o pagamento" mostra de preço: as mesmas contas que o checkout mostrou na hora de pagar. */
+export type PendingPaymentOffer = {
+  /** Pix: % e total (já com o desconto sobre os produtos e o frete); null quando o Pix não tem desconto. */
+  pix: { percent: number; totalCents: number } | null;
+  /** Parcelas sem juros no cartão; 1 = sem a frase de parcelas. */
+  installments: number;
+};
+
+/**
+ * Pedido criado e ainda não pago, na hora (uma vez por pedido, ver src/lib/order-created-email.ts): confirma que
+ * recebemos, mostra o que falta e leva ao pagamento. Sem urgência: a peça não é reservada, então nada de "últimas unidades".
+ * Só promete o que o pedido tem: "frete grátis" só com frete zero; o prazo é o das Configurações.
+ */
+export function orderPendingPaymentEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[], offer: PendingPaymentOffer) {
+  const nome = primeiroNome(order.name);
+  const payUrl = order.checkoutUrl || `${baseUrl}/pedido/${order.token}`;
+  const prazo = deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax);
+  const freteGratis = order.shippingCents === 0;
+  const wa = whatsappHref(settings.company.whatsapp, `Oi! Fiz o pedido #${order.number} na LENTO e tenho uma dúvida.`);
+  const { pix, installments } = offer;
+
+  const entrega = freteGratis && prazo ? `Frete grátis e entrega em ${prazo}.` : freteGratis ? "Frete grátis." : prazo ? `Entrega em ${prazo}.` : "";
+  const resumo = [pix ? "Pague no Pix e o desconto já entra." : "Falta só finalizar o pagamento.", entrega].filter(Boolean).join(" ");
+
+  const parcela = installments > 1 ? `em até ${installments}x de ${formatBRL(Math.ceil(order.totalCents / installments))} sem juros` : "";
+  const totais = pix
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 0;background:#ecfdf3;border:1px solid #a7f3d0"><tr>
+<td style="padding:12px 14px;font-size:14px;color:#064e3b"><strong>Total no Pix</strong><br><span style="font-size:13px">${pix.percent}% de desconto · aprovação na hora</span></td>
+<td align="right" style="padding:12px 14px;font-size:20px;font-weight:bold;color:#064e3b;white-space:nowrap">${formatBRL(pix.totalCents)}</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 0;border:1px solid #e5e5e5"><tr>
+<td style="padding:10px 14px;font-size:14px"><strong>Total no cartão</strong>${parcela ? `<br><span style="color:#555;font-size:13px">${esc(parcela)}</span>` : ""}</td>
+<td align="right" style="padding:10px 14px;font-size:16px;font-weight:bold;white-space:nowrap">${formatBRL(order.totalCents)}</td></tr></table>`
+    : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:4px 0 0">${summaryLine("Total", formatBRL(order.totalCents), true)}</table>${
+        parcela ? `<p style="margin:2px 0 0;color:#555;font-size:13px">${esc(parcela)}</p>` : ""
+      }`;
+
+  const garantias = [freteGratis ? "Frete grátis para todo o Brasil" : null, prazo ? `Chega em ${prazo}` : null, "Troca de tamanho grátis em até 30 dias"].filter(
+    (g): g is string => Boolean(g),
+  );
+  const lista = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0 4px;font-size:14px">${garantias
+    .map((g) => `<tr><td valign="top" style="padding:3px 10px 3px 0;color:${settings.theme.primary};font-weight:bold">&#10003;</td><td style="padding:3px 0">${esc(g)}</td></tr>`)
+    .join("")}</table>`;
+
+  const body = `${preheader(resumo)}
+<h1 style="font-size:22px;margin:8px 0 12px">Falta só o pagamento${nome ? `, ${esc(nome)}` : ""}</h1>
+<p>Recebemos o seu pedido <strong>#${order.number}</strong>. Assim que o pagamento for confirmado, a gente já começa a preparar a sua peça.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0 0">${itemRows(items)}
+${order.shippingCents ? summaryLine("Frete", formatBRL(order.shippingCents)) : summaryLine("Frete", "Grátis")}
+</table>
+${totais}
+${button(payUrl, "Finalizar pagamento", settings.theme.button)}
+${lista}
+<p style="color:#555;font-size:14px;margin:14px 0 0">Compra segura pela InfinitePay.</p>
+<p style="color:#555;font-size:14px;margin:8px 0 0">Já pagou? Pode ignorar este e-mail: a confirmação chega em instantes.</p>
+<p style="color:#555;font-size:14px;margin:8px 0 0">Dúvidas? Responda este e-mail${wa ? ` ou <a href="${wa}" style="color:#111">chame no WhatsApp</a>` : ""}.</p>`;
+  return {
+    subject: `${nome ? `${nome}, falta` : "Falta"} só o pagamento do seu pedido #${order.number}`,
+    html: layout(settings, baseUrl, "Falta só o pagamento", body),
   };
 }
 

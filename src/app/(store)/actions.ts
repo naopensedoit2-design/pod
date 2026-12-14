@@ -21,6 +21,7 @@ import {
   pixPercentFor,
 } from "@/lib/infinitepay";
 import { GIFT, giftUnits, promoAt, quoteCart, type QuoteCoupon } from "@/lib/promo";
+import { sendOrderPendingEmail } from "@/lib/order-created-email";
 import { promoNowServer } from "@/lib/promo-server";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
@@ -263,7 +264,17 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   );
 
   const baseUrl = await getBaseUrl();
+  // E-mail "falta só o pagamento": sai depois da resposta (after) e só com o pedido já pronto para pagar. Uma falha dele
+  // nunca impede nem atrasa o pedido (sendOrderPendingEmail não lança). O Pix é o mesmo que a tela mostrou.
+  const queuePendingEmail = () => {
+    try {
+      after(() => sendOrderPendingEmail(order.id, baseUrl, pixPercent > 0 ? { percent: pixPercent, totalCents: q.pixItemsCents + shipping } : null));
+    } catch (e) {
+      console.error("[pedido-pendente] não deu para agendar o e-mail:", e); // o pedido segue normalmente
+    }
+  };
   if (testMode) {
+    queuePendingEmail();
     return { ok: true, redirectUrl: `/pedido/${token}?teste=1`, external: false, token };
   }
 
@@ -312,6 +323,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     });
     await db.update(orders).set({ checkoutUrl: link.url }).where(eq(orders.id, order.id));
     await addEvent(order.id, "checkout", "Link de pagamento InfinitePay criado.");
+    queuePendingEmail();
     return { ok: true, redirectUrl: link.url, external: true, token };
   } catch (err) {
     console.error("[checkout] InfinitePay", err);
