@@ -5,7 +5,8 @@ Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada d
 **Regra do dono (14/12): zero assinatura paga** (nada de Metricool, Planoly etc.). Só ferramentas grátis.
 
 ## Estado (14/12/2026)
-- Perfil `@lento.oficial` criado pelo dono em 14/12. Ainda **não aparece** na conta de anúncios da Meta (só `play.teste8` e `eucaseidelafer`): falta ser conta Profissional, ligada à Página "LENTO Social Club" e ao portfólio BM Leonardo.
+- Perfil `@lento.oficial` (id Instagram `17841474429553402`) criado pelo dono em 14/12, virou Profissional e **está ligado à Página "LENTO Social Club"** (`1458534154017273`). Conferido em 14/12: aparece na conta de anúncios `3765004703782009` e a leitura de posts (`ads_get_ig_media`) responde (lista vazia, ainda sem posts). Já dá para impulsionar posts e, depois, usar o Instagram Shopping.
+- Cuidado: a conta de anúncios também enxerga as Páginas "Eu Casei de Lafer" e "Ágil Shop" (outros negócios). Nunca ligar nem impulsionar nada delas pela LENTO.
 - **Não existe conector oficial da Meta para postar** (busca de 14/12). O conector Meta ADS só cuida de anúncios (ler posts, impulsionar). Todos os que "postam pelo Claude" são serviços de terceiros (Metricool, Planoly, Blotato, PostFast, Zernio, Windsor.ai); preços não verificados e o dono não quer pagar.
 - Metricool: descartado. A conta dele só tem a marca "Eu Casei de Lafer" (outro negócio): **não mexer**.
 - Higgsfield (conferido em 14/12): plano Lite anual, **27,45 créditos** (de 100 no mês). "Renews December 1, 2027" é a renovação anual do plano, não a do crédito mensal. Provável recarga dia 01/01/2027 (assinou em 01/12), **não confirmado**: o dono olha o ícone (i) ao lado de "Monthly credits left". Dono autorizou gastar até 10 créditos; **perguntar antes de cada geração**.
@@ -63,7 +64,7 @@ Música: v4 e v5 = Alge (YouTube Audio Library); v7a e v7b = faixas Magnific do 
 Evitei "comenta CLUBE e eu mando o link": exigiria resposta manual a cada comentário. Usar "marca quem vai com você" até ter como responder.
 
 ## Rotina semanal (domingo) — sem ferramenta paga
-1. Métricas do perfil: dono manda 1 print do Insights (alcance, visitas ao perfil, cliques no link, posts que mais salvaram) **ou** eu leio pelo conector Meta ADS (`ads_get_ig_media`) quando `@lento.oficial` aparecer na conta de anúncios (a testar).
+1. Métricas do perfil: dono manda 1 print do Insights (alcance, visitas ao perfil, cliques no link, posts que mais salvaram) **ou** eu leio pelo conector Meta ADS (`ads_get_ig_media`, com `ad_account_id` e `ig_account_id`; a chamada funciona, falta ver se devolve alcance e curtidas quando houver posts).
 2. Loja: sessões de origem Instagram (`utm_source=instagram`), carrinhos e pedidos (Termômetro do painel e linhas `[funil]` do build). Esta é a medida que importa: visita que vira carrinho.
 3. Ranking: qual post/pilar levou gente à loja (não só curtida). Repetir o que levou, cortar o que não levou, testar 1 a 2 formatos novos.
 4. Escrever a semana seguinte (5 a 7 posts) em um pacote numerado para o dono agendar.
@@ -80,3 +81,4 @@ Evitei "comenta CLUBE e eu mando o link": exigiria resposta manual a cada coment
 
 ## Diário
 - **14/12/2026**: perfil criado (@lento.oficial). Plano e 9 posts de abertura montados com mídia existente e conferidos (4:5 e 9:16 certos; ® achado e removido do v4; capa 9:16 virou 4:5). Metricool descartado (sem assinatura). Conector oficial de Instagram não existe; Fase 1 = Business Suite, Fase 2 opcional = API oficial. Higgsfield: 27,45 créditos. Pendente do dono: conta Profissional + Página + portfólio, agendar o pacote, confirmar recarga dos créditos.
+- **14/12/2026 (depois)**: dono virou o perfil em Profissional e ligou à Página LENTO Social Club; conferido pela Meta (aparece na conta de anúncios, leitura de posts responde). Próximo: dono agenda os 9 posts no Business Suite (pacote enviado no chat) e põe foto (`lento-perfil-1-creme-sem-r.png`), bio e link.
