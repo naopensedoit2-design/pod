@@ -14,7 +14,8 @@
 4. Cronometre do produto até o botão de pagar. Anote qualquer coisa estranha: a tela dando zoom, campo escondido atrás da barra, texto cortado, erro que não leva ao campo.
 5. Toque em pagar. Na InfinitePay, anote o preço que aparece antes e depois de escolher **Pix**, e se pediu cadastro ou código. Escolha Pix e pague.
 6. Volte ao site e veja a tela de confirmação.
-7. Me mande: um print da tela de confirmação, o tempo total e o que travou ou incomodou.
+7. Responda ao e-mail do pedido que chegar para você. A resposta tem que aparecer na caixa `contato@` do Resend (assim confirmamos que o "responder para" dos e-mails já é o e-mail da marca).
+8. Me mande: um print da tela de confirmação, o tempo total e o que travou ou incomodou.
 
 ## O que eu confiro por trás
 

@@ -1,5 +1,7 @@
 # E-mail da marca com o Resend (contato@lentoclub.com.br)
 
+> **Concluído em 14/12.** O dono ligou o Receiving, adicionou o MX no Registro.br, criou a caixa `contato`, testou e trocou o e-mail da empresa nas Configurações. Conferido ao vivo: o rodapé, o checkout, as 5 páginas institucionais e as páginas de produto mostram `contato@lentoclub.com.br`, e nenhum Gmail pessoal aparece nelas. Falta conferir o "responder para" dos e-mails de pedido (entra na compra de teste) e, se ainda não foi feito, ligar o encaminhamento de cópia para o Gmail.
+
 ## Onde estamos (conferido em 14/12)
 
 - **Enviar já funciona.** Os e-mails da loja saem de `pedidos@lentoclub.com.br` pelo Resend. O e-mail "Chegou!" do pedido #1004 foi entregue em 13/12 (visto na tela do Resend). O domínio está verificado e tem DMARC ligado em modo de observação.

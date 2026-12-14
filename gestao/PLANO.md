@@ -21,7 +21,7 @@ Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da or
 4b. [~] **Plano do checkout redondo** (`PLANO-CHECKOUT.md`, a pedido do dono): compra de teste do dono em 15/12, Pacote 2 em 16 e 17/12, compra de teste final em 18/12, congelar em 19 e 20/12. A nova verba de anúncio (semana de 21/12) só entra se os critérios do plano passarem. Roteiro da compra: `TESTE-DE-COMPRA.md`.
 4c. [~] **Especificação de UX do checkout** (`especialista-ux`, em andamento): entrega `UX-CHECKOUT.md`, que guia o Pacote 2 (16 e 17/12). O CPF fica (decisão do dono, 14/12).
 5. [ ] (dono) Foto vestindo e avaliação dos 2 compradores, para a página. O pedido #1004 foi entregue em 13/12: é a hora.
-5b. [ ] (dono) E-mail da marca no Resend (`EMAIL-DA-MARCA.md`): o envio já funciona; falta receber em `contato@lentoclub.com.br`.
+5b. [x] E-mail da marca no Resend, pronto em 14/12 (`EMAIL-DA-MARCA.md`): `contato@lentoclub.com.br` recebe (testado pelo dono) e o rodapé, o checkout, as páginas e os produtos já o mostram. Falta conferir o "responder para" na compra de teste.
 6. [x] Remarketing quente R$ 8/dia rodando; manter e medir.
 Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC não passarem (regras em `CRESCIMENTO.md`).
 
@@ -35,7 +35,7 @@ Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC nã
   - link de pagamento já no valor do Pix, se a InfinitePay permitir;
   - tirar o ® do logo;
   - CNPJ e e-mail da marca no rodapé quando existirem.
-- [ ] (dono) Abrir MEI (CNPJ) no gov.br e criar e-mail da marca (contato@lentoclub.com.br).
+- [ ] (dono) Abrir MEI (CNPJ) no gov.br, para trocar o CPF e o endereço pessoais do rodapé. (O e-mail da marca, `contato@lentoclub.com.br`, já está pronto.)
 - [ ] (dono) Perguntar aos 2 compradores (#1003 e #1004) como conheceram a LENTO e o que fez comprar; pedir foto vestindo em troca de cupom.
 - [ ] (dono) Google Merchant Center e Pinterest Business: criar as contas, mandar os 2 códigos de verificação (eu coloco na Vercel) e cadastrar os feeds.
 - [ ] (dono) Agendar a semana 1 do Instagram no Business Suite (`INSTAGRAM.md`).
