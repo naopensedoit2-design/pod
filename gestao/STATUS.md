@@ -2,6 +2,13 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 14/12/2026 (tarde/noite) — compra de teste paga e provada
+- **Pedido #1009 (item de teste R$ 5 + frete, Pix):** pago, e-mail de confirmação ao cliente (de pedidos@, reply-to contato@), aviso interno ao dono (2 endereços; aparece duplicado no Gmail "Todas as caixas" por serem 2 contas dele), recibos da InfinitePay. Resposta ao e-mail chegou em contato@. Cupom TESTE (frete grátis) funcionou. Aviso "falha YouDraw" no e-mail interno é esperado para item sem SKU.
+- Item e cupom de teste apagados pelo dono; #1008 e #1009 cancelados.
+- Checkout: falta dado -> a tela vai ao campo na hora (commit `1c6fa2f`). Pendente (decisão do dono): barra "Ir para o pagamento" sempre visível mesmo digitando.
+- Dúvida do dono: Apple Pay só aceita crédito na InfinitePay (não é configuração nossa; perguntar ao suporte).
+- Ainda não conferido: `Purchase` contado uma vez na Meta (ver `[funil]` no próximo build); anúncio novo sem "troca" aprovado e ativo, antigo pausado.
+
 ## 14/12/2026 (noite) — anúncio sem "troca grátis", prazo único e painel simples
 - **Meta:** anúncio novo `120257252740770321` ("| sem troca": mesmo vídeo V7b, texto sem "troca grátis", UTM `v7b-chama-sem-troca`) ativo, **em análise**. O antigo `120257235650980321` segue ativo até o novo ser aprovado; aí pausar o antigo. Sem mudança de verba.
 - **Loja:** painel Configurações → "Entrega e frete" simplificado (prazo prometido + frete grátis a partir de; resto em "Avançado"). Ajuste único (`store:prazo-12:v1`) pôs o prazo em "até 12 dias úteis" e reescreveu a página Prazos e entregas. Conferido ao vivo no produto e na página.
