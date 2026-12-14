@@ -232,7 +232,6 @@ export function CheckoutForm({
   const mainPayRef = useRef<HTMLButtonElement>(null);
   const [mainPayVisible, setMainPayVisible] = useState(false);
   // Um campo está com o cursor (teclado aberto): a barra fixa de pagar sai do caminho.
-  const [typing, setTyping] = useState(false);
   const viewedCheckout = useRef(false);
   // "Último passo" do checkout (src/lib/checkout-steps.mjs): até que campo a pessoa chegou, sem dado pessoal (só o passo, o id
   // anônimo da sessão e o produto). Cada passo sai uma vez por carga da página; o servidor também guarda um por sessão a cada 6 h.
@@ -633,12 +632,8 @@ export function CheckoutForm({
       onKeyDown={onFormKeyDown}
       onFocus={(e) => {
         if (!isField(e.target)) return;
-        setTyping(true);
         const step = stepOfField(e.target.id);
         if (step) reach(step);
-      }}
-      onBlur={(e) => {
-        if (!isField(e.relatedTarget)) setTyping(false);
       }}
       className="mx-auto max-w-6xl px-4 pt-8 pb-28 lg:grid lg:grid-cols-[1fr_400px] lg:gap-12 lg:py-12"
       noValidate
@@ -960,8 +955,8 @@ export function CheckoutForm({
         <div
           className={cn(
             "fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] transition-transform lg:hidden",
-            // some quando o botão do resumo está na tela e enquanto um campo tem o cursor (o teclado já ocupa o lugar)
-            (mainPayVisible || typing) && "translate-y-full",
+            // some só quando o botão do resumo já está na tela; fica visível enquanto a pessoa digita (decisão do dono, 14/12)
+            mainPayVisible && "translate-y-full",
           )}
         >
           <div className="flex items-center gap-3">
