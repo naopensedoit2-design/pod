@@ -2,6 +2,7 @@
 
 Este arquivo é a memória das redes. A rotina semanal lê aqui, decide, atualiza e agenda. Entradas novas no "Diário" em cima.
 Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada de compra de seguidor, bot ou engajamento falso.
+**REGRA Nº 1 DESTE CHAT (dono, 14/12): TUDO DEVE SER AUTOMATIZADO. Depender o mínimo possível do dono; usar ferramentas que automatizem o processo, priorizando as nativas.** Toda proposta nova passa por esta pergunta: "isso roda sem o dono?". Só ficam com o dono o que exige a identidade dele (login, token) e as decisões de marca.
 **Regra do dono (14/12): zero assinatura paga** (nada de Metricool, Planoly etc.). Só ferramentas grátis.
 
 ## Estado (14/12/2026)
@@ -21,7 +22,18 @@ Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada d
 - Permissões (login do Instagram): `instagram_business_basic` e `instagram_business_content_publish`.
 - Não confirmado nas páginas: se um app em modo desenvolvimento publica na própria conta sem a revisão da Meta (as páginas de níveis de acesso sugerem que sim, para quem tem papel no app), e quanto dura o token e como renovar.
 - Setup do dono (~30 min, uma vez): criar app em developers.facebook.com, adicionar `@lento.oficial` como testador, gerar o token e salvar no formulário seguro (eu nunca vejo a chave). Publicar nos horários: tarefa agendada ou cron diário da loja (Hobby só aceita 1 por dia).
-- Só começar com o "pode" do dono, depois de 1 semana de Fase 1.
+- **Atualização 14/12:** o dono escolheu configurar a API já (regra nº 1: tudo automatizado). Vale a seção "Arquitetura autônoma" abaixo; a Fase 1 manual fica só de contingência.
+
+## Arquitetura autônoma (decidida em 14/12 pela regra nº 1; dono escolheu "configurar a API")
+O agendamento manual (Business Suite) vira só contingência. Tudo nativo e grátis:
+1. **Publicar:** API oficial do Instagram (login do Instagram). Token só no formulário seguro (`request_credential`, host `graph.instagram.com`), nunca no chat nem no repositório. Renovar antes de vencer (`GET /refresh_access_token`, token com ≥ 24 h e não vencido; se não renovar em 60 dias, morre).
+2. **Horários:** a rotina semanal cria uma tarefa agendada de disparo único por post, na data e hora exatas. Cada uma cria o contêiner (`/{IG_ID}/media`), espera `status_code=FINISHED` (consulta 1x por minuto, até 5 min), chama `/{IG_ID}/media_publish`, confere o link do post e registra no Diário. A confirmar no 1º disparo: sessão agendada enxerga a credencial injetada.
+3. **Mídia sem crédito pago:** cartões e carrosséis em HTML→PNG (Chromium) com fotos e preços do catálogo da loja; Reels com ffmpeg (`design/ads/v3/video/render.py` + roteiro JSON); música só a de `design/ads/v3/audio/LICENCA.md`. Higgsfield: a rotina nunca gasta crédito sem "pode".
+4. **Hospedagem da mídia:** a API busca o arquivo por URL pública → `public/social/AAAA-MM-DD/` na loja (deploy da Vercel). Isso exige ir para a `main`: pedir ao dono **autorização durável só para essa pasta** (ou outro host público, a decidir).
+5. **Rotina de domingo:** lê métricas (API do Instagram: alcance, salvamentos, cliques; loja: `utm_source=instagram`, carrinhos, pedidos), ranqueia, escreve e agenda a semana seguinte, e manda ao dono um resumo de até 5 linhas.
+6. **Fase 3:** palavra-chave "CLUBE" nos comentários → resposta com o link (permissões de comentários e mensagens da mesma API); impulsionar o post vencedor pelo conector Meta ADS dentro de um teto de orçamento aprovado.
+- **Não automatiza:** criar o app e gerar o token (login do dono); decisão de marca; gasto acima do teto.
+- **Guardrails para a autorização durável (a confirmar com o dono):** só promoção vigente de `src/lib/promo.ts`; nunca preço fora do código; no máximo 2 posts por dia; sem ® e sem "sob demanda"; só mídia e música licenciadas; o dono pode vetar qualquer post ou pausar tudo a qualquer hora.
 
 ## Perfil (copiar e colar)
 - **Nome:** LENTO Social Club

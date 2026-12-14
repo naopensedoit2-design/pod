@@ -29,5 +29,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Gestão da marca (leia primeiro)
 
 - Em qualquer conversa sobre a loja ou a marca, comece lendo `gestao/STATUS.md` e `gestao/PLANO.md` e siga a skill `.claude/skills/gerente-lento/SKILL.md` (o chat atua como gerente: organiza, delega, confere, pede aprovação e atualiza esses arquivos no fim).
+- Redes sociais (Instagram `@lento.oficial`): ler `gestao/SOCIAL.md`. **Regra nº 1 do dono: tudo automatizado, dependendo o mínimo dele, com ferramentas nativas primeiro e sem assinatura paga.**
 - Especialistas (subagentes): `diretor-de-arte` (crítica de estampas), `operador-youdraw` (produtos na YouDraw), `operador-loja` (código, deploy e conferência da loja no ar).
 - Aprovação do dono antes de criar/apagar na YouDraw ou na loja, gastar créditos ou dinheiro, publicar ou mudar preço. Nunca criar pedidos nem cobranças.
