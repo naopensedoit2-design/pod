@@ -275,33 +275,37 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
               </Field>
             </div>
           </Card>
-          <Card title="Frete">
+          <Card title="Entrega e frete">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Frete grátis a partir de (R$)" hint="0 = desligado. A loja paga o frete da YouDraw nesses pedidos.">
+              <Field
+                label="Prazo de entrega prometido (dias úteis)"
+                hint={
+                  s.sales.deliveryDaysMax > 0
+                    ? `O cliente lê: “chega em até ${s.sales.deliveryDaysMax} dias úteis”. É o mesmo no produto, no checkout, na página do pedido e nos e-mails. Recomendado: 12. Coloque 0 para não mostrar prazo.`
+                    : "Hoje o prazo não aparece para o cliente. Recomendado: 12."
+                }
+              >
+                <input type="number" min={0} max={60} value={s.sales.deliveryDaysMax} onChange={(e) => patch("sales", { deliveryDaysMin: 0, deliveryDaysMax: Math.min(60, Math.max(0, Number(e.target.value) || 0)) })} className={inputClass} />
+              </Field>
+              <Field label="Frete grátis a partir de (R$)" hint="Pedidos com produtos a partir deste valor não pagam frete (a loja paga). Coloque 0 para cobrar frete em todos os pedidos.">
                 <input value={centsToInput(s.sales.freeShippingThresholdCents)} onChange={(e) => patch("sales", { freeShippingThresholdCents: parseBRL(e.target.value) })} className={inputClass} />
               </Field>
-              <Field label="Dias de produção somados ao prazo" hint="Somado ao prazo de entrega da YouDraw. Só vale quando o “Prazo prometido” abaixo está em 0.">
-                <input type="number" min={0} value={s.sales.extraProductionDays} onChange={(e) => patch("sales", { extraProductionDays: Number(e.target.value) || 0 })} className={inputClass} />
-              </Field>
-              <Field label="Frete fixo (R$)" hint="Usado quando o produto não está ligado à YouDraw.">
-                <input value={centsToInput(s.sales.flatShippingCents)} onChange={(e) => patch("sales", { flatShippingCents: parseBRL(e.target.value) })} className={inputClass} />
-              </Field>
-              <Field label="Prazo do frete fixo (dias úteis)">
-                <input type="number" min={1} value={s.sales.flatShippingDays} onChange={(e) => patch("sales", { flatShippingDays: Number(e.target.value) || 1 })} className={inputClass} />
-              </Field>
-              <Field
-                label="Prazo prometido ao cliente: de (dias úteis)"
-                hint="Deixe 0 para mostrar só “chega em até 12 dias úteis”. Com um número maior que 0 (e menor que o “até”) vira “chega em 10 a 15 dias úteis”."
-              >
-                <input type="number" min={0} max={60} value={s.sales.deliveryDaysMin} onChange={(e) => patch("sales", { deliveryDaysMin: Math.min(60, Math.max(0, Number(e.target.value) || 0)) })} className={inputClass} />
-              </Field>
-              <Field
-                label="Prazo prometido ao cliente: até (dias úteis)"
-                hint="Aparece no produto, no checkout, na página do pedido e nos e-mails, igual em todo o Brasil (vale no lugar do cálculo da YouDraw). 0 = não mostra o prazo."
-              >
-                <input type="number" min={0} max={60} value={s.sales.deliveryDaysMax} onChange={(e) => patch("sales", { deliveryDaysMax: Math.min(60, Math.max(0, Number(e.target.value) || 0)) })} className={inputClass} />
-              </Field>
             </div>
+            <details className="mt-4 text-sm">
+              <summary className="cursor-pointer font-medium">Avançado (normalmente não precisa mexer)</summary>
+              <p className="mt-2 text-xs text-neutral-500">Só entram em ação se algum produto não estiver ligado à YouDraw ou se o prazo prometido acima estiver em 0.</p>
+              <div className="mt-3 grid gap-4 sm:grid-cols-3">
+                <Field label="Frete fixo (R$)">
+                  <input value={centsToInput(s.sales.flatShippingCents)} onChange={(e) => patch("sales", { flatShippingCents: parseBRL(e.target.value) })} className={inputClass} />
+                </Field>
+                <Field label="Dias do frete fixo">
+                  <input type="number" min={1} value={s.sales.flatShippingDays} onChange={(e) => patch("sales", { flatShippingDays: Number(e.target.value) || 1 })} className={inputClass} />
+                </Field>
+                <Field label="Dias extras no cálculo da YouDraw">
+                  <input type="number" min={0} value={s.sales.extraProductionDays} onChange={(e) => patch("sales", { extraProductionDays: Number(e.target.value) || 0 })} className={inputClass} />
+                </Field>
+              </div>
+            </details>
           </Card>
           <Card title="Entre pro clube (pop-up + cupom de 1ª compra)">
             <div className="grid gap-4 sm:grid-cols-3">

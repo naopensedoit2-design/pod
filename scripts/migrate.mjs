@@ -734,6 +734,28 @@ Se você começar uma compra e informar seu e-mail no checkout, podemos enviar a
   console.log("[migrate] política de privacidade: seção de lembretes de compra.");
 }
 
+/** Prazo único "até 12 dias úteis" (dono, 14/12): zera o "de", põe o "até" em 12 e alinha a página Prazos e entregas. Uma vez. */
+async function applyPrazo12(sql) {
+  const id = "store:prazo-12:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const [row] = await sql`select data from settings where id = 'store'`;
+  if (row?.data) {
+    const sales = { ...(row.data.sales ?? {}), deliveryDaysMin: 0, deliveryDaysMax: 12 };
+    await sql`update settings set data = jsonb_set(data, '{sales}', (${JSON.stringify(sales)})::text::jsonb), updated_at = now() where id = 'store'`;
+  }
+  const texto = `Prazo de entrega
+Seu pedido chega em até 12 dias úteis, contados a partir da confirmação do pagamento. Esse prazo já inclui o preparo da peça e o envio.
+
+Frete e rastreio
+O valor do frete aparece no carrinho ao informar o CEP. Assim que o pedido é enviado, você recebe o código de rastreio por e-mail.
+
+Acompanhe seu pedido a qualquer momento na página Rastreie seu pedido.`;
+  await sql`update pages set body = ${texto} where slug = 'prazos-e-entregas' and body like ${"%Preparo do pedido%"}`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] prazo único de 12 dias úteis aplicado.");
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -1492,6 +1514,7 @@ try {
   await safeStep("black-estendida", () => applyBlackEstendida(sql));
   await safeStep("promo-texto-curto", () => applyPromoTextoCurto(sql));
   await safeStep("pix-20", () => applyPix20(sql));
+  await safeStep("prazo-12", () => applyPrazo12(sql));
   await safeStep("category-fix", () => applyCategoryFix(sql));
   await safeStep("preco-por-tecido", () => applyPrecoPorTecido(sql));
   await safeStep("preco-de", () => applyPrecoDe(sql));
