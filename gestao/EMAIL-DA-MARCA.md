@@ -12,7 +12,7 @@ Um endereço da marca, `contato@lentoclub.com.br`, que receba as respostas, apar
 ## Passo a passo
 
 1. **Resend → Domains → lentoclub.com.br:** ligar **Receiving** (receber e-mails). Aparece um quadro com um registro **MX** (um "endereço" que diz para onde entregar os e-mails recebidos). Copiar e mandar para o gerente (print ou texto).
-2. **O gerente coloca esse registro no DNS** (a lista de endereços do domínio, que fica na Vercel), só com o ok do dono, porque mexe no domínio. Já conferi: o endereço principal não tem nenhum registro de e-mail, então não há conflito.
+2. **O dono adiciona esse registro no Registro.br.** O DNS do domínio fica lá (conferido em 14/12: os servidores são `f.sec.dns.br` e `d.sec.dns.br`; a Vercel só recebe o site), então o gerente não tem acesso. O registro que o Resend mostrou em 14/12: tipo **MX**, nome **@** (o domínio principal), valor `receive-sae1.forge.rmta.net`, prioridade **10**. Não mexer nas outras linhas, principalmente nas que começam com `send` (envio) e na que leva ao site. Já conferi que o endereço principal não tem nenhum registro de e-mail, então não há conflito. Depois de salvar, o gerente confirma por uma consulta pública ao DNS, e o Resend muda o status de "Not Started" para verificado (de minutos a algumas horas).
 3. **Resend → Inboxes → Create inbox:** endereço `contato`, domínio `lentoclub.com.br`.
 4. **Painel da loja → Configurações → e-mail da empresa:** trocar para `contato@lentoclub.com.br`. Isso muda o rodapé e o "responder para" de todos os e-mails de uma vez.
 5. **Teste:** mandar um e-mail de outro endereço para `contato@` e ver chegar na Inbox do Resend. Responder por lá: a resposta sai como `contato@`.
