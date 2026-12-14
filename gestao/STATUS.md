@@ -382,3 +382,13 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
   - o preço do Pix passa a aparecer em toda tela do checkout.
 - **Dono faz:** responder "ok" ao plano, as compras de teste (15/12 e 18/12), mandar as perguntas à YouDraw e à InfinitePay (textos prontos em `PLANO-CHECKOUT.md`), MEI e e-mail da marca, foto e avaliação dos 2 compradores.
 - **Estilo de relatório (pedido do dono):** didático, com cada termo técnico explicado em meia frase, e assertivo: recomendar uma decisão com o porquê, em vez de listar opções soltas.
+
+## 14/12/2026 (madrugada de 15/12): plano aprovado, CPF fica, especialista de UX e e-mail da marca
+- **Decisões do dono:** o CPF fica no checkout (é o padrão em qualquer compra no Brasil); o resto do plano do checkout está aprovado ("no demais está tudo certo"); o foco é a experiência no celular, fácil para qualquer idade e rápida; pediu um especialista de UX e UI para desenhar o checkout; e quer ajuda para configurar o e-mail no Resend.
+- **Feito:**
+  - `PLANO-CHECKOUT.md` atualizado (CPF fora do Pacote 3, especialista de UX na Fase 2, critério de leitura para qualquer idade);
+  - criado o `especialista-ux` (`.claude/agents/especialista-ux.md`) e acionado: só lê e especifica, grava `gestao/UX-CHECKOUT.md`; o `operador-loja` implementa depois (Pacote 2, 16 e 17/12);
+  - `operador-loja` retomou o Pacote 1 depois de bater no limite de uso (nada tinha sido alterado antes de parar);
+  - `gestao/EMAIL-DA-MARCA.md`: passo a passo para receber em `contato@lentoclub.com.br`.
+- **Resend (visto nas capturas do dono e no DNS):** o envio funciona, com remetente `pedidos@lentoclub.com.br`, e o e-mail "Chegou!" do pedido #1004 foi entregue em 13/12. O pedido #1004 foi entregue ao cliente em 13/12, então já dá para pedir foto e avaliação. DNS: o endereço principal não tem MX nem SPF; DMARC em `p=none`; o envio usa `send.lentoclub.com.br`. Todos os e-mails já usam o e-mail da empresa das Configurações como "responder para". Falta receber: ligar Receiving no Resend, adicionar o MX, criar a inbox `contato` e trocar o e-mail da empresa nas Configurações.
+- **Cuidado:** a captura do Resend mostra o e-mail de um cliente. Nunca copiar esse endereço para arquivos ou ferramentas externas.

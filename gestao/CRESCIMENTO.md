@@ -75,7 +75,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | 8 | Lista semanal de checkouts abandonados com telefone, para o dono chamar no WhatsApp | `operador-loja` | R$ 0 | 3 | 3 | 2 | 2 | 2,3 |
 | 9 | Aumentar o ticket: sugestão da 2ª peça no carrinho (o progressivo e a barra já existem) | `operador-loja` | R$ 0 | 3 | 3 | 3 | 1 | 2,3 |
 | 10 | Vitrines grátis Google Merchant e Pinterest (compradores com intenção) | dono + gerente | R$ 0 | 3 | 2 | 2 | 1 | 2,0 |
-| 11 | CPF só depois do pagamento e links separados de Pix e cartão (depende de a YouDraw aceitar o pedido sem CPF na hora e da InfinitePay). Decisão do gerente: manter o CPF nesta rodada; só entra se a YouDraw aceitar (ver `PLANO-CHECKOUT.md`) | `operador-loja` | R$ 0 | 4 | 3 | 4 | 3 | 1,7 |
+| 11 | Links separados de Pix e cartão, para o preço do Pix aparecer já na InfinitePay (depende de a InfinitePay permitir). O CPF fica no checkout (decisão do dono, 14/12) | `operador-loja` | R$ 0 | 4 | 3 | 4 | 3 | 1,7 |
 | 12 | Conteúdo orgânico como canal: 3 posts por semana com o vídeo V7 e bastidores, sempre com link e UTM. Medir visita, carrinho e pedido, não curtida | dono | R$ 0 | 3 | 2 | 3 | 1 | 1,5 |
 | 13 | Pop-up do clube: não abrir na 1ª visita à página do produto (tapa o botão Comprar). Entra no Pacote 2 (abre na lista de produtos e na saída; o e-mail continua sendo captado) | `operador-loja` | R$ 0 | 2 | 2 | 1 | 2 | 1,3 |
 
@@ -92,7 +92,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 
 - **Nova verba de anúncio na semana de 21/12** (valor a definir pelo dono): só entra se os critérios do checkout de `PLANO-CHECKOUT.md` passarem. Até lá, o teto de R$ 100 e só público quente.
 
-- **YouDraw:** perguntar se aceita criar o pedido sem CPF ou com o CPF informado depois (hoje o contrato exige `document`).
+- ~~YouDraw: CPF depois do pagamento~~: descartado. O dono confirmou em 14/12 que o CPF fica no checkout.
 - **InfinitePay:** abrir o link já em Pix ou mostrar o preço do Pix antes de escolher, e tirar o código de verificação.
 - **Meta:** ligar a "correspondência avançada automática" no Gerenciador de Eventos. É decisão do dono porque envia dados do cliente em formato protegido (hash) à Meta; só vale a pena quando voltarmos a otimizar anúncio por compra.
 

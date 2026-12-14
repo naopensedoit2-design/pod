@@ -19,7 +19,9 @@ Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da or
 3. [x] Auditoria do celular (14/12): carrinho → checkout é 47% (7 de 15). O vazamento é checkout aberto → pagar: 7 abriram, 0 pagaram desde 05/12.
 4. [~] **Pacote 1: 11 consertos pequenos num deploy só** (medição e checkout no celular, sem custo). Aprovado pelo dono em 14/12; `operador-loja` aplicando e conferindo ao vivo.
 4b. [~] **Plano do checkout redondo** (`PLANO-CHECKOUT.md`, a pedido do dono): compra de teste do dono em 15/12, Pacote 2 em 16 e 17/12, compra de teste final em 18/12, congelar em 19 e 20/12. A nova verba de anúncio (semana de 21/12) só entra se os critérios do plano passarem. Roteiro da compra: `TESTE-DE-COMPRA.md`.
-5. [ ] (dono) Foto vestindo e avaliação dos 2 compradores, para a página.
+4c. [~] **Especificação de UX do checkout** (`especialista-ux`, em andamento): entrega `UX-CHECKOUT.md`, que guia o Pacote 2 (16 e 17/12). O CPF fica (decisão do dono, 14/12).
+5. [ ] (dono) Foto vestindo e avaliação dos 2 compradores, para a página. O pedido #1004 foi entregue em 13/12: é a hora.
+5b. [ ] (dono) E-mail da marca no Resend (`EMAIL-DA-MARCA.md`): o envio já funciona; falta receber em `contato@lentoclub.com.br`.
 6. [x] Remarketing quente R$ 8/dia rodando; manter e medir.
 Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC não passarem (regras em `CRESCIMENTO.md`).
 
