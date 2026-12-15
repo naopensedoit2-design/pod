@@ -9,9 +9,9 @@ Seis estampas escolhidas pelo dono em 15/12. A estética de cada uma foi mantida
 | Enduro 125 | `enduro-125.png` | 28 × 40,9 cm, 300 DPI | Nano Banana 3 2K editando a arte do dono (0,75 crédito) |
 | 125 Dual-Sport | `moto-125.png` | 30 × 40,4 cm, 300 DPI | Nano Banana 3 2K (0,75 crédito) |
 | LT350 | `moto-lt350.png` | 30 × 39,6 cm, 300 DPI | Nano Banana 3 2K (0,75 crédito) |
-| Run Club Varsity | ver `final/README.md` | ~30 × 40 cm | vetor, sem crédito |
-| Run Club Pista | ver `final/README.md` | ~30 × 40 cm | vetor, sem crédito |
-| Coffee Can Wait | ver `final/README.md` | ~30 × 40 cm | vetor, sem crédito |
+| Run Club Varsity | `run-club-varsity.png` | 28,6 × 40 cm, 300 DPI | vetor, sem crédito |
+| Run Club Pista | `run-club-pista-cafe.png` | 23,5 × 40 cm, 300 DPI | vetor, sem crédito |
+| Coffee Can Wait | `life-happens-coffee.png` | 30 × 37,5 cm, 300 DPI | vetor, sem crédito |
 
 Higgsfield: 2,25 créditos no total (jobs 9dd4d19e, d0aa4051, 0ddb6c9f). As motos vieram em 2K (~150 DPI no tamanho
 final) e foram ampliadas 2× para 300 DPI; fundo branco tirado só onde encosta na borda (brancos internos ficam).
@@ -23,7 +23,9 @@ QA: zero semitransparência, traço abaixo de 0,4 mm < 0,1%, algumas ilhas de po
   Ficha: "125cc AIR" e "AIR COOLED • SINGLE CYLINDER". Japonês mantido como estava.
 - **125 Dual-Sport:** "THE ORIGINAL DUAL-SPORT" (falso) virou "CLASSIC DUAL-SPORT".
 - **LT350:** "XL350" (modelo da Honda) virou "LT350"; "LEGEND NEVER FADES" virou "LEGENDS NEVER FADE"; motor sem letras.
-- **Run Club Varsity / Pista / Coffee:** ver `final/README.md`.
+- **Run Club Varsity:** raias 01 a 06 em ordem; "400M METRIC" virou "400M TRACK"; fundo creme transparente.
+- **Run Club Pista:** "WHO'D RATHER TALK THAN TIME"; curva solta da pista removida; fundo creme transparente.
+- **Coffee Can Wait:** sem o ®; contornos refeitos. Folha das 6: `c15-6-estampas-offwhite.jpg`.
 
 ## Base e cor
 Oversized Classic (base 40), **Off-White** (todas leem bem). Na Preta os textos escuros somem: versão para camiseta
