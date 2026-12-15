@@ -1,0 +1,133 @@
+# SOCIAL — Instagram @lento.oficial (memória da estratégia)
+
+Este arquivo é a memória das redes. A rotina semanal lê aqui, decide, atualiza e agenda. Entradas novas no "Diário" em cima.
+Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada de compra de seguidor, bot ou engajamento falso.
+**REGRA Nº 1 DESTE CHAT (dono, 14/12): TUDO DEVE SER AUTOMATIZADO. Depender o mínimo possível do dono; usar ferramentas que automatizem o processo, priorizando as nativas.** Toda proposta nova passa por esta pergunta: "isso roda sem o dono?". Só ficam com o dono o que exige a identidade dele (login, token) e as decisões de marca.
+**Regra do dono (14/12): zero assinatura paga** (nada de Metricool, Planoly etc.). Só ferramentas grátis.
+
+## Estado (14/12/2026)
+- Perfil `@lento.oficial` (id Instagram `17841474429553402`) criado pelo dono em 14/12, virou Profissional e **está ligado à Página "LENTO Social Club"** (`1458534154017273`). Conferido em 14/12: aparece na conta de anúncios `3765004703782009` e a leitura de posts (`ads_get_ig_media`) responde (lista vazia, ainda sem posts). Já dá para impulsionar posts e, depois, usar o Instagram Shopping.
+- Cuidado: a conta de anúncios também enxerga as Páginas "Eu Casei de Lafer" e "Ágil Shop" (outros negócios). Nunca ligar nem impulsionar nada delas pela LENTO.
+- **Não existe conector oficial da Meta para postar** (busca de 14/12). O conector Meta ADS só cuida de anúncios (ler posts, impulsionar). Todos os que "postam pelo Claude" são serviços de terceiros (Metricool, Planoly, Blotato, PostFast, Zernio, Windsor.ai); preços não verificados e o dono não quer pagar.
+- Metricool: descartado. A conta dele só tem a marca "Eu Casei de Lafer" (outro negócio): **não mexer**.
+- Higgsfield (conferido em 14/12): plano Lite anual, **27,45 créditos** (de 100 no mês). "Renews December 1, 2027" é a renovação anual do plano, não a do crédito mensal. Provável recarga dia 01/01/2027 (assinou em 01/12), **não confirmado**: o dono olha o ícone (i) ao lado de "Monthly credits left". Dono autorizou gastar até 10 créditos; **perguntar antes de cada geração**.
+
+## Como publicamos (grátis)
+**Fase 1 (agora): o dono agenda no Meta Business Suite (app) ou no próprio app do Instagram.**
+- Eu preparo o pacote (mídia numerada + legendas). Pacote de abertura: 9 posts, `LEGENDAS.txt` dentro do zip.
+- Dono leva ~15 min para agendar tudo de uma vez.
+
+**Fase 2 (opcional, só se o volume crescer): publicar pela API oficial do Instagram** (grátis, sem assinatura).
+- Lê-se na documentação da Meta (`developers.facebook.com/docs/instagram-platform/content-publishing`): publica imagem, vídeo/Reels, carrossel e Stories; exige conta profissional; a mídia precisa estar em URL pública na hora; **não há parâmetro de horário**, quem chama publica na hora desejada; limite de 24 h entre 50 e 100 posts (a página se contradiz; vale `content_publishing_limit`).
+- Permissões (login do Instagram): `instagram_business_basic` e `instagram_business_content_publish`. Para o plano completo adicionar também `instagram_business_manage_insights` (métricas da rotina de domingo), `instagram_business_manage_comments` e `instagram_business_manage_messages` (fase 3). Dono pediu para adicionar todas as de Instagram do caso de uso (14/12); em modo desenvolvimento não precisa de revisão.
+- Não confirmado nas páginas: se um app em modo desenvolvimento publica na própria conta sem a revisão da Meta (as páginas de níveis de acesso sugerem que sim, para quem tem papel no app), e quanto dura o token e como renovar.
+- Setup do dono (~30 min, uma vez): criar app em developers.facebook.com, adicionar `@lento.oficial` como testador, gerar o token e salvar no formulário seguro (eu nunca vejo a chave). Publicar nos horários: tarefa agendada ou cron diário da loja (Hobby só aceita 1 por dia).
+- **Atualização 14/12:** o dono escolheu configurar a API já (regra nº 1: tudo automatizado). Vale a seção "Arquitetura autônoma" abaixo; a Fase 1 manual fica só de contingência.
+
+## Arquitetura autônoma (decidida em 14/12 pela regra nº 1; dono escolheu "configurar a API")
+O agendamento manual (Business Suite) vira só contingência. Tudo nativo e grátis:
+1. **Publicar:** API oficial do Instagram. **Correção de 14/12:** o painel do app do dono (use case "Gerenciar mensagens e conteúdo no Instagram", app "LENTO posts", empresa "Lento Clothing.") só oferece "API com login unificado" e "API com login do Facebook" (sem "login do Instagram"). Usar o **login unificado**: host `graph.facebook.com`, token de usuário do sistema (SUAT) do portfólio, que **nunca expira** (confirmado no painel do dono em 14/12: "Expiração: Nunca (token de usuário do sistema)"; sem rotina de renovação). Config padrão traz `ads_management` e `ads_read` (opcionais): **deixar de fora**, pois um token que nunca expira com poder sobre anúncios é risco de gasto e o conector Meta ADS já cuida disso. Ativo obrigatório: só a conta `@lento.oficial`. Permissões: `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, `instagram_manage_comments`, `instagram_manage_messages`. IDs: `GET /me/assigned_instagram_accounts`. Token só no formulário seguro (`request_credential`, host **`graph.facebook.com`**), nunca no chat nem no repositório. Geração em modo desenvolvimento: "Gerar tokens de acesso" → "Adicionar conta" (convite de testador, aceitar no Instagram web em Configurações → Permissões do site → Apps e sites → Convites de testador) → "Gerar token" (aparece uma vez só). Chamadas: `POST /v27.0/{IG_ID}/media` (`image_url`, ou `media_type=REELS` + `video_url`, ou `CAROUSEL` + `children`) e `POST /v27.0/{IG_ID}/media_publish`.
+2. **Horários:** a rotina semanal cria uma tarefa agendada de disparo único por post, na data e hora exatas. Cada uma cria o contêiner (`/{IG_ID}/media`), espera `status_code=FINISHED` (consulta 1x por minuto, até 5 min), chama `/{IG_ID}/media_publish`, confere o link do post e registra no Diário. A confirmar no 1º disparo: sessão agendada enxerga a credencial injetada.
+3. **Mídia sem crédito pago:** cartões e carrosséis em HTML→PNG (Chromium) com fotos e preços do catálogo da loja; Reels com ffmpeg (`design/ads/v3/video/render.py` + roteiro JSON); música só a de `design/ads/v3/audio/LICENCA.md`. Higgsfield: a rotina nunca gasta crédito sem "pode".
+4. **Hospedagem da mídia:** a API busca o arquivo por URL pública → `public/social/AAAA-MM-DD/` na loja (deploy da Vercel). Isso exige ir para a `main`: pedir ao dono **autorização durável só para essa pasta** (ou outro host público, a decidir).
+5. **Rotina de domingo:** lê métricas (API do Instagram: alcance, salvamentos, cliques; loja: `utm_source=instagram`, carrinhos, pedidos), ranqueia, escreve e agenda a semana seguinte, e manda ao dono um resumo de até 5 linhas.
+6. **Fase 3:** palavra-chave "CLUBE" nos comentários → resposta com o link (permissões de comentários e mensagens da mesma API); impulsionar o post vencedor pelo conector Meta ADS dentro de um teto de orçamento aprovado.
+- **Não automatiza:** criar o app e gerar o token (login do dono); decisão de marca; gasto acima do teto.
+- **Guardrails para a autorização durável (a confirmar com o dono):** só promoção vigente de `src/lib/promo.ts`; nunca preço fora do código; no máximo 2 posts por dia; sem ® e sem "sob demanda"; só mídia e música licenciadas; o dono pode vetar qualquer post ou pausar tudo a qualquer hora.
+
+## Perfil (copiar e colar)
+- **Nome:** LENTO Social Club
+- **Bio (escolhida pelo dono em 15/12, registrada em `gestao/STATUS.md`):** `Fundado num domingo às 15h, depois do almoço.` / `De lá pra cá, só aumentou a mesa.` / `Made in Brazil ↓`. (A proposta antiga, `Camisetas oversized com estampa nas costas. Edição limitada. Frete grátis pro Brasil.`, saiu de uso.) Sugestão de nome: `LENTO Social Club | Camisetas oversized`; o dono ainda decide sobre o "Social Club" (ver abaixo). Tom dos posts: o da bio, calmo e com humor de mesa de domingo.
+- **Link:** https://lentoclub.com.br?utm_source=instagram&utm_medium=bio
+- **Foto (pedido do dono em 14/12: fundo branco, logo vermelho, sem dúvida sobre "Social Club"):** `design/marca/perfil/lento-perfil-branco.png` (só "Lento", vermelho #C4252F sobre branco, 1080×1080, feita do vetor `public/brand/lento-logo.svg`). Alternativa com o texto: `lento-perfil-branco-social-club.png`. As antigas (`lento-perfil-1-creme*.png`, 2 e 3) saíram de uso; a `1-creme` original tinha **®**.
+- **Dúvida do dono (14/12): "não sei se curto essa coisa do social club".** Ainda não decidiu se é só o texto no logo ou o nome. O nome "Social Club" está na loja, na Página, nas camisetas e nas hashtags: decisão de marca é dele. Enquanto isso, foto só com "Lento" (serve de qualquer jeito) e o campo Nome do perfil pode ser trocado quando ele decidir.
+- **Nota técnica:** `public/brand/lento-logo.svg` tem a ponta do traço cortada pela `viewBox` (as PNGs com o traço terminando reto vêm daí). Renderizar com `viewBox="0 0 120 70"` mostra a ponta afinando de verdade.
+- **Categoria:** Loja de roupas (conta Profissional, ligada à Página do Facebook).
+- **Destaques (capas com a logo, creme):** Como comprar · Prazo e frete · Avaliações · Clube · Promoção.
+
+## Pilares de conteúdo (todos levam a uma compra)
+1. **Estampa** (40%): close na costa, vídeo curto, "o que está escrito". Prova do produto.
+2. **Clube** (25%): sábado sem pressa, corrida leve, café. Dá motivo para seguir.
+3. **Prova social** (20%): avaliações, fotos de clientes, "como ficou sabendo". Dá confiança.
+4. **Oferta** (15%): só a promoção vigente, com data e regra clara.
+
+Regra de ouro: todo post termina com uma ação (link na bio, "marca um amigo", "salva pra escolher depois").
+
+## Posts de abertura (9 posts, 14 a 17/12) — conferidos em 14/12 (horários originais; valem os do calendário revisado abaixo)
+Horários de Brasília. Legendas em `LEGENDAS.txt` (no zip) e abaixo no resumo. Fotos 4:5 (1080×1350), Reels 9:16 (1080×1920, 12 a 23 s).
+
+| # | Quando | Formato | Origem da mídia | Pilar |
+| --- | --- | --- | --- | --- |
+| 1 | seg 14/12, 18h | Reels | `design/ads/v3/video-v4-fundos-9x16.mp4` **sem o ®** (comando abaixo) | Estampa |
+| 2 | seg 14/12, 20h | Feed | `design/ads/v3/capa-v5.jpg` recortada em 4:5 (y 270 a 1620) | Estampa |
+| 3 | ter 15/12, 9h | Feed (fixar) | `public/banners/hero-1-progressivo-mobile.jpg` | Oferta |
+| 4 | ter 15/12, 12h | Feed | `public/products/eco/ecobag-sabadin-1.webp` recortada 4:5 | Oferta |
+| 5 | ter 15/12, 19h | Reels | `design/ads/v3/video-v5-texture-9x16.mp4` | Estampa |
+| 6 | qua 16/12, 12h | Carrossel (4) | `design/ads/v3/carrossel-1..4` | Estampa |
+| 7 | qua 16/12, 19h | Reels | `design/ads/v3/video-v7a-ilikeit-9x16.mp4` | Clube |
+| 8 | qui 17/12, 12h | Carrossel (6) | `public/ads/c09b/1..6` | Clube |
+| 9 | qui 17/12, 19h | Reels | `design/ads/v3/video-v7b-chama-9x16.mp4` | Clube |
+
+### Calendário revisado (14/12, 20h34 Brasília) — publicado pela API, 1 a 2 posts por dia
+Os posts 1 e 2 já passaram do horário. Primeiro vão os que **já estão em endereço público** da loja (`https://lentoclub.com.br/...`); os outros dependem de `public/social/abertura/` ir para a `main`.
+| Quando | Post | Mídia (URL pública) | Hospedagem |
+| --- | --- | --- | --- |
+| seg 14/12, 21h | Reels "I like it slow" (legenda do 7) | `/ads/v7/video-v7a-ilikeit-9x16.mp4` | pronta |
+| ter 15/12, 9h | Feed desconto de fim de ano (legenda do 3) | `/banners/hero-1-progressivo-mobile.jpg` | pronta |
+| ter 15/12, 12h | Feed ecobag (4) | `/social/abertura/feed-ecobag-sabadin.jpg` | precisa de deploy |
+| ter 15/12, 19h | Reels E01 Texture (5) | `/social/abertura/reels-e01-texture.mp4` | precisa de deploy |
+| qua 16/12, 12h | Carrossel Clubs (8) | `/ads/c09b/1..6-*.jpg` | pronta |
+| qua 16/12, 19h | Reels 6 estampas, sem ® (1) | `/social/abertura/reels-seis-estampas.mp4` | precisa de deploy |
+| qui 17/12, 12h | Carrossel E01 + Manga Rosa (6) | `/social/abertura/carrossel-e01-manga-1..4.jpg` | precisa de deploy |
+| qui 17/12, 19h | Reels Chama eterna (9) | `/ads/v7/video-v7b-chama-9x16.mp4` | pronta |
+| sex 18/12, 12h | Feed E01 Texture Azul (2) | `/social/abertura/feed-e01-texture-azul.jpg` | precisa de deploy |
+Obs.: a API não fixa post no perfil (o "fixar" do post 3 fica de fora) e a ecobag `.webp` da loja não serve (a API só aceita JPEG; usar a cópia JPEG).
+
+Conferência dos vídeos (14/12, quadros extraídos e vistos): nenhum cita Black, Leve 2 ou datas; só "Frete grátis pra todo o Brasil" e lentoclub.com.br.
+**Achado:** `video-v4-fundos` e `video-v7-fundos15` mostram **"Lento®"** no 1º segundo (a marca não tem registro no INPI; o plano já manda tirar o ®). v5, v7a e v7b estão limpos. Não usar v7-fundos15 sem limpar.
+Cópia limpa do v4 (o ® só aparece em t < 1,6 s):
+```
+ffmpeg -i design/ads/v3/video-v4-fundos-9x16.mp4 -vf "delogo=x=734:y=766:w=48:h=44:enable='lt(t,1.6)'" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart saida.mp4
+```
+Música: v4 e v5 = Alge (YouTube Audio Library); v7a e v7b = faixas Magnific do dono (`design/ads/v3/audio/LICENCA.md`). Se o Instagram avisar de direitos, trocar pelo som da biblioteca do app.
+Evitei "comenta CLUBE e eu mando o link": exigiria resposta manual a cada comentário. Usar "marca quem vai com você" até ter como responder.
+
+## Rotina semanal (domingo) — automática, sem ferramenta paga
+**Criada em 15/12/2026:** tarefa agendada recorrente `trig_01Et8fSY9Qe3wXquc83fimhr`, todo domingo 08h17 (Brasília), sessão nova a cada disparo, sem conectores, com notificação push ao dono. 1º disparo: **dom 20/12/2026**. Prompt completo na própria tarefa (https://claude.ai/code/routines/trig_01Et8fSY9Qe3wXquc83fimhr); para mudar regras, editar lá e registrar aqui.
+O que ela faz sozinha:
+1. **Memória:** busca esta branch (`claude/youthful-hopper-59yaal`) para ler este arquivo; lê `STATUS.md`, `PLANO.md` e `src/lib/promo.ts` da `main`.
+2. **Medir (API do Instagram, só leitura):** seguidores, alcance, visitas ao perfil, cliques no link, e por post alcance, salvamentos, compartilhamentos, interações e visualizações; confere se as tarefas "IG ..." da semana rodaram. Ranking por salvamento + compartilhamento + alcance (não só curtida). Com conta nova, a semana vale como linha de base.
+3. **Planejar** de hoje à noite até o domingo seguinte: 5 a 7 posts (mín. 3, máx. 2 por dia), pilares Estampa 40 / Clube 25 / Prova social 20 / Oferta 15, horários 12h e 19h.
+4. **Produzir sem crédito:** banco de mídia existente, cards em HTML com Chromium e catálogo real da loja, no máx. 1 Reels novo por semana (ffmpeg, música só da `LICENCA.md`). Confere ®, texto cortado e proporção; descarta o que não estiver à altura.
+5. **Subir a mídia:** só `public/social/AAAA-MM-DD/` (arquivos novos) na `main`, espera o deploy e confere HTTP 200.
+6. **Agendar:** uma tarefa de disparo único por post (mesmo modelo das 8 de abertura). Se a sessão agendada não tiver `create_trigger`, grava `plano.json` ao lado da mídia e avisa em destaque (plano B: eu agendo ao abrir o chat).
+7. **Registrar** no Diário deste arquivo (push só nesta branch) e **avisar o dono em até 5 linhas**.
+Limites: sem dado da loja (sessões `utm_source=instagram`, carrinhos): precisaria de um conector Vercel na tarefa; sem créditos Higgsfield; sem anúncios (impulsionar post só com "pode" do dono, pela outra rotina); oferta só a de `promo.ts` na data do post (depois de 31/12 não há fase: sem percentuais); sem promessa de entrega no Natal.
+Ainda manual (a API não faz): link do perfil (`website`), fixar post, editar bio, Stories e respostas a comentários/DM (fase 3).
+
+## Ideias para testar (por ordem)
+- Pedir foto vestindo aos compradores (#1003 e #1004) em troca de cupom → post de prova social.
+- Instagram Shopping com o catálogo `2544741019354301` (exige a conta ligada à Página e ao catálogo).
+- Reels "o que está escrito nas costas" (uma estampa por vídeo).
+- "Comenta CLUBE" → link no direct, só quando houver quem responda (ou uma automação grátis).
+- Parcerias com 3 a 5 microcorredores/baristas locais (peça em troca de post), só com o "pode".
+- Higgsfield (até 10 créditos, 1 por imagem em 1k): 6 a 8 fotos de estilo de vida (corrida, café, sábado) vestindo a peça real, pelo método da Manga Rosa. Só depois do "pode" do dono e de confirmar a data da recarga.
+
+## Diário
+- **14/12/2026**: perfil criado (@lento.oficial). Plano e 9 posts de abertura montados com mídia existente e conferidos (4:5 e 9:16 certos; ® achado e removido do v4; capa 9:16 virou 4:5). Metricool descartado (sem assinatura). Conector oficial de Instagram não existe; Fase 1 = Business Suite, Fase 2 opcional = API oficial. Higgsfield: 27,45 créditos. Pendente do dono: conta Profissional + Página + portfólio, agendar o pacote, confirmar recarga dos créditos.
+- **14/12/2026 (depois)**: dono virou o perfil em Profissional e ligou à Página LENTO Social Club; conferido pela Meta (aparece na conta de anúncios, leitura de posts responde). Próximo: dono agenda os 9 posts no Business Suite (pacote enviado no chat) e põe foto (`lento-perfil-1-creme-sem-r.png`), bio e link.
+- **14/12/2026 (20h)**: token do app "LENTO posts" (login unificado, usuário do sistema, nunca expira) salvo no formulário seguro para `graph.facebook.com`; **testado só com leituras**: `/me/assigned_instagram_accounts` devolve `lento.oficial` (id `17841474429553402`); perfil lido (0 seguidores, 0 posts; nome "Lento Clothing.", bio "CALMA, CRL. made in 🇧🇷", **sem link no campo site**: o dono precisa pôr o link da bio, a API não edita perfil); `content_publishing_limit` = 100 por 24 h, usado 0; insights de alcance respondem. Nada foi publicado ainda. Falta a autorização durável do dono (publicar sozinho + levar só `public/social/` para a `main`).
+- **14/12/2026 (21h, dono autorizou publicar sozinho dentro das regras e levar só `public/social/` para a `main`)**:
+  - `public/social/abertura/` (8 arquivos novos) foi para a `main` no commit `14cc437` e está no ar em `https://lentoclub.com.br/social/abertura/...` (conferido, HTTP 200).
+  - **1º post publicado pela API**: Reels "I like it slow" https://www.instagram.com/reel/Dg8pwXvuW-y/ (contêiner → `FINISHED` em ~1 min → `media_publish`). O app em modo desenvolvimento **publica na própria conta sem revisão da Meta** (confirmado na prática).
+  - 8 tarefas agendadas de disparo único criadas (uma por post, prompt completo com mídia, legenda e passos, checagem de duplicidade): ter 15/12 09h `trig_01PrVaLVGTCX93BhjsTnqWoX` · 12h `trig_01DsZ67rrBTNgjJLWVpxkPwv` · 19h `trig_01SB8WeM7XhH6AcQgPpqtDC6` · qua 16/12 12h `trig_01DVzQEJ9FoEnNRjyMdc9UcJ` · 19h `trig_018tfQdS3A9daqUnNMFq5WFf` · qui 17/12 12h `trig_01MfRLD1VpgA5ix565zTSKCS` · 19h `trig_01Pk5Jb1Ww8qz5W9V6omieiN` · sex 18/12 12h `trig_01MGog4qpGb4gbtjvuAGbSYX`.
+  - **A confirmar no 1º disparo (ter 15/12 09h):** se a sessão agendada enxerga o token injetado. Lembrete para mim às 09h25 (send_later). Se falhar, publico na mão e proponho alternativa.
+  - Pendente do dono: pôr o link da bio (`website` do perfil está vazio; a API não edita perfil). Os posts dizem "Link na bio".
+  - Outra sessão Claude (Opus) também comita na `main` (e-mail "Chegou"): antes de qualquer outro push na `main`, `git fetch` e partir de `origin/main`; só mexer em `public/social/`.
+- **15/12/2026 (01h45, rotina criada, dono pediu "Criar rotina")**:
+  - Tarefa recorrente **domingo 08h17 (Brasília)** `trig_01Et8fSY9Qe3wXquc83fimhr`, sessão nova por disparo, push ao dono; 1º disparo dom 20/12. Detalhes na seção "Rotina semanal".
+  - Testes de leitura com o token: insights por post (`reach,saved,shares,total_interactions,likes,comments,views`) e da conta (`reach,profile_views,website_clicks,accounts_engaged`, `metric_type=total_value`) respondem; 0 seguidores, 1 post.
+  - Convive com a rotina "Crescimento LENTO: ciclo diário" (`trig_01VNS7vzFa68P69qAKjMnV4G`, 08h40, anúncios da conta 3765004703782009, teto R$ 100, campanha "Frio | carrinho" até 22/12): a de Instagram **não mexe em campanha nem orçamento**; só sugere impulsionar.
+  - **A confirmar no 1º disparo agendado (hoje 09h):** se sessão agendada enxerga o token injetado, se tem `create_trigger` e se consegue dar push em `public/social/` da `main` (rotina de domingo depende dos três). Lembrete para mim às 09h25 (`trig_01RL4mGC8zUbWv14ora9JJeg`).
+  - Pendente: `gestao/SOCIAL.md` só existe nesta branch (não está na `main`); a rotina busca a branch. Levar para a `main` exige OK do dono (autorização atual cobre só `public/social/`).
+- **15/12/2026 (dono liberou "Sim, libera": levar `gestao/SOCIAL.md` para a `main`)**: a partir de agora **a cópia viva é a da `main`** (a da branch `claude/youthful-hopper-59yaal` fica parada no commit deste dia). Autorização cobre só este arquivo, além de `public/social/` (arquivos novos). Quem editar: `git fetch`, partir de `origin/main`, mexer só em `gestao/SOCIAL.md`, commit pequeno, `git push origin HEAD:main`, rebase se rejeitado. A rotina de domingo foi ajustada para ler e escrever aqui na `main`. Bio nova do dono incorporada ao Perfil.
