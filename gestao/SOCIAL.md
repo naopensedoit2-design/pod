@@ -10,7 +10,7 @@ Só vale promoção que está em `src/lib/promo.ts`. Nunca "sob demanda". Nada d
 - Cuidado: a conta de anúncios também enxerga as Páginas "Eu Casei de Lafer" e "Ágil Shop" (outros negócios). Nunca ligar nem impulsionar nada delas pela LENTO.
 - **Não existe conector oficial da Meta para postar** (busca de 14/12). O conector Meta ADS só cuida de anúncios (ler posts, impulsionar). Todos os que "postam pelo Claude" são serviços de terceiros (Metricool, Planoly, Blotato, PostFast, Zernio, Windsor.ai); preços não verificados e o dono não quer pagar.
 - Metricool: descartado. A conta dele só tem a marca "Eu Casei de Lafer" (outro negócio): **não mexer**.
-- Higgsfield (conferido em 14/12): plano Lite anual, **27,45 créditos** (de 100 no mês). "Renews December 1, 2027" é a renovação anual do plano, não a do crédito mensal. Provável recarga dia 01/01/2027 (assinou em 01/12), **não confirmado**: o dono olha o ícone (i) ao lado de "Monthly credits left". Dono autorizou gastar até 10 créditos; **perguntar antes de cada geração**.
+- Higgsfield (conferido em 15/12, depois das 8 fotos editoriais): plano Lite anual, **17,2 créditos** (eram 27,45 em 14/12; gastos 2,25 em 14/12 e 8 em 15/12 com aprovação do dono). Conferido em 14/12: 27,45 créditos (de 100 no mês). "Renews December 1, 2027" é a renovação anual do plano, não a do crédito mensal. Provável recarga dia 01/01/2027 (assinou em 01/12), **não confirmado**: o dono olha o ícone (i) ao lado de "Monthly credits left". Dono autorizou gastar até 10 créditos; **perguntar antes de cada geração**.
 
 ## Como publicamos (grátis)
 **Fase 1 (agora): o dono agenda no Meta Business Suite (app) ou no próprio app do Instagram.**
@@ -44,6 +44,43 @@ O agendamento manual (Business Suite) vira só contingência. Tudo nativo e grá
 - **Nota técnica:** `public/brand/lento-logo.svg` tem a ponta do traço cortada pela `viewBox` (as PNGs com o traço terminando reto vêm daí). Renderizar com `viewBox="0 0 120 70"` mostra a ponta afinando de verdade.
 - **Categoria:** Loja de roupas (conta Profissional, ligada à Página do Facebook).
 - **Destaques (capas com a logo, creme):** Como comprar · Prazo e frete · Avaliações · Clube · Promoção.
+
+## Linha editorial "Domingo, 15h" (APROVADA pelo dono em 15/12/2026, "Ok"; vale para tudo o que o Instagram publicar daqui em diante)
+**Por quê:** o dono viu que o feed de abertura "não tem cara de editorial", só joga banners, criativos de anúncio e capas do site dentro do Instagram. A regra nova: **o Instagram não repete o que já está no site** (nada de banner, preço, desconto ou botão dentro da imagem; a loja entra pela bio e por uma linha na legenda quando fizer sentido).
+**Conceito:** uma revista de um domingo devagar, tirada da bio ("Fundado num domingo às 15h, depois do almoço. De lá pra cá, só aumentou a mesa.") e das próprias estampas (E02 "domingão, 7h, pão de queijo depois", Caramelo dormindo, Chess Dept., Torra Lenta, "Nothing to prove. Nowhere to be.").
+**Visual (gerador em `design/social/editorial/`, branch `claude/youthful-hopper-59yaal`; README lá):** papel creme #F1E9D8, vermelho #C4252F, azul #1F3D9C, tinta #141210; título em Playfair Display 900, frases em itálico serifado, legendas em Archivo largo caixa-alta; cabeçalho fixo "DOMINGO 15H" + código da peça; moldura fina; grão leve; conteúdo na faixa central 3:4 (a grade do perfil corta as bordas). 1080x1350, JPEG.
+**Séries (alternar para a grade formar um xadrez de cores):**
+1. **Estampa**: a arte plana como placa de galeria, com meta ("Estampa E03 · Costas") e uma frase em itálico. Sem mockup do site.
+2. **Detalhe**: recorte fechado da estampa na peça (foto de estúdio), faixa de papel embaixo com a frase.
+3. **Domingo**: cartões só de texto, curtos e compartilháveis ("Domingo, 15h. Ninguém vai a lugar nenhum." / "Sem pressa não é preguiça. É método.").
+4. **Enquete** (carrossel de 3): "Qual é o seu domingo?" com 4 estampas como personagens (A Run Club, B Chess, C Caramelo, D Torra Lenta); pede comentário e marcação. É o formato de engajamento da semana.
+5. **Regras do clube**: as 3 regras da E01 (Dress code: none. Membership: for life. Arrive late, leave later.) com tradução.
+6. **Fotos "Domingo, 15h"** (produzidas em 15/12 com 8 créditos aprovados pelo dono; mais só com novo "pode"): naturezas-mortas sem estampa visível (mesa, pão de queijo, cachorro caramelo, café, xadrez, cadeira vazia, fruta, rua de domingão), para a IA não errar microtexto. Modelo `gpt_image_2_6`, 4:5, 1 crédito por imagem. Cada foto já tem a legenda "hora · tema + frase em itálico" gravada na arte.
+7. **Reels** (1 por semana): as placas em movimento lento, música só da `LICENCA.md`.
+**Cadência:** 5 a 7 posts por semana, no máximo 2 por dia; 1 enquete ou pergunta por semana; Oferta (15%) só como linha na legenda, nunca como arte.
+**Banco pronto (22 peças, 1080x1350, JPEG q92) no ar em `https://lentoclub.com.br/social/editorial/banco/<id>.jpg`** (pasta `public/social/editorial/banco/` na `main`, commit `b2c85ea`; todas conferidas HTTP 200 `image/jpeg` em 15/12 às 15h e 18h). Gerador e fotos de origem em `design/social/editorial/` na branch `claude/youthful-hopper-59yaal` (README lá; `npm install`, `python3 prep_assets.py`, `python3 build.py`, `node render.js`).
+| id | o que é | série |
+| --- | --- | --- |
+| `p01-e03` | placa da estampa E03 "Nothing to Prove. Nowhere to Be." | Estampa |
+| `p04-caramelo` · `p07-chess` · `p08-torra` · `p11-manga` | placas de Caramelo, Chess Dept., Torra Lenta, Manga Rosa | Estampa |
+| `p03-macro-e02` · `p10-macro-e01` | detalhe fechado da estampa na peça (E02 Run Club, E01) | Detalhe |
+| `p02-domingo` · `p09-metodo` · `p12-sabado` | cartões de texto ("Domingo, 15h. Ninguém vai a lugar nenhum." / "Sem pressa não é preguiça. É método." / "Falta pouco pro domingo.") | Domingo |
+| `p05-enquete-1/2/3` | carrossel "Qual é o seu domingo?" (A Run Club, B Chess, C Caramelo, D Torra Lenta) | Enquete |
+| `p06-regras` | as 3 regras do clube (E01) | Regras |
+| `f1-mesa` `f2-pao` `f3-caramelo` `f4-cafe` `f5-xadrez` `f6-cadeira` `f7-manga` `f8-corrida` | fotos ambiente com legenda gravada (15h02 mesa · 15h10 pão de queijo · 15h25 cachorro caramelo · 15h40 café · 16h05 xadrez · 16h30 cadeira vazia · 17h00 fruta · 7h00 corrida) | Foto |
+Observação: em f5 e f8 a vegetação lembra outono (folha seca); aceitável, mas preferir f1, f2, f3, f4, f6 em posts de verão.
+**Semana 1 agendada em 15/12 (tarefas de disparo único, `initiation human_request`; o dono pode pausar a qualquer hora):**
+| Quando (Brasília) | Peça | Tarefa |
+| --- | --- | --- |
+| qua 16/12 12h | `p02-domingo` (abertura, "Domingo, 15h") | `trig_01J75AgvUaEo55qYpqWaBb7n` |
+| qua 16/12 19h | `p01-e03` (única linha de Oferta da semana: "Desconto de fim de ano até 31/12") | `trig_01R7ZBLUBJ7qQyiwtYPB7yYE` |
+| qui 17/12 12h | carrossel `p05-enquete-1/2/3` | `trig_012uxAymn5YnoopHAQQfF7pp` |
+| qui 17/12 19h | `f3-caramelo` | `trig_01FEsaH9siN1f3YzbHfU82Qq` |
+| sex 18/12 12h | `p03-macro-e02` | `trig_017B8W4RtNsAnzDiAsiSBZvc` |
+| sáb 19/12 12h | `p12-sabado` | `trig_01CJqDmm2QykcRsyqHdkgxwM` |
+| dom 20/12 15h | `f1-mesa` | `trig_015r2YWt6AxN1A8mnqoCKZpR` |
+Ainda não usadas (13): `p04-caramelo`, `p06-regras`, `p07-chess`, `p08-torra`, `p09-metodo`, `p10-macro-e01`, `p11-manga`, `f2-pao`, `f4-cafe`, `f5-xadrez`, `f6-cadeira`, `f7-manga`, `f8-corrida`. A rotina de domingo (20/12) planeja a semana 2 a partir delas e produz peças novas com o gerador quando faltar.
+**Regras da linha (valem para a rotina):** nada de banner, criativo de anúncio, capa ou foto de produto do site; sem preço nem botão dentro da arte; oferta só como linha de legenda e só se `promo.ts` tiver fase válida; no máximo 1 post de Oferta por semana; alternar séries para a grade formar xadrez; 1 enquete ou pergunta por semana; **crédito Higgsfield só com "pode" explícito do dono**.
 
 ## Pilares de conteúdo (todos levam a uma compra)
 1. **Estampa** (40%): close na costa, vídeo curto, "o que está escrito". Prova do produto.
@@ -98,8 +135,8 @@ O que ela faz sozinha:
 1. **Memória:** lê este arquivo, `STATUS.md`, `PLANO.md` e `src/lib/promo.ts` da `main` (a cópia viva é a da `main`; a da branch `claude/youthful-hopper-59yaal` ficou parada em 15/12).
 2. **Medir (API do Instagram, só leitura):** seguidores, alcance, visitas ao perfil, cliques no link, e por post alcance, salvamentos, compartilhamentos, interações e visualizações; confere se as tarefas "IG ..." da semana rodaram. Ranking por salvamento + compartilhamento + alcance (não só curtida). Com conta nova, a semana vale como linha de base.
 3. **Planejar** de hoje à noite até o domingo seguinte: 5 a 7 posts (mín. 3, máx. 2 por dia), pilares Estampa 40 / Clube 25 / Prova social 20 / Oferta 15, horários 12h e 19h.
-4. **Produzir sem crédito:** banco de mídia existente, cards em HTML com Chromium e catálogo real da loja, no máx. 1 Reels novo por semana (ffmpeg, música só da `LICENCA.md`). Confere ®, texto cortado e proporção; descarta o que não estiver à altura.
-5. **Subir a mídia:** só `public/social/AAAA-MM-DD/` (arquivos novos) na `main`, espera o deploy e confere HTTP 200.
+4. **Produzir sem crédito, na linha "Domingo, 15h":** usa primeiro o banco `public/social/editorial/banco/` (peças ainda não usadas) e, quando faltar, gera peças novas com o gerador de `design/social/editorial/` (Chromium, mesmas fontes e cores), em `public/social/editorial/AAAA-MM-DD/`. **Não usa banner, criativo de anúncio nem imagem do site.** No máx. 1 Reels novo por semana (as placas em movimento lento, ffmpeg, música só da `LICENCA.md`). Confere ®, texto cortado e proporção; descarta o que não estiver à altura. Higgsfield só com "pode" do dono (sugere no relatório).
+5. **Subir a mídia nova:** só dentro de `public/social/` (arquivos novos) na `main`, espera o deploy e confere HTTP 200. Peças do banco já estão no ar.
 6. **Agendar:** uma tarefa de disparo único por post (mesmo modelo das 8 de abertura). Se a sessão agendada não tiver `create_trigger`, grava `plano.json` ao lado da mídia e avisa em destaque (plano B: eu agendo ao abrir o chat).
 7. **Registrar** no Diário deste arquivo (push na `main`, só este arquivo) e **avisar o dono em até 5 linhas**.
 Limites: sem dado da loja (sessões `utm_source=instagram`, carrinhos): precisaria de um conector Vercel na tarefa; sem créditos Higgsfield; sem anúncios (impulsionar post só com "pode" do dono, pela outra rotina); oferta só a de `promo.ts` na data do post (depois de 31/12 não há fase: sem percentuais); sem promessa de entrega no Natal.
@@ -111,7 +148,7 @@ Ainda manual (a API não faz): link do perfil (`website`), fixar post, editar bi
 - Reels "o que está escrito nas costas" (uma estampa por vídeo).
 - "Comenta CLUBE" → link no direct, só quando houver quem responda (ou uma automação grátis).
 - Parcerias com 3 a 5 microcorredores/baristas locais (peça em troca de post), só com o "pode".
-- Higgsfield (até 10 créditos, 1 por imagem em 1k): 6 a 8 fotos de estilo de vida (corrida, café, sábado) vestindo a peça real, pelo método da Manga Rosa. Só depois do "pode" do dono e de confirmar a data da recarga.
+- Higgsfield: fotos de estilo de vida **vestindo a peça real** (corrida, café, sábado), pelo método da Manga Rosa. As 8 fotos ambiente de 15/12 já foram feitas; mais só com "pode" do dono e depois de confirmar a recarga mensal.
 
 ## Diário
 - **14/12/2026**: perfil criado (@lento.oficial). Plano e 9 posts de abertura montados com mídia existente e conferidos (4:5 e 9:16 certos; ® achado e removido do v4; capa 9:16 virou 4:5). Metricool descartado (sem assinatura). Conector oficial de Instagram não existe; Fase 1 = Business Suite, Fase 2 opcional = API oficial. Higgsfield: 27,45 créditos. Pendente do dono: conta Profissional + Página + portfólio, agendar o pacote, confirmar recarga dos créditos.
@@ -135,4 +172,11 @@ Ainda manual (a API não faz): link do perfil (`website`), fixar post, editar bi
 - **15/12/2026 (09h25, 1º disparo agendado conferido)**: a tarefa de 09h (`trig_01PrVaLVGTCX93BhjsTnqWoX`) **publicou sozinha** às 09h00min46 (Brasília), feed do desconto de fim de ano https://www.instagram.com/p/Dg9-qr8F7Mm/ (duplicidade conferida, mídia 200 `image/jpeg`, contêiner → `media_publish`, ~30 s). Ou seja: **sessão agendada enxerga o token injetado** e o modelo de uma tarefa por post funciona. A sessão agendada tinha as ferramentas `create_trigger`, `list_triggers`, `update_trigger`, `add_repo` e Bash (sem conectores MCP; roda com o modelo Opus 5.5, custo ~US$ 0,22 por disparo). Falta confirmar só o **push na `main`** por sessão agendada (1º teste: domingo 20/12).
 - **15/12/2026 (14h47, dono pediu linha editorial; "Sim, pausa")**: o dono avaliou que o feed "não tem cara de editorial nem de Instagram de marca", que só estamos jogando material do site/anúncios lá dentro (banners, carrosséis de anúncio, capas cortadas) e que isso é trabalho preguiçoso e bagunçado. **Decisão: o Instagram ganha linha editorial própria, sem repetir o que já está no site.** Foram **pausadas** (enabled=false, nada apagado; dá para reativar) as 5 tarefas de 16 a 18/12: `trig_01DVzQEJ9FoEnNRjyMdc9UcJ` (qua 12h carrossel Clubs), `trig_018tfQdS3A9daqUnNMFq5WFf` (qua 19h Reels 6 estampas), `trig_01MfRLD1VpgA5ix565zTSKCS` (qui 12h carrossel E01/Manga), `trig_01Pk5Jb1Ww8qz5W9V6omieiN` (qui 19h Reels Chama eterna), `trig_01MGog4qpGb4gbtjvuAGbSYX` (sex 12h feed E01 Azul). Seguem ativas só as de hoje (12h ecobag e 19h Reels E01 Texture).
   - **TRAVA para a rotina de domingo (`trig_01Et8fSY9Qe3wXquc83fimhr`)**: enquanto esta seção não tiver "Linha editorial" **aprovada pelo dono** escrita aqui, a rotina NÃO deve agendar posts feitos com banners/criativos de anúncio/imagens do site; só publicar o que estiver em `public/social/editorial/` e estiver listado como aprovado. **A fazer antes de 20/12:** definir a linha editorial, produzir o banco de imagens, e reescrever o passo 4 da rotina para usá-la.
-
+- **15/12/2026 (tarde, proposta editorial entregue)**: montadas 13 peças de amostra e a prévia da grade do perfil (enviadas ao dono no chat); código e amostras na branch `claude/youthful-hopper-59yaal` em `design/social/editorial/`. Saldo Higgsfield 25,2 créditos, 1 crédito por imagem 4:5. **Nada de crédito foi gasto.** Aguardando: aprovar a linha "Domingo, 15h" e o "pode" para até 8 créditos em fotos.
+- **15/12/2026 (18h, dono aprovou a linha: "Ok")**: o dono respondeu "Ok" à pergunta "Aprova a linha e os 8 créditos de foto?" e eu tratei como aprovação **dos dois** (linha "Domingo, 15h" + até 8 créditos). Feito:
+  - 8 fotos geradas no Higgsfield (`gpt_image_2_6`, 4:5, 1 crédito cada): saldo 25,2 → **17,2**. Revisadas uma a uma; sem estampa nem texto legível dentro da foto; legenda "hora · tema + frase" gravada pelo gerador.
+  - Banco de **22 peças** em `public/social/editorial/banco/` na `main` (commit `b2c85ea`), todas 200 `image/jpeg` no ar.
+  - **Semana 1 agendada**: 7 tarefas de disparo único (qua 16/12 12h e 19h, qui 17/12 12h e 19h, sex 18/12 12h, sáb 19/12 12h, dom 20/12 15h; ids na seção da linha editorial). Conferidas com `list_triggers`: todas `enabled` com o horário certo.
+  - **TRAVA anterior removida**: a linha agora está aprovada, então a rotina de domingo pode agendar posts, **desde que da linha editorial** (banco/gerador) e sem banner, anúncio ou imagem do site. Passo 4 da rotina reescrito para isso.
+  - As 5 tarefas antigas continuam **pausadas** (nada apagado): `trig_01DVzQEJ9FoEnNRjyMdc9UcJ`, `trig_018tfQdS3A9daqUnNMFq5WFf`, `trig_01MfRLD1VpgA5ix565zTSKCS`, `trig_01Pk5Jb1Ww8qz5W9V6omieiN`, `trig_01MGog4qpGb4gbtjvuAGbSYX`. Seguem ativas só o Reels de hoje 19h (`trig_01SB8WeM7XhH6AcQgPpqtDC6`, material antigo "E01 Texture") e as de semana 1 acima.
+  - Pendente do dono: trocar o nome do perfil no app para `LENTO | Streetwear`; decidir "Social Club" (a Página e o `#lentosocialclub` ainda usam). A linha `AGENTS.md` sobre `gestao/SOCIAL.md` continua só na branch (não vai para a `main` sem OK).
