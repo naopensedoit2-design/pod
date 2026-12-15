@@ -2,6 +2,10 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 15/12/2026 — Instagram e página inicial
+- **Bio do Instagram escolhida pelo dono:** "Fundado num domingo às 15h, depois do almoço. / De lá pra cá, só aumentou a mesa. / Made in Brazil ↓". Sugestões: nome "LENTO Social Club | Camisetas oversized" e link com `?utm_source=instagram&utm_medium=bio`.
+- **Página inicial:** E02 Run Club Off-White fixa em 1º na primeira seção (Configurações → Página inicial → "Produto fixo em 1º lugar"); conferido ao vivo.
+
 ## 14/12/2026 (noite) — campanha Frio no ar e compra pelo servidor
 - **Meta:** campanha Frio `120257261654170321` ativa (vendas, otimizada para carrinho, R$ 10/dia até 22/12), anúncios V6 curto e V7a (aprovados). Campanha Quente `120257228488620321` pausada a pedido do dono para o teste rodar 7 dias dentro do teto de R$ 100.
 - **Medição:** a compra paga de teste (#1009) não chegou à Meta (o pixel só contava se a pessoa voltasse à página do pedido). Feito: envio da compra pelo servidor no pagamento (API de Conversões), com o mesmo id do navegador (commit `b8f4ac5`). **Falta o dono criar o token** no Gerenciador de Eventos e pôr em `META_CAPI_TOKEN` na Vercel; sem ele o código não faz nada.
