@@ -11,6 +11,7 @@ import { validateCoupon } from "@/lib/coupons";
 import { isFirstOrderCode, validateFirstOrderCoupon } from "@/lib/first-order";
 import { sendEmail } from "@/lib/email";
 import { welcomeEmail } from "@/lib/email-templates";
+import { assuredInstallments } from "@/lib/pricing-server";
 import { formatBRL, isValidCpf, onlyDigits, pixPrice, variantLabel } from "@/lib/format";
 import { addEvent, markOrderPaid, processPaidOrder } from "@/lib/fulfillment";
 import {
@@ -306,7 +307,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
         gift: giftLines.length > 0,
         promoLabel: promoId && promo ? promo.label : null,
         pixPercent,
-        installmentsNoInterest: settings.sales.installmentsNoInterest,
+        installmentsNoInterest: assuredInstallments(total, settings),
         baseUrl,
       }),
     );

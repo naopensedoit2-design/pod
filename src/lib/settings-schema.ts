@@ -97,6 +97,9 @@ export const settingsSchema = z.object({
       // Fora das promoções de src/lib/promo.ts (durante elas vale o Pix da promoção).
       pixDiscountPercent: z.number().min(0).max(50).default(10),
       installmentsNoInterest: z.number().int().min(1).max(12).default(3),
+      // Pedido a partir deste valor (total no cartão) ganha mais parcelas sem juros: a taxa a mais cabe na margem.
+      installmentsNoInterestHigh: z.number().int().min(1).max(12).default(6),
+      installmentsHighFromCents: z.number().int().min(0).default(20000),
       maxInstallments: z.number().int().min(1).max(12).default(12),
       freeShippingThresholdCents: z.number().int().min(0).default(21900),
       flatShippingCents: z.number().int().min(0).default(1990),

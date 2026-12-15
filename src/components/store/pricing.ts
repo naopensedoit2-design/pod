@@ -7,6 +7,9 @@ export type PricingConfig = {
   /** O desconto no Pix pode ser aplicado de verdade (API Key da InfinitePay ou modo de teste)? */
   pixEnabled: boolean;
   installmentsNoInterest: number;
+  /** Parcelas sem juros a partir de installmentsHighFromCents (pedido maior aguenta a taxa do 6x). */
+  installmentsNoInterestHigh: number;
+  installmentsHighFromCents: number;
   maxInstallments: number;
   freeShippingThresholdCents: number;
 };
@@ -21,7 +24,8 @@ export function resolvePricing(cfg: PricingConfig, promo: Pick<PromoPhase, "pixD
 const MIN_INSTALLMENT_CENTS = 3000;
 
 export function installmentsFor(priceCents: number, cfg: PricingConfig): number {
-  return Math.max(1, Math.min(cfg.installmentsNoInterest, Math.floor(priceCents / MIN_INSTALLMENT_CENTS)));
+  const limit = priceCents >= cfg.installmentsHighFromCents ? Math.max(cfg.installmentsNoInterest, cfg.installmentsNoInterestHigh) : cfg.installmentsNoInterest;
+  return Math.max(1, Math.min(limit, Math.floor(priceCents / MIN_INSTALLMENT_CENTS)));
 }
 
 export function priceLines(priceCents: number, cfg: PricingConfig) {

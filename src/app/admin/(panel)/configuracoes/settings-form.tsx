@@ -283,6 +283,12 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
               <Field label="Parcelas sem juros" hint="A loja absorve a taxa até aqui.">
                 <input type="number" min={1} max={12} value={s.sales.installmentsNoInterest} onChange={(e) => patch("sales", { installmentsNoInterest: Number(e.target.value) || 1 })} className={inputClass} />
               </Field>
+              <Field label="Parcelas sem juros em pedido maior" hint="Vale a partir do valor ao lado.">
+                <input type="number" min={1} max={12} value={s.sales.installmentsNoInterestHigh} onChange={(e) => patch("sales", { installmentsNoInterestHigh: Number(e.target.value) || 1 })} className={inputClass} />
+              </Field>
+              <Field label="Pedido maior a partir de (R$)">
+                <input type="number" min={0} step={1} value={s.sales.installmentsHighFromCents / 100} onChange={(e) => patch("sales", { installmentsHighFromCents: Math.round((Number(e.target.value) || 0) * 100) })} className={inputClass} />
+              </Field>
               <Field label="Máximo de parcelas">
                 <input type="number" min={1} max={12} value={s.sales.maxInstallments} onChange={(e) => patch("sales", { maxInstallments: Number(e.target.value) || 1 })} className={inputClass} />
               </Field>

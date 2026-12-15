@@ -1,7 +1,7 @@
 // Conferência das contas da promoção (src/lib/promo.ts), as mesmas do navegador e do servidor.
 // Uso: npm run test:promo   (sai com erro se alguma conta não bater)
 import { strict as assert } from "node:assert";
-import { resolvePricing, type PricingConfig } from "../src/components/store/pricing";
+import { installmentsFor, priceLines, resolvePricing, type PricingConfig } from "../src/components/store/pricing";
 import { formatBRL } from "../src/lib/format";
 import {
   LEVE2_START,
@@ -170,12 +170,19 @@ check("15/12 → 2 Classic + ecobag no progressivo (15% nas camisetas)", q(comEc
 
 const fim = promoAt(at("2026-12-31T23:59:59.999-03:00"));
 const ano = promoAt(PROGRESSIVO_END);
-const painel: PricingConfig = { pixDiscountPercent: 10, pixEnabled: true, installmentsNoInterest: 3, maxInstallments: 12, freeShippingThresholdCents: 9000 };
+const painel: PricingConfig = { pixDiscountPercent: 10, pixEnabled: true, installmentsNoInterest: 3, installmentsNoInterestHigh: 6, installmentsHighFromCents: 20000, maxInstallments: 12, freeShippingThresholdCents: 9000 };
 check("31/12 23:59:59 → 3 Classic com 20%", q(tres, null, fim).bundleCents, 7194, true);
 const q01 = quoteCart({ lines: tres, promo: ano, pixPercent: resolvePricing(painel, ano).pixDiscountPercent });
 check("01/01 00:00 → sem regra: 3 Classic sem desconto", [q01.promo, q01.bundleCents, q01.itemsCents], [null, 0, 35970]);
 check("01/01 00:00 → Pix do painel (10% em produção)", q01.pixItemsCents, 32373, true);
 check("01/01 00:00 → cupom volta a valer sozinho", quoteCart({ lines: tres, promo: ano, coupon: pct(10, 3 * CLASSIC), pixPercent: 10 }).couponCents, 3597, true);
 check("01/01 00:00 → brinde continua (3 camisetas)", giftUnits([{ title: CAM, quantity: 3 }]) >= 3, true);
+
+// Parcelas sem juros: 3x até R$ 199,99; 6x a partir de R$ 200 (decisão do dono, 15/12: o 6x só cabe na margem em pedido maior)
+check("parcelas: R$ 119,90 → 3x sem juros", installmentsFor(11990, painel), 3);
+check("parcelas: R$ 199,99 → 3x sem juros", installmentsFor(19999, painel), 3);
+check("parcelas: R$ 200,00 → 6x sem juros", installmentsFor(20000, painel), 6);
+check("parcelas: R$ 239,80 → 6x de R$ 39,97", priceLines(23980, painel).installmentLabel, "ou 6x de R$ 39,97 sem juros");
+check("parcelas: R$ 60 → 2x (parcela mínima R$ 30)", installmentsFor(6000, painel), 2);
 
 console.log(`\n${n} conferências ok.`);

@@ -14,6 +14,7 @@ import {
 } from "@/lib/infinitepay";
 import { promoAt, promoById } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
+import { assuredInstallments } from "@/lib/pricing-server";
 import { getSettingsFresh } from "@/lib/settings";
 
 /** % equivalente sobre o total do link para que o desconto do Pix incida só nos produtos (nunca no frete). Arredonda para baixo. */
@@ -164,7 +165,7 @@ export async function ensurePaymentLink(orderId: number, baseUrl: string): Promi
       gift: order.items.some(isGift),
       promoLabel,
       pixPercent: await pixPercentOf(order.id, settings),
-      installmentsNoInterest: settings.sales.installmentsNoInterest,
+      installmentsNoInterest: assuredInstallments(order.totalCents, settings),
       baseUrl,
     });
     let url: string;
