@@ -66,23 +66,23 @@
     },
     "68d6a98c-6ddc-4749-ba50-37766a065d9b": {
       "priceCents": 11990,
-      "compareAtCents": 17990
+      "compareAtCents": null
     },
     "83251f82-2735-4887-a1e2-8aa54a92fff3": {
       "priceCents": 11990,
-      "compareAtCents": 17990
+      "compareAtCents": null
     },
     "5a87ccae-b690-4037-8eae-054323f2d71f": {
       "priceCents": 11990,
-      "compareAtCents": 17990
+      "compareAtCents": null
     },
     "2bad354a-b890-4b84-9528-a218bce2b404": {
       "priceCents": 11990,
-      "compareAtCents": 17990
+      "compareAtCents": null
     },
     "0bcdc2ef-3583-48ca-a6b9-d328b69b4006": {
       "priceCents": 11990,
-      "compareAtCents": 17990
+      "compareAtCents": null
     }
   },
   "_overrides": "Preço e status por produto (pilotos de teste): status 'unlisted' abre e vende pelo link, fora da vitrine."
