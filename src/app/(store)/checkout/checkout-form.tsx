@@ -1070,11 +1070,18 @@ export function CheckoutForm({
                 <p className="mt-2 text-[15px] text-neutral-700">
                   {p.hasPix ? (
                     <>
-                      Na próxima tela, toque em <strong>Pix</strong> para pagar <strong>{formatBRL(pixTotal)}</strong>. Também aceita cartão e Apple Pay.
+                      Na próxima tela, toque em <strong>Pix</strong> para pagar <strong>{formatBRL(pixTotal)}</strong>.
                     </>
                   ) : (
-                    <>Na próxima tela, escolha cartão ou Apple Pay e confirme.</>
+                    <>Na próxima tela, escolha como pagar e confirme.</>
                   )}
+                </p>
+                {/* Marca oficial do Apple Pay (developer.apple.com/apple-pay/marketing), sem alterar: quem usa reconhece de longe. */}
+                <p className="mt-2 flex items-center gap-2 text-[15px] text-neutral-700">
+                  Também aceita
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/pagamentos/apple-pay-mark.svg" alt="Apple Pay" width={36} height={23} className="h-[23px] w-auto" />
+                  e cartão
                 </p>
                 {/* Cupom recolhido: campo sempre aberto convida a sair para procurar código. */}
                 <div className="mt-3">
