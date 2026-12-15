@@ -68,7 +68,7 @@ def typecard(name, big, small, bg, fg, line, accent, size=250, right='', big_css
     css = f"""
 .t{{position:absolute;left:70px;right:70px;top:230px}}
 .t h1{{font-family:'Playfair',serif;font-weight:900;font-size:{size}px;line-height:.9;letter-spacing:-.025em;color:{accent};{big_css}}}
-.t p{{font-family:'InstrumentSerif',serif;font-style:italic;font-size:62px;line-height:1.08;margin-top:60px;max-width:820px}}
+.t p{{font-family:'InstrumentSerif',serif;font-style:italic;font-size:62px;line-height:1.08;margin-top:60px;max-width:820px;text-wrap:balance}}
 """
     body = chrome(right=right) + f"<div class=t><h1>{big}</h1><p>{small}</p></div>"
     page(name, bg, fg, line, body, css)
@@ -108,6 +108,22 @@ def photo(name, img, code, title, sub, dark=True):
 """
     body = "<div class=ph></div><div class=band></div>" + chrome(right=code) + f"<div class=cap><div class=m>{title}</div><p>{sub}</p></div>"
     page(name, PAPER, INK, 'rgba(20,18,16,.28)', body, css)
+
+
+# ---------------------------------------------------------------- foto de ambiente em tela cheia
+def photo_full(name, img, meta, line, code=''):
+    css = f"""
+.ph{{position:absolute;inset:0;background:url('../assets/{img}') center/cover}}
+.ph::after{{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 52%,rgba(10,6,2,.72) 100%)}}
+body::after{{opacity:.10}}
+.frame{{z-index:3;border-color:rgba(255,255,255,.5)}}
+.top,.bot{{color:#fff;z-index:4}}
+.cap{{position:absolute;left:70px;right:70px;bottom:132px;z-index:4;color:#fff}}
+.cap .m{{font-weight:800;font-stretch:118%;letter-spacing:.2em;font-size:26px;text-transform:uppercase;color:#F1E9D8}}
+.cap p{{font-family:'Playfair',serif;font-weight:700;font-style:italic;font-size:66px;line-height:1.08;margin-top:16px;text-wrap:balance}}
+"""
+    body = "<div class=ph></div>" + chrome(right=code) + f"<div class=cap><div class=m>{meta}</div><p>{line}</p></div>"
+    page(name, '#000', '#fff', 'rgba(255,255,255,.5)', body, css)
 
 # ---------------------------------------------------------------- enquete em carrossel
 def poll_cover(name):
@@ -168,4 +184,14 @@ if __name__ == '__main__':
     typecard('p09-metodo', 'Sem pressa<br>não é<br>preguiça.', 'É método.', PAPER, INK, 'rgba(20,18,16,.28)', RED, size=210)
     photo('p10-macro-e01', 'macro-e01.jpg', 'E01', 'Detalhe · Costas', 'Sem dress code. Sócio pra sempre.')
     plate('p11-manga', 'mrb', 'Manga Rosa', 'Coleção Brasiliano', 'Doce, e sem pressa de acabar.', bg=WARM, accent=BLUE, art_box=(860, 760))
+    # --- fotos de ambiente (série Domingo, 15h)
+    photo_full('f1-mesa', 'foto-1.jpg', '15h02 · A mesa', 'Ninguém levantou ainda.')
+    photo_full('f2-pao', 'foto-2.jpg', '15h10 · Sobremesa', 'Sobrou um. Ninguém vai assumir.')
+    photo_full('f3-caramelo', 'foto-3.jpg', '15h25 · O dono da casa', 'Já decidiu o resto da tarde.')
+    photo_full('f4-cafe', 'foto-4.jpg', '15h40 · Café', 'Coado devagar, que é o único jeito.')
+    photo_full('f5-xadrez', 'foto-5.jpg', '16h05 · Partida', 'As brancas começam. Ninguém olha o relógio.')
+    photo_full('f6-cadeira', 'foto-6.jpg', '16h30 · A cadeira', 'A cadeira vazia também faz parte do clube.')
+    photo_full('f7-manga', 'foto-7.jpg', '17h00 · Fruta', 'Madura no tempo dela.')
+    photo_full('f8-corrida', 'foto-8.jpg', '7h00 · Domingão', 'Corre quem quer. O pão de queijo espera.')
+    typecard('p12-sabado', 'Falta<br>pouco pro<br>domingo.', 'Sábado. O clube abre amanhã, às 15h.', PAPER, INK, 'rgba(20,18,16,.28)', BLUE, size=205, right='Sábado')
     print('ok')

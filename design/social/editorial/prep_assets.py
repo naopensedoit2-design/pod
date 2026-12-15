@@ -25,4 +25,11 @@ def macro(src, out, w, cx, cy=None, y0=None, size=(1080, 1040)):
 # E02 Run Club (preta): emblema inteiro. E01 (off-white): estampa e regras, sem o rosto.
 macro('pack-02-e02-preta-2x', 'macro-e02.jpg', 1300, 1791, cy=1607 - 85)
 macro('pack-01-e01-classic-off-2x', 'macro-e01.jpg', 960, 1792, y0=716)
+# fotos de ambiente (Higgsfield, 15/12/2026): 896x1120 -> 1080x1350
+from PIL import ImageFilter
+for f in sorted(os.listdir(D + '/fotos')):
+    if f.endswith('.jpg'):
+        im = Image.open(D + '/fotos/' + f).convert('RGB').resize((1080, 1350), Image.LANCZOS)
+        im = im.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+        im.save(D + '/assets/foto-' + f[1:], quality=94)
 print('assets ok')
