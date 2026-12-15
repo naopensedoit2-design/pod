@@ -93,15 +93,15 @@ Música: v4 e v5 = Alge (YouTube Audio Library); v7a e v7b = faixas Magnific do 
 Evitei "comenta CLUBE e eu mando o link": exigiria resposta manual a cada comentário. Usar "marca quem vai com você" até ter como responder.
 
 ## Rotina semanal (domingo) — automática, sem ferramenta paga
-**Criada em 15/12/2026:** tarefa agendada recorrente `trig_01Et8fSY9Qe3wXquc83fimhr`, todo domingo 08h17 (Brasília), sessão nova a cada disparo, sem conectores, com notificação push ao dono. 1º disparo: **dom 20/12/2026**. Prompt completo na própria tarefa (https://claude.ai/code/routines/trig_01Et8fSY9Qe3wXquc83fimhr); para mudar regras, editar lá e registrar aqui.
+**Criada em 15/12/2026:** tarefa agendada recorrente `trig_01Et8fSY9Qe3wXquc83fimhr`, todo domingo 08h17 (Brasília), sessão nova a cada disparo, sem conectores, com notificação push ao dono. 1º disparo: **dom 20/12/2026**. Prompt completo na própria tarefa (https://claude.ai/code/routines/trig_01Et8fSY9Qe3wXquc83fimhr; atualizado em 15/12 para ler e escrever na `main`); para mudar regras, editar lá e registrar aqui.
 O que ela faz sozinha:
-1. **Memória:** busca esta branch (`claude/youthful-hopper-59yaal`) para ler este arquivo; lê `STATUS.md`, `PLANO.md` e `src/lib/promo.ts` da `main`.
+1. **Memória:** lê este arquivo, `STATUS.md`, `PLANO.md` e `src/lib/promo.ts` da `main` (a cópia viva é a da `main`; a da branch `claude/youthful-hopper-59yaal` ficou parada em 15/12).
 2. **Medir (API do Instagram, só leitura):** seguidores, alcance, visitas ao perfil, cliques no link, e por post alcance, salvamentos, compartilhamentos, interações e visualizações; confere se as tarefas "IG ..." da semana rodaram. Ranking por salvamento + compartilhamento + alcance (não só curtida). Com conta nova, a semana vale como linha de base.
 3. **Planejar** de hoje à noite até o domingo seguinte: 5 a 7 posts (mín. 3, máx. 2 por dia), pilares Estampa 40 / Clube 25 / Prova social 20 / Oferta 15, horários 12h e 19h.
 4. **Produzir sem crédito:** banco de mídia existente, cards em HTML com Chromium e catálogo real da loja, no máx. 1 Reels novo por semana (ffmpeg, música só da `LICENCA.md`). Confere ®, texto cortado e proporção; descarta o que não estiver à altura.
 5. **Subir a mídia:** só `public/social/AAAA-MM-DD/` (arquivos novos) na `main`, espera o deploy e confere HTTP 200.
 6. **Agendar:** uma tarefa de disparo único por post (mesmo modelo das 8 de abertura). Se a sessão agendada não tiver `create_trigger`, grava `plano.json` ao lado da mídia e avisa em destaque (plano B: eu agendo ao abrir o chat).
-7. **Registrar** no Diário deste arquivo (push só nesta branch) e **avisar o dono em até 5 linhas**.
+7. **Registrar** no Diário deste arquivo (push na `main`, só este arquivo) e **avisar o dono em até 5 linhas**.
 Limites: sem dado da loja (sessões `utm_source=instagram`, carrinhos): precisaria de um conector Vercel na tarefa; sem créditos Higgsfield; sem anúncios (impulsionar post só com "pode" do dono, pela outra rotina); oferta só a de `promo.ts` na data do post (depois de 31/12 não há fase: sem percentuais); sem promessa de entrega no Natal.
 Ainda manual (a API não faz): link do perfil (`website`), fixar post, editar bio, Stories e respostas a comentários/DM (fase 3).
 
