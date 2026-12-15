@@ -1,0 +1,465 @@
+{
+ "out": "fotos",
+ "items": [
+  {
+   "name": "enduro-125-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/enduro-125.png",
+   "placement": {
+    "x": 0.348,
+    "y": 0.173,
+    "width": 0.304,
+    "height": 0.4439
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "enduro-125-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "enduro-125-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/enduro-125.png",
+   "placement": {
+    "x": 0.348,
+    "y": 0.173,
+    "width": 0.304,
+    "height": 0.4439
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "enduro-125-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/enduro-125.png",
+   "placement": {
+    "x": 0.348,
+    "y": 0.173,
+    "width": 0.304,
+    "height": 0.4439
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "enduro-125-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "enduro-125-branca-4-detalhe",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/enduro-125.png",
+   "placement": {
+    "x": 0.348,
+    "y": 0.173,
+    "width": 0.304,
+    "height": 0.4439
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "moto-125-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/moto-125.png",
+   "placement": {
+    "x": 0.3371,
+    "y": 0.173,
+    "width": 0.3257,
+    "height": 0.4383
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "moto-125-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "moto-125-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/moto-125.png",
+   "placement": {
+    "x": 0.3371,
+    "y": 0.173,
+    "width": 0.3257,
+    "height": 0.4383
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "moto-125-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/moto-125.png",
+   "placement": {
+    "x": 0.3371,
+    "y": 0.173,
+    "width": 0.3257,
+    "height": 0.4383
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "moto-125-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "moto-125-branca-4-detalhe",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/moto-125.png",
+   "placement": {
+    "x": 0.3371,
+    "y": 0.173,
+    "width": 0.3257,
+    "height": 0.4383
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "moto-lt350-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/moto-lt350.png",
+   "placement": {
+    "x": 0.3371,
+    "y": 0.173,
+    "width": 0.3257,
+    "height": 0.4295
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "moto-lt350-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "moto-lt350-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/moto-lt350.png",
+   "placement": {
+    "x": 0.3371,
+    "y": 0.173,
+    "width": 0.3257,
+    "height": 0.4295
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "moto-lt350-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/moto-lt350.png",
+   "placement": {
+    "x": 0.3371,
+    "y": 0.173,
+    "width": 0.3257,
+    "height": 0.4295
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "moto-lt350-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "moto-lt350-branca-4-detalhe",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/moto-lt350.png",
+   "placement": {
+    "x": 0.3371,
+    "y": 0.173,
+    "width": 0.3257,
+    "height": 0.4295
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "run-club-varsity-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/run-club-varsity.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.173,
+    "width": 0.3101,
+    "height": 0.4343
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "run-club-varsity-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "run-club-varsity-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/run-club-varsity.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.173,
+    "width": 0.3101,
+    "height": 0.4343
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "run-club-varsity-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/run-club-varsity.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.173,
+    "width": 0.3101,
+    "height": 0.4343
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "run-club-varsity-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "run-club-varsity-branca-4-detalhe",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/run-club-varsity.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.173,
+    "width": 0.3101,
+    "height": 0.4343
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "run-club-pista-cafe-off-white-1-costas",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/run-club-pista-cafe.png",
+   "placement": {
+    "x": 0.3726,
+    "y": 0.173,
+    "width": 0.2547,
+    "height": 0.4342
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "run-club-pista-cafe-off-white-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "run-club-pista-cafe-off-white-2-detalhe",
+   "base": "40",
+   "color": "Off-White",
+   "side": "back",
+   "art": "../final/run-club-pista-cafe.png",
+   "placement": {
+    "x": 0.3726,
+    "y": 0.173,
+    "width": 0.2547,
+    "height": 0.4342
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  },
+  {
+   "name": "run-club-pista-cafe-branca-3-costas",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/run-club-pista-cafe.png",
+   "placement": {
+    "x": 0.3726,
+    "y": 0.173,
+    "width": 0.2547,
+    "height": 0.4342
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "run-club-pista-cafe-branca-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.45,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "run-club-pista-cafe-branca-4-detalhe",
+   "base": "40",
+   "color": "Branca",
+   "side": "back",
+   "art": "../final/run-club-pista-cafe.png",
+   "placement": {
+    "x": 0.3726,
+    "y": 0.173,
+    "width": 0.2547,
+    "height": 0.4342
+   },
+   "kind": "detail",
+   "fill": 0.85,
+   "dark": false
+  }
+ ]
+}
