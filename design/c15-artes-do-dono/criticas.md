@@ -1,3 +1,5 @@
+> **Decisão do dono (15/12):** o valor destas artes está na estética, não na mensagem. Não reescrever frases nem trocar o conceito (recusou "É logo ali", "Dá e sobra" e as notas à mão). Ele escolhe quais seguem. Continuam obrigatórios: tirar marcas de terceiros e alegações falsas, corrigir erros de texto e números, e refazer em alta resolução.
+
 # C15 · Crítica das 9 artes do dono
 Diretor de arte, 15/12/2026. Modo crítica, antes de qualquer lapidação.
 
