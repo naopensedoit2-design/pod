@@ -6,7 +6,7 @@ Criado em 14/12/2026, a pedido do dono, e **aprovado por ele no mesmo dia**. **P
 
 Desde 05/12, 7 pessoas abriram o checkout e nenhuma tocou em "pagar". Cada pessoa com carrinho custou cerca de R$ 15 em anúncio. Se o checkout continuar assim, mais verba só traz mais gente que desiste no mesmo lugar.
 
-**Atualização 15/12:** o dono pediu o mínimo de atrito, para qualquer pessoa conseguir comprar. O Pacote 2 virou **checkout em 3 etapas** (Seus dados → Entrega → Pagamento), pronto no ramo `claude/fervent-edison-zt0z19` e **ainda não publicado** (detalhes em `STATUS.md`, 15/12). Prints em `design/checkout-3-etapas/`. Depois da aprovação: publicar, rodar `npm run smoke:checkout` no ar e fazer a compra de teste no iPhone.
+**Atualização 15/12:** o dono pediu o mínimo de atrito, para qualquer pessoa conseguir comprar. O Pacote 2 virou **checkout em 3 etapas** (Seus dados → Entrega → Pagamento), pronto no ramo `claude/fervent-edison-zt0z19` e **ainda não publicado** (detalhes em `STATUS.md`, 15/12). A pedido do dono, a etapa 3 foi juntada à Entrega: o botão do endereço já é "Ir para o pagamento" e leva direto à InfinitePay (2 etapas). Prints em `design/checkout-3-etapas/`. Depois da aprovação: publicar, rodar `npm run smoke:checkout` no ar e fazer a compra de teste no iPhone.
 
 ## Plano enxuto (decisão de 14/12, depois da compra de teste do dono)
 

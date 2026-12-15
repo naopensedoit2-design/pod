@@ -187,30 +187,29 @@ async function runDevice(browser, deviceName, slug) {
       return text.replace(/\s+/g, " ").trim().slice(0, 110);
     });
 
-    await step(deviceName, "etapa 2 leva ao pagamento", async () => {
+    await step(deviceName, "etapa 2 completa, com o botão de pagar logo abaixo", async () => {
       await page.locator("#number").fill("1");
       if ((await page.locator("#street").count()) && !(await page.locator("#street").inputValue())) await page.locator("#street").fill("Rua de Teste");
       if ((await page.locator("#neighborhood").count()) && !(await page.locator("#neighborhood").inputValue())) await page.locator("#neighborhood").fill("Centro");
-      await page.locator("#etapa-2").getByRole("button", { name: "Continuar" }).tap();
-      await page.locator("#etapa-3 button[type=submit]").waitFor({ state: "visible", timeout: 5000 });
-      return "etapa 3 (pagamento) na tela";
+      await page.locator("#number").blur();
+      if (await page.locator("#etapa-3").count()) throw new Error("voltou a existir uma etapa 3 separada");
+      return "endereço preenchido; não há etapa 3";
     });
 
     await step(deviceName, "o botão de pagar existe e está liberado", async () => {
-      // só o formulário do checkout (o que tem o campo de e-mail): o cabeçalho e o rodapé também têm formulários
       // só o formulário do checkout (o das etapas): o cabeçalho e o rodapé também têm formulários
       const form = page.locator("form:has(#etapa-1)");
-      const main = form.locator("#etapa-3 button[type=submit]").first();
-      await main.waitFor({ state: "attached", timeout: 10000 });
+      const main = form.locator("#etapa-2 button[type=submit]").first();
+      await main.waitFor({ state: "visible", timeout: 10000 });
       await page.waitForFunction(() => {
-        const b = document.querySelector("form:has(#etapa-1) #etapa-3 button[type=submit]");
+        const b = document.querySelector("form:has(#etapa-1) #etapa-2 button[type=submit]");
         return b && !b.disabled;
       }, null, { timeout: 15000 });
       const label = (await main.innerText()).trim();
       if (!/ir para o pagamento/i.test(label)) throw new Error(`texto inesperado no botão: "${label}"`);
       const submits = await form.locator("button[type=submit]").count();
-      const pixLine = (await form.locator("#etapa-3").innerText()).match(/Total no Pix\s*R\$\s*[\d.,]+/i)?.[0] ?? "sem linha do Pix";
-      return `"${label}", ${submits} botão(ões) de pagar (etapa + barra fixa) · ${pixLine.replace(/\s+/g, " ").slice(0, 50)}`;
+      const pixLine = (await form.locator("#etapa-2").innerText()).match(/Total no Pix[\s\S]*?R\$\s*[\d.,]+/i)?.[0] ?? "sem linha do Pix";
+      return `"${label}", ${submits} botão(ões) de pagar (etapa + barra fixa) · ${pixLine.replace(/\s+/g, " ").slice(0, 60)}`;
     });
   } catch {
     broke = true; // o motivo já saiu na linha FALHOU
