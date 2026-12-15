@@ -8,7 +8,9 @@ import { PromoTopBar } from "./promo-bar";
 export function StoreHeader({ settings }: { settings: StoreSettings }) {
   const { bars, brand, menu } = settings;
   return (
-    <>
+    // store-chrome: no checkout o CSS esconde tudo isto (globals.css) e entra o cabeçalho próprio da página.
+    // display: contents não cria caixa, então o cabeçalho continua grudando no topo como antes.
+    <div className="store-chrome contents">
       {bars.utilityLinks.length > 0 && (
         <div className="hidden bg-white lg:block">
           <div className="mx-auto flex h-[22px] max-w-[1600px] items-center gap-5 px-12 text-[12px] text-neutral-800">
@@ -66,6 +68,6 @@ export function StoreHeader({ settings }: { settings: StoreSettings }) {
           </div>
         </div>
       </header>
-    </>
+    </div>
   );
 }

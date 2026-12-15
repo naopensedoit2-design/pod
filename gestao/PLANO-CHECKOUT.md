@@ -6,6 +6,8 @@ Criado em 14/12/2026, a pedido do dono, e **aprovado por ele no mesmo dia**. **P
 
 Desde 05/12, 7 pessoas abriram o checkout e nenhuma tocou em "pagar". Cada pessoa com carrinho custou cerca de R$ 15 em anúncio. Se o checkout continuar assim, mais verba só traz mais gente que desiste no mesmo lugar.
 
+**Atualização 15/12:** o dono pediu o mínimo de atrito, para qualquer pessoa conseguir comprar. O Pacote 2 virou **checkout em 3 etapas** (Seus dados → Entrega → Pagamento), pronto no ramo `claude/fervent-edison-zt0z19` e **ainda não publicado** (detalhes em `STATUS.md`, 15/12). Prints em `design/checkout-3-etapas/`. Depois da aprovação: publicar, rodar `npm run smoke:checkout` no ar e fazer a compra de teste no iPhone.
+
 ## Plano enxuto (decisão de 14/12, depois da compra de teste do dono)
 
 **Status (14/12, madrugada): E1 e E2 no ar** (commits `18ec915` e `dacef5c`), conferidos ao vivo pelo `operador-loja` e pelo gerente: prazo sem "cerca de", sem "produção" nas páginas públicas, teste de fumaça (`npm run smoke:checkout`) passando em produção. Faltam as edições do dono nas Configurações (prazo de 0 até 12) e nos Termos e na Privacidade. **Lote E3 também no ar** (`82564ce`, `341f18c`, `9e37f42`): botão "Finalizar pagamento" para pedido sem link ou com link vencido, "último passo" do checkout no `[funil]` e painel "Crescimento" em `/admin/crescimento`.

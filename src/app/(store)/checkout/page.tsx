@@ -4,17 +4,23 @@ import { getPricing } from "@/lib/pricing-server";
 import { isPaymentTestMode } from "@/lib/infinitepay";
 import { deliveryPromiseText } from "@/lib/format";
 import { CheckoutForm } from "./checkout-form";
+import { CheckoutHeader } from "./checkout-header";
 
 export const metadata: Metadata = { title: "Finalizar compra", robots: { index: false } };
 
 export default async function CheckoutPage() {
   const settings = await getSettings();
   return (
-    <CheckoutForm
-      pricing={getPricing(settings)}
-      testMode={isPaymentTestMode(settings)}
-      whatsapp={settings.company.whatsapp}
-      delivery={deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax)}
-    />
+    <>
+      {/* marca a página: o CSS esconde o cabeçalho da loja (faixa, menu, busca, carrinho) e entra o cabeçalho do checkout */}
+      <div data-checkout-page hidden />
+      <CheckoutHeader logoUrl={settings.brand.logoUrl} logoHeight={settings.brand.logoHeight} name={settings.brand.name} />
+      <CheckoutForm
+        pricing={getPricing(settings)}
+        testMode={isPaymentTestMode(settings)}
+        whatsapp={settings.company.whatsapp}
+        delivery={deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax)}
+      />
+    </>
   );
 }

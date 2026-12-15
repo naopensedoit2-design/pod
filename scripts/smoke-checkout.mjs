@@ -1,12 +1,13 @@
-// Teste de fumaça do checkout, SÓ LEITURA: produto → tamanho → Comprar → gaveta → checkout → CEP público → confere que o
-// botão de pagar existe. Roda depois de cada publicação para pegar erro antes do cliente.
+// Teste de fumaça do checkout, SÓ LEITURA: produto → tamanho → Comprar → gaveta → checkout em 3 etapas (dados de mentira →
+// CEP público → pagamento) → confere que o botão de pagar existe. Roda depois de cada publicação para pegar erro antes do cliente.
 //
 // Uso:  npm run smoke:checkout                          (loja no ar: https://lentoclub.com.br)
 //       npm run smoke:checkout -- http://localhost:3000 (outro endereço)
 //       opções: --slug=<produto>  --device="iPhone 13"  --cep=01310100
 //
 // Garantias (o script nunca faz nada que mude a loja):
-//  - não digita e-mail, nome, celular nem CPF; só o CEP público (01310-100, Av. Paulista);
+//  - na etapa 1 digita só dados de mentira (teste@example.com, um CPF de exemplo) e eles nunca saem do navegador: o lead do
+//    carrinho abandonado, o rastreio e qualquer server action são barrados (abaixo); o CEP é público (01310-100, Av. Paulista);
 //  - não toca em "Ir para o pagamento": qualquer envio de formulário é barrado e conta como falha;
 //  - aborta tudo que seria rastreio (Meta, Google, TikTok, /api/interesse, /api/carrinho/*) e qualquer server action.
 // Precisa do Playwright (não é dependência do projeto): `npx playwright install chromium` se não houver.
@@ -147,8 +148,22 @@ async function runDevice(browser, deviceName, slug) {
       await page.getByRole("link", { name: "Finalizar compra" }).tap();
       await page.waitForURL("**/checkout", { timeout: 30000 });
       await page.locator("#email").waitFor({ state: "visible", timeout: 20000 });
+      return "etapa 1 (seus dados) na tela";
+    });
+
+    await step(deviceName, "etapa 1 não deixa pular o CPF", async () => {
+      const go = page.locator("#etapa-1").getByRole("button", { name: "Continuar" });
+      await page.locator("#email").fill("teste@example.com");
+      await page.locator("#name").fill("Teste Fumaca");
+      await page.locator("#phone").fill("11999999999");
+      await go.tap();
+      await page.locator("#document-error").waitFor({ state: "visible", timeout: 5000 });
+      if (await page.locator("#cep").count()) throw new Error("a etapa 2 abriu sem o CPF");
+      // CPF de exemplo (dígitos válidos, de documentação): só existe neste navegador de teste
+      await page.locator("#document").fill("52998224725");
+      await go.tap();
       await page.locator("#cep").waitFor({ state: "visible", timeout: 5000 });
-      return "formulário na tela";
+      return "sem CPF: aviso no campo; com CPF: abre a entrega";
     });
 
     await step(deviceName, "CEP público calcula frete e prazo", async () => {
@@ -157,35 +172,45 @@ async function runDevice(browser, deviceName, slug) {
       await cep.tap();
       await page.keyboard.type(CEP, { delay: 60 });
       // o frete vem do nosso servidor (/api/shipping); o endereço vem de ViaCEP/BrasilAPI (terceiros, pode falhar)
-      const frete = page.locator("fieldset").filter({ hasText: "3. Frete" });
       await page.waitForFunction(
         () => {
-          const f = [...document.querySelectorAll("fieldset")].find((x) => /3\. frete/i.test(x.textContent || ""));
-          return f && /dias úteis/i.test(f.textContent || "") && /(Grátis|R\$)/.test(f.textContent || "");
+          const t = document.querySelector("#etapa-2")?.textContent || "";
+          return /dias úteis/i.test(t) && /(Frete grátis|Frete R\$)/i.test(t);
         },
         null,
         { timeout: 30000 },
       );
-      const text = (await frete.innerText()).replace(/\s+/g, " ").trim();
-      const street = await page.locator("#street").inputValue();
+      const text = (await page.locator("#etapa-2").innerText()).match(/Frete[^\n]*/i)?.[0] ?? "";
+      // endereço achado pelo CEP: fica no cartão (sem o campo #street) ou preenchido no campo
+      const street = (await page.locator("#street").count()) ? await page.locator("#street").inputValue() : "cartão";
       if (!street) warn(deviceName, "o endereço não foi preenchido pelo CEP (ViaCEP/BrasilAPI fora do ar ou lento?); o frete veio normal.");
-      return text.slice(0, 110);
+      return text.replace(/\s+/g, " ").trim().slice(0, 110);
+    });
+
+    await step(deviceName, "etapa 2 leva ao pagamento", async () => {
+      await page.locator("#number").fill("1");
+      if ((await page.locator("#street").count()) && !(await page.locator("#street").inputValue())) await page.locator("#street").fill("Rua de Teste");
+      if ((await page.locator("#neighborhood").count()) && !(await page.locator("#neighborhood").inputValue())) await page.locator("#neighborhood").fill("Centro");
+      await page.locator("#etapa-2").getByRole("button", { name: "Continuar" }).tap();
+      await page.locator("#etapa-3 button[type=submit]").waitFor({ state: "visible", timeout: 5000 });
+      return "etapa 3 (pagamento) na tela";
     });
 
     await step(deviceName, "o botão de pagar existe e está liberado", async () => {
       // só o formulário do checkout (o que tem o campo de e-mail): o cabeçalho e o rodapé também têm formulários
-      const form = page.locator("form:has(#email)");
-      const main = form.locator("aside button[type=submit]").first();
+      // só o formulário do checkout (o das etapas): o cabeçalho e o rodapé também têm formulários
+      const form = page.locator("form:has(#etapa-1)");
+      const main = form.locator("#etapa-3 button[type=submit]").first();
       await main.waitFor({ state: "attached", timeout: 10000 });
       await page.waitForFunction(() => {
-        const b = document.querySelector("form:has(#email) aside button[type=submit]");
+        const b = document.querySelector("form:has(#etapa-1) #etapa-3 button[type=submit]");
         return b && !b.disabled;
       }, null, { timeout: 15000 });
       const label = (await main.innerText()).trim();
       if (!/ir para o pagamento/i.test(label)) throw new Error(`texto inesperado no botão: "${label}"`);
       const submits = await form.locator("button[type=submit]").count();
-      const pixLine = (await form.locator("aside").innerText()).match(/no Pix[^\n]*/i)?.[0] ?? "sem linha do Pix";
-      return `"${label}", ${submits} botão(ões) de pagar (resumo + barra fixa) · ${pixLine.slice(0, 50)}`;
+      const pixLine = (await form.locator("#etapa-3").innerText()).match(/Total no Pix\s*R\$\s*[\d.,]+/i)?.[0] ?? "sem linha do Pix";
+      return `"${label}", ${submits} botão(ões) de pagar (etapa + barra fixa) · ${pixLine.replace(/\s+/g, " ").slice(0, 50)}`;
     });
   } catch {
     broke = true; // o motivo já saiu na linha FALHOU
@@ -246,4 +271,4 @@ if (failures.length) {
   console.log(`FUMAÇA FALHOU (${failures.length}):\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`FUMAÇA OK em ${BASE}: produto → tamanho → Comprar → gaveta → checkout → CEP → botão de pagar (nada foi digitado, nada foi enviado).`);
+console.log(`FUMAÇA OK em ${BASE}: produto → tamanho → Comprar → gaveta → checkout → CEP → botão de pagar (só dados de mentira, nada foi enviado).`);

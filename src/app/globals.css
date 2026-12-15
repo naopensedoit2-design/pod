@@ -135,6 +135,12 @@ body {
   }
 }
 
+/* Checkout: sem a faixa de promoção e o cabeçalho da loja (menu, busca, carrinho). A página tem cabeçalho próprio
+   (checkout-header.tsx). Navegador sem :has() só continua mostrando o cabeçalho de sempre. */
+body:has([data-checkout-page]) .store-chrome {
+  display: none;
+}
+
 /* Campos do checkout e do rastreio de pedido. Letra de 16 px: com menos que isso o Safari do iPhone dá zoom na tela
    ao tocar no campo. scroll-margin: ao focar ou rolar até o campo, sobra espaço acima (cabeçalho fixo) e abaixo (barra
    fixa de pagar), para ele não ficar escondido atrás deles. */
