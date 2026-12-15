@@ -1,0 +1,27 @@
+{
+ "run-club-varsity": {
+  "svg": "vetor/run-club-varsity.svg",
+  "proporcao": 0.7141,
+  "cores": {
+   "vermelho": "#C72533",
+   "azul": "#264195"
+  }
+ },
+ "run-club-pista-cafe": {
+  "svg": "vetor/run-club-pista-cafe.svg",
+  "proporcao": 0.5868,
+  "cores": {
+   "vermelho": "#B82434",
+   "azul": "#0C3479"
+  }
+ },
+ "life-happens-coffee": {
+  "svg": "vetor/life-happens-coffee.svg",
+  "proporcao": 0.7995,
+  "cores": {
+   "creme": "#F1E8D7",
+   "vermelho": "#BF242E",
+   "azul": "#1E3C98"
+  }
+ }
+}
