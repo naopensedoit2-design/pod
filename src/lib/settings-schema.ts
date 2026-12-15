@@ -82,6 +82,8 @@ export const settingsSchema = z.object({
         .array(z.string())
         .default(["Dress code: none.", "Membership: for life.", "Arrive late, leave later."]),
       newArrivalsTitle: z.string().default("Lançamentos"),
+      // Produto fixo em 1º lugar na primeira seção da página inicial (endereço do produto, depois de /produto/). Vazio = nenhum.
+      pinnedProductSlug: z.string().default("camiseta-e02-run-club-off-white-oversized-classic"),
       bestSellersTitle: z.string().default("Mais vendidos"),
       saleTitle: z.string().default("Black Lento"),
       newsletterTitle: z.string().default("Seja membro do clube"),

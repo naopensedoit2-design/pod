@@ -30,16 +30,21 @@ function Section({ title, href, products, pricing, priority = 0 }: { title: stri
 }
 
 export default async function HomePage() {
-  const [settings, banners, flaggedNew, newest, maisVendidos, storeReviews] = await Promise.all([
-    getSettings(),
+  const settings = await getSettings();
+  const pinSlug = settings.home.pinnedProductSlug.trim();
+  const [banners, flaggedNew, newest, maisVendidos, storeReviews, pinned] = await Promise.all([
     getBanners(),
     listProducts({ novidades: true, limit: 8 }),
     listProducts({ sort: "novidades", limit: 8 }),
     listProducts({ sort: "mais-vendidos", limit: 8 }),
     getStoreReviews(),
+    pinSlug ? listProducts({ slugs: [pinSlug], limit: 1 }) : Promise.resolve([]),
   ]);
   // Lançamentos: os marcados como novidade primeiro, completando com os mais recentes.
-  const novidades = [...flaggedNew, ...newest.filter((p) => !flaggedNew.some((f) => f.id === p.id))].slice(0, flaggedNew.length > 4 ? 8 : 4);
+  // O produto fixo (Configurações → Página inicial) entra em 1º lugar na primeira seção, sem repetir.
+  const fixo = pinned[0];
+  const base = [...flaggedNew, ...newest.filter((p) => !flaggedNew.some((f) => f.id === p.id))];
+  const novidades = (fixo ? [fixo, ...base.filter((p) => p.id !== fixo.id)] : base).slice(0, flaggedNew.length > 4 ? 8 : 4);
   const pricing = getPricing(settings);
   const { home, brand } = settings;
 

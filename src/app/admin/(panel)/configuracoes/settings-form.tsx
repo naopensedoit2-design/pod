@@ -237,6 +237,19 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
                 <input value={s.home.bestSellersTitle} onChange={(e) => patch("home", { bestSellersTitle: e.target.value })} className={inputClass} />
               </Field>
             </div>
+            <div className="mt-4">
+              <Field
+                label="Produto fixo em 1º lugar na página inicial"
+                hint="Cole o endereço do produto (a parte depois de /produto/). Ele aparece primeiro na primeira seção. Deixe vazio para não fixar nenhum."
+              >
+                <input
+                  value={s.home.pinnedProductSlug}
+                  onChange={(e) => patch("home", { pinnedProductSlug: e.target.value.trim().replace(/^.*\/produto\//, "").replace(/[?#].*$/, "") })}
+                  placeholder="camiseta-e02-run-club-off-white-oversized-classic"
+                  className={inputClass}
+                />
+              </Field>
+            </div>
           </Card>
           <Card title="Bloco da marca (emblema + regras)">
             <label className="mb-3 flex items-center gap-2 text-sm">

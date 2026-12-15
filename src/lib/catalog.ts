@@ -28,6 +28,8 @@ export type ListOptions = {
   destaques?: boolean;
   limit?: number;
   excludeId?: number;
+  /** Só estes produtos (pelo endereço), na ordem pedida. */
+  slugs?: string[];
 };
 
 export { sortSizes } from "./sizes";
@@ -81,6 +83,7 @@ export async function listProducts(opts: ListOptions = {}): Promise<ProductCard[
   if (opts.novidades) where.push(eq(products.isNew, true));
   if (opts.destaques) where.push(eq(products.isFeatured, true));
   if (opts.excludeId) where.push(ne(products.id, opts.excludeId));
+  if (opts.slugs) where.push(opts.slugs.length ? inArray(products.slug, opts.slugs) : sql`false`);
   if (opts.q) {
     const term = `%${opts.q.trim()}%`;
     where.push(or(ilike(products.title, term), ilike(products.description, term), sql`array_to_string(${products.tags}, ' ') ilike ${term}`)!);
