@@ -92,13 +92,18 @@ ffmpeg -i design/ads/v3/video-v4-fundos-9x16.mp4 -vf "delogo=x=734:y=766:w=48:h=
 Música: v4 e v5 = Alge (YouTube Audio Library); v7a e v7b = faixas Magnific do dono (`design/ads/v3/audio/LICENCA.md`). Se o Instagram avisar de direitos, trocar pelo som da biblioteca do app.
 Evitei "comenta CLUBE e eu mando o link": exigiria resposta manual a cada comentário. Usar "marca quem vai com você" até ter como responder.
 
-## Rotina semanal (domingo) — sem ferramenta paga
-1. Métricas do perfil: dono manda 1 print do Insights (alcance, visitas ao perfil, cliques no link, posts que mais salvaram) **ou** eu leio pelo conector Meta ADS (`ads_get_ig_media`, com `ad_account_id` e `ig_account_id`; a chamada funciona, falta ver se devolve alcance e curtidas quando houver posts).
-2. Loja: sessões de origem Instagram (`utm_source=instagram`), carrinhos e pedidos (Termômetro do painel e linhas `[funil]` do build). Esta é a medida que importa: visita que vira carrinho.
-3. Ranking: qual post/pilar levou gente à loja (não só curtida). Repetir o que levou, cortar o que não levou, testar 1 a 2 formatos novos.
-4. Escrever a semana seguinte (5 a 7 posts) em um pacote numerado para o dono agendar.
-5. Atualizar o Diário e `gestao/STATUS.md`.
-6. Post que passar de 2x o alcance médio e levar visitas: propor impulsionar (R$ 8 a 10/dia, 3 dias) com `ads_boost_ig_post`, só com o "pode" do dono.
+## Rotina semanal (domingo) — automática, sem ferramenta paga
+**Criada em 15/12/2026:** tarefa agendada recorrente `trig_01Et8fSY9Qe3wXquc83fimhr`, todo domingo 08h17 (Brasília), sessão nova a cada disparo, sem conectores, com notificação push ao dono. 1º disparo: **dom 20/12/2026**. Prompt completo na própria tarefa (https://claude.ai/code/routines/trig_01Et8fSY9Qe3wXquc83fimhr); para mudar regras, editar lá e registrar aqui.
+O que ela faz sozinha:
+1. **Memória:** busca esta branch (`claude/youthful-hopper-59yaal`) para ler este arquivo; lê `STATUS.md`, `PLANO.md` e `src/lib/promo.ts` da `main`.
+2. **Medir (API do Instagram, só leitura):** seguidores, alcance, visitas ao perfil, cliques no link, e por post alcance, salvamentos, compartilhamentos, interações e visualizações; confere se as tarefas "IG ..." da semana rodaram. Ranking por salvamento + compartilhamento + alcance (não só curtida). Com conta nova, a semana vale como linha de base.
+3. **Planejar** de hoje à noite até o domingo seguinte: 5 a 7 posts (mín. 3, máx. 2 por dia), pilares Estampa 40 / Clube 25 / Prova social 20 / Oferta 15, horários 12h e 19h.
+4. **Produzir sem crédito:** banco de mídia existente, cards em HTML com Chromium e catálogo real da loja, no máx. 1 Reels novo por semana (ffmpeg, música só da `LICENCA.md`). Confere ®, texto cortado e proporção; descarta o que não estiver à altura.
+5. **Subir a mídia:** só `public/social/AAAA-MM-DD/` (arquivos novos) na `main`, espera o deploy e confere HTTP 200.
+6. **Agendar:** uma tarefa de disparo único por post (mesmo modelo das 8 de abertura). Se a sessão agendada não tiver `create_trigger`, grava `plano.json` ao lado da mídia e avisa em destaque (plano B: eu agendo ao abrir o chat).
+7. **Registrar** no Diário deste arquivo (push só nesta branch) e **avisar o dono em até 5 linhas**.
+Limites: sem dado da loja (sessões `utm_source=instagram`, carrinhos): precisaria de um conector Vercel na tarefa; sem créditos Higgsfield; sem anúncios (impulsionar post só com "pode" do dono, pela outra rotina); oferta só a de `promo.ts` na data do post (depois de 31/12 não há fase: sem percentuais); sem promessa de entrega no Natal.
+Ainda manual (a API não faz): link do perfil (`website`), fixar post, editar bio, Stories e respostas a comentários/DM (fase 3).
 
 ## Ideias para testar (por ordem)
 - Pedir foto vestindo aos compradores (#1003 e #1004) em troca de cupom → post de prova social.
@@ -119,4 +124,9 @@ Evitei "comenta CLUBE e eu mando o link": exigiria resposta manual a cada coment
   - **A confirmar no 1º disparo (ter 15/12 09h):** se a sessão agendada enxerga o token injetado. Lembrete para mim às 09h25 (send_later). Se falhar, publico na mão e proponho alternativa.
   - Pendente do dono: pôr o link da bio (`website` do perfil está vazio; a API não edita perfil). Os posts dizem "Link na bio".
   - Outra sessão Claude (Opus) também comita na `main` (e-mail "Chegou"): antes de qualquer outro push na `main`, `git fetch` e partir de `origin/main`; só mexer em `public/social/`.
-
+- **15/12/2026 (01h45, rotina criada, dono pediu "Criar rotina")**:
+  - Tarefa recorrente **domingo 08h17 (Brasília)** `trig_01Et8fSY9Qe3wXquc83fimhr`, sessão nova por disparo, push ao dono; 1º disparo dom 20/12. Detalhes na seção "Rotina semanal".
+  - Testes de leitura com o token: insights por post (`reach,saved,shares,total_interactions,likes,comments,views`) e da conta (`reach,profile_views,website_clicks,accounts_engaged`, `metric_type=total_value`) respondem; 0 seguidores, 1 post.
+  - Convive com a rotina "Crescimento LENTO: ciclo diário" (`trig_01VNS7vzFa68P69qAKjMnV4G`, 08h40, anúncios da conta 3765004703782009, teto R$ 100, campanha "Frio | carrinho" até 22/12): a de Instagram **não mexe em campanha nem orçamento**; só sugere impulsionar.
+  - **A confirmar no 1º disparo agendado (hoje 09h):** se sessão agendada enxerga o token injetado, se tem `create_trigger` e se consegue dar push em `public/social/` da `main` (rotina de domingo depende dos três). Lembrete para mim às 09h25 (`trig_01RL4mGC8zUbWv14ora9JJeg`).
+  - Pendente: `gestao/SOCIAL.md` só existe nesta branch (não está na `main`); a rotina busca a branch. Levar para a `main` exige OK do dono (autorização atual cobre só `public/social/`).
