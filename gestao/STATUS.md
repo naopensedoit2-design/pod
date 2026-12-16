@@ -4,6 +4,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 
 ## 16/12/2026 — textos legais ajustados
 - Dono salvou no painel os Termos de uso ("preparo do pedido") e a Política de Privacidade ("a empresa que prepara o pedido"). Pendente: pausar o anúncio antigo quando o novo for aprovado; depois, compra de teste (`TESTE-DE-COMPRA.md`).
+- Dono fez a compra de teste do checkout novo em 16/12 e disse que está tudo ok (sem detalhes de aparelho nem de pedido). Falta conferir no painel que a compra foi contada uma vez (pixel e banco) e que o "responder para" do e-mail está certo.
 
 ## 15/12/2026 — Checkout em 2 etapas, com o pagar no fim da Entrega (pedido do dono, PUBLICADO)
 - **Pedido do dono:** o mínimo de atrito na compra, para qualquer pessoa conseguir comprar, inclusive quem tem pouca intimidade com tecnologia. Ele também perguntou sobre 5% de desconto no Apple Pay.
