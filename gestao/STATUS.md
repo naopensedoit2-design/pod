@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 (tarde) — diagnóstico da campanha Frio (só leitura, nada mexido)
+- Campanha na conta `3765004703782009` (a `1389184311350430` do pedido é outra conta). Só gasta desde 14/12: R$ 17,83, 1.049 impressões, 32 cliques no link, 19 páginas carregadas, 4 carrinhos, 0 compra. Anúncio bom (CTR 6%, clique R$ 0,27); amostra pequena; 41% dos cliques no link não carregam a página; 1 criativo leva quase toda a verba; público e posicionamentos amplos demais. Pixel ok; CAPI ainda sem evento de servidor (token entrou 16/12). Detalhes e recomendações em `gestao/DIAGNOSTICO-FRIO-16-12.md`. Anúncio novo "Frio B vídeo música v3" apareceu na campanha (não estava aqui).
+
 ## 16/12/2026 — Instagram: semana 2 com fotos de modelo (aprovado pelo dono)
 - Semana 1 (7 posts, até dom 20/12) conferida e ativa. 5 tarefas antigas apagadas. Semana 2: 4 Stories e 1 Reels com as fotos de modelo (sem preço, sem crédito Higgsfield), agendados de seg 21/12 a dom 27/12. Detalhes e ids em `gestao/SOCIAL.md`. Rotina de domingo (20/12) completa o feed da semana 2 e é o 1º teste de push na `main`.
 
