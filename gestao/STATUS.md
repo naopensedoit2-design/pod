@@ -6,6 +6,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 - **Dono fez a compra de teste no iPhone e funcionou** (checkout em 2 etapas, preenchimento automático e ida à InfinitePay). Pedido de foto e avaliação ao cliente do #1004 já feito. Instagram em andamento; Google Merchant **em análise**; Pinterest ainda por criar.
 - Meta Frio (progressivo): R$ 3,94 gastos em 16/12, 202 alcançados, 6 cliques, 0 carrinho: cedo demais. Plano: não mexer até 22/12.
 - Gerente entrega guias passo a passo: (1) `META_CAPI_TOKEN` na Vercel, (2) Pinterest Business (conta, reivindicar site com `PINTEREST_DOMAIN_VERIFY`, feed `/api/feed/pinterest`).
+- **Feitos em 16/12 (noite):** `META_CAPI_TOKEN` na Vercel (produção) e redeploy; Pinterest Business criado, `PINTEREST_DOMAIN_VERIFY` colocado, fonte de dados por URL (`/api/feed/pinterest`) enviada e **em revisão** (e-mail em até 48 h). Falta conferir: site reivindicado no Pinterest, compra paga chegando como "Servidor" na Meta, Merchant Center aprovado.
 
 ## 16/12/2026 — C15 na loja e anúncios do progressivo
 - **5 produtos novos no ar** (YouDraw + loja, Oversized Classic Off-White e Branca, frente lisa, R$ 119,90 sem "de"): Enduro 125, 125 Dual-Sport, LT350, Run Club Varsity, Run Club Pista. Arquivos e IDs em `design/c15-artes-do-dono/` (LANCAMENTO.md, youdraw/README.md). Coffee Can Wait ficou de fora (erros na imagem; dono resolve depois). Versão para camiseta escura: depois.
