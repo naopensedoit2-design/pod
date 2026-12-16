@@ -2,6 +2,14 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 — C15 na loja e anúncios do progressivo
+- **5 produtos novos no ar** (YouDraw + loja, Oversized Classic Off-White e Branca, frente lisa, R$ 119,90 sem "de"): Enduro 125, 125 Dual-Sport, LT350, Run Club Varsity, Run Club Pista. Arquivos e IDs em `design/c15-artes-do-dono/` (LANCAMENTO.md, youdraw/README.md). Coffee Can Wait ficou de fora (erros na imagem; dono resolve depois). Versão para camiseta escura: depois.
+- Fotos: costas, frente lisa e zoom da estampa nas costas (a arte pura foi trocada a pedido do dono).
+- Página inicial: E02 fixa em 1º; novos em Lançamentos; seção "Todas as camisetas"; selo "Mais vendida" na E02; selo Lançamento azul.
+- **Meta:** campanha Frio `120257261654170321` (R$ 10/dia até 22/12) com anúncios do desconto progressivo `120257278028580321` (V6) e `120257278031530321` (V7a); os antigos "2ª peça 30%" pausados. Quente pausada. Teto R$ 100 desde 11/12 (R$ 37,48 gastos até 15/12).
+- Pendente do dono: token `META_CAPI_TOKEN` na Vercel (compra pelo servidor); bio do Instagram aplicada?
+- Dono prefere estética à mensagem nas estampas (não reescrever frases).
+
 ## 15/12/2026 — Checkout em 2 etapas, com o pagar no fim da Entrega (pedido do dono, PUBLICADO)
 - **Pedido do dono:** o mínimo de atrito na compra, para qualquer pessoa conseguir comprar, inclusive quem tem pouca intimidade com tecnologia. Ele também perguntou sobre 5% de desconto no Apple Pay.
 - **O que os prints dele (iPhone e computador) mostraram:** com o teclado aberto, a barra fixa "Ir para o pagamento" ficava por cima do campo do CPF; o aviso "Falta o CPF" continuava no topo depois de o CPF ser preenchido; o CPF era pulado (o preenchimento automático preenche e-mail, nome e celular, e o botão de pagar fica sempre à mão); havia uma tela inteira antes do 1º campo, com a tabela do desconto progressivo 3 vezes; eram 7 campos de endereço; o botão de pagar ficava a umas 6 telas do topo.
