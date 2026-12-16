@@ -25,7 +25,7 @@ A pergunta que decide tudo: **o que podemos fazer agora, com os recursos dispon�
 | Indicador | Valor | Nota |
 | --- | --- | --- |
 | Gasto em anúncios da LENTO | R$ 198,73 | prospecção 172,49 · remarketing 15,08 · catálogo 0,12 · quente 11,04. As campanhas ECL e Luminar, da mesma conta, são de outros negócios e não entram |
-| Gasto desde 11/12 (teto R$ 100) | R$ 27,75 | sobram R$ 72,25 |
+| Gasto desde 11/12 (teto R$ 100) | ≈ R$ 37 até 15/12 (R$ 27,75 até 14/12 de manhã + Frio 3,94 em 14/12 e ≈ 5,60 em 15/12) | sobram ≈ R$ 63; a rotina confere o valor exato. Frio a R$ 10/dia até 22/12 cabe no teto |
 | Prospecção, a única com carrinhos | 7.310 impressões → 182 cliques no link (2,5%) → 138 visitas → 20 toques em Comprar (≈ 11 a 12 pessoas) → 0 compras | R$ 0,95 por clique · R$ 1,25 por visita · R$ 8,62 por toque em Comprar · **≈ R$ 15 por pessoa com carrinho** (estimativa) |
 | Carrinho por visita | 14,5% contando toques, ≈ 8% contando pessoas | bom (loja nova costuma ter 5 a 8%) |
 | Funil da loja desde 05/12 (banco, pessoas) | ≈ 126 viram produto → 16 carrinhos → **7 abriram o checkout (44%)** → 1 enviou (provável teste interno) → **0 pagaram** | o rastreio do banco só existe desde 05/12 |

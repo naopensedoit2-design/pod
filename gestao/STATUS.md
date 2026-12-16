@@ -2,6 +2,15 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 — Revisão dos anúncios: Frio entregando metade, vídeo campeão adicionado
+- **Pedido do dono:** conferir as campanhas ativas, a entrega e o que converte, e ver como entregar mais (explicado de forma didática; ele é leigo em anúncios).
+- **No ar:** só a campanha Frio `120257261654170321` (R$ 10/dia até 22/12, otimizada para carrinho, Brasil 25-54). Quente, Remarketing, Catálogo e Teste de criativos estão pausadas.
+- **Entrega:** metade da verba. R$ 3,94 em 14/12 e cerca de R$ 5,60 em 15/12, com 0 carrinho e 0 compra. Causas: a troca dos anúncios em 15/12 (os "Progressivo" entraram às 14h48 e os "Leve 2" foram pausados às 18h59) fez a Meta reaprender; sem carrinho ela não tem sinal; a compra pelo servidor está desligada (falta `META_CAPI_TOKEN`). O índice de oportunidade da conta é 87/100.
+- **O que já converteu (histórico):** "B vídeo música v3" (R$ 38,61, 62 cliques, 11 carrinhos) e "V6 curto" (R$ 12,56, 22 cliques, 9 carrinhos). Taxa de clique de cerca de 7% e uns R$ 0,60 por clique. Nenhum anúncio gerou compra até hoje.
+- **Feito com aprovação do dono (16/12):** o vídeo música v3 foi posto no Frio com o texto do Progressivo. Criativo `1904322794096428`, anúncio `120257280205600321`, UTM `utm_content=video-musica-v3-prog`. Foi publicado e está em revisão na Meta. Os "Leve 2" continuam pausados e a verba não mudou.
+- **Combinado:** não mexer no Frio até 18/12. Regra de corte: com R$ 25 gastos e 0 carrinho, trocar a otimização para visitas à página ou pausar (pedir o "pode").
+- **Pendente com o dono:** criar o token da API de Conversões (pixel `401002402350096`) e pôr em `META_CAPI_TOKEN` na Vercel. Exceção de verba para o Natal (R$ 15/dia até 22/12, cerca de +R$ 35)? É decisão dele; a recomendação é não aumentar.
+
 ## 15/12/2026 — Checkout em 2 etapas, com o pagar no fim da Entrega (pedido do dono, PUBLICADO)
 - **Pedido do dono:** o mínimo de atrito na compra, para qualquer pessoa conseguir comprar, inclusive quem tem pouca intimidade com tecnologia. Ele também perguntou sobre 5% de desconto no Apple Pay.
 - **O que os prints dele (iPhone e computador) mostraram:** com o teclado aberto, a barra fixa "Ir para o pagamento" ficava por cima do campo do CPF; o aviso "Falta o CPF" continuava no topo depois de o CPF ser preenchido; o CPF era pulado (o preenchimento automático preenche e-mail, nome e celular, e o botão de pagar fica sempre à mão); havia uma tela inteira antes do 1º campo, com a tabela do desconto progressivo 3 vezes; eram 7 campos de endereço; o botão de pagar ficava a umas 6 telas do topo.
