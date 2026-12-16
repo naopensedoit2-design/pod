@@ -2,6 +2,11 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 — fotos com modelo prontas (Gemini + Higgsfield), sem crédito novo
+- 11 fotos naturais e usáveis em `design/modelos/fotos-gemini/` (9 do Gemini/Nano Banana 3, grátis, e 2 da Run Club E02 no Higgsfield). Higgsfield: saldo **10,7**, 4 créditos reservados e NÃO gastos. Padrão natural (luz dura, chão com textura, estampa grande, pose desleixada) em `design/modelos/PROMPTS-GEMINI.md`.
+- Cobertas: E02 Run Club, Dopamine azul e vermelha, Go Slow, Long Coffee, Espresso, Moto 125, Caipirinha, Low Cortisol. Faltam: Creative Juice, Low Endurance, Enduro 125, LT350, Run Club Varsity, Run Club Pista Café, Running Late, Sábado, demais cores da Dopamine, E01, E03, E07, Torra Lenta.
+- Pendente (dono): ok para pôr as fotos como 2ª imagem nas páginas dos produtos. Meta Frio não mexe até 22/12.
+
 ## 16/12/2026 — plano de mockups no Higgsfield (sem gastar)
 - Saldo Higgsfield: **17,2 créditos** (Lite). Plano em `design/modelos/PLANO-MOCKUPS-HIGGSFIELD.md`: GPT Image 2.6 média 1k 9:16 = 1 crédito/foto (~14 fotos após casting e teste); Full HD real = 1,75. Casting de rostos no Soul 2.0 (~0,12). Aguardando "pode" do dono e as referências dele.
 
