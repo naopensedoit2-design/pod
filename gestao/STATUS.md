@@ -3,7 +3,7 @@
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
 ## 16/12/2026 (noite) — banners A e D publicados na loja (OK do Gestor)
-- A: 1º slide do desconto progressivo agora com 3 fotos de modelo (`hero-1-progressivo-v3-*`, `src/lib/promo.ts`, texto alternativo atualizado). D: faixa "Noite" no topo de `/produtos` sem filtro (`faixa-noite-*`, AVIF gerado). B, C e E seguem parados. Conferência no ar: ver a entrada seguinte ou a conversa.
+- A: 1º slide do desconto progressivo agora com 3 fotos de modelo (`hero-1-progressivo-v3-*`, `src/lib/promo.ts`, texto alternativo atualizado). D: faixa "Noite" no topo de `/produtos` sem filtro (`faixa-noite-*`, AVIF gerado). B, C e E seguem parados. Conferido no ar (deploy `189d87a` pronto em lentoclub.com.br): home serve o slide v3 (AVIF e JPG, imagem 200) e `/produtos` traz a faixa Noite.
 
 ## 16/12/2026 (noite) — banners com modelos: 5 versões finais prontas em arquivo (Gestor gostou de A a E)
 - `design/banners/modelos-v1/final/` (10 JPGs: A, B, C 4:5 e 9:16, D, E 2 slides). Nada publicado, sem gasto. Falta novo OK do Gestor: A e D na loja (B só depois de 31/12), C e E nos anúncios (depois de 22/12, Frio intocada).
