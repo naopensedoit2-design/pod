@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { and, count, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, ilike, ne, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { EmptyState, PageHeader, Pill, STATUS_TONE, inputClass } from "@/components/admin/ui";
@@ -28,6 +28,9 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
   const status = typeof sp.status === "string" ? sp.status : "";
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   const page = Math.max(1, Number(sp.pagina) || 1);
+  // Na visão "Todos", cancelados (a maioria de teste) ficam recolhidos; ?cancelados=1 mostra.
+  const showCanceled = sp.cancelados === "1";
+  const hideCanceled = status === "" && !showCanceled;
 
   const where: SQL[] = [];
   if (status === "acao") {
@@ -35,6 +38,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
       sql`${orders.paymentStatus} = 'paid' and ${orders.status} = 'paid' and (${orders.ydOrderId} is null or ${orders.ydStatus} = 'pending_payment' or ${orders.ydError} is not null)`,
     );
   } else if (status) where.push(eq(orders.status, status));
+  else if (hideCanceled) where.push(ne(orders.status, "canceled"));
   if (q) {
     const num = Number(q.replace(/\D/g, ""));
     const term = `%${q}%`;
@@ -42,22 +46,31 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
   }
   const filter = where.length ? and(...where) : undefined;
 
-  const [rows, [{ total }]] = await Promise.all([
+  const [rows, [{ total }], [{ canceledCount }]] = await Promise.all([
     db.query.orders.findMany({ where: filter, orderBy: [desc(orders.createdAt)], limit: PER_PAGE, offset: (page - 1) * PER_PAGE }),
     db.select({ total: count() }).from(orders).where(filter),
+    db.select({ canceledCount: count() }).from(orders).where(eq(orders.status, "canceled")),
   ]);
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const qs = (extra: Record<string, string | number>) => {
     const p = new URLSearchParams();
     if (status) p.set("status", status);
     if (q) p.set("q", q);
+    if (showCanceled) p.set("cancelados", "1");
     for (const [k, v] of Object.entries(extra)) p.set(k, String(v));
     return `?${p}`;
   };
 
   return (
     <>
-      <PageHeader title="Pedidos" description={`${total} pedido(s)`} />
+      <PageHeader
+        title="Pedidos"
+        description={
+          hideCanceled && canceledCount > 0
+            ? `${total} pedido(s) · ${canceledCount} cancelado(s) oculto(s)`
+            : `${total} pedido(s)`
+        }
+      />
       <div className="mb-4 flex flex-wrap items-center gap-2">
         {TABS.map((t) => (
           <Link
@@ -69,8 +82,17 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
             )}
           >
             {t.label}
+            {t.key === "canceled" && canceledCount > 0 && <span className="ml-1 opacity-60">{canceledCount}</span>}
           </Link>
         ))}
+        {status === "" && canceledCount > 0 && (
+          <Link
+            href={showCanceled ? "/admin/pedidos" : "/admin/pedidos?cancelados=1"}
+            className="text-xs text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline"
+          >
+            {showCanceled ? "Ocultar cancelados" : "Mostrar cancelados"}
+          </Link>
+        )}
         <form className="ml-auto w-full sm:w-64">
           {status && <input type="hidden" name="status" value={status} />}
           <input name="q" defaultValue={q} placeholder="Buscar nº, nome, e-mail…" className={inputClass} />
@@ -94,7 +116,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
             </thead>
             <tbody className="divide-y">
               {rows.map((o) => (
-                <tr key={o.id} className="hover:bg-neutral-50">
+                <tr key={o.id} className={cn("hover:bg-neutral-50", o.status === "canceled" && "opacity-50")}>
                   <td className="px-4 py-3">
                     <Link href={`/admin/pedidos/${o.id}`} className="font-semibold hover:underline">
                       #{o.number}
