@@ -2,7 +2,8 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
-## 16/12/2026 (noite) — diagnóstico da lentidão (só leitura)
+## 16/12/2026 (noite) — diagnóstico da lentidão + correções A e B PUBLICADAS (OK do Gestor)
+- No ar (commit `2a8c26c`): pixel da Meta inline no topo (`meta-pixel-inline.tsx`; 1 PageView, conferido no ar) e home com 12 produtos em "Todas as camisetas" e 2 fotos prioritárias (HTML 414→325 KB, 33→20 cartões). Pendente: C (cache sem fbclid), D (aquecer fotos novas), E (medir no celular). Acompanhar se as visualizações da página da Meta sobem por clique; Frio intocada até 22/12.
 - Servidor, imagens e fontes estão bons no computador (carga ~1 s, CLS 0). Suspeitos no celular: pixel da Meta só dispara após hidratar (explica cliques que não contam), ~660 KB de JS, home com 53 cartões e 4 fotos prioritárias, cliques de anúncio (`fbclid`) sem cache (200 ms–1,5 s), fotos novas geradas na 1ª visita. Nada aplicado. Detalhes e correções A–E em `gestao/DIAGNOSTICO-LENTIDAO-16-12.md`. Falta medir no celular real.
 
 ## 16/12/2026 (tarde) — diagnóstico da campanha Frio (só leitura, nada mexido)
