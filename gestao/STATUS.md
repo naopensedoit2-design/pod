@@ -2,6 +2,10 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 — rodada 2 de fotos com modelo aprovada (6 fotos), rodada 3 de prompts pronta
+- Aprovadas pelo dono: Running Late Club, Run Club Pista Café, Run Club Varsity, LT350, Low Endurance Culture, Caipirinha (v2), em `design/modelos/fotos-gemini/`. Falta pôr nas páginas dos produtos (a confirmar com o dono).
+- Rodada 3 de prompts (8 peças, modelos mais elegantes, cena combinando): na página de prompts (artefato). Higgsfield: saldo 10,7, sem gasto novo.
+
 ## 16/12/2026 — 11 fotos com modelo nas páginas (aprovado pelo dono)
 - Entram como imagem logo depois da foto de costas da cor: Go Slow, Dopamine (só Azul Royal, 2 fotos, e Vermelho Carmine, 1), Long Coffee, Espresso, Moto 125, Caipirinha, Low Cortisol, E02 Run Club (2). Fotos em `public/products/modelos/v5/` (.webp 3:4, cortadas do 9:16 mantendo estampa e rosto); manifesto `product-photos.json` versão `gemini-v1`, aplicada no deploy pelo `migrate.mjs`. Originais 9:16 seguem em `design/modelos/fotos-gemini/`.
 
