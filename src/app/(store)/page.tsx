@@ -32,13 +32,14 @@ function Section({ title, href, products, pricing, priority = 0 }: { title: stri
 export default async function HomePage() {
   const settings = await getSettings();
   const pinSlug = settings.home.pinnedProductSlug.trim();
-  const [banners, flaggedNew, newest, maisVendidos, storeReviews, pinned] = await Promise.all([
+  const [banners, flaggedNew, newest, maisVendidos, storeReviews, pinned, todas] = await Promise.all([
     getBanners(),
     listProducts({ novidades: true, limit: 8 }),
     listProducts({ sort: "novidades", limit: 8 }),
     listProducts({ sort: "mais-vendidos", limit: 8 }),
     getStoreReviews(),
     pinSlug ? listProducts({ slugs: [pinSlug], limit: 1 }) : Promise.resolve([]),
+    listProducts({ limit: 60 }),
   ]);
   // Lançamentos: os marcados como novidade primeiro, completando com os mais recentes.
   // O produto fixo (Configurações → Página inicial) entra em 1º lugar na primeira seção, sem repetir.
@@ -82,6 +83,7 @@ export default async function HomePage() {
       )}
 
       <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} />
+      <Section title="Todas as camisetas" href="/produtos" products={todas} pricing={pricing} />
       <StoreReviews data={storeReviews} />
     </>
   );

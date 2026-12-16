@@ -794,6 +794,28 @@ async function applyC15SemDe(sql) {
   console.log(`[migrate] C15: preço "de" removido de ${r.length} produto(s).`);
 }
 
+/** C15 (16/12): os 5 produtos novos entram em "Lançamentos". Uma vez. */
+async function applyC15Novos(sql) {
+  const id = "c15:lancamento:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const yd = ["68d6a98c-6ddc-4749-ba50-37766a065d9b", "83251f82-2735-4887-a1e2-8aa54a92fff3", "5a87ccae-b690-4037-8eae-054323f2d71f", "2bad354a-b890-4b84-9528-a218bce2b404", "0bcdc2ef-3583-48ca-a6b9-d328b69b4006"];
+  const r = await sql`update products set is_new = true, updated_at = now() where yd_product_id = any(${yd}) returning id`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(`[migrate] C15: ${r.length} produto(s) em Lançamentos.`);
+}
+
+/** E02 Run Club (16/12): selo "Mais vendida" (tag da loja, aparece em vermelho no card). Uma vez. */
+async function applyE02MaisVendida(sql) {
+  const id = "tags:e02-mais-vendida:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const r = await sql`update products set tags = array_append(coalesce(tags, '{}'), 'Mais vendida'), updated_at = now()
+                      where slug like 'camiseta-e02-run-club%' and status = 'active' and not ('Mais vendida' = any(coalesce(tags, '{}'))) returning id`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(`[migrate] E02: selo Mais vendida em ${r.length} produto(s).`);
+}
+
 async function applyPix20(sql) {
   const patchId = "store:pix-20:v1";
   const [done] = await sql`select 1 from data_patches where id = ${patchId}`;
@@ -1555,6 +1577,8 @@ try {
   await safeStep("prazo-12", () => applyPrazo12(sql));
   await safeStep("teste-de-compra", () => applyTesteDeCompra(sql));
   await safeStep("c15-sem-de", () => applyC15SemDe(sql));
+  await safeStep("c15-novos", () => applyC15Novos(sql));
+  await safeStep("e02-mais-vendida", () => applyE02MaisVendida(sql));
   await safeStep("category-fix", () => applyCategoryFix(sql));
   await safeStep("preco-por-tecido", () => applyPrecoPorTecido(sql));
   await safeStep("preco-de", () => applyPrecoDe(sql));

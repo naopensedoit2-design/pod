@@ -8,14 +8,15 @@ import { CardPrice } from "./card-price";
 /** Grades de produto: 2 colunas no celular, 4 a partir de 1024px. */
 const CARD_SIZES = "(min-width: 1024px) 25vw, 50vw";
 
-export function Badge({ children, tone = "black" }: { children: React.ReactNode; tone?: "black" | "brand" | "white" }) {
+export function Badge({ children, tone = "black" }: { children: React.ReactNode; tone?: "black" | "brand" | "white" | "blue" }) {
   const tones = {
     black: "bg-black text-white",
     brand: "bg-brand text-white ring-1 ring-white",
     white: "bg-white text-black ring-1 ring-black",
+    blue: "bg-brand-2 text-white ring-1 ring-white",
   };
   return (
-    <span className={`inline-flex h-[22px] items-center rounded-full px-3 text-[10px] leading-none font-extrabold tracking-[0.04em] uppercase ${tones[tone]}`}>
+    <span className={`inline-flex h-[24px] items-center rounded-full px-3 text-[11px] leading-none font-extrabold tracking-[0.04em] uppercase ${tones[tone]}`}>
       {children}
     </span>
   );
@@ -32,7 +33,7 @@ export function ProductBadges({ product, size = "card" }: { product: Pick<Card, 
           {t}
         </Badge>
       ))}
-      {product.isNew && <Badge>Lançamento</Badge>}
+      {product.isNew && <Badge tone="blue">Lançamento</Badge>}
       {off > 0 && size === "pdp" && <Badge>{off}% off</Badge>}
     </div>
   );
