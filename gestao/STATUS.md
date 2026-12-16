@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 — 11 fotos com modelo nas páginas (aprovado pelo dono)
+- Entram como imagem logo depois da foto de costas da cor: Go Slow, Dopamine (só Azul Royal, 2 fotos, e Vermelho Carmine, 1), Long Coffee, Espresso, Moto 125, Caipirinha, Low Cortisol, E02 Run Club (2). Fotos em `public/products/modelos/v5/` (.webp 3:4, cortadas do 9:16 mantendo estampa e rosto); manifesto `product-photos.json` versão `gemini-v1`, aplicada no deploy pelo `migrate.mjs`. Originais 9:16 seguem em `design/modelos/fotos-gemini/`.
+
 ## 16/12/2026 — fotos com modelo prontas (Gemini + Higgsfield), sem crédito novo
 - 11 fotos naturais e usáveis em `design/modelos/fotos-gemini/` (9 do Gemini/Nano Banana 3, grátis, e 2 da Run Club E02 no Higgsfield). Higgsfield: saldo **10,7**, 4 créditos reservados e NÃO gastos. Padrão natural (luz dura, chão com textura, estampa grande, pose desleixada) em `design/modelos/PROMPTS-GEMINI.md`.
 - Cobertas: E02 Run Club, Dopamine azul e vermelha, Go Slow, Long Coffee, Espresso, Moto 125, Caipirinha, Low Cortisol. Faltam: Creative Juice, Low Endurance, Enduro 125, LT350, Run Club Varsity, Run Club Pista Café, Running Late, Sábado, demais cores da Dopamine, E01, E03, E07, Torra Lenta.

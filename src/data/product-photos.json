@@ -770,12 +770,22 @@
   ]
  },
  "5aa60b59-41dc-40a5-8f41-75a1df41c99d": {
-  "version": "modelos-v4",
+  "version": "gemini-v1",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta E02 Run Club Off-White — costas"
+   },
+   {
+    "url": "/products/modelos/v5/e02-run-club-off-white-modelo-concreto.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E02 Run Club Off-White — com modelo, agachada no concreto, com a camiseta no chão"
+   },
+   {
+    "url": "/products/modelos/v5/e02-run-club-off-white-modelo-meio-fio.webp",
+    "color": "Off-White",
+    "alt": "Camiseta E02 Run Club Off-White — com modelo, sentada no meio-fio à noite"
    },
    {
     "url": "/products/modelos/v4/e02-run-club-off-white-modelo-costas.webp",
@@ -1706,12 +1716,17 @@
   ]
  },
  "e1f39bf8-19e6-4da0-9c84-15ca00fd8196": {
-  "version": "lc-v3",
+  "version": "gemini-v1",
   "images": [
    {
     "url": "/products/lc/lc2-classic-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Low Cortisol Club Off-White — costas"
+   },
+   {
+    "url": "/products/modelos/v5/low-cortisol-club-off-white-modelo-sofa.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Low Cortisol Club Off-White — com modelo, no sofá da varanda"
    },
    {
     "url": "/products/lc/lc3-classic-off-white-2-frente.webp",
@@ -1741,12 +1756,22 @@
   ]
  },
  "4571a92e-a7fb-4e4c-b69f-61c68a8a3130": {
-  "version": "c09-v5",
+  "version": "gemini-v1",
   "images": [
    {
     "url": "/products/c09/dop2-azul-royal-1-costas.webp",
     "color": "Azul Royal",
     "alt": "Camiseta Creativity Is My New Dopamine Azul Royal — costas"
+   },
+   {
+    "url": "/products/modelos/v5/dopamine-azul-royal-modelo-concreto.webp",
+    "color": "Azul Royal",
+    "alt": "Camiseta Creativity Is My New Dopamine Azul Royal — com modelo, agachada no concreto, com a camiseta no chão"
+   },
+   {
+    "url": "/products/modelos/v5/dopamine-azul-royal-modelo-meio-fio.webp",
+    "color": "Azul Royal",
+    "alt": "Camiseta Creativity Is My New Dopamine Azul Royal — com modelo, sentada no meio-fio à noite"
    },
    {
     "url": "/products/modelos/v4/dopamine-azul-royal-modelo-costas.webp",
@@ -1782,6 +1807,11 @@
     "url": "/products/c09/dop2-vermelho-carmine-1-costas.webp",
     "color": "Vermelho Carmine",
     "alt": "Camiseta Creativity Is My New Dopamine Vermelho Carmine — costas"
+   },
+   {
+    "url": "/products/modelos/v5/dopamine-vermelho-carmine-modelo-meio-fio.webp",
+    "color": "Vermelho Carmine",
+    "alt": "Camiseta Creativity Is My New Dopamine Vermelho Carmine — com modelo, sentado no meio-fio à noite"
    },
    {
     "url": "/products/c09/dop2-vermelho-carmine-2-zoom.webp",
@@ -1921,12 +1951,17 @@
   ]
  },
  "1ac56d7f-77a1-4088-aaa3-a51eb6b266dc": {
-  "version": "c09-v2",
+  "version": "gemini-v1",
   "images": [
    {
     "url": "/products/c09/caip-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Caipirinha Social Club Off-White — costas"
+   },
+   {
+    "url": "/products/modelos/v5/caipirinha-off-white-modelo-bar.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Caipirinha Social Club Off-White — com modelo, no bar de azulejo"
    },
    {
     "url": "/products/c09/caip-off-white-3-frente.webp",
@@ -2006,12 +2041,17 @@
   ]
  },
  "d74b6c31-fd4e-4e0b-bcf3-d0c03b332938": {
-  "version": "c12-v2",
+  "version": "gemini-v1",
   "images": [
    {
     "url": "/products/c12/long-coffee-zero-hurry-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Long Coffee Zero Hurry Off-White — costas"
+   },
+   {
+    "url": "/products/modelos/v5/long-coffee-zero-hurry-off-white-modelo-praia.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Long Coffee Zero Hurry Off-White — com modelo, sentada na praia"
    },
    {
     "url": "/products/c12/long-coffee-zero-hurry-off-white-frente.webp",
@@ -2066,12 +2106,17 @@
   ]
  },
  "05fc43f1-428e-49c4-9faf-6feb7fb2472b": {
-  "version": "c12-v2",
+  "version": "gemini-v1",
   "images": [
    {
     "url": "/products/c12/go-slow-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Go Slow Off-White — costas"
+   },
+   {
+    "url": "/products/modelos/v5/go-slow-off-white-modelo-carro.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Go Slow Off-White — com modelo, sentada no carro"
    },
    {
     "url": "/products/c12/go-slow-off-white-frente.webp",
@@ -2096,12 +2141,17 @@
   ]
  },
  "03e3c5bd-9da8-4b61-af5c-f4e08fe307fa": {
-  "version": "c12-v2",
+  "version": "gemini-v1",
   "images": [
    {
     "url": "/products/c12/espresso-yourself-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta Espresso Yourself Off-White — costas"
+   },
+   {
+    "url": "/products/modelos/v5/espresso-yourself-off-white-modelo-cafe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Espresso Yourself Off-White — com modelo, no balcão do café"
    },
    {
     "url": "/products/c12/espresso-yourself-off-white-frente.webp",
@@ -2161,12 +2211,17 @@
   ]
  },
  "83251f82-2735-4887-a1e2-8aa54a92fff3": {
-  "version": "c15-v2",
+  "version": "gemini-v1",
   "images": [
    {
     "url": "/products/c15/moto-125-off-white-1-costas.webp",
     "color": "Off-White",
     "alt": "Camiseta 125 Dual-Sport · Classic Motor Club Off-White — costas"
+   },
+   {
+    "url": "/products/modelos/v5/moto-125-off-white-modelo-posto.webp",
+    "color": "Off-White",
+    "alt": "Camiseta 125 Dual-Sport · Classic Motor Club Off-White — com modelo, no posto à noite"
    },
    {
     "url": "/products/c15/moto-125-off-white-frente.webp",
