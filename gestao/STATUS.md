@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 (noite) — banner da ecobag de brinde (pedido do Gestor, para o lugar do slide "Plano de Sábado")
+- Brinde está ativo: `GIFT` em `src/lib/promo.ts` (3+ camisetas levam a Ecobag Sabadin de graça, vale em qualquer fase, sem data de fim). Banner pronto em arquivo, NÃO publicado: `design/banners/modelos-v1/final/F-ecobag-brinde-{mobile,desktop}.jpg` (gerador `ecobag.js`). Texto só "3 peças + ecobag de brinde", "Ecobag Sabadin", "Montar meu kit". Para publicar: trocar o slide 2 (banco, patch no `migrate.mjs`, link `/produtos`), só com OK do Gestor.
+
 ## 16/12/2026 (noite) — banners A e D publicados na loja (OK do Gestor)
 - A: 1º slide do desconto progressivo agora com 3 fotos de modelo (`hero-1-progressivo-v3-*`, `src/lib/promo.ts`, texto alternativo atualizado). D: faixa "Noite" no topo de `/produtos` sem filtro (`faixa-noite-*`, AVIF gerado). B, C e E seguem parados. Conferido no ar (deploy `189d87a` pronto em lentoclub.com.br): home serve o slide v3 (AVIF e JPG, imagem 200) e `/produtos` traz a faixa Noite.
 
