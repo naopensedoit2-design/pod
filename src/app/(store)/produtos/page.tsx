@@ -5,6 +5,31 @@ import { Breadcrumb, GridSkeleton, ListingGrid, ListingHeader } from "@/componen
 import { getCategories, listProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
+import bannerAvif from "@/data/banner-avif.json";
+
+const AVIF = bannerAvif as Record<string, string>;
+const avifOf = (src: string) => (AVIF[src] ? `${src.replace(/\.jpg$/, ".avif")}?v=${AVIF[src]}` : null);
+
+/** Faixa "Noite" (fotos de modelo) no topo de "Ver tudo": só na listagem sem filtro nem busca. */
+function NightStrip() {
+  const d = "/banners/faixa-noite-desktop.jpg";
+  const m = "/banners/faixa-noite-mobile.jpg";
+  return (
+    <picture>
+      {avifOf(m) && <source media="(max-width: 767px)" type="image/avif" srcSet={avifOf(m)!} />}
+      {avifOf(d) && <source media="(min-width: 768px)" type="image/avif" srcSet={avifOf(d)!} />}
+      <source media="(max-width: 767px)" srcSet={m} />
+      <img
+        src={d}
+        alt="Fotos de costas de pessoas vestindo camisetas LENTO à noite na rua, com o logo Lento Social Club"
+        width={1920}
+        height={420}
+        fetchPriority="high"
+        className="block h-auto w-full"
+      />
+    </picture>
+  );
+}
 
 export const metadata: Metadata = { title: "Produtos" };
 
@@ -29,8 +54,10 @@ async function Results({ searchParams }: { searchParams: PageProps<"/produtos">[
     { label: "Ofertas", href: "/produtos?ofertas=1", active: ofertas },
     ...categories.map((c) => ({ label: c.name, href: `/colecao/${c.slug}`, active: categoria === c.slug })),
   ];
+  const plain = !q && !ofertas && !novidades && !categoria;
   return (
     <>
+      {plain && <NightStrip />}
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: title }]} />
       <ListingHeader title={title} count={products.length} chips={chips} />
       <ListingGrid products={products} pricing={getPricing(settings)} />
