@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 — textos legais ajustados
+- Dono salvou no painel os Termos de uso ("preparo do pedido") e a Política de Privacidade ("a empresa que prepara o pedido"). Pendente: pausar o anúncio antigo quando o novo for aprovado; depois, compra de teste (`TESTE-DE-COMPRA.md`).
+
 ## 15/12/2026 — Checkout em 2 etapas, com o pagar no fim da Entrega (pedido do dono, PUBLICADO)
 - **Pedido do dono:** o mínimo de atrito na compra, para qualquer pessoa conseguir comprar, inclusive quem tem pouca intimidade com tecnologia. Ele também perguntou sobre 5% de desconto no Apple Pay.
 - **O que os prints dele (iPhone e computador) mostraram:** com o teclado aberto, a barra fixa "Ir para o pagamento" ficava por cima do campo do CPF; o aviso "Falta o CPF" continuava no topo depois de o CPF ser preenchido; o CPF era pulado (o preenchimento automático preenche e-mail, nome e celular, e o botão de pagar fica sempre à mão); havia uma tela inteira antes do 1º campo, com a tabela do desconto progressivo 3 vezes; eram 7 campos de endereço; o botão de pagar ficava a umas 6 telas do topo.
