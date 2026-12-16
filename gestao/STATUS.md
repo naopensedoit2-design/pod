@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 — Instagram: semana 2 com fotos de modelo (aprovado pelo dono)
+- Semana 1 (7 posts, até dom 20/12) conferida e ativa. 5 tarefas antigas apagadas. Semana 2: 4 Stories e 1 Reels com as fotos de modelo (sem preço, sem crédito Higgsfield), agendados de seg 21/12 a dom 27/12. Detalhes e ids em `gestao/SOCIAL.md`. Rotina de domingo (20/12) completa o feed da semana 2 e é o 1º teste de push na `main`.
+
 ## 16/12/2026 — rodada 2 de fotos com modelo aprovada (6 fotos), rodada 3 de prompts pronta
 - Aprovadas pelo dono: Running Late Club, Run Club Pista Café, Run Club Varsity, LT350, Low Endurance Culture, Caipirinha (v2), em `design/modelos/fotos-gemini/`. Falta pôr nas páginas dos produtos (a confirmar com o dono).
 - Rodada 3 de prompts (8 peças, modelos mais elegantes, cena combinando): na página de prompts (artefato). Higgsfield: saldo 10,7, sem gasto novo.
