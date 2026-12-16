@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 — plano de mockups no Higgsfield (sem gastar)
+- Saldo Higgsfield: **17,2 créditos** (Lite). Plano em `design/modelos/PLANO-MOCKUPS-HIGGSFIELD.md`: GPT Image 2.6 média 1k 9:16 = 1 crédito/foto (~14 fotos após casting e teste); Full HD real = 1,75. Casting de rostos no Soul 2.0 (~0,12). Aguardando "pode" do dono e as referências dele.
+
 ## 16/12/2026 (noite) — compra de teste ok e próximos guias
 - **Dono fez a compra de teste no iPhone e funcionou** (checkout em 2 etapas, preenchimento automático e ida à InfinitePay). Pedido de foto e avaliação ao cliente do #1004 já feito. Instagram em andamento; Google Merchant **em análise**; Pinterest ainda por criar.
 - Meta Frio (progressivo): R$ 3,94 gastos em 16/12, 202 alcançados, 6 cliques, 0 carrinho: cedo demais. Plano: não mexer até 22/12.
