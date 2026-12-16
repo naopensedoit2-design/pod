@@ -1,0 +1,264 @@
+{
+ "id": "68d6a98c-6ddc-4749-ba50-37766a065d9b",
+ "external_reference": "lento-c15-enduro-125-40",
+ "name": "Camiseta Enduro 125 · Classic Motor Club — Oversized Classic",
+ "description": "Enduro 125: uma trail clássica levantando poeira, em ilustração pintada à mão, com o Lento Classic Motor Club nas costas. Camiseta oversized LENTO, 100% algodão, estampa DTF nas costas. Edição limitada.",
+ "status": "Ativo",
+ "folder": null,
+ "base_product": "Camiseta Oversized Classic",
+ "technique": "DTF",
+ "customizable": false,
+ "personalization_type": "1 Lado Personalizado",
+ "print_areas": [
+  {
+   "id": "front",
+   "label": "Frente",
+   "mode": "free",
+   "required": false,
+   "max_width_cm": null,
+   "max_height_cm": null,
+   "box": null
+  },
+  {
+   "id": "back",
+   "label": "Costas",
+   "mode": "free",
+   "required": false,
+   "max_width_cm": null,
+   "max_height_cm": null,
+   "box": null
+  }
+ ],
+ "media": {
+  "status": "ready",
+  "error_code": null,
+  "updated_at": "2026-12-15T22:02:53+00:00"
+ },
+ "images": [
+  "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/c0856442-4b0c-4ce4-90b0-d9e7c5ad3bbb.png",
+  "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/2fce3844-fb77-4b7c-8c4f-d8dbbc6378b3.png"
+ ],
+ "production_cost": {
+  "min_amount_cents": 3063,
+  "max_amount_cents": 3063,
+  "currency": "BRL"
+ },
+ "variants": [
+  {
+   "id": "ec4b8b9e-92ad-4a6e-a580-3be0751d36c3",
+   "sku": "g4IVKFgJ",
+   "color": {
+    "name": "Off-White",
+    "hex": "#fdf6ed"
+   },
+   "size": "GG",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/h6QlMgbUwT2TClA9V5JHHLIoBJQu072GmL2scRI2.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/c0856442-4b0c-4ce4-90b0-d9e7c5ad3bbb.png"
+   ]
+  },
+  {
+   "id": "fa34247f-1f12-4948-b8a2-0ca8d27086ab",
+   "sku": "WVXTtZ73",
+   "color": {
+    "name": "Off-White",
+    "hex": "#fdf6ed"
+   },
+   "size": "G",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/h6QlMgbUwT2TClA9V5JHHLIoBJQu072GmL2scRI2.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/c0856442-4b0c-4ce4-90b0-d9e7c5ad3bbb.png"
+   ]
+  },
+  {
+   "id": "b9c08113-753c-4157-8a3e-831088f1e1c1",
+   "sku": "6raPxdRA",
+   "color": {
+    "name": "Branca",
+    "hex": "#FFFFFF"
+   },
+   "size": "P",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/v6yYuQViCjzue3PqWGEDDl7hGxoPSmOrQA14xd7Q.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/2fce3844-fb77-4b7c-8c4f-d8dbbc6378b3.png"
+   ]
+  },
+  {
+   "id": "1faae9ce-7951-4d0c-9e67-7d42f989e105",
+   "sku": "jq0HISnc",
+   "color": {
+    "name": "Off-White",
+    "hex": "#fdf6ed"
+   },
+   "size": "P",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/h6QlMgbUwT2TClA9V5JHHLIoBJQu072GmL2scRI2.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/c0856442-4b0c-4ce4-90b0-d9e7c5ad3bbb.png"
+   ]
+  },
+  {
+   "id": "fa38d7ba-355a-4e08-ae8c-3e8a98644d10",
+   "sku": "T5VUEz7t",
+   "color": {
+    "name": "Branca",
+    "hex": "#FFFFFF"
+   },
+   "size": "M",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/v6yYuQViCjzue3PqWGEDDl7hGxoPSmOrQA14xd7Q.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/2fce3844-fb77-4b7c-8c4f-d8dbbc6378b3.png"
+   ]
+  },
+  {
+   "id": "740322eb-86b8-4a32-bedf-abe0bd6c27ec",
+   "sku": "TRn5V737",
+   "color": {
+    "name": "Branca",
+    "hex": "#FFFFFF"
+   },
+   "size": "G",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/v6yYuQViCjzue3PqWGEDDl7hGxoPSmOrQA14xd7Q.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/2fce3844-fb77-4b7c-8c4f-d8dbbc6378b3.png"
+   ]
+  },
+  {
+   "id": "3d5516dd-dece-4749-a54e-e841ee2e4d77",
+   "sku": "V8TceZvQ",
+   "color": {
+    "name": "Branca",
+    "hex": "#FFFFFF"
+   },
+   "size": "GG",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/v6yYuQViCjzue3PqWGEDDl7hGxoPSmOrQA14xd7Q.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/2fce3844-fb77-4b7c-8c4f-d8dbbc6378b3.png"
+   ]
+  },
+  {
+   "id": "8d4f372b-f052-4cc5-9dc5-65643929d16e",
+   "sku": "sle1UUfv",
+   "color": {
+    "name": "Branca",
+    "hex": "#FFFFFF"
+   },
+   "size": "G1",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/v6yYuQViCjzue3PqWGEDDl7hGxoPSmOrQA14xd7Q.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/2fce3844-fb77-4b7c-8c4f-d8dbbc6378b3.png"
+   ]
+  },
+  {
+   "id": "b9b76303-ef6a-448d-8f81-707bb94ade80",
+   "sku": "gBiJkwEJ",
+   "color": {
+    "name": "Off-White",
+    "hex": "#fdf6ed"
+   },
+   "size": "G1",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/h6QlMgbUwT2TClA9V5JHHLIoBJQu072GmL2scRI2.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/c0856442-4b0c-4ce4-90b0-d9e7c5ad3bbb.png"
+   ]
+  },
+  {
+   "id": "46a92625-2101-4ab9-b678-bfc335b4a264",
+   "sku": "CEIynIx2",
+   "color": {
+    "name": "Branca",
+    "hex": "#FFFFFF"
+   },
+   "size": "G2",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/v6yYuQViCjzue3PqWGEDDl7hGxoPSmOrQA14xd7Q.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/2fce3844-fb77-4b7c-8c4f-d8dbbc6378b3.png"
+   ]
+  },
+  {
+   "id": "66ad639a-9105-4817-903c-49c98db09d6c",
+   "sku": "DELhugNl",
+   "color": {
+    "name": "Off-White",
+    "hex": "#fdf6ed"
+   },
+   "size": "G2",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/h6QlMgbUwT2TClA9V5JHHLIoBJQu072GmL2scRI2.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/c0856442-4b0c-4ce4-90b0-d9e7c5ad3bbb.png"
+   ]
+  },
+  {
+   "id": "a5e7dc88-6cb3-4ecd-8b21-8095564805af",
+   "sku": "yxPuCFTI",
+   "color": {
+    "name": "Off-White",
+    "hex": "#fdf6ed"
+   },
+   "size": "M",
+   "production_cost": {
+    "amount_cents": 3063,
+    "currency": "BRL"
+   },
+   "weight_grams": 0,
+   "images": [
+    "https://cdn.youdraw.com.br/catalog-uploads/mockups/h6QlMgbUwT2TClA9V5JHHLIoBJQu072GmL2scRI2.png",
+    "https://cdn.youdraw.com.br/mockups/41fcb59b-3412-4fee-85dc-e127d73271ff/c0856442-4b0c-4ce4-90b0-d9e7c5ad3bbb.png"
+   ]
+  }
+ ]
+}

@@ -2124,5 +2124,180 @@
     "alt": "Camiseta Espresso Yourself Branca — frente"
    }
   ]
+ },
+ "68d6a98c-6ddc-4749-ba50-37766a065d9b": {
+  "version": "c15-v1",
+  "images": [
+   {
+    "url": "/products/c15/enduro-125-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Enduro 125 · Classic Motor Club Off-White — costas"
+   },
+   {
+    "url": "/products/c15/enduro-125-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Enduro 125 · Classic Motor Club Off-White — frente"
+   },
+   {
+    "url": "/products/c15/enduro-125-off-white-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Enduro 125 · Classic Motor Club Off-White — detalhe das costas"
+   },
+   {
+    "url": "/products/c15/enduro-125-branca-3-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Enduro 125 · Classic Motor Club Branca — costas"
+   },
+   {
+    "url": "/products/c15/enduro-125-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Enduro 125 · Classic Motor Club Branca — frente"
+   },
+   {
+    "url": "/products/c15/enduro-125-branca-4-detalhe.webp",
+    "color": "Branca",
+    "alt": "Camiseta Enduro 125 · Classic Motor Club Branca — detalhe das costas"
+   }
+  ]
+ },
+ "83251f82-2735-4887-a1e2-8aa54a92fff3": {
+  "version": "c15-v1",
+  "images": [
+   {
+    "url": "/products/c15/moto-125-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta 125 Dual-Sport · Classic Motor Club Off-White — costas"
+   },
+   {
+    "url": "/products/c15/moto-125-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta 125 Dual-Sport · Classic Motor Club Off-White — frente"
+   },
+   {
+    "url": "/products/c15/moto-125-off-white-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta 125 Dual-Sport · Classic Motor Club Off-White — detalhe das costas"
+   },
+   {
+    "url": "/products/c15/moto-125-branca-3-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta 125 Dual-Sport · Classic Motor Club Branca — costas"
+   },
+   {
+    "url": "/products/c15/moto-125-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta 125 Dual-Sport · Classic Motor Club Branca — frente"
+   },
+   {
+    "url": "/products/c15/moto-125-branca-4-detalhe.webp",
+    "color": "Branca",
+    "alt": "Camiseta 125 Dual-Sport · Classic Motor Club Branca — detalhe das costas"
+   }
+  ]
+ },
+ "5a87ccae-b690-4037-8eae-054323f2d71f": {
+  "version": "c15-v1",
+  "images": [
+   {
+    "url": "/products/c15/moto-lt350-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta LT350 · Classic Enduro Off-White — costas"
+   },
+   {
+    "url": "/products/c15/moto-lt350-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta LT350 · Classic Enduro Off-White — frente"
+   },
+   {
+    "url": "/products/c15/moto-lt350-off-white-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta LT350 · Classic Enduro Off-White — detalhe das costas"
+   },
+   {
+    "url": "/products/c15/moto-lt350-branca-3-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta LT350 · Classic Enduro Branca — costas"
+   },
+   {
+    "url": "/products/c15/moto-lt350-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta LT350 · Classic Enduro Branca — frente"
+   },
+   {
+    "url": "/products/c15/moto-lt350-branca-4-detalhe.webp",
+    "color": "Branca",
+    "alt": "Camiseta LT350 · Classic Enduro Branca — detalhe das costas"
+   }
+  ]
+ },
+ "2bad354a-b890-4b84-9528-a218bce2b404": {
+  "version": "c15-v1",
+  "images": [
+   {
+    "url": "/products/c15/run-club-varsity-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Lento Run Club Varsity Off-White — costas"
+   },
+   {
+    "url": "/products/c15/run-club-varsity-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Lento Run Club Varsity Off-White — frente"
+   },
+   {
+    "url": "/products/c15/run-club-varsity-off-white-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Lento Run Club Varsity Off-White — detalhe das costas"
+   },
+   {
+    "url": "/products/c15/run-club-varsity-branca-3-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Lento Run Club Varsity Branca — costas"
+   },
+   {
+    "url": "/products/c15/run-club-varsity-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Lento Run Club Varsity Branca — frente"
+   },
+   {
+    "url": "/products/c15/run-club-varsity-branca-4-detalhe.webp",
+    "color": "Branca",
+    "alt": "Camiseta Lento Run Club Varsity Branca — detalhe das costas"
+   }
+  ]
+ },
+ "0bcdc2ef-3583-48ca-a6b9-d328b69b4006": {
+  "version": "c15-v1",
+  "images": [
+   {
+    "url": "/products/c15/run-club-pista-cafe-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Lento Run Club Pista Off-White — costas"
+   },
+   {
+    "url": "/products/c15/run-club-pista-cafe-off-white-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Lento Run Club Pista Off-White — frente"
+   },
+   {
+    "url": "/products/c15/run-club-pista-cafe-off-white-2-detalhe.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Lento Run Club Pista Off-White — detalhe das costas"
+   },
+   {
+    "url": "/products/c15/run-club-pista-cafe-branca-3-costas.webp",
+    "color": "Branca",
+    "alt": "Camiseta Lento Run Club Pista Branca — costas"
+   },
+   {
+    "url": "/products/c15/run-club-pista-cafe-branca-frente.webp",
+    "color": "Branca",
+    "alt": "Camiseta Lento Run Club Pista Branca — frente"
+   },
+   {
+    "url": "/products/c15/run-club-pista-cafe-branca-4-detalhe.webp",
+    "color": "Branca",
+    "alt": "Camiseta Lento Run Club Pista Branca — detalhe das costas"
+   }
+  ]
  }
 }

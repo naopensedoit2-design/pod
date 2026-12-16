@@ -1,0 +1,77 @@
+{
+ "enduro-125": {
+  "nome": "Camiseta Enduro 125 · Classic Motor Club",
+  "artworkId": 107534,
+  "placement": {
+   "x": 0.348,
+   "y": 0.173,
+   "width": 0.304,
+   "height": 0.4439
+  },
+  "cm": [
+   28,
+   40.89
+  ],
+  "productId": "68d6a98c-6ddc-4749-ba50-37766a065d9b"
+ },
+ "moto-125": {
+  "nome": "Camiseta 125 Dual-Sport · Classic Motor Club",
+  "artworkId": 107536,
+  "placement": {
+   "x": 0.3371,
+   "y": 0.173,
+   "width": 0.3257,
+   "height": 0.4383
+  },
+  "cm": [
+   30,
+   40.37
+  ],
+  "productId": "83251f82-2735-4887-a1e2-8aa54a92fff3"
+ },
+ "moto-lt350": {
+  "nome": "Camiseta LT350 · Classic Enduro",
+  "artworkId": 107537,
+  "placement": {
+   "x": 0.3371,
+   "y": 0.173,
+   "width": 0.3257,
+   "height": 0.4295
+  },
+  "cm": [
+   30,
+   39.56
+  ],
+  "productId": "5a87ccae-b690-4037-8eae-054323f2d71f"
+ },
+ "run-club-varsity": {
+  "nome": "Camiseta Lento Run Club Varsity",
+  "artworkId": 107538,
+  "placement": {
+   "x": 0.345,
+   "y": 0.173,
+   "width": 0.3101,
+   "height": 0.4343
+  },
+  "cm": [
+   28.56,
+   40
+  ],
+  "productId": "2bad354a-b890-4b84-9528-a218bce2b404"
+ },
+ "run-club-pista-cafe": {
+  "nome": "Camiseta Lento Run Club Pista",
+  "artworkId": 107540,
+  "placement": {
+   "x": 0.3726,
+   "y": 0.173,
+   "width": 0.2547,
+   "height": 0.4342
+  },
+  "cm": [
+   23.46,
+   39.99
+  ],
+  "productId": "0bcdc2ef-3583-48ca-a6b9-d328b69b4006"
+ }
+}

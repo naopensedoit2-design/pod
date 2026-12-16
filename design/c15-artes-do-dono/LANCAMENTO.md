@@ -29,10 +29,10 @@ QA: zero semitransparência, traço abaixo de 0,4 mm < 0,1%, algumas ilhas de po
 
 ## Base e cor
 Oversized Classic (base 40), **Off-White** (todas leem bem). Na Preta os textos escuros somem: versão para camiseta
-escura fica para depois (pedido do dono). Frente: logo Lento pequeno no peito, como a E02.
+escura fica para depois (pedido do dono). Frente lisa (decisão do dono em 15/12).
 
 ## Preço
-R$ 119,90 (Pix com desconto da fase), "de R$ 179,90" como as outras Classic. Custo YouDraw ~R$ 30,63.
+R$ 119,90 (Pix com desconto da fase), sem preço "de", como as outras Classic. Custo YouDraw ~R$ 30,63.
 
 ## Textos dos produtos (mesmo padrão da loja)
 **Camiseta Enduro 125 · Classic Motor Club**
@@ -56,7 +56,7 @@ Coffee Can Wait: o brinde de café entre amigos, em traço azul e vermelho, com 
 Complemento padrão de todas (Classic):
 Tecido: 100% algodão cardado, fio 24.1. Malha densa, com corpo, que não amassa fácil.
 Caimento: oversized de corte reto, com gola careca reforçada. Cai solto no corpo, sem apertar.
-Estampa: DTF de alta definição nas costas e logo Lento no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).
+Estampa: DTF de alta definição nas costas, frente lisa. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).
 Edição limitada.
 
 ## Precisa do "pode" do dono
