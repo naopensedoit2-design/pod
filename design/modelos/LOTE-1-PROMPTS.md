@@ -22,3 +22,19 @@ Base do prompt (inglês): "{CENA}. {PESSOA}, natural relaxed candid pose, head u
 12. Homem em loja de discos, de costas, olhando a prateleira.
 13. Mulher tatuada caminhando de costas na calçada, plano aberto, câmera baixa.
 14. Casal de costas lado a lado no muro (mesma estampa em duas cores se houver).
+
+## Revisão (16/12, depois da leva 1): estampa certa para cada cena
+Run Club não casa com todos os ambientes. Saldo 10,7; reserva 1,7; 9 fotos a 1 crédito (GPT 2.6 média 1k 9:16).
+| # | Cena | Estampa (camiseta Off-White) | Tipo |
+|---|---|---|---|
+| 1 | Praia, Kombi, pôr do sol | Long Coffee Zero Hurry (rede, palmeira) | refazer |
+| 2 | Carro, reflexo, luz dura | Go Slow | refazer |
+| 3 | Calçada à noite, bar, analógica | Running Late Club | refazer |
+| 4 | Estúdio branco, modelo oficial | Caipirinha Social Club | nova |
+| 5 | Rua de manhã, luz dourada, cabelo raspado | Creative Juice | nova |
+| 6 | Varanda com plantas, homem | Low Cortisol Club | nova |
+| 7 | Café com balcão de madeira, cacheada | Espresso Yourself | nova |
+| 8 | Escadaria de concreto, sardenta | Run Club Varsity | nova |
+| 9 | Loja de discos, homem de costas | Moto 125 (ou LT350) | nova |
+Mantidas da leva 1 com Run Club: sentada no meio-fio (cena 1 do teste), skatista, concreto com 2 camisetas.
+Referência de cada estampa: foto plana de costas em `public/products/` (ex.: `c12/go-slow-off-white-1-costas.webp`).
