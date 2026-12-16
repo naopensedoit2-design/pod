@@ -196,21 +196,14 @@ function UtmCapture() {
   return null;
 }
 
-/** Condição (em JavaScript puro, para o texto dos scripts abaixo) de quem NÃO é tráfego interno. Espelha isInternalTraffic(). */
-const NOT_INTERNAL = "!navigator.webdriver&&location.hostname!=='localhost'";
-
 export function TrackingScripts({ metaPixelId, ga4Id, tiktokPixelId }: { metaPixelId: string; ga4Id: string; tiktokPixelId: string }) {
-  const meta = metaPixelId.replace(/\D/g, "");
+  // O pixel da Meta agora é inline no topo da loja (meta-pixel-inline.tsx): dispara sem esperar o React hidratar.
+  void metaPixelId;
   const ga = ga4Id.replace(/[^A-Z0-9-]/gi, "");
   const tt = tiktokPixelId.replace(/[^A-Z0-9]/gi, "");
   return (
     <>
       <UtmCapture />
-      {meta && (
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`if(${NOT_INTERNAL}){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${meta}');fbq('track','PageView');}`}
-        </Script>
-      )}
       {ga && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />

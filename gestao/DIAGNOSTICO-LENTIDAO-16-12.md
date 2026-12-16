@@ -24,3 +24,8 @@ Só leitura: nada foi mudado na loja nem nos anúncios. Medido no navegador do G
 - E: medir de verdade no celular: abrir lentoclub.com.br no Chrome do celular e rodar o PageSpeed (pagespeed.web.dev) ou ligar o Vercel Speed Insights (hoje Web Analytics está desligado).
 
 Campanha Frio e anúncios: intocados.
+
+## Aplicado na branch `claude/project-thread-nc18ez` (NÃO na main, aguardando OK do Gestor)
+- A: pixel da Meta inline no começo da loja (`src/components/store/meta-pixel-inline.tsx`, usado em `(store)/layout.tsx`); saiu do `tracking.tsx` (sem PageView duplicado). Mesma regra de tráfego interno.
+- B: home com 12 produtos em "Todas as camisetas" (eram 60; "Ver tudo" leva a /produtos) e só 2 fotos com prioridade alta em Lançamentos (eram 4).
+- Conferido: tipos e lint limpos. Falta ver na prévia da Vercel: fbevents.js pedido logo no início e 1 PageView por visita.

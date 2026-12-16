@@ -6,6 +6,7 @@ import { ClubPopup } from "@/components/store/club-popup";
 import { HelpButton } from "@/components/store/help-button";
 import { PromoProvider } from "@/components/store/promo-client";
 import { TrackingScripts } from "@/components/store/tracking";
+import { MetaPixelInline } from "@/components/store/meta-pixel-inline";
 import { getCategories, getFooterPages, listProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
@@ -28,6 +29,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
     .map((p) => ({ id: p.id, slug: p.slug, title: p.title, priceCents: p.priceCents, compareAtCents: p.compareAtCents, image: p.image!, modelImage: p.modelImage }));
   return (
     <PromoProvider initial={promoId} simulatedNow={promoSimulatedNow()}>
+      <MetaPixelInline pixelId={settings.tracking.metaPixelId} />
       <StoreHeader settings={settings} />
       <main className="min-h-[50vh]">{children}</main>
       <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />

@@ -39,7 +39,7 @@ export default async function HomePage() {
     listProducts({ sort: "mais-vendidos", limit: 8 }),
     getStoreReviews(),
     pinSlug ? listProducts({ slugs: [pinSlug], limit: 1 }) : Promise.resolve([]),
-    listProducts({ limit: 60 }),
+    listProducts({ limit: 12 }),
   ]);
   // Lançamentos: os marcados como novidade primeiro, completando com os mais recentes.
   // O produto fixo (Configurações → Página inicial) entra em 1º lugar na primeira seção, sem repetir.
@@ -54,7 +54,7 @@ export default async function HomePage() {
       <HeroCarousel slides={banners.filter((b) => !OLD_BLACK_BANNERS.has(b.imageDesktop ?? ""))} />
       <BenefitsBar benefits={settings.bars.benefits} />
 
-      <Section title={home.newArrivalsTitle} href="/produtos?novidades=1" products={novidades} pricing={pricing} priority={4} />
+      <Section title={home.newArrivalsTitle} href="/produtos?novidades=1" products={novidades} pricing={pricing} priority={2} />
 
       {home.showClubRules && (
         <section className="mt-16 bg-cream">
