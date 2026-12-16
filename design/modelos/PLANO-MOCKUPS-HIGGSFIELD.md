@@ -11,9 +11,14 @@ Saldo: **17,2 créditos** (plano Lite). Nada gasto neste plano; só estimativas 
 | Full HD real 1088x1920 (exige 2k), baixa | 1,25 | 13 |
 | Full HD 1088x1920, média | 1,75 | 9 |
 | Nano Banana Pro 1k | 2,00 | 8 |
+| **Nano Banana 3, 1k, qualquer proporção, pensamento alto (MCP = site, promo de 0,5 vale)** | **0,50** | **34** |
+| **Nano Banana 3, 2k (acima de Full HD)** | **0,75** | **22** |
 | Soul 2.0 (só gera pessoa, sem a peça) | ~0,12 (confirmar com 1) | muitas |
 
-## Escolha
+## ATUALIZAÇÃO: Nano Banana 3 (0,5 no MCP e no site)
+Mesmo preço do site. Falta provar fidelidade da estampa: teste lado a lado 1 foto NB3 (0,5) + 1 GPT 2.6 (1) = 1,5. Se NB3 passar, lote em NB3 2k 9:16 (0,75, ~19 fotos) ou 1k (0,5, ~29 fotos). Preço promocional pode acabar: gastar logo.
+
+## Escolha (versão anterior, GPT 2.6)
 - **Modelo:** GPT Image 2.6 qualidade média (método aprovado: foto real da peça como referência; a IA veste a pessoa). Soul 2.0 só para criar os rostos (casting), porque não segura a estampa.
 - **Resolução:** 1k em 9:16 (576x1024) para o lote. Full HD real custa 75% a mais; usar só nas 2 ou 3 fotos que vão para anúncio.
 - **Mobile:** vertical 9:16 (ou 2:3 para a loja). Sem desktop.
