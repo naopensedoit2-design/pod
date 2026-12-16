@@ -10,7 +10,7 @@ Venda por anúncio na Meta (prospecção + catálogo), vitrines grátis (Google 
 3. [ ] Site no celular 100%: auditoria de compra completa (produto → carrinho → checkout → Pix) em 3 tamanhos de tela. → `operador-loja`
 4. [~] Base de anúncio: Página, conta de anúncio, pixel com produtos em todos os eventos (compra desde 09/12) e feed de catálogo (`/api/feed/meta`) prontos. Falta a API de conversões. → gerente + `operador-loja`
 5. [x] Anúncios no ar: prospecção R$ 22/dia + catálogo (quem viu ou pôs no carrinho) R$ 8/dia; checagem automática 08:40 e 20:40.
-6. [~] Catálogo grátis: feeds `/api/feed/google` e `/api/feed/pinterest` no ar (09/12). Falta o dono criar as contas e mandar os códigos de verificação.
+6. [~] Catálogo grátis: Google Merchant Center configurado em 16/12 (374 itens, aguardando revisão). Falta o Pinterest Business (conta e código de verificação).
 
 ## Crescimento: vendas como norte (diretriz do dono, 14/12)
 Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da ordem, por impacto em vendas ÷ esforço e risco:
