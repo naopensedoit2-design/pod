@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 (noite) — banners com fotos de modelo: 5 conceitos e prévias (nada publicado, sem gasto)
+- Em `design/banners/modelos-v1/` (`CONCEITOS.md`, `previas/`): A hero progressivo com modelos (home, até 31/12), B hero permanente "Ver a coleção" (home, depois de 31/12), C anúncio "2 peças 15% OFF" (Meta Ads, só depois de 22/12), D faixa "Noite" no topo da coleção, E carrossel de anúncio Cena → Arte. Nenhum vai ao feed do Instagram. Aguarda o Gestor escolher quais produzir.
+
 ## 16/12/2026 (noite) — diagnóstico da lentidão + correções A e B PUBLICADAS (OK do Gestor)
 - No ar (commit `2a8c26c`): pixel da Meta inline no topo (`meta-pixel-inline.tsx`; 1 PageView, conferido no ar) e home com 12 produtos em "Todas as camisetas" e 2 fotos prioritárias (HTML 414→325 KB, 33→20 cartões). C (cache sem fbclid) avaliada e NÃO feita: o cache da Vercel usa o endereço inteiro e tirar o `fbclid`/`utm` exigiria redirecionar (perde UTM do pixel) — custo só na 1ª visita, 0,2–1,5 s. D feita sem código: fotos de modelo aquecidas à mão nos tamanhos de celular (8 estavam frias). Pendente: E (medir no celular). Acompanhar se as visualizações da página da Meta sobem por clique; Frio intocada até 22/12.
 - Servidor, imagens e fontes estão bons no computador (carga ~1 s, CLS 0). Suspeitos no celular: pixel da Meta só dispara após hidratar (explica cliques que não contam), ~660 KB de JS, home com 53 cartões e 4 fotos prioritárias, cliques de anúncio (`fbclid`) sem cache (200 ms–1,5 s), fotos novas geradas na 1ª visita. Nada aplicado. Detalhes e correções A–E em `gestao/DIAGNOSTICO-LENTIDAO-16-12.md`. Falta medir no celular real.
