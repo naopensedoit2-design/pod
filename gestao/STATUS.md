@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 16/12/2026 (noite) — banners com modelos: 5 versões finais prontas em arquivo (Gestor gostou de A a E)
+- `design/banners/modelos-v1/final/` (10 JPGs: A, B, C 4:5 e 9:16, D, E 2 slides). Nada publicado, sem gasto. Falta novo OK do Gestor: A e D na loja (B só depois de 31/12), C e E nos anúncios (depois de 22/12, Frio intocada).
+
 ## 16/12/2026 (noite) — banners com fotos de modelo: 5 conceitos e prévias (nada publicado, sem gasto)
 - Em `design/banners/modelos-v1/` (`CONCEITOS.md`, `previas/`): A hero progressivo com modelos (home, até 31/12), B hero permanente "Ver a coleção" (home, depois de 31/12), C anúncio "2 peças 15% OFF" (Meta Ads, só depois de 22/12), D faixa "Noite" no topo da coleção, E carrossel de anúncio Cena → Arte. Nenhum vai ao feed do Instagram. Aguarda o Gestor escolher quais produzir.
 

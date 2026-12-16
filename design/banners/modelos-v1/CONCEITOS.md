@@ -12,3 +12,6 @@ Prévias em `previas/` (feitas com `node build.js`; fonte Inter só na prévia, 
 
 Instagram: nenhum vai ao feed (regra "não repetir o site"). As fotos já vão como Stories/Reels sem texto (semana 2). Story com figurinha de link: só A/C seriam repetição, então não.
 Pendências para produção: cortes 9:16 e mobile do D, versão 4 camisetas do A em 1080x1350 com Archivo, AVIF.
+
+## Versões finais (16/12, aguardam OK do Gestor; nada publicado)
+Em `final/` (JPG, Archivo igual ao site; gerar de novo: `node final.js`): A mobile 1080x1350 e desktop 1920x720; B mobile 1080x1350 e desktop 1920x720; C 4:5 1080x1350 e 9:16 1080x1920; D desktop 1920x420 e mobile 1080x540; E carrossel 2 slides 1080x1350 (cena + arte plana Go Slow). Para a loja (A, B, D) ainda falta gerar AVIF e cadastrar no painel/`promo.ts`; para anúncios (C, E) falta subir na Meta. Tudo depende de novo OK.
