@@ -54,3 +54,24 @@ Frente: "left chest logo on the RIGHT side of the image, about 8% of the shirt w
 - Estampa média sai grande demais: dizer largura em cm e fração das costas.
 - Costas retas para a câmera; nunca colar a estampa na foto gerada.
 - Máx. 8 gerações ao mesmo tempo.
+
+## Referências do dono (16/12): o que elas ensinam
+Nove prints: costas da camiseta oversized com estampa grande e legível, pose casual sem olhar para a câmera, cara de foto de amiga/rua, não de catálogo.
+- Cenas: chão de concreto com flash noturno visto de cima; calçada à noite em foto analógica (grão, flash); Kombi na praia no pôr do sol; mulher agachada no concreto segurando duas camisetas (frente e costas no mesmo quadro); dentro de carro com reflexo e luz dura; skatista de costas em faixa de pedestre com gente borrada em movimento; duas ecobags (metrô, estúdio com tulipas).
+- Malha: off-white/creme e marrom lavado; estampa ocupa 1/3 a 1/2 das costas.
+- Ângulos: de cima (câmera alta), de baixo, atravessado por vidro/reflexo. Não só frontal.
+- Elenco: mulheres (loira, tatuada), homens (boné, skatista), diversidade de rosto e de pele.
+
+## Casting e cenas revisados (14 fotos, 1 estampa por foto)
+Prioridade: costas.
+1. Mulher tatuada sentada no concreto, vista de cima, flash noturno (ref. Running Club).
+2. Mulher tatuada agachada no concreto com 2 camisetas (costas vestida + frente no chão).
+3. Mulher de costas encostada numa Kombi na praia, pôr do sol.
+4. Mulher no banco de carro, reflexo no vidro, luz dura.
+5. Homem de boné na calçada à noite, foto analógica com flash e grão.
+6. Skatista de costas na faixa de pedestre, pessoas borradas.
+7. Modelo oficial em estúdio branco (editorial limpo, a que já vende).
+8. Mulher de cabelo curto/tatuagens nos braços na rua de manhã, luz dourada.
+9. Homem com tatuagem no pescoço, café ou varanda.
+10. Ecobag no metrô e 11. ecobag em estúdio com tulipas (só se houver ecobag no catálogo).
+Restante: refações e frente da mesma modelo.
