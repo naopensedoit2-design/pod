@@ -498,5 +498,719 @@
     }
    }
   }
+ },
+ "72": {
+  "label": "Oversized 30.1 Premium 180g",
+  "catalog_name": "Camiseta Oversized 30.1 Premium 180g",
+  "cm_per_px": 0.09315,
+  "front_offset_cm": 12.0,
+  "sizes": [
+   "PP",
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "colors": {
+   "Areia Saint Tropez": {
+    "hex": "#d9c9a3",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/3qsgcYWd7wMmwl9rSIUrIr4zbNePdphclmEGaMXT.png",
+     "cx": 500,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/zsKmpOekCv7b55KRHKmzHB3GrKS4BGYlc9oCKq65.png",
+     "cx": 500,
+     "seam": 104
+    }
+   },
+   "Bege Costeiro": {
+    "hex": "#d8c3a5",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/ESummy1Fp9JdkWxXuD163s41Nw2Lg6xbXhmbGKff.png",
+     "cx": 500,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/xz9W2i4ObLIc9a8yblYJYBIlq42b3wMgBk0eJk6j.png",
+     "cx": 500,
+     "seam": 104
+    }
+   },
+   "Branca": {
+    "hex": "#ffffff",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/YA4bZZ19zlQzNCsPeDlDj9TE3dDAUPqNSbBb5lkn.png",
+     "cx": 500,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/0wEVtQJS7D5zqWEpjawzmSzdeDvBwvNly5YssQJJ.png",
+     "cx": 500,
+     "seam": 104
+    }
+   },
+   "Chumbo Cannes": {
+    "hex": "#4a4f55",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/9TYlKpjOd28QKTwPfB0mWyFOS5VLaQzCB5GHIoPI.png",
+     "cx": 500,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/W2ekrNHkAcO6p7tQBDeXAXgqAa2gUsUaFvitbpVK.png",
+     "cx": 500,
+     "seam": 104
+    }
+   },
+   "Marinho Profundo": {
+    "hex": "#1b2a4a",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/TXCd9DPWs5BXRoa0IQdPIbRGZ1qVchU2YMvdVF0p.png",
+     "cx": 500,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/45u1PbIWhjz29mUMY3VwOI3mnsDVsyP8cKgoSgvA.png",
+     "cx": 500,
+     "seam": 104
+    }
+   },
+   "Marrom Monte Carlo": {
+    "hex": "#5c4033",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/ZnRiToQqKJf5PFK6oVITIWs5jX7ff6bCxNjbAdWZ.png",
+     "cx": 500,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/LzU1Pje5062gmGLa7LuSWiTh22xnBCxy761TTnp0.png",
+     "cx": 500,
+     "seam": 104
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/ufFc7hOkCdu307UmUBCzDuuAQ89lXNk7NdM5z33r.png",
+     "cx": 500,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/xO9JVDXHXw4JFsFoIX0ZUSJgCIgNM01H5rkuPjL6.png",
+     "cx": 500,
+     "seam": 104
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/yPJgyIt5GZJjURSnCjtw4JovzM2s14a4AIHSFIU6.png",
+     "cx": 500,
+     "seam": 188
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/dsxeIV72LY2x02Hn78yYKBArvBHloMx8kpqkcFTn.png",
+     "cx": 500,
+     "seam": 104
+    }
+   }
+  },
+  "_nota": "seam medido a olho em 17/12/2026 (folha de calibração); frente = fim da ribana da gola no meio; costas = fim da ribana (moletom com capuz: borda de baixo do capuz)."
+ },
+ "78": {
+  "label": "Oversized Soft Double",
+  "catalog_name": "Camiseta Oversized Soft Double",
+  "cm_per_px": 0.0997,
+  "front_offset_cm": 12.0,
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "colors": {
+   "Azul Dusty": {
+    "hex": "#7b9bb8",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/7cxVIosRmxhmwKlmk7TdLiXgDAdTIPoG4CPkvfrJ.png",
+     "cx": 500,
+     "seam": 210
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/qQNG2s9gSGMjPWxn2YEWeGbBc3iHGWGQwkgklpA4.png",
+     "cx": 500,
+     "seam": 118
+    }
+   },
+   "Chumbo Cassino": {
+    "hex": "#3e4247",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/dwzuJ3HNAgbjVrapWPMGCSObIwInLhatSbRo9f42.png",
+     "cx": 500,
+     "seam": 210
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/xa91WNGSP8Gpxt0TuEy0fKIGD8L5tiS4oaR5iX4W.png",
+     "cx": 500,
+     "seam": 118
+    }
+   },
+   "Marrom Monte Carlo": {
+    "hex": "#5c4033",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/mydWyb70q59cMv5QoaYlJWdBWkTTiYMwG3r6LLyo.png",
+     "cx": 500,
+     "seam": 210
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/42gn137Bpts9EJgH3NaUbkrz7ygiYgcKrgxuCcvG.png",
+     "cx": 500,
+     "seam": 118
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/svU2d9hMxb5pIMmAiuj4HNyqoSGknpDmwKKzPB5O.png",
+     "cx": 500,
+     "seam": 210
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/OGc1U2NcPKyccMiXzY6QqCARLEsGzHxeYF0xlguy.png",
+     "cx": 500,
+     "seam": 118
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/YRGHWQpRjIBFwjNB3uPIaAU3RFHMtMkqA1DqU3DF.png",
+     "cx": 500,
+     "seam": 210
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/ArNrijtl1WlATdvRaPNFkqKb6WOgoH4WmoogqgKT.png",
+     "cx": 500,
+     "seam": 118
+    }
+   }
+  },
+  "_nota": "seam medido a olho em 17/12/2026 (folha de calibração); frente = fim da ribana da gola no meio; costas = fim da ribana (moletom com capuz: borda de baixo do capuz)."
+ },
+ "70": {
+  "label": "Manga Longa",
+  "catalog_name": "Camiseta Manga Longa",
+  "cm_per_px": 0.0892,
+  "front_offset_cm": 12.0,
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2",
+   "G3"
+  ],
+  "colors": {
+   "Branca": {
+    "hex": "#ffffff",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/KUMKSGp7MTGTINZFpaVCAvO7PzSzEO1KmyTpvwWz.png",
+     "cx": 500,
+     "seam": 175
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/XD4aCcjle9Us9LylaLqTO76JlVbEUEe2ROj1TKFW.png",
+     "cx": 500,
+     "seam": 85
+    }
+   },
+   "Mescla": {
+    "hex": "#a9a9a9",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/A1CL2lphCgStwzfveEHj9uYVrpr3vaFh4iQATxsH.png",
+     "cx": 500,
+     "seam": 175
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/avJIgQC1eLIXwuKrRsfGLUNH0KoMUtWeQ9VC3XXo.png",
+     "cx": 500,
+     "seam": 85
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/uCndw1QdvZTTovytJrjNFco7JaRkOP9f61eRZNNV.png",
+     "cx": 500,
+     "seam": 175
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/nfbbrMmlO6mUtz4BayFmSVnJiP8iQpWpGkAOiVEj.png",
+     "cx": 500,
+     "seam": 85
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/VPlmDQzRAzU89qLu36tgkAByvLwdsVoSVgg91IbF.png",
+     "cx": 500,
+     "seam": 175
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/lOfyIYwvPgz8RlCaSaomLuNUxTOuXKqAPtw1eCMx.png",
+     "cx": 500,
+     "seam": 85
+    }
+   }
+  },
+  "_nota": "seam medido a olho em 17/12/2026 (folha de calibração); frente = fim da ribana da gola no meio; costas = fim da ribana (moletom com capuz: borda de baixo do capuz)."
+ },
+ "79": {
+  "label": "Moletom Careca 2 Cabos",
+  "catalog_name": "Moletom Careca 2 Cabos",
+  "cm_per_px": 0.0914,
+  "front_offset_cm": 12.0,
+  "sizes": [
+   "PP",
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "colors": {
+   "Branco": {
+    "hex": "#ffffff",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/cSRpr0yoVg1Ly4qUTvDDAbhLlMmqD6369tZO4nQn.png",
+     "cx": 500,
+     "seam": 203
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/MTbMJ3XKTv7b2BlbycLfygeexDKdBCiwwf23d1ds.png",
+     "cx": 500,
+     "seam": 138
+    }
+   },
+   "Chumbo": {
+    "hex": "#4a4a4a",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/Hhe5HSJ8uDiyLYF92iJXPXnNOydaCqX7lXJa4mvo.png",
+     "cx": 500,
+     "seam": 203
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/aE44dV71wSYqBLWDdQZAtsqn0CKnmNpvI2t36DkB.png",
+     "cx": 500,
+     "seam": 138
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/R9wDVaXs7s1AUmGvhFceFK3cS5HSwZeZ7ZX7d5Wn.png",
+     "cx": 500,
+     "seam": 203
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/gEVMfF2b443rqVuCwXOO4SX1RMuecKM0VG6eTRPS.png",
+     "cx": 500,
+     "seam": 138
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/BjPaNPDujMM2EhV16HmyVEGYgNN1F6aqOdQFIS3g.png",
+     "cx": 500,
+     "seam": 203
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/iWIINUWSuGcWdwv9lxQtMne9PKEtrVMAFJCjoPF3.png",
+     "cx": 500,
+     "seam": 138
+    }
+   }
+  },
+  "_nota": "seam medido a olho em 17/12/2026 (folha de calibração); frente = fim da ribana da gola no meio; costas = fim da ribana (moletom com capuz: borda de baixo do capuz)."
+ },
+ "46": {
+  "label": "Moletom Oversized Boxy Premium 3 Cabos",
+  "catalog_name": "Moletom Oversized Boxy Premium 3 Cabos",
+  "cm_per_px": 0.10225,
+  "front_offset_cm": 12.0,
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2"
+  ],
+  "colors": {
+   "Chumbo": {
+    "hex": "#404040",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/BpS2pqhiCimUFMMwasIVsGoKztN9GbP8vTdNSakg.png",
+     "cx": 500,
+     "seam": 340
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/tHIFmxhmdsBDvo1av1CT3BZOEl9sEXJoDehrgRFQ.png",
+     "cx": 500,
+     "seam": 300
+    }
+   },
+   "Marrom Monte Carlo": {
+    "hex": "#4f3b03",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/cxt0drfQfIDvgfUXm9WBJy3XmuVDxAk6ykKBJAKR.png",
+     "cx": 500,
+     "seam": 340
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/s7exTmE95Xd4gdewdb8Mf1J3PbNB8MlLaAtbT9T1.png",
+     "cx": 500,
+     "seam": 300
+    }
+   },
+   "Off White": {
+    "hex": "#fffceb",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/F6Eo2X2eXo2g2IH39wA4u8iTXt2xQ9WauzmK9nhH.png",
+     "cx": 500,
+     "seam": 340
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/IzzahVg4JbDcJzEAUeNNPb2Gno3KvgC7S5x9EC4C.png",
+     "cx": 500,
+     "seam": 300
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/0nsYwccLmVOLZBdtwDZ8aQseEBhDILIQusiFBQa9.png",
+     "cx": 500,
+     "seam": 340
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/ATAyDplOzh3joxZf4aVX9br4SPwL5vQi0V1hkxuu.png",
+     "cx": 500,
+     "seam": 300
+    }
+   },
+   "Verde Jade": {
+    "hex": "#459686",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/yZKW9nOTm7Awped0azoFcIscT5za0HmYHHwGZqYZ.png",
+     "cx": 500,
+     "seam": 340
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/U5P1qDzE1eVroBKYt2zBIYV80I7x7918YgMacRA2.png",
+     "cx": 500,
+     "seam": 300
+    }
+   }
+  },
+  "_nota": "seam medido a olho em 17/12/2026 (folha de calibração); frente = fim da ribana da gola no meio; costas = fim da ribana (moletom com capuz: borda de baixo do capuz)."
+ },
+ "50": {
+  "label": "Moletom Canguru Premium 3 Cabos",
+  "catalog_name": "Moletom Canguru Premium 3 Cabos",
+  "cm_per_px": 0.1154,
+  "front_offset_cm": 12.0,
+  "sizes": [
+   "PP",
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2",
+   "G3"
+  ],
+  "colors": {
+   "Chumbo": {
+    "hex": "#4a4a4a",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/sd92q17UqdLN7fCfa3eL3bVNQdJyMdisjbosUur7.png",
+     "cx": 500,
+     "seam": 330
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/iAprQ5XDDbPUcRzAnk4FuOBdi5g8bTLif1TTSEgK.png",
+     "cx": 500,
+     "seam": 275
+    }
+   },
+   "Marrom Monte Carlo": {
+    "hex": "#5c4033",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/kSQFBegaDfE7ZMhtHHAmlJdzfJT2wzTtnMb5xQCE.png",
+     "cx": 500,
+     "seam": 330
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/CxacLVPpEFBu3aGADB2K6aD4cQAPPWHLqGhULNkD.png",
+     "cx": 500,
+     "seam": 275
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/y0rCVghxdD6VZgtF410XhX3nU0ILxxClMWaEXqOR.png",
+     "cx": 500,
+     "seam": 330
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/wZMZy5sCaW9C9ifO0Td0qs3sh0ih5eOyNydnTnai.png",
+     "cx": 500,
+     "seam": 275
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/rOaUN57cslJ8Qyyiz43uenOn8PEccRhITKunDbMh.png",
+     "cx": 500,
+     "seam": 330
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/OHt8zjEnhNQxijY8Ht5mjYikTnVweA3DtifQbCVf.png",
+     "cx": 500,
+     "seam": 275
+    }
+   },
+   "Verde Jade": {
+    "hex": "#2e8b6e",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/KTX4nZGhSUIA4nS373DvEGNgFIudRSBEeI2lZlS1.png",
+     "cx": 500,
+     "seam": 330
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/wtpgkySodmJ1CehdqJEoo66SD700RzVhWqao5N3X.png",
+     "cx": 500,
+     "seam": 275
+    }
+   }
+  },
+  "_nota": "seam medido a olho em 17/12/2026 (folha de calibração); frente = fim da ribana da gola no meio; costas = fim da ribana (moletom com capuz: borda de baixo do capuz)."
+ },
+ "66": {
+  "label": "Cropped Lady Back Premium",
+  "catalog_name": "Cropped Lady Back Premium",
+  "cm_per_px": 0.0855,
+  "front_offset_cm": 12.0,
+  "sizes": [
+   "PP",
+   "P",
+   "M",
+   "G",
+   "GG"
+  ],
+  "colors": {
+   "Areia": {
+    "hex": "#c2b280",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/RyoOp0kwKBMXTzCGgOofvON1uBPte6DGPo2hz9Ux.png",
+     "cx": 500,
+     "seam": 283
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/vaSbeJ5mP9li86HlQICxh13a4eHLTbhfEhn7X4DB.png",
+     "cx": 500,
+     "seam": 240
+    }
+   },
+   "Bege Costeiro": {
+    "hex": "#d8c3a5",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/W8lBiuCwMrL8eiCcNypHZEFeZABYwCxJ6NSzm4n4.png",
+     "cx": 500,
+     "seam": 283
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/CWedPdrjrTfJhQ9nTQzTQviKacC9yaFXCI60JCxu.png",
+     "cx": 500,
+     "seam": 240
+    }
+   },
+   "Marinho Profundo": {
+    "hex": "#1b2a4a",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/SaM1StOQz0nXRRztJJDgAAkSNlwWQsAZcPRws6bR.png",
+     "cx": 500,
+     "seam": 283
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/YOrcO52F7PCo5rMtF6q8ju0p7YqEYEFGo1zy81SZ.png",
+     "cx": 500,
+     "seam": 240
+    }
+   },
+   "Marrom Monte Carlo": {
+    "hex": "#5c4033",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/K3Rwt75YwxNRBOxH5zqId4NOn0ZWJ5B0jNQ1mDLh.png",
+     "cx": 500,
+     "seam": 283
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/51sCdhkHu8BlF2TTB9Tk7bxq7ABskbiw91HKrmbJ.png",
+     "cx": 500,
+     "seam": 240
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/btZc6pVqykrzJULfPYlBVIZyFmDRKX6cmaoOHZQw.png",
+     "cx": 500,
+     "seam": 283
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/0PTZD3uv256rqhyGdtjhcCJGG4Kao73nxAmBnDuc.png",
+     "cx": 500,
+     "seam": 240
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/SgiaMXSegPdcr72NpUbKMgwyE52NxkhYxTgtQTLn.png",
+     "cx": 500,
+     "seam": 283
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/sxNCZfboy0yT7w5Em128DMxoa3fmugLPc5XFW7iL.png",
+     "cx": 500,
+     "seam": 240
+    }
+   }
+  },
+  "_nota": "seam medido a olho em 17/12/2026 (folha de calibração); frente = fim da ribana da gola no meio; costas = fim da ribana (moletom com capuz: borda de baixo do capuz)."
+ },
+ "61": {
+  "label": "Baby Look 30.1 Premium",
+  "catalog_name": "Baby Look 30.1 Premium",
+  "cm_per_px": 0.0628,
+  "front_offset_cm": 12.0,
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG"
+  ],
+  "colors": {
+   "Azul Royal": {
+    "hex": "#2851a3",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/4i1kr7f0fTWFK5COdQfcCRdfPl3hWRcJaWIuJVru.png",
+     "cx": 500,
+     "seam": 180
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/WfJK9O6LliBCZ1LakAg6UF3b3fc3PLImyuDn7BEw.png",
+     "cx": 500,
+     "seam": 42
+    }
+   },
+   "Bege Costeiro": {
+    "hex": "#d8c3a5",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/UFHHg7Ace8LT0MvxyXHJ0usoOlYequMIL1Paqlrg.png",
+     "cx": 500,
+     "seam": 180
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/obdsoLf1FpoHD2GVYF5wurD7WgZePMRNdZ5ZfYwl.png",
+     "cx": 500,
+     "seam": 42
+    }
+   },
+   "Branco": {
+    "hex": "#ffffff",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/qRCiutdm84MzbpKVFmTpWKw4WVPYxKq1TcnqRSuf.png",
+     "cx": 500,
+     "seam": 180
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/szZXEKufeOdDIy8oRz7zTn60anZaGlDruMyOLLPs.png",
+     "cx": 500,
+     "seam": 42
+    }
+   },
+   "Marrom Monte Carlo": {
+    "hex": "#5c4033",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/WbzQna8MhAYxuyBdwmPjblg9N54N0UheLY8ycelL.png",
+     "cx": 500,
+     "seam": 180
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/g7wgzLVXZLn3oumt8xcrsXUUbREz7SUTXellr4BF.png",
+     "cx": 500,
+     "seam": 42
+    }
+   },
+   "Off White": {
+    "hex": "#f5f1e6",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/9wRjWjIyLSDScYcf7P54LVlIh653TPLkt7zWyDAK.png",
+     "cx": 500,
+     "seam": 180
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/YGbPe3V5l9XHTnQzdv3N6WVj5t2j2TjT5oY7Z1lK.png",
+     "cx": 500,
+     "seam": 42
+    }
+   },
+   "Preto": {
+    "hex": "#000000",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/STOdiUuHs9N9ULm6RUWKqAf8YOWwT7CWVtqjEMKj.png",
+     "cx": 500,
+     "seam": 180
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/sxFWqkRExplqhgKQL0QzJOoFR2T3JvH6aA1q77iK.png",
+     "cx": 500,
+     "seam": 42
+    }
+   },
+   "Vermelho Carmine": {
+    "hex": "#960018",
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/rxIMnOOi7fZn2029fbEdgPC3bZCaamkbhRKce8na.png",
+     "cx": 500,
+     "seam": 180
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/X03YGMOh86GGzFYdgfx6S4I0YKdwxDUJfeWRY31s.png",
+     "cx": 500,
+     "seam": 42
+    }
+   }
+  },
+  "_nota": "seam medido a olho em 17/12/2026 (folha de calibração); frente = fim da ribana da gola no meio; costas = fim da ribana (moletom com capuz: borda de baixo do capuz)."
  }
 }

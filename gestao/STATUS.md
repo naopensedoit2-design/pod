@@ -2,6 +2,29 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 17/12/2026 (noite) — Produtos × estampas: revisão das apresentações da thread e nova apresentação
+- **Revisão** das apresentações "LENTO além da camiseta" e "Ficha dos novos produtos", feitas na thread do projeto: 12 erros, todos conferidos.
+  - A Texture e a ecobag já estão na loja.
+  - Usavam "A bola não cai", que o dono reprovou, e "Só o sol" ainda sem a execução que ele pediu.
+  - Custos de pôster e quadro que não batem com a API.
+  - Capuz a R$ 449,90.
+  - "Mais vendida" sem dado.
+  - Frases inventadas.
+  - Mockups desenhados em vez de reais.
+  - As duas ficam substituídas pela nova.
+- **Nova apresentação** (artifact "Produtos × estampas LENTO", claude.ai/artifact/MbavzqPptywWMSq5v7mp3Y), arquivos em `design/produtos-x-estampas/`.
+  - 13 pares com mockup real: arte na escala sobre o mockup liso da YouDraw (`montar.py`).
+  - Custo lido na API em 17/12 e preço pela regra de pelo menos 20% de lucro depois de R$ 30 de anúncio.
+  - Crítica do diretor de arte: os mais fortes são capuz Boxy + E02, careca + E07 e pôster E07. Saíram a Areia na 30.1 e a LT350 no canguru (virou Enduro 125).
+  - Nada criado na YouDraw, nada na loja, nenhum crédito gasto.
+- **Peito (dono, 17/12):** fotos com modelo e Texture não mudam. Na Classic, o logo vai de 10 cm para 12 ou 13 cm do meio e desce 0,5 cm. A prévia está em `mockups/peito-classic-10-12-13.jpg`. Falta o dono escolher; depois, reposicionar os 19 produtos da Classic com peito (com o "pode" dele) e gerar as fotos de frente de novo.
+- `design/tools/mockups.json`: calibradas as bases 72, 78, 70, 79, 46, 50, 66 e 61 (o `seam` foi medido a olho).
+- **Pendente:**
+  - custo do pôster e do quadro por tamanho, no editor;
+  - o dono escolher os pares ("Quero este" na página) e dar o "pode" para criar na YouDraw;
+  - pedido teste, pago pelo dono.
+- **Meta:** `META_CAPI_TOKEN` cadastrado pelo dono e deploy `2e8bc86` no ar. O evento de compra pelo servidor só aparece na próxima venda paga.
+
 ## 17/12/2026 (noite) — CLUBE10 NO AR e e-mail da newsletter PROGRAMADO para 18/12 às 9h (OK do Gestor)
 - Publicado na main (deploy `eab9704`, pronto): CLUBE10 soma com o progressivo (1ª compra, só quem está na newsletter, até 2 camisetas, até 21/12). Rota de sair da lista `/api/newsletter/sair` (assinada, robô não descadastra; confere 404 com link falso).
 - Envio: Vercel Cron `/api/cron/newsletter` (`0 12 18 12 *` = 18/12 09:00 em Brasília; plano grátis pode atrasar até ~1 h), código em `src/app/api/cron/newsletter/route.ts`. Antes de mandar confere fase, prazo e a conta do cupom; manda uma vez só (marca em `data_patches`); pula quem saiu da lista ou já comprou; cabeçalho List-Unsubscribe. Envia pelo Resend da própria loja. Verificar às ~10h15 nos logs: "[newsletter] progressivo+CLUBE10: N enviados". Se não rodou: Vercel → Cron Jobs → Run. Sem gasto. Liberado `lentoclub.com.br` na rede do agente.

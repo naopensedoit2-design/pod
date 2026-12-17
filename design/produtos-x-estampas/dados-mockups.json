@@ -1,0 +1,85 @@
+{
+ "texture": {
+  "img": "mockups/texture-e03.jpg",
+  "cm": [
+   34.0,
+   35.1
+  ]
+ },
+ "soft": {
+  "img": "mockups/soft-double-long-coffee.jpg",
+  "cm": [
+   30.0,
+   44.9
+  ]
+ },
+ "heavy": {
+  "img": "mockups/heavy-boxy-motor.jpg",
+  "cm": [
+   27.1,
+   39.5
+  ]
+ },
+ "premium": {
+  "img": "mockups/premium-301-varsity.jpg",
+  "cm": [
+   28.6,
+   40.1
+  ]
+ },
+ "manga": {
+  "img": "mockups/manga-longa-pista.jpg",
+  "cm": [
+   23.5,
+   40.1
+  ]
+ },
+ "careca": {
+  "img": "mockups/careca-e07.jpg",
+  "cm": [
+   30.0,
+   42.3
+  ]
+ },
+ "capuz": {
+  "img": "mockups/capuz-boxy-e02.jpg",
+  "cm": [
+   28.0,
+   41.9
+  ]
+ },
+ "canguru": {
+  "img": "mockups/canguru-enduro.jpg",
+  "cm": [
+   28.0,
+   40.9
+  ]
+ },
+ "cropped": {
+  "img": "mockups/cropped-low-cortisol.jpg",
+  "cm": [
+   24.0,
+   17.0
+  ]
+ },
+ "babylook": {
+  "img": "mockups/babylook-manga-rosa.jpg",
+  "cm": [
+   24.0,
+   31.8
+  ]
+ },
+ "ecobag": {
+  "img": "mockups/ecobag-espresso.jpg",
+  "cm": [
+   21.0,
+   24.5
+  ]
+ },
+ "poster": {
+  "img": "mockups/poster-e07.jpg"
+ },
+ "quadro": {
+  "img": "mockups/quadro-trio-motor.jpg"
+ }
+}

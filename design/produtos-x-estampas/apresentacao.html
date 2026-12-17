@@ -1,0 +1,288 @@
+<title>Produtos × estampas LENTO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Apresentação que casa produtos de um catálogo de impressão sob demanda com estampas de uma marca de streetwear: camisetas premium, moletons, manga longa, pôster, quadro, cropped e baby look, cada um com mockup real, custo, preço sugerido, lucro e cores que funcionam. Abre com a lista de erros corrigidos de apresentações anteriores e fecha com a ordem de lançamento e os próximos passos. Parece um lookbook de produto com planilha de margem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1426);--ink:light-dark(#141414,#eef0f6);--mut:light-dark(#555a66,#a7adbf);
+--red:light-dark(#c4252f,#ff6b73);--blue:#1f3d9c;--cream:light-dark(#f1e9d8,#1a2140);--line:light-dark(#e3ded3,#2a3358);--card:light-dark(#ffffff,#141b33);--ok:light-dark(#1c6b45,#7fd3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:75%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.6vw,58px)}
+h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:12px}
+h3{font-size:25px}
+p{margin:0 0 10px;max-width:68ch}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.hero{background:var(--blue);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#dbe3ff;font-size:18px}
+.hero img{border-radius:14px;background:#fff}
+.figs{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:20px}
+.figs b{display:block;font-size:42px;font-stretch:75%;line-height:1}
+.figs span{font-size:14px;color:#c9d4ff}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--cream);outline:none}
+.err{background:var(--cream)}
+.errs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.e{background:var(--card);border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.e b{display:block;color:var(--red);font-size:15px;margin-bottom:3px}
+.e p{margin:0;font-size:15.5px}
+.peito .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px);align-items:center}
+.peito img{border-radius:12px;border:1px solid var(--line)}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.fam span{background:var(--cream);border-radius:99px;padding:6px 12px;font-size:14.5px}
+.fam b{color:var(--red)}
+.grp{border-top:6px solid var(--red)}
+.grp h2 small{display:block;font-size:17px;font-weight:500;color:var(--mut);font-stretch:100%;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{background:#fff;padding:10px}
+.card .pic img{width:100%;max-height:440px;object-fit:contain;margin:0 auto}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.kick{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--cream);color:var(--ink);margin-right:6px}
+.tag.now{background:var(--red);color:#fff}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--cream);border-radius:12px;padding:12px}
+.money div{font-size:13px;color:var(--mut);line-height:1.3}
+.money b{display:block;font-size:21px;color:var(--ink);font-stretch:80%;font-variant-numeric:tabular-nums}
+.money .l b{color:var(--ok)}
+.blk h4{margin:0 0 3px;font-size:15px}
+.blk p{margin:0;font-size:15.5px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sw span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:3px 10px 3px 4px;border-radius:99px;background:var(--cream)}
+.sw i{width:16px;height:16px;border-radius:50%;border:1px solid #0003;display:inline-block}
+.sw .no{opacity:.55;text-decoration:line-through}
+.warn{font-size:14.5px;color:var(--red)}
+.pick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer;margin-top:auto}
+.pick input{width:22px;height:22px;accent-color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step .w{font-size:25px;font-stretch:75%;font-weight:800;line-height:1.05}
+.step .y{font-size:14px;color:var(--mut);margin:4px 0 8px}
+.step ul{margin:0;padding-left:18px}
+.step.now{background:var(--red);color:#fff;border-color:var(--red)}.step.now .y{color:#ffe1e3}
+.next{background:var(--blue);color:#fff}
+.next p{color:#dbe3ff}
+.todo{display:grid;gap:10px;margin-top:16px;max-width:900px}
+.todo div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;background:#ffffff14;border-radius:14px;padding:14px 16px}
+.todo .n{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center}
+.todo b{display:block}.todo span{color:#dbe3ff;font-size:15px}
+.who{font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;background:#fff;color:#1f3d9c;white-space:nowrap}
+.who.you{background:#c4252f;color:#fff}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero .in,.peito .in{grid-template-columns:minmax(0,1fr)}.errs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.todo div{grid-template-columns:34px minmax(0,1fr)}.todo .who{grid-column:2;justify-self:start}.money b{font-size:18px}}
+</style>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <h1>Cada estampa da LENTO no produto certo</h1>
+   <p>Treze combinações entre produtos da YouDraw e artes que já estão à venda na loja. Cada uma tem mockup real, na escala certa em centímetros, custo lido hoje na YouDraw, preço pela regra de margem da loja e as cores de malha em que a tinta aparece.</p>
+   <p>O diretor de arte revisou os 13 pares: os mais fortes são o capuz com o Run Club, o moletom careca com o xadrez e o pôster do xadrez. Nada foi criado na YouDraw nem na loja, e nenhum crédito foi gasto.</p>
+   <div class="figs">
+    <div><b>13</b><span>combinações com mockup</span></div>
+    <div><b>11</b><span>bases que a loja ainda não usa</span></div>
+    <div><b>12</b><span>erros corrigidos</span></div>
+   </div>
+  </div>
+  <img src="mockups/quadro-trio-motor.jpg" alt="Três quadros com moldura natural lado a lado: Enduro 125, 125 Dual-Sport e LT350, da linha Classic Motor Club">
+ </div>
+</header>
+
+<nav aria-label="Seções"><div class="scroll">
+ <a href="#erros">Erros corrigidos</a><a href="#peito">Peito</a><a href="#premium">Camisetas premium</a><a href="#frio">Frio</a><a href="#casa">Casa</a><a href="#feminino">Feminino</a><a href="#ordem">Ordem</a><a href="#passos">Próximos passos</a>
+</div></nav>
+
+<section class="band err" id="erros">
+ <div class="in">
+  <h2>O que estava errado nas duas apresentações anteriores</h2>
+  <p>Conferi "LENTO além da camiseta" e "Ficha dos novos produtos" contra a loja no ar, o catálogo da YouDraw lido hoje e o histórico da marca. Estas duas ficam substituídas por esta.</p>
+  <div class="errs" id="errs"></div>
+ </div>
+</section>
+
+<section class="band peito" id="peito">
+ <div class="in">
+  <div>
+   <h2>Peito na Classic: 12 ou 13 cm do meio</h2>
+   <p>Hoje o logo do peito fica a 10 cm do meio da camiseta, o que parece nem centro, nem peito. Como você pediu, as duas opções novas afastam o logo e o descem 0,5 cm. A Texture e as fotos com modelo continuam como estão.</p>
+   <p>Falta você escolher entre 12 e 13 cm. Depois disso, vale para os 19 produtos da Classic com logo no peito e para tudo o que for criado daqui para frente.</p>
+  </div>
+  <img src="mockups/peito-classic-10-12-13.jpg" alt="Logo do Run Club no peito da camiseta Classic Off-White e Preta: hoje a 10 cm do meio, e as opções a 12 e a 13 cm, meio centímetro mais baixas">
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>As estampas da loja, por vibe</h2>
+  <p>Entram só as artes que já estão à venda, porque você já aprovou todas. O casamento vem da vibe de cada família com o uso do produto.</p>
+  <div class="fam" id="fam"></div>
+ </div>
+</section>
+
+<main id="grupos"></main>
+
+<section class="band" id="ordem" style="background:var(--cream)">
+ <div class="in">
+  <h2>Ordem de lançamento: seguir a estação e lançar poucos por vez</h2>
+  <p>Produto novo não traz visita sozinho: o que vende é anúncio e prova social. Por isso o melhor é lançar 2 ou 3 por vez e medir. Dezembro a fevereiro é verão no país todo; o frio chega de maio a agosto no Sul, Sudeste e Centro-Oeste, onde mora cerca de dois terços da população (Censo 2022).</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band next" id="passos">
+ <div class="in">
+  <h2>Próximos passos</h2>
+  <p>Na ordem. Os passos em vermelho dependem de você, porque criam algo na sua conta, gastam dinheiro ou põem algo no ar.</p>
+  <div class="todo" id="todo"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="in foot">
+ <p>Fontes: catálogo da YouDraw pela API Comercial (somente leitura) e feed de produtos da loja, os dois lidos em 17/12/2026, mais o histórico em gestao/STATUS.md. Custo é o "a partir de" da YouDraw; confiro de novo no editor, com frente e costas, antes de criar.</p>
+ <p>Preço sugerido pela regra da loja: pelo menos 20% de lucro no Pix 10% depois de R$ 30 de anúncio por peça, R$ 5 de frete médio, 6% de imposto e 1% de taxa. "Lucro" no cartão de cada produto já desconta tudo isso. Mockups montados com a arte final sobre o mockup liso da YouDraw, na escala da própria YouDraw.</p>
+</div></footer>
+
+<script>
+{
+const R=v=>'R$ '+v.toFixed(2).replace('.',',');
+const ERR=[
+['A Texture não é novidade','A loja já vende a Camiseta E01 Social Club na Texture, por R$ 200, em 4 cores. As duas apresentações a tratavam como produto novo a R$ 189,90, mais barato que o que já está no ar.'],
+['A ecobag não é novidade','Já há 4 ecobags na loja a R$ 69,90: Sabadin Run Club, Claramente, Low Cortisol Club e Lento Run Club Depto. de Atletismo. "Além" dizia que havia 1 só.'],
+['"A bola não cai" foi reprovada','Você achou a ilustração infantil em 11/12. A ficha usava essa arte na capa e como estampa principal do quadro.'],
+['"Só o sol pode cair" não está pronta','Você aprovou a frase e pediu uma execução mais adulta. A ficha tratava a arte como pronta para pôster e quadro.'],
+['Custo de pôster e quadro não fecha','A YouDraw informa "a partir de" R$ 25,74 no pôster e R$ 128,70 no quadro. A ficha dizia R$ 10,30 e R$ 28,96 no 15×20, e o pedido teste aparecia com dois valores (R$ 123 e R$ 133,08). Precisa conferir no editor antes de dar preço.'],
+['Custo da Texture errado','"Além" usava R$ 83,53; a YouDraw cobra R$ 93,82.'],
+['Moletom com capuz a R$ 449,90','É 3,75 vezes o preço da Classic. Pela regra de margem da loja, R$ 349,90 já deixa 21% de lucro depois do anúncio.'],
+['Manga longa não é oversized','O corte da YouDraw é regular. Pode entrar, mas foge da modelagem da marca, e a página precisa dizer isso.'],
+['"Run Club, a que mais vendeu" não tem prova','Os 2 pedidos pagos não estão registrados por estampa. O selo "Mais vendida" foi um pedido seu, não um dado.'],
+['Cor que some na Texture Azul','Na Azul Mediterrâneo quem some é o azul da assinatura "Lento Social Club", não o vermelho, como a ficha dizia.'],
+['Frases novas como se fossem plano','Morning Slow Club, Edição Varanda, Casa Lenta, Golden Hour, "Feira, livro, café" e "Abaixa." foram inventadas. Aqui entram só artes aprovadas por você.'],
+['Mockups desenhados','"Além" usava desenhos de camiseta feitos em código, com cara de clip-art. Aqui todo mockup é o da própria YouDraw, com a arte na escala real.']
+];
+document.getElementById('errs').innerHTML=ERR.map(([t,d])=>`<div class="e"><b>${t}</b><p>${d}</p></div>`).join('');
+
+const FAM=[['Manifesto','E01, E03 Nothing to Prove, Low Cortisol, Go Slow, Creativity'],['Run Club','E02, Varsity, Pista, Running Late, Low Endurance'],['Café','Torra Lenta, Long Coffee, Espresso Yourself, Creative Juice'],['Motor','Enduro 125, 125 Dual-Sport, LT350'],['Mesa','E07 Chess Dept.'],['Brasil e fruta','Manga Rosa, Caramelo, Caipirinha'],['Fim de semana','Plano de Sábado']];
+document.getElementById('fam').innerHTML=FAM.map(([a,b])=>`<span><b>${a}:</b> ${b}</span>`).join('');
+
+const G=[
+{id:'premium',t:'Camisetas premium',s:'Ticket maior, vendem já, no verão. Aqui a margem por peça sobe sem precisar de frio.',p:[
+ {n:'Oversized Texture 300 g',b:81,img:'texture-e03',nota:4,alt:'Camiseta Texture Bege Costeiro e Preta com Nothing to Prove nas costas',fase:'Agora',custo:93.82,preco:199.90,
+  art:'E03 Nothing to Prove',why:'O manifesto da marca em tipografia grande. Malha grossa e com textura pede pouca coisa em volta, e a frase segura a peça sozinha.',
+  pos:'Costas com 34 cm de largura, topo a 8 cm da gola. Peito com a assinatura do E03, na mesma posição da E01 Texture.',
+  ok:[['Bege Costeiro','#d8c3a5'],['Preto','#111']],no:[['Azul Mediterrâneo','#2e5e8c'],['Chumbo Cassino','#3e4247']],
+  obs:'A E01 Texture já está na loja a R$ 200,00. Sugiro R$ 199,90 para as duas.'},
+ {n:'Oversized 30.1 Premium 180 g',b:72,img:'premium-301-varsity',nota:3,alt:'Camiseta 30.1 Premium Bege Costeiro e Off White com Lento Run Club Varsity nas costas',fase:'Agora',custo:64.22,preco:159.90,
+  art:'Lento Run Club Varsity',why:'Arte de time universitário em cores de terra que a Classic não tem. É o degrau entre a Classic e a Texture.',
+  pos:'Costas no tamanho da arte, 28,6 × 40 cm, topo a 8 cm da gola. Frente lisa, como na sua coleção.',
+  ok:[['Bege Costeiro','#d8c3a5'],['Off White','#f5f1e6']],no:[['Areia Saint Tropez','#d8c8a0'],['Marinho, Preto, Chumbo e Marrom','#1d2540']],
+  obs:'A Areia sai quase igual à Bege Costeiro, então fica de fora. Sua arte só existe para malha clara; as cores escuras esperam a versão escura que você vai fazer.'},
+ {n:'Oversized Heavy Boxy',b:43,img:'heavy-boxy-motor',nota:4,alt:'Camiseta Heavy Boxy Off-White com Enduro 125 e Branca com LT350 nas costas',fase:'Agora',custo:84.81,preco:189.90,
+  art:'Classic Motor Club (Enduro 125, LT350)',why:'Boxy pesado, curto e largo tem cara de camiseta de moto antiga. Vira a versão premium das motos, que hoje só existem na Classic.',
+  pos:'A área máxima é 40 × 40 cm, então a arte fica com 27 × 39,5 cm, topo a 8 cm da gola.',
+  ok:[['Off-White','#efefdc'],['Branco','#fff']],no:[['Chumbo e Preta','#222']],
+  obs:'A Enduro 125 vai na Off-White. A LT350 só na Branco, porque a neve da arte é tinta branca. Sem a versão escura das motos, nada de malha escura.'},
+ {n:'Oversized Soft Double',b:78,img:'soft-double-long-coffee',nota:4,alt:'Camiseta Soft Double Off White com Long Coffee Zero Hurry nas costas',fase:'Depois',custo:115.70,preco:229.90,
+  art:'Long Coffee Zero Hurry',why:'Malha dupla e macia, rede e café: é o domingo devagar em forma de camiseta.',
+  pos:'Costas com 30 × 45 cm, topo a 8 cm da gola. O peito pode repetir o selo que já está na Classic.',
+  ok:[['Off White','#f5f1e6']],no:[['Azul Dusty, Marrom, Chumbo e Preto','#4a4c4e']],
+  obs:'É a camiseta mais cara do catálogo. Só vale depois que a Texture provar que vende acima de R$ 200.'}]},
+{id:'frio',t:'Frio',s:'Moletom e manga longa vendem de maio a agosto no Sul, Sudeste e Centro-Oeste. Criar em abril, anunciar com o frio.',p:[
+ {n:'Moletom Careca 2 Cabos',b:79,img:'careca-e07',nota:5,alt:'Moletom careca Off White e Preto com o tabuleiro de xadrez E07 nas costas',fase:'Abril',custo:113.13,preco:229.90,
+  art:'E07 Chess Dept.',why:'"White to move. No rush." é jogo de mesa e de inverno. No moletom, o tabuleiro ganha cara de clube de xadrez.',
+  pos:'Costas com 30 × 42 cm, topo a 8 cm da gola. Peito com o cavalo do E07, como na camiseta.',
+  ok:[['Off White','#f5f1e6'],['Preto','#111']],no:[['Branco e Chumbo','#4a4a4a']],
+  obs:'As duas versões de tinta já existem: azul e vermelho para o claro, creme e dourado para o preto.'},
+ {n:'Moletom Boxy com capuz',b:46,img:'capuz-boxy-e02',nota:5,alt:'Moletom com capuz Off White e Preto com a pista oval do E02 Run Club nas costas',fase:'Abril',custo:192.92,preco:349.90,
+  art:'E02 Run Club',why:'A pista oval com "pace: dá pra conversar" é o moletom de depois do treino de domingo.',
+  pos:'Costas com 28 × 42 cm, topo a 4 cm abaixo da borda do capuz, que cobre o alto das costas.',
+  ok:[['Off White','#f5f1e6'],['Preto','#111']],no:[['Chumbo, Marrom e Verde Jade','#4e9a86']],
+  obs:'É a peça mais cara. Um pedido teste antes de anunciar, para ver caimento e cor.'},
+ {n:'Moletom Canguru',b:50,img:'canguru-enduro',nota:4,alt:'Moletom canguru Off White com a Enduro 125 Classic Motor Club nas costas',fase:'Talvez',custo:205.79,preco:369.90,
+  art:'Enduro 125 Classic Motor Club',why:'Moto de trilha antiga num moletom grosso de bolso canguru. A poeira marrom da arte conversa com o off-white.',
+  pos:'Costas com 28 × 41 cm, topo a 4 cm abaixo do capuz.',
+  ok:[['Off White','#f5f1e6']],no:[['Cores escuras','#333']],
+  obs:'Escolha um capuz só. O Boxy combina mais com o oversized da marca e custa menos; o Canguru fica como alternativa para a linha Motor.'},
+ {n:'Camiseta Manga Longa',b:70,img:'manga-longa-pista',nota:4,alt:'Camiseta manga longa Off White com Lento Run Club Pista nas costas',fase:'Março',custo:71.94,preco:169.90,
+  art:'Lento Run Club Pista',why:'"Pace: we\'re mostly here for the coffee" é a corrida de manhã fria. A manga longa é a peça de quem corre cedo.',
+  pos:'Costas no tamanho da arte, 23,5 × 40 cm, topo a 8 cm da gola. Frente lisa, como na sua coleção. A YouDraw não imprime na manga.',
+  ok:[['Off White','#f5f1e6']],no:[['Branca','#fff'],['Mescla e Preto','#a9a9a9']],
+  obs:'Corte regular, não oversized: vale dizer isso na página do produto. Na Branca vira cara de uniforme, então só Off White.'}]},
+{id:'casa',t:'Casa',s:'Arte na parede, que vende em qualquer estação e combina com a camiseta no mesmo pedido.',p:[
+ {n:'Pôster',b:22,img:'poster-e07',nota:5,alt:'Pôster com o tabuleiro de xadrez E07 sobre fundo creme',fase:'Custo a confirmar',custo:25.74,preco:null,
+  art:'E07 Chess Dept.',why:'Tabuleiro de xadrez é quadro de parede por natureza: a arte funciona sem a camiseta.',
+  pos:'Folha inteira, com o fundo creme incluído no arquivo, porque o papel vazio sai branco. Margem segura de 8% nas bordas.',
+  ok:[],no:[],
+  obs:'A YouDraw diz "a partir de R$ 25,74" e não mostra o custo por tamanho. Confiro no editor antes de dar preço. Alternativas da loja: Run Club Pista e Enduro 125.'},
+ {n:'Quadro Tradicional',b:23,img:'quadro-trio-motor',nota:4,alt:'Três quadros com moldura natural: Enduro 125, 125 Dual-Sport e LT350',fase:'Custo a confirmar',custo:128.70,preco:null,
+  art:'Trio Classic Motor Club',why:'As 3 motos viram um conjunto para pendurar lado a lado, o que puxa a venda de 3 quadros de uma vez.',
+  pos:'Uma arte por quadro, com fundo creme e margem segura. Moldura Natural na prévia; há também Branca, Preta e Tabaco, com ou sem vidro.',
+  ok:[],no:[],
+  obs:'"A partir de R$ 128,70" na YouDraw. Se esse for mesmo o menor tamanho, o trio fica caro: confirmar o custo por tamanho antes de seguir. Vender também cada quadro sozinho, porque a 125 listrada destoa das outras duas.'}]},
+{id:'feminino',t:'Feminino',s:'Abre um público novo com as mesmas artes, sem criar nada do zero.',p:[
+ {n:'Cropped Lady Back Premium',b:66,img:'cropped-low-cortisol',nota:4,alt:'Cropped Off White com Low Cortisol Club nas costas',fase:'Agora',custo:55.21,preco:139.90,
+  art:'Low Cortisol Club',why:'Letra solta e o tema de bem-estar conversam com quem usa cropped.',
+  pos:'Costas com 24 × 17 cm, topo a 6 cm da gola: o cropped é curto e uma arte maior engoliria a peça.',
+  ok:[['Off White','#f5f1e6'],['Areia','#d9cdb4'],['Bege Costeiro','#d8c3a5']],no:[['Marinho e Preto','#1d2540']],
+  obs:'A tinta da arte é azul, então só funciona em malha clara. No mockup da YouDraw a Off White sai acinzentada: conferir a cor real no pedido teste.'},
+ {n:'Baby Look 30.1 Premium',b:61,img:'babylook-manga-rosa',nota:4,alt:'Baby look Off White com a Manga Rosa Botânica nas costas',fase:'Agora',custo:44.92,preco:129.90,
+  art:'Manga Rosa Botânica',why:'Ilustração de fruta com caligrafia: delicada e brasileira, cabe numa peça justa.',
+  pos:'Costas com 24 × 32 cm, topo a 7 cm da gola.',
+  ok:[['Off White','#f5f1e6'],['Branco','#fff']],no:[['Bege, Marrom e Preto','#4f3b03']],
+  obs:'A arte foi feita para fundo claro.'},
+ {n:'Ecobag Classic',b:28,img:'ecobag-espresso',nota:4,alt:'Ecobag bege com Espresso Yourself',fase:'Quando quiser',custo:27.03,preco:69.90,
+  art:'Espresso Yourself',why:'Já há 4 ecobags na loja. Esta fecha a família café e entra em kit com a camiseta do mesmo nome.',
+  pos:'Frente com 21 × 24,5 cm dentro da área de 26 × 26 cm. A impressão é direta no tecido.',
+  ok:[['Bege','#ddd4cb']],no:[],
+  obs:'R$ 69,90, como as outras. Fica abaixo da regra com anúncio, mas a ecobag vende junto e não é anunciada sozinha.'}]}
+];
+const lucro=(c,p)=>0.9*p*0.93-c-35;
+document.getElementById('grupos').innerHTML=G.map(g=>`
+<section class="band grp" id="${g.id}"><div class="in">
+ <h2>${g.t}<small>${g.s}</small></h2>
+ <div class="cards">${g.p.map(p=>`
+  <article class="card">
+   <div class="pic"><img loading="lazy" src="mockups/${p.img}.jpg" alt="${p.alt}"></div>
+   <div class="body">
+    <div><span class="tag ${p.fase==='Agora'?'now':''}">${p.fase}</span><span class="tag">Diretor de arte: ${p.nota}/5</span><span class="kick">base ${p.b} da YouDraw</span></div>
+    <h3>${p.n} + ${p.art}</h3>
+    <div class="money">
+     <div>Custo YouDraw<b>${R(p.custo)}</b>${p.preco?'a partir de':'a partir de; conferir'}</div>
+     <div>Preço sugerido<b>${p.preco?R(p.preco):'a definir'}</b>${p.preco?'Pix '+R(0.9*p.preco):'depois do custo real'}</div>
+     <div class="l">Lucro por peça<b>${p.preco?R(lucro(p.custo,p.preco)):'–'}</b>${p.preco?Math.round(lucro(p.custo,p.preco)/(0.9*p.preco)*100)+'% no Pix, já com anúncio':''}</div>
+    </div>
+    <div class="blk"><h4>Por que combina</h4><p>${p.why}</p></div>
+    <div class="blk"><h4>Posição</h4><p>${p.pos}</p></div>
+    ${p.ok.length?`<div class="blk"><h4>Cores de malha</h4><div class="sw">${p.ok.map(([n,h])=>`<span><i style="background:${h}"></i>${n}</span>`).join('')}${p.no.map(([n,h])=>`<span class="no"><i style="background:${h}"></i>${n}</span>`).join('')}</div></div>`:''}
+    <p class="warn">${p.obs}</p>
+    <label class="pick"><input type="checkbox" id="q-${p.img}"> Quero este</label>
+   </div>
+  </article>`).join('')}</div>
+</div></section>`).join('');
+
+const S=[['Agora','dez a fev · verão',['Texture + E03','30.1 Premium + Varsity','Heavy Boxy + motos','Cropped e Baby Look'],1],['Março','fim do verão',['Manga longa + Pista','Pôster e quadro, se o custo fechar'],0],['Abril','criar e testar para o frio',['Moletom careca + E07','Moletom Boxy capuz + E02'],0],['Depois','se as premium venderem',['Soft Double + Long Coffee','Canguru + Enduro 125'],0]];
+document.getElementById('steps').innerHTML=S.map(([w,y,l,now])=>`<div class="step ${now?'now':''}"><div class="w">${w}</div><div class="y">${y}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const T=[['Escolher o peito da Classic: 12 ou 13 cm','Com a escolha, gravo o padrão e preparo a troca nos 19 produtos da Classic com logo no peito.','Você',1],
+['Marcar "Quero este" nas combinações que você quer','A marcação fica salva só neste aparelho. Me diga quais escolheu.','Você',1],
+['Conferir o custo do pôster e do quadro por tamanho','No editor da YouDraw, sem criar nada. Com isso fecho o preço.','Eu',0],
+['Criar na YouDraw','Uso as artes que já estão na sua conta. Não tem custo, mas cria produtos na sua conta.','Seu "pode"',1],
+['Pedido teste','1 peça de cada base nova escolhida, para ver toque, cor e caimento.','Você paga',1],
+['Cadastrar na loja escondido e publicar','Fotos, cores, tamanhos e preço. Só vai ao ar com o seu sim no preço.','Seu sim',1]];
+document.getElementById('todo').innerHTML=T.map(([t,d,w,y],i)=>`<div><span class="n">${i+1}</span><p style="margin:0"><b>${t}</b><span>${d}</span></p><span class="who ${y?'you':''}">${w}</span></div>`).join('');
+
+let saved={};try{saved=JSON.parse(localStorage.getItem('lento-quero')||'{}')}catch(e){}
+document.querySelectorAll('.pick input').forEach(i=>{i.checked=!!saved[i.id];i.addEventListener('change',()=>{saved[i.id]=i.checked;try{localStorage.setItem('lento-quero',JSON.stringify(saved))}catch(e){}})});
+}
+</script>
