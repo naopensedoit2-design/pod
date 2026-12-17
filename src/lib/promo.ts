@@ -318,7 +318,12 @@ export function bundleShowsGift(rule: BundleRule | null | undefined): boolean {
 
 // ----------------------------------------------------------------------------- resumo do carrinho
 
-export type QuoteCoupon = { code: string; label: string; discountCents: number; freeShipping: boolean };
+/**
+ * `stack`: cupom de membro (ex.: CLUBE10) que SOMA com a regra da fase: `percent`% sobre o preço de lista das camisetas,
+ * só em pedidos de até `maxUnits` camisetas. Com mais camisetas que isso o cupom não vale (a faixa da fase e a ecobag
+ * já são o presente). Sem `stack`, vale o maior entre cupom e regra.
+ */
+export type QuoteCoupon = { code: string; label: string; discountCents: number; freeShipping: boolean; stack?: { percent: number; maxUnits: number } };
 
 export type CartQuote = {
   promo: PromoPhase | null;
@@ -333,6 +338,8 @@ export type CartQuote = {
   couponDropped: boolean;
   /** A regra valeria, mas o cupom deu mais desconto (não acumulam). */
   bundleDropped: boolean;
+  /** Cupom de membro (soma com a fase) não vale: o pedido tem mais camisetas que o limite dele. */
+  stackLimit: boolean;
   discountCents: number;
   /** Produtos depois dos descontos (sem frete): o que vai para o link e para o pedido. */
   itemsCents: number;
@@ -353,7 +360,18 @@ export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: Prom
   let coupon = input.coupon ?? null;
   let couponDropped = false;
   let bundleDropped = false;
-  if (coupon && bundleCents > 0) {
+  let stackLimit = false;
+  let stackCents = 0;
+  if (coupon?.stack) {
+    const shirts = input.lines.filter((l) => isShirt(l.title));
+    const shirtUnits = shirts.reduce((s, l) => s + Math.max(0, Math.floor(l.quantity)), 0);
+    if (shirtUnits < 1 || shirtUnits > coupon.stack.maxUnits) {
+      stackLimit = true;
+      coupon = null;
+    } else {
+      stackCents = shirts.reduce((s, l) => s + Math.round((l.unitPriceCents * coupon!.stack!.percent) / 100) * Math.max(0, Math.floor(l.quantity)), 0);
+    }
+  } else if (coupon && bundleCents > 0) {
     // não acumulam: vale o maior desconto para o cliente (empate: a regra)
     if (coupon.discountCents > bundleCents) {
       bundleDropped = true;
@@ -363,7 +381,11 @@ export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: Prom
       coupon = null;
     }
   }
-  const couponCents = coupon && !coupon.freeShipping ? Math.max(0, Math.min(coupon.discountCents, subtotalCents - bundleCents)) : 0;
+  const couponCents = coupon?.stack
+    ? Math.max(0, Math.min(stackCents, subtotalCents - bundleCents))
+    : coupon && !coupon.freeShipping
+      ? Math.max(0, Math.min(coupon.discountCents, subtotalCents - bundleCents))
+      : 0;
   const discountCents = bundleCents + couponCents;
   const itemsCents = subtotalCents - discountCents;
   const pixPercent = Math.max(0, input.pixPercent);
@@ -376,6 +398,7 @@ export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: Prom
     couponCents,
     couponDropped,
     bundleDropped,
+    stackLimit,
     discountCents,
     itemsCents,
     freeShippingCoupon: Boolean(coupon?.freeShipping),

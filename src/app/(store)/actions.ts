@@ -8,7 +8,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { orderItems, orders, subscribers, variants } from "@/db/schema";
 import { validateCoupon } from "@/lib/coupons";
-import { isFirstOrderCode, validateFirstOrderCoupon } from "@/lib/first-order";
+import { isFirstOrderCode, isMemberCode, validateFirstOrderCoupon, validateMemberCoupon } from "@/lib/first-order";
 import { sendEmail } from "@/lib/email";
 import { welcomeEmail } from "@/lib/email-templates";
 import { assuredInstallments } from "@/lib/pricing-server";
@@ -33,6 +33,11 @@ import { getBaseUrl } from "@/lib/site-url";
 
 export async function checkCouponAction(code: string, subtotalCents: number, email = "", document = "") {
   const settings = await getSettingsFresh();
+  if (isMemberCode(code)) {
+    const m = await validateMemberCoupon({ email, document }, promoNowServer());
+    if (!m.ok) return { ok: false as const, error: m.error, serverNow: promoNowServer() };
+    return { ok: true as const, code: m.code, label: m.label, discountCents: 0, freeShipping: false, stack: m.stack, serverNow: promoNowServer() };
+  }
   if (isFirstOrderCode(settings, code)) {
     const f = await validateFirstOrderCoupon(settings, Math.max(0, Math.round(subtotalCents)), { email, document }, promoAt(promoNowServer()));
     if (!f.ok) return { ok: false as const, error: f.error, serverNow: promoNowServer() };
@@ -156,7 +161,11 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   const promo = promoAt(now);
   const pixPercent = pixPercentFor(settings, promo);
   let coupon: QuoteCoupon | null = null;
-  if (data.couponCode && isFirstOrderCode(settings, data.couponCode)) {
+  if (data.couponCode && isMemberCode(data.couponCode)) {
+    const m = await validateMemberCoupon({ email: data.email, document: data.document }, now);
+    if (!m.ok) return { ok: false, error: m.error, fieldErrors: { couponCode: m.error } };
+    coupon = { code: m.code, label: m.label, discountCents: 0, freeShipping: false, stack: m.stack };
+  } else if (data.couponCode && isFirstOrderCode(settings, data.couponCode)) {
     // 1ª compra: conferido aqui, no servidor, pelo e-mail e CPF do pedido
     const f = await validateFirstOrderCoupon(settings, subtotal, { email: data.email, document: data.document }, promo);
     if (!f.ok) return { ok: false, error: f.error, fieldErrors: { couponCode: f.error } };
