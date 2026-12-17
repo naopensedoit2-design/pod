@@ -178,6 +178,20 @@ check("01/01 00:00 → Pix do painel (10% em produção)", q01.pixItemsCents, 32
 check("01/01 00:00 → cupom volta a valer sozinho", quoteCart({ lines: tres, promo: ano, coupon: pct(10, 3 * CLASSIC), pixPercent: 10 }).couponCents, 3597, true);
 check("01/01 00:00 → brinde continua (3 camisetas)", giftUnits([{ title: CAM, quantity: 3 }]) >= 3, true);
 
+// Cupom de membro CLUBE10 (17/12/2026): soma com o progressivo, só até 2 camisetas
+const M: QuoteCoupon = { code: "CLUBE10", label: "+10% de membro", discountCents: 0, freeShipping: false, stack: { percent: 10, maxUnits: 2 } };
+const m1 = q([line(1, CLASSIC)], M);
+check("CLUBE10: 1 Classic → 10% (R$ 11,99), sem faixa da fase", [m1.bundleCents, m1.couponCents, m1.itemsCents, m1.stackLimit], [0, 1199, 10791, false]);
+const m2 = q([line(1, CLASSIC, 2)], M);
+check("CLUBE10: 2 Classic → 15% da fase + 10% (soma 25%)", [m2.bundleCents, m2.couponCents, m2.discountCents, m2.itemsCents], [3598, 2398, 5996, 17984]);
+check("CLUBE10: 2 Classic → Pix sobre o valor já com os dois descontos", m2.pixItemsCents, 16186, true);
+const m3 = q([line(1, CLASSIC, 3)], M);
+check("CLUBE10: 3 Classic → não vale (só a faixa de 20%)", [m3.coupon, m3.couponCents, m3.stackLimit, m3.bundleCents], [null, 0, true, 7194]);
+const m4 = q([line(1, CLASSIC, 2), eco(9)], M);
+check("CLUBE10: 2 Classic + ecobag paga → ecobag fora do cupom", [m4.couponCents, m4.stackLimit], [2398, false]);
+const m5 = q([line(1, CLASSIC, 2)], M, null);
+check("CLUBE10: fora de promoção também vale 10%", [m5.bundleCents, m5.couponCents], [0, 2398]);
+
 // Parcelas sem juros: 3x até R$ 199,99; 6x a partir de R$ 200 (decisão do dono, 15/12: o 6x só cabe na margem em pedido maior)
 check("parcelas: R$ 119,90 → 3x sem juros", installmentsFor(11990, painel), 3);
 check("parcelas: R$ 199,99 → 3x sem juros", installmentsFor(19999, painel), 3);

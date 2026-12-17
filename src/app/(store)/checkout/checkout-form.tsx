@@ -563,7 +563,7 @@ export function CheckoutForm({
     void checkCouponAction(coupon.code, subtotal, form.email, form.document).then((r) => {
       if (cancelled) return;
       setServerNow(r.serverNow);
-      if (r.ok) setCoupon({ code: r.code, label: r.label, discountCents: r.discountCents, freeShipping: r.freeShipping });
+      if (r.ok) setCoupon({ code: r.code, label: r.label, discountCents: r.discountCents, freeShipping: r.freeShipping, stack: "stack" in r ? r.stack : undefined });
       else {
         setCoupon(null);
         setCouponError(r.error);
@@ -584,7 +584,7 @@ export function CheckoutForm({
     const r = await checkCouponAction(couponInput, subtotal, form.email, form.document);
     setServerNow(r.serverNow);
     if (r.ok) {
-      setCoupon({ code: r.code, label: r.label, discountCents: r.discountCents, freeShipping: r.freeShipping });
+      setCoupon({ code: r.code, label: r.label, discountCents: r.discountCents, freeShipping: r.freeShipping, stack: "stack" in r ? r.stack : undefined });
       setCouponInput("");
     } else setCouponError(r.error);
   }
@@ -1095,6 +1095,11 @@ export function CheckoutForm({
                           Remover
                         </button>
                       </div>
+                      {q.stackLimit && (
+                        <p className="mt-1.5 text-[14px] text-neutral-600">
+                          O cupom {coupon.code} vale para até 2 camisetas. Com 3 ou mais você já tem a faixa da promoção e a ecobag.
+                        </p>
+                      )}
                       {promo && q.couponDropped && (
                         <p className="mt-1.5 text-[14px] text-neutral-600">
                           Você já tem o {promo.label}. O cupom não soma: vale o maior desconto ({promo.label}).
