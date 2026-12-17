@@ -1517,6 +1517,29 @@ async function applyHeroV2(sql) {
   });
 }
 
+/**
+ * Slide da ecobag de brinde (Gestor, 16/12/2026: "um banner no lugar do Plano de Sábado"). Desativa o slide do Plano de
+ * Sábado (sem apagar) e põe a ecobag no 2º lugar. Arte em design/banners/modelos-v1/ecobag.js; o título vira o alt. Uma vez.
+ */
+async function applyHeroEcobag(sql) {
+  const id = "banner:hero-ecobag:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const title = "Três peças mais ecobag de brinde. A Ecobag Sabadin, com o Lento Run Club e o plano de sábado rabiscado à mão, ao lado de uma pessoa de costas com a camiseta Run Club";
+  await sql.begin(async (tx) => {
+    const off = await tx`update banners set is_active = false where is_active and image_desktop = '/banners/hero-2-plano-de-sabado-desktop.jpg' returning id`;
+    const [cur] = await tx`select id from banners where image_desktop = '/banners/hero-2-ecobag-brinde-desktop.jpg' order by id limit 1`;
+    if (cur) {
+      await tx`update banners set is_active = true, sort_order = 2 where id = ${cur.id}`;
+    } else {
+      await tx`insert into banners (eyebrow, title, subtitle, cta_label, href, image_desktop, image_mobile, bg_color, text_color, is_active, sort_order)
+               values ('Brinde', ${title}, 'Ecobag Sabadin', 'Montar meu kit', '/produtos', '/banners/hero-2-ecobag-brinde-desktop.jpg', '/banners/hero-2-ecobag-brinde-mobile.jpg', '#F1E9D8', '#0D0D0D', true, 2)`;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] hero ecobag: ${off.length} slide(s) do Plano de Sábado desativado(s); ecobag de brinde ativa no 2º lugar.`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -1594,6 +1617,7 @@ try {
   await safeStep("hero-tres-banners", () => applyHeroTresBanners(sql));
   await safeStep("promo-por-fase", () => applyPromoPorFase(sql));
   await safeStep("hero-v2", () => applyHeroV2(sql));
+  await safeStep("hero-ecobag", () => applyHeroEcobag(sql));
   await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
   await safeStep("privacidade-lembretes", () => applyPrivacidadeLembretes(sql));
   await safeStep("checkout-passos", () => marcarInicioDosPassos(sql));
