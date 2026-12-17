@@ -2,6 +2,10 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 17/12/2026 (noite) — CLUBE10 NO AR e e-mail da newsletter PROGRAMADO para 18/12 às 9h (OK do Gestor)
+- Publicado na main (deploy `eab9704`, pronto): CLUBE10 soma com o progressivo (1ª compra, só quem está na newsletter, até 2 camisetas, até 21/12). Rota de sair da lista `/api/newsletter/sair` (assinada, robô não descadastra; confere 404 com link falso).
+- Envio: Vercel Cron `/api/cron/newsletter` (`0 12 18 12 *` = 18/12 09:00 em Brasília; plano grátis pode atrasar até ~1 h), código em `src/app/api/cron/newsletter/route.ts`. Antes de mandar confere fase, prazo e a conta do cupom; manda uma vez só (marca em `data_patches`); pula quem saiu da lista ou já comprou; cabeçalho List-Unsubscribe. Envia pelo Resend da própria loja. Verificar às ~10h15 nos logs: "[newsletter] progressivo+CLUBE10: N enviados". Se não rodou: Vercel → Cron Jobs → Run. Sem gasto. Liberado `lentoclub.com.br` na rede do agente.
+
 ## 17/12/2026 (noite) — CLUBE10 preparado no ramo `claude/project-thread-mzzp52` (NÃO está no ar, aprovado pelo Gestor para preparar)
 - Commit `ccbdbef` (só no ramo; prévia na Vercel). Cupom de membro `CLUBE10` mora no código (`src/lib/first-order.ts`, não precisa criar linha na tabela de cupons): +10% sobre as camisetas SOMADO com a fase, só para e-mail da newsletter, 1ª compra (e-mail/CPF sem pedido pago), até 2 camisetas, até 21/12 23:59. Com 3+ camisetas não vale (aviso na tela). Soma feita em `quoteCart` (`stack`).
 - Conferido: `test:promo` 86 ok (novos: 1 peça R$ 97,12 no Pix; 2 peças R$ 161,86; 3 peças sem cupom), `test:checkout` 69 ok, lint limpo. Não testei compra real (exigiria criar lead/pedido). `MEMBRO10` (boas-vindas) segue como estava e não soma; não consegui ver o banco. E-mail NÃO enviado; falta novo OK do Gestor para publicar (merge na main) e para enviar.
