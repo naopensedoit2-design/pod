@@ -2,6 +2,16 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 17/12/2026 (noite) — Peito a 13 cm NO AR em 16 produtos da Classic (pode do dono: "Pode recriar")
+- **YouDraw:** 16 produtos recriados com o peito a 13 cm do meio e 0,5 cm mais baixo, com as mesmas artes e o mesmo custo (R$ 30,63). As costas ficaram iguais pixel a pixel. O mapa está em `design/peito-13cm/mapa.json` e a conferência em `conferencia.jpg`.
+- **Loja:** commit `9072bc2`, deploy READY. O patch `sku-remap:peito13:v1` trocou `variants.yd_sku` em 126 variações (102 ativas e 24 arquivadas); `yd_product_id` e o `sku` da loja não mudaram.
+  - Fotos de frente novas em `public/products/p13/` (versão `peito13-v1`, 11 produtos).
+  - Conferido no ar: página da E02 com a frente nova, frete de SKU novo igual ao antigo e feed com 378 itens.
+- **Dono decidiu:** os 8 com o peito que ele colocou à mão ficam como estão (Low Cortisol, Caipirinha, Creative Juice, Espresso, Go Slow, Low Endurance, Long Coffee e Running Late).
+- **PENDENTE e com risco:** os 16 produtos ANTIGOS seguem ativos na YouDraw (custam nada, e um pedido antigo ainda seria produzido).
+  - Não usar no painel "Sincronizar com a YouDraw" nesses produtos, porque voltaria ao SKU antigo, nem "Importar todos", porque duplicaria os 16 novos.
+  - Antes de inativar os antigos: ligar `products.yd_product_id` aos IDs novos num patch próprio, ajustando `catalog-sync.json` (import e merge) para não reimportar nem juntar de novo.
+
 ## 17/12/2026 (noite) — Produtos × estampas: revisão das apresentações da thread e nova apresentação
 - **Revisão** das apresentações "LENTO além da camiseta" e "Ficha dos novos produtos", feitas na thread do projeto: 12 erros, todos conferidos.
   - A Texture e a ecobag já estão na loja.
