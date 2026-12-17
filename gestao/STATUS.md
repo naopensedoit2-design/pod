@@ -2,6 +2,10 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 17/12/2026 (noite) — CLUBE10 preparado no ramo `claude/project-thread-mzzp52` (NÃO está no ar, aprovado pelo Gestor para preparar)
+- Commit `ccbdbef` (só no ramo; prévia na Vercel). Cupom de membro `CLUBE10` mora no código (`src/lib/first-order.ts`, não precisa criar linha na tabela de cupons): +10% sobre as camisetas SOMADO com a fase, só para e-mail da newsletter, 1ª compra (e-mail/CPF sem pedido pago), até 2 camisetas, até 21/12 23:59. Com 3+ camisetas não vale (aviso na tela). Soma feita em `quoteCart` (`stack`).
+- Conferido: `test:promo` 86 ok (novos: 1 peça R$ 97,12 no Pix; 2 peças R$ 161,86; 3 peças sem cupom), `test:checkout` 69 ok, lint limpo. Não testei compra real (exigiria criar lead/pedido). `MEMBRO10` (boas-vindas) segue como estava e não soma; não consegui ver o banco. E-mail NÃO enviado; falta novo OK do Gestor para publicar (merge na main) e para enviar.
+
 ## 17/12/2026 — e-mail da newsletter (desconto progressivo) e simulação do +10% de membro (só rascunho, nada enviado)
 - `gestao/EMAIL-NEWSLETTER-PROGRESSIVO.md`: texto do e-mail (assunto, pré-cabeçalho, corpo, botão), tabelas de lucro por pedido (1, 2, 3 e 4 peças, Pix e cartão, com e sem ecobag) e recomendação.
 - O +10% **não existe hoje**: cupom e regra da fase não acumulam (vale o maior), então `MEMBRO10`/`PRIMEIRA10` nunca ganham do progressivo. Precisa de mudança no checkout, cupom novo (ex.: CLUBE10) e ferramenta de envio (não há disparo em massa no painel). Nada criado, enviado ou publicado; sem gasto.
