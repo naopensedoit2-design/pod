@@ -1540,6 +1540,46 @@ async function applyHeroEcobag(sql) {
   });
 }
 
+/**
+ * Peito a 13 cm (dono, 17/12/2026: "Pode recriar"). A YouDraw não move o peito de um produto pronto, então 16 produtos da
+ * Oversized Classic foram recriados com o logo 13 cm do meio e 0,5 cm mais baixo (costas, custo, cores e tamanhos iguais).
+ * As variações passam a apontar para os SKUs novos. Só muda variants.yd_sku: o sku da loja (id do catálogo da Meta) e
+ * products.yd_product_id ficam como estão, para o catalog-sync não importar nem juntar nada de novo. Os produtos antigos
+ * seguem ativos na YouDraw (pedido criado antes da troca, com o SKU antigo em order_items, continua sendo produzido).
+ * Pares em src/data/sku-remap-peito13.json (origem: design/peito-13cm/mapa.json). Uma vez.
+ */
+async function applySkuRemapPeito13(sql) {
+  const data = JSON.parse(readFileSync(new URL("../src/data/sku-remap-peito13.json", import.meta.url), "utf8"));
+  const id = data.patchId;
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const pairs = data.produtos.flatMap((p) => p.skus.map(([from, to, color, size]) => ({ from, to, color, size, ref: p.ref })));
+  await sql.begin(async (tx) => {
+    const [pre] = await tx`select count(*)::int as n from variants where yd_sku = any(${pairs.map((p) => p.to)})`;
+    const byStatus = {};
+    const missing = [];
+    const otherSize = [];
+    let n = 0;
+    for (const p of pairs) {
+      const rows = await tx`update variants v set yd_sku = ${p.to} from products pr
+                            where pr.id = v.product_id and v.yd_sku = ${p.from}
+                            returning pr.status, v.option2`;
+      if (!rows.length) missing.push(`${p.from} (${p.ref} ${p.color} ${p.size})`);
+      for (const r of rows) {
+        n++;
+        byStatus[r.status] = (byStatus[r.status] ?? 0) + 1;
+        if (r.option2 !== p.size) otherSize.push(`${p.from}: loja ${r.option2}, YouDraw ${p.size}`);
+      }
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    const st = Object.entries(byStatus).map(([s, c]) => `${c} ${s}`).join(", ") || "nenhuma";
+    console.log(`[migrate] peito 13 cm: ${n} variação(ões) com SKU novo da YouDraw (${st}); ${pairs.length} pares no mapa.`);
+    if (missing.length) console.log(`[migrate] peito 13 cm: ${missing.length} SKU(s) antigo(s) não achado(s) na loja: ${missing.join("; ")}`);
+    if (pre.n) console.warn(`[migrate] peito 13 cm: ${pre.n} variação(ões) já usavam um SKU novo antes da troca.`);
+    if (otherSize.length) console.warn(`[migrate] peito 13 cm: tamanho diferente em ${otherSize.length}: ${otherSize.join("; ")}`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -1594,6 +1634,7 @@ try {
   await applyProductFixes(sql);
   await applyStorePatches(sql);
   await safeStep("catalog-sync", () => applyCatalogSync(sql));
+  await safeStep("sku-remap-peito13", () => applySkuRemapPeito13(sql));
   await safeStep("black-estendida", () => applyBlackEstendida(sql));
   await safeStep("promo-texto-curto", () => applyPromoTextoCurto(sql));
   await safeStep("pix-20", () => applyPix20(sql));

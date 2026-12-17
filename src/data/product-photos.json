@@ -1,7 +1,7 @@
 {
  "_sobre": "Fotos de produto em alta resolução (3:4), geradas a partir das artes de impressão, e cores das bolinhas (swatches) quando a cor informada pela YouDraw não bate com a foto. A chave é o ID do produto na YouDraw. Ao publicar, scripts/migrate.mjs aplica cada versão uma única vez; a importação pela YouDraw também usa estes dados.",
  "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7": {
-  "version": "modelos-v4",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/e01/v2/e01-classic-offwhite-1-costas.webp",
@@ -24,7 +24,7 @@
     "alt": "Camiseta E01 Social Club Off-White — com modelo, frente, sentado no sofá"
    },
    {
-    "url": "/products/e01/v2/e01-classic-offwhite-2-frente.webp",
+    "url": "/products/p13/e01-classic-offwhite-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta E01 Social Club Off-White — frente"
    },
@@ -34,7 +34,7 @@
     "alt": "Camiseta E01 Social Club Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/e01/v2/e01-classic-offwhite-4-detalhe-frente.webp",
+    "url": "/products/p13/e01-classic-offwhite-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta E01 Social Club Off-White — detalhe do logo do peito"
    }
@@ -720,7 +720,7 @@
   ]
  },
  "7aa083e2-ae0a-4c52-abc6-04478931d086": {
-  "version": "c02-v2-silhueta-lisa",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c02/v2/camiseta-manga-rosa-botanica-off-white-1-costas.webp",
@@ -733,7 +733,7 @@
     "alt": "Camiseta Manga Rosa Botânica Off-White — com modelo, costas"
    },
    {
-    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-off-white-2-frente.webp",
+    "url": "/products/p13/camiseta-manga-rosa-botanica-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Botânica Off-White — frente"
    },
@@ -743,7 +743,7 @@
     "alt": "Camiseta Manga Rosa Botânica Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-off-white-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-manga-rosa-botanica-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Botânica Off-White — detalhe do logo no peito"
    },
@@ -753,7 +753,7 @@
     "alt": "Camiseta Manga Rosa Botânica Branca — costas"
    },
    {
-    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-branca-2-frente.webp",
+    "url": "/products/p13/camiseta-manga-rosa-botanica-branca-2-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Botânica Branca — frente"
    },
@@ -763,14 +763,14 @@
     "alt": "Camiseta Manga Rosa Botânica Branca — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v2/camiseta-manga-rosa-botanica-branca-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-manga-rosa-botanica-branca-4-detalhe-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Botânica Branca — detalhe do logo no peito"
    }
   ]
  },
  "5aa60b59-41dc-40a5-8f41-75a1df41c99d": {
-  "version": "gemini-v1",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-1-costas.webp",
@@ -793,7 +793,7 @@
     "alt": "Camiseta E02 Run Club Off-White — com modelo, costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-2-frente.webp",
+    "url": "/products/p13/camiseta-e02-run-club-off-white-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta E02 Run Club Off-White — frente"
    },
@@ -803,14 +803,14 @@
     "alt": "Camiseta E02 Run Club Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e02-run-club-off-white-off-white-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-e02-run-club-off-white-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta E02 Run Club Off-White — detalhe do logo no peito"
    }
   ]
  },
  "90ac7372-5e68-438c-8101-638e83a979bf": {
-  "version": "modelos-v4",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-1-costas.webp",
@@ -828,7 +828,7 @@
     "alt": "Camiseta E02 Run Club Preta — com modelo, frente"
    },
    {
-    "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-2-frente.webp",
+    "url": "/products/p13/camiseta-e02-run-club-preta-preta-2-frente.webp",
     "color": "Preta",
     "alt": "Camiseta E02 Run Club Preta — frente"
    },
@@ -838,14 +838,14 @@
     "alt": "Camiseta E02 Run Club Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e02-run-club-preta-preta-4-detalhe-frente-liso.webp",
+    "url": "/products/p13/camiseta-e02-run-club-preta-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta E02 Run Club Preta — detalhe do logo no peito"
    }
   ]
  },
  "64b055bd-2afc-4bdf-82d7-73eae0ba6e03": {
-  "version": "modelos-v4",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-1-costas.webp",
@@ -858,7 +858,7 @@
     "alt": "Camiseta E03 Nothing to Prove Off-White — com modelo, costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-2-frente.webp",
+    "url": "/products/p13/camiseta-e03-nothing-to-prove-off-white-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta E03 Nothing to Prove Off-White — frente"
    },
@@ -868,14 +868,14 @@
     "alt": "Camiseta E03 Nothing to Prove Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-off-white-off-white-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-e03-nothing-to-prove-off-white-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta E03 Nothing to Prove Off-White — detalhe do logo no peito"
    }
   ]
  },
  "91e856fd-1945-4a4b-8d2e-9873d52645f3": {
-  "version": "modelos-v4",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-1-costas.webp",
@@ -888,7 +888,7 @@
     "alt": "Camiseta E03 Nothing to Prove Preta — com modelo, costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-2-frente.webp",
+    "url": "/products/p13/camiseta-e03-nothing-to-prove-preta-preta-2-frente.webp",
     "color": "Preta",
     "alt": "Camiseta E03 Nothing to Prove Preta — frente"
    },
@@ -898,14 +898,14 @@
     "alt": "Camiseta E03 Nothing to Prove Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e03-nothing-to-prove-preta-preta-4-detalhe-frente-liso.webp",
+    "url": "/products/p13/camiseta-e03-nothing-to-prove-preta-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta E03 Nothing to Prove Preta — detalhe do logo no peito"
    }
   ]
  },
  "a568cf08-c013-47fd-89ea-28eb75c3d5cf": {
-  "version": "modelos-v4",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e07-chess-dept-off-white-off-white-1-costas.webp",
@@ -918,7 +918,7 @@
     "alt": "Camiseta E07 Chess Dept. Off-White — com modelo, costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e07-chess-dept-off-white-off-white-2-frente.webp",
+    "url": "/products/p13/camiseta-e07-chess-dept-off-white-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta E07 Chess Dept. Off-White — frente"
    },
@@ -928,14 +928,14 @@
     "alt": "Camiseta E07 Chess Dept. Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e07-chess-dept-off-white-off-white-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-e07-chess-dept-off-white-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta E07 Chess Dept. Off-White — detalhe do logo no peito"
    }
   ]
  },
  "fed2085d-05d7-48e2-895e-e4fd64878b9b": {
-  "version": "modelos-v4",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-1-costas.webp",
@@ -948,7 +948,7 @@
     "alt": "Camiseta E07 Chess Dept. Preta — com modelo, costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-2-frente.webp",
+    "url": "/products/p13/camiseta-e07-chess-dept-preta-preta-2-frente.webp",
     "color": "Preta",
     "alt": "Camiseta E07 Chess Dept. Preta — frente"
    },
@@ -958,7 +958,7 @@
     "alt": "Camiseta E07 Chess Dept. Preta — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c02/v1/camiseta-e07-chess-dept-preta-preta-4-detalhe-frente-liso.webp",
+    "url": "/products/p13/camiseta-e07-chess-dept-preta-preta-4-detalhe-frente-liso.webp",
     "color": "Preta",
     "alt": "Camiseta E07 Chess Dept. Preta — detalhe do logo no peito"
    }
@@ -1095,7 +1095,7 @@
   ]
  },
  "73557114-1df4-4e66-be0e-2b44cdf1da58": {
-  "version": "modelos-v4",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c03/v1/camiseta-caramelo-car2-off-white-1-costas.webp",
@@ -1113,7 +1113,7 @@
     "alt": "Camiseta Caramelo Off-White — com modelo, frente"
    },
    {
-    "url": "/products/c03/v1/camiseta-caramelo-car2-off-white-2-frente.webp",
+    "url": "/products/p13/camiseta-caramelo-car2-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Caramelo Off-White — frente"
    },
@@ -1123,7 +1123,7 @@
     "alt": "Camiseta Caramelo Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c03/v1/camiseta-caramelo-car2-off-white-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-caramelo-car2-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Caramelo Off-White — detalhe do peito"
    },
@@ -1133,7 +1133,7 @@
     "alt": "Camiseta Caramelo Branca — costas"
    },
    {
-    "url": "/products/c03/v1/camiseta-caramelo-car2-branca-2-frente.webp",
+    "url": "/products/p13/camiseta-caramelo-car2-branca-2-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Caramelo Branca — frente"
    },
@@ -1143,14 +1143,14 @@
     "alt": "Camiseta Caramelo Branca — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c03/v1/camiseta-caramelo-car2-branca-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-caramelo-car2-branca-4-detalhe-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Caramelo Branca — detalhe do peito"
    }
   ]
  },
  "11b06553-146e-4277-8266-03c6c606b5ca": {
-  "version": "c03-v2-costas-menor-ed2",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-1-costas.webp",
@@ -1158,7 +1158,7 @@
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — costas"
    },
    {
-    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-2-frente.webp",
+    "url": "/products/p13/camiseta-manga-rosa-brasiliano-mrb2-off-white-2-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — frente"
    },
@@ -1168,7 +1168,7 @@
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-off-white-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-manga-rosa-brasiliano-mrb2-off-white-4-detalhe-frente.webp",
     "color": "Off-White",
     "alt": "Camiseta Manga Rosa Brasiliano Off-White — detalhe do peito"
    },
@@ -1178,7 +1178,7 @@
     "alt": "Camiseta Manga Rosa Brasiliano Branca — costas"
    },
    {
-    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-branca-2-frente.webp",
+    "url": "/products/p13/camiseta-manga-rosa-brasiliano-mrb2-branca-2-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Brasiliano Branca — frente"
    },
@@ -1188,7 +1188,7 @@
     "alt": "Camiseta Manga Rosa Brasiliano Branca — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c03/v2/camiseta-manga-rosa-brasiliano-mrb2-branca-4-detalhe-frente.webp",
+    "url": "/products/p13/camiseta-manga-rosa-brasiliano-mrb2-branca-4-detalhe-frente.webp",
     "color": "Branca",
     "alt": "Camiseta Manga Rosa Brasiliano Branca — detalhe do peito"
    },
@@ -1605,7 +1605,7 @@
   ]
  },
  "85e9ba08-c44f-4a22-b447-2c128d2e3a10": {
-  "version": "sab-v1",
+  "version": "peito13-v1",
   "images": [
    {
     "url": "/products/sab/sab-classic-off-laranja-1-costas.webp",
@@ -1613,7 +1613,7 @@
     "alt": "Camiseta Plano de Sábado Off-White Laranja — costas"
    },
    {
-    "url": "/products/sab/sab-classic-off-laranja-2-frente.webp",
+    "url": "/products/p13/sab-classic-off-laranja-2-frente.webp",
     "color": "Off-White Laranja",
     "alt": "Camiseta Plano de Sábado Off-White Laranja — frente"
    },
@@ -1623,7 +1623,7 @@
     "alt": "Camiseta Plano de Sábado Off-White Laranja — detalhe das costas"
    },
    {
-    "url": "/products/sab/sab-classic-off-laranja-4-detalhe-peito.webp",
+    "url": "/products/p13/sab-classic-off-laranja-4-detalhe-peito.webp",
     "color": "Off-White Laranja",
     "alt": "Camiseta Plano de Sábado Off-White Laranja — detalhe do peito"
    },
@@ -1633,7 +1633,7 @@
     "alt": "Camiseta Plano de Sábado Off-White Verde — costas"
    },
    {
-    "url": "/products/sab/sab-classic-off-verde-2-frente.webp",
+    "url": "/products/p13/sab-classic-off-verde-2-frente.webp",
     "color": "Off-White Verde",
     "alt": "Camiseta Plano de Sábado Off-White Verde — frente"
    },
@@ -1643,7 +1643,7 @@
     "alt": "Camiseta Plano de Sábado Off-White Verde — detalhe das costas"
    },
    {
-    "url": "/products/sab/sab-classic-off-verde-4-detalhe-peito.webp",
+    "url": "/products/p13/sab-classic-off-verde-4-detalhe-peito.webp",
     "color": "Off-White Verde",
     "alt": "Camiseta Plano de Sábado Off-White Verde — detalhe do peito"
    },
@@ -1653,7 +1653,7 @@
     "alt": "Camiseta Plano de Sábado Off-White Rosa — costas"
    },
    {
-    "url": "/products/sab/sab-classic-off-rosa-2-frente.webp",
+    "url": "/products/p13/sab-classic-off-rosa-2-frente.webp",
     "color": "Off-White Rosa",
     "alt": "Camiseta Plano de Sábado Off-White Rosa — frente"
    },
@@ -1663,7 +1663,7 @@
     "alt": "Camiseta Plano de Sábado Off-White Rosa — detalhe das costas"
    },
    {
-    "url": "/products/sab/sab-classic-off-rosa-4-detalhe-peito.webp",
+    "url": "/products/p13/sab-classic-off-rosa-4-detalhe-peito.webp",
     "color": "Off-White Rosa",
     "alt": "Camiseta Plano de Sábado Off-White Rosa — detalhe do peito"
    },
@@ -1673,7 +1673,7 @@
     "alt": "Camiseta Plano de Sábado Preta — costas"
    },
    {
-    "url": "/products/sab/sab-classic-preta-2-frente.webp",
+    "url": "/products/p13/sab-classic-preta-2-frente.webp",
     "color": "Preta",
     "alt": "Camiseta Plano de Sábado Preta — frente"
    },
@@ -1683,7 +1683,7 @@
     "alt": "Camiseta Plano de Sábado Preta — detalhe das costas"
    },
    {
-    "url": "/products/sab/sab-classic-preta-4-detalhe-peito.webp",
+    "url": "/products/p13/sab-classic-preta-4-detalhe-peito.webp",
     "color": "Preta",
     "alt": "Camiseta Plano de Sábado Preta — detalhe do peito"
    }

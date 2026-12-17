@@ -1,0 +1,1358 @@
+[
+ {
+  "old_id": "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7",
+  "grupo": "padrao",
+  "name": "Camiseta E01 Social Club — Oversized Classic",
+  "description": "Camiseta oversized LENTO Social Club, edição 01. Frente: logo Lento no peito. Costas: emblema Members Only com as Club Rules — 01 Dress code: none. 02 Membership: for life. 03 Arrive late, leave later. Estampa em DTF, produzida sob demanda. Malha 100% algodão.",
+  "old_external_reference": "lento-e01-ow-40",
+  "external_reference": "lento-e01-ow-40-p13",
+  "idempotency_key": "fb3c8456-3a51-5c68-b69c-aaf6b08d4f3a",
+  "colors": [
+   "Off-White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 72911,
+   "placement_atual": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1068,
+    "height": 0.0456
+   },
+   "placement_novo": {
+    "x": 0.5838,
+    "y": 0.2421,
+    "width": 0.1068,
+    "height": 0.0456
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.17,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.84,
+    4.2
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 72912,
+   "placement": {
+    "x": 0.3371,
+    "y": 0.1659,
+    "width": 0.3345,
+    "height": 0.2423
+   }
+  },
+  "origem": "design/e01-social-club/README.md",
+  "criar": true,
+  "idempotency_label": "peito13:lento-e01-ow-40-p13"
+ },
+ {
+  "old_id": "5aa60b59-41dc-40a5-8f41-75a1df41c99d",
+  "grupo": "padrao",
+  "name": "Camiseta E02 Run Club Off-White — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c01-e02-off-max-40",
+  "external_reference": "lento-c01-e02-off-max-40-p13",
+  "idempotency_key": "49809a6a-46fe-5216-8286-6cc3fa6401dc",
+  "colors": [
+   "Off-White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77743,
+   "placement_atual": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0447
+   },
+   "placement_novo": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0447
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    4.12
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77744,
+   "placement": {
+    "x": 0.3192,
+    "y": 0.1659,
+    "width": 0.3617,
+    "height": 0.5406
+   }
+  },
+  "origem": "design/c01-lancamento/max/yd_results.json E02A",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c01-e02-off-max-40-p13"
+ },
+ {
+  "old_id": "90ac7372-5e68-438c-8101-638e83a979bf",
+  "grupo": "padrao",
+  "name": "Camiseta E02 Run Club Preta — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c01-e02-preta-max-40",
+  "external_reference": "lento-c01-e02-preta-max-40-p13",
+  "idempotency_key": "bccf5c8f-701f-5e38-9815-56072c6cc84e",
+  "colors": [
+   "Preta"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77979,
+   "placement_atual": {
+    "x": 0.551,
+    "y": 0.2307,
+    "width": 0.1032,
+    "height": 0.0447
+   },
+   "placement_novo": {
+    "x": 0.5836,
+    "y": 0.2361,
+    "width": 0.1032,
+    "height": 0.0447
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    4.12
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77980,
+   "placement": {
+    "x": 0.3182,
+    "y": 0.1609,
+    "width": 0.3617,
+    "height": 0.5406
+   }
+  },
+  "origem": "design/c01-lancamento/max/yd_results.json E02B",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c01-e02-preta-max-40-p13"
+ },
+ {
+  "old_id": "64b055bd-2afc-4bdf-82d7-73eae0ba6e03",
+  "grupo": "padrao",
+  "name": "Camiseta E03 Nothing to Prove Off-White — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c01-e03-off-max-40",
+  "external_reference": "lento-c01-e03-off-max-40-p13",
+  "idempotency_key": "c88bbf89-1c3c-57b5-a256-1e39cb953ddf",
+  "colors": [
+   "Off-White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77981,
+   "placement_atual": {
+    "x": 0.5594,
+    "y": 0.2367,
+    "width": 0.0903,
+    "height": 0.0543
+   },
+   "placement_novo": {
+    "x": 0.592,
+    "y": 0.2421,
+    "width": 0.0903,
+    "height": 0.0543
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    8.32,
+    5.0
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77982,
+   "placement": {
+    "x": 0.2838,
+    "y": 0.1659,
+    "width": 0.4325,
+    "height": 0.4459
+   }
+  },
+  "origem": "design/c01-lancamento/max/yd_results.json E03A",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c01-e03-off-max-40-p13"
+ },
+ {
+  "old_id": "91e856fd-1945-4a4b-8d2e-9873d52645f3",
+  "grupo": "padrao",
+  "name": "Camiseta E03 Nothing to Prove Preta — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c01-e03-preta-max-40",
+  "external_reference": "lento-c01-e03-preta-max-40-p13",
+  "idempotency_key": "7c61bad2-0d19-587b-97be-ac67152cecd7",
+  "colors": [
+   "Preta"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77983,
+   "placement_atual": {
+    "x": 0.5574,
+    "y": 0.2307,
+    "width": 0.0903,
+    "height": 0.0543
+   },
+   "placement_novo": {
+    "x": 0.59,
+    "y": 0.2361,
+    "width": 0.0903,
+    "height": 0.0543
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    8.32,
+    5.0
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77984,
+   "placement": {
+    "x": 0.2828,
+    "y": 0.1609,
+    "width": 0.4325,
+    "height": 0.4459
+   }
+  },
+  "origem": "design/c01-lancamento/max/yd_results.json E03B",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c01-e03-preta-max-40-p13"
+ },
+ {
+  "old_id": "a568cf08-c013-47fd-89ea-28eb75c3d5cf",
+  "grupo": "padrao",
+  "name": "Camiseta E07 Chess Dept. Off-White — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c01-e07-off-max-40",
+  "external_reference": "lento-c01-e07-off-max-40-p13",
+  "idempotency_key": "295b917f-6b93-5470-81ae-c37dc4c16e6a",
+  "colors": [
+   "Off-White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77986,
+   "placement_atual": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0425
+   },
+   "placement_novo": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0425
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    3.91
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77987,
+   "placement": {
+    "x": 0.3083,
+    "y": 0.1659,
+    "width": 0.3835,
+    "height": 0.5406
+   }
+  },
+  "origem": "design/c01-lancamento/max/yd_results.json E07A",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c01-e07-off-max-40-p13"
+ },
+ {
+  "old_id": "fed2085d-05d7-48e2-895e-e4fd64878b9b",
+  "grupo": "padrao",
+  "name": "Camiseta E07 Chess Dept. Preta — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c01-e07-preta-max-40",
+  "external_reference": "lento-c01-e07-preta-max-40-p13",
+  "idempotency_key": "ead217ce-a831-5c76-a796-ba76d2115231",
+  "colors": [
+   "Preta"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77988,
+   "placement_atual": {
+    "x": 0.551,
+    "y": 0.2307,
+    "width": 0.1032,
+    "height": 0.0425
+   },
+   "placement_novo": {
+    "x": 0.5836,
+    "y": 0.2361,
+    "width": 0.1032,
+    "height": 0.0425
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    3.91
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77989,
+   "placement": {
+    "x": 0.3073,
+    "y": 0.1609,
+    "width": 0.3835,
+    "height": 0.5406
+   }
+  },
+  "origem": "design/c01-lancamento/max/yd_results.json E07B",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c01-e07-preta-max-40-p13"
+ },
+ {
+  "old_id": "f2747595-8b85-4061-87ec-3090d8f1330e",
+  "grupo": "padrao",
+  "name": "Camiseta Manga Rosa Brasiliano — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e logo Lento no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c02-manga-rosa-brasiliano-40",
+  "external_reference": "lento-c02-manga-rosa-brasiliano-40-p13",
+  "idempotency_key": "b00f00fa-d2c5-5f8f-8797-7f7b7244c8fa",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77973,
+   "placement_atual": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "placement_novo": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    4.36
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77974,
+   "placement": {
+    "x": 0.2844,
+    "y": 0.155,
+    "width": 0.4312,
+    "height": 0.4041
+   }
+  },
+  "origem": "design/c02-brasiliano/yd_results.json MRB",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c02-manga-rosa-brasiliano-40-p13"
+ },
+ {
+  "old_id": "11b06553-146e-4277-8266-03c6c606b5ca",
+  "grupo": "padrao",
+  "name": "Camiseta Manga Rosa Brasiliano — Oversized Classic",
+  "description": "Camiseta oversized LENTO. Edição limitada.",
+  "old_external_reference": "lento-c03-manga-rosa-brasiliano-v2-40",
+  "external_reference": "lento-c03-manga-rosa-brasiliano-v2-40-p13",
+  "idempotency_key": "bcdac8c8-ddbf-5206-a72d-c89b80d6bf07",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77973,
+   "placement_atual": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "placement_novo": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    4.36
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 80382,
+   "placement": {
+    "x": 0.312,
+    "y": 0.199,
+    "width": 0.363,
+    "height": 0.3413
+   }
+  },
+  "origem": "design/c03-ajustes/yd_results.json MRB2",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c03-manga-rosa-brasiliano-v2-40-p13"
+ },
+ {
+  "old_id": "7da44587-0d66-403c-9d31-c1c6421e9566",
+  "grupo": "padrao",
+  "name": "Camiseta Caramelo — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e logo Lento no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c02-caramelo-40",
+  "external_reference": "lento-c02-caramelo-40-p13",
+  "idempotency_key": "96010e33-e3c5-597a-b35d-1d1b6f87f1a4",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77975,
+   "placement_atual": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "placement_novo": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    4.36
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77976,
+   "placement": {
+    "x": 0.2839,
+    "y": 0.155,
+    "width": 0.4321,
+    "height": 0.5181
+   }
+  },
+  "origem": "design/c02-brasiliano/yd_results.json CAR",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c02-caramelo-40-p13"
+ },
+ {
+  "old_id": "73557114-1df4-4e66-be0e-2b44cdf1da58",
+  "grupo": "padrao",
+  "name": "Camiseta Caramelo — Oversized Classic",
+  "description": "Camiseta oversized LENTO. Edição limitada.",
+  "old_external_reference": "lento-c03-caramelo-v2-40",
+  "external_reference": "lento-c03-caramelo-v2-40-p13",
+  "idempotency_key": "627b6ed8-e7af-5be2-b01e-f6ce61a47eb5",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77975,
+   "placement_atual": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "placement_novo": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    4.36
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 80381,
+   "placement": {
+    "x": 0.2842,
+    "y": 0.155,
+    "width": 0.4315,
+    "height": 0.499
+   }
+  },
+  "origem": "design/c03-ajustes/yd_results.json CAR2",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c03-caramelo-v2-40-p13"
+ },
+ {
+  "old_id": "7aa083e2-ae0a-4c52-abc6-04478931d086",
+  "grupo": "padrao",
+  "name": "Camiseta Manga Rosa Botânica — Oversized Classic",
+  "description": "Edição limitada.\n\nCamiseta oversized em malha 100% algodão cardado (fio 24.1), densa e que não amassa fácil.\nCorte oversized com caimento reto e gola careca reforçada.\nEstampa em DTF nas costas e logo Lento no peito, com cor viva e detalhe que aguenta lavagem.",
+  "old_external_reference": "lento-c02-manga-rosa-botanica-40",
+  "external_reference": "lento-c02-manga-rosa-botanica-40-p13",
+  "idempotency_key": "b79e3c11-b7de-52f9-af63-886c3baa5104",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 77977,
+   "placement_atual": {
+    "x": 0.553,
+    "y": 0.2367,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "placement_novo": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    9.5,
+    4.36
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 77978,
+   "placement": {
+    "x": 0.2958,
+    "y": 0.155,
+    "width": 0.4083,
+    "height": 0.5403
+   }
+  },
+  "origem": "design/c02-brasiliano/yd_results.json MRV",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c02-manga-rosa-botanica-40-p13"
+ },
+ {
+  "old_id": "85e9ba08-c44f-4a22-b447-2c128d2e3a10",
+  "grupo": "padrao",
+  "name": "Camiseta Plano de Sábado (Laranja) — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clube. Edição limitada.",
+  "old_external_reference": "lento-c08-plano-de-sabado-off-laranja-40",
+  "external_reference": "lento-c08-plano-de-sabado-off-laranja-40-p13",
+  "idempotency_key": "e3403acc-9d9b-572b-93e2-08f83f12a6f8",
+  "colors": [
+   "Off-White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 92269,
+   "placement_atual": {
+    "x": 0.5573,
+    "y": 0.2367,
+    "width": 0.0945,
+    "height": 0.0277
+   },
+   "placement_novo": {
+    "x": 0.5899,
+    "y": 0.2421,
+    "width": 0.0945,
+    "height": 0.0277
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    8.7,
+    2.55
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 92270,
+   "placement": {
+    "x": 0.3133,
+    "y": 0.1604,
+    "width": 0.3734,
+    "height": 0.5346
+   }
+  },
+  "origem": "design/c08-plano-de-sabado/yd_results.json SABO",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c08-plano-de-sabado-off-laranja-40-p13"
+ },
+ {
+  "old_id": "f9b11749-2bde-41b1-8528-ff404fe001dd",
+  "grupo": "padrao",
+  "name": "Camiseta Plano de Sábado (Verde) — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clube. Edição limitada.",
+  "old_external_reference": "lento-c08-plano-de-sabado-off-verde-40",
+  "external_reference": "lento-c08-plano-de-sabado-off-verde-40-p13",
+  "idempotency_key": "1a9c4356-6fc3-50f3-907a-881d0d60d907",
+  "colors": [
+   "Off-White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 92272,
+   "placement_atual": {
+    "x": 0.5573,
+    "y": 0.2367,
+    "width": 0.0945,
+    "height": 0.0277
+   },
+   "placement_novo": {
+    "x": 0.5899,
+    "y": 0.2421,
+    "width": 0.0945,
+    "height": 0.0277
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    8.7,
+    2.55
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 92274,
+   "placement": {
+    "x": 0.3133,
+    "y": 0.1604,
+    "width": 0.3734,
+    "height": 0.5346
+   }
+  },
+  "origem": "design/c08-plano-de-sabado/yd_results.json SABV",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c08-plano-de-sabado-off-verde-40-p13"
+ },
+ {
+  "old_id": "d725aac3-a970-4491-bebd-f5c3cf2db163",
+  "grupo": "padrao",
+  "name": "Camiseta Plano de Sábado (Rosa) — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clube. Edição limitada.",
+  "old_external_reference": "lento-c08-plano-de-sabado-off-rosa-40",
+  "external_reference": "lento-c08-plano-de-sabado-off-rosa-40-p13",
+  "idempotency_key": "585f7dc3-a55c-590a-94b3-c0370eb3a0c0",
+  "colors": [
+   "Off-White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 92276,
+   "placement_atual": {
+    "x": 0.5573,
+    "y": 0.2367,
+    "width": 0.0945,
+    "height": 0.0277
+   },
+   "placement_novo": {
+    "x": 0.5899,
+    "y": 0.2421,
+    "width": 0.0945,
+    "height": 0.0277
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    8.7,
+    2.55
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 92277,
+   "placement": {
+    "x": 0.3133,
+    "y": 0.1604,
+    "width": 0.3734,
+    "height": 0.5346
+   }
+  },
+  "origem": "design/c08-plano-de-sabado/yd_results.json SABR",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c08-plano-de-sabado-off-rosa-40-p13"
+ },
+ {
+  "old_id": "0339138a-a526-44b6-8e06-e1ba4b9abde5",
+  "grupo": "padrao",
+  "name": "Camiseta Plano de Sábado (Preta) — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clube. Edição limitada.",
+  "old_external_reference": "lento-c08-plano-de-sabado-preta-40",
+  "external_reference": "lento-c08-plano-de-sabado-preta-40-p13",
+  "idempotency_key": "bb39476a-4bfb-5e4a-b8da-01cacf3a67a4",
+  "colors": [
+   "Preta"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 92279,
+   "placement_atual": {
+    "x": 0.5553,
+    "y": 0.2307,
+    "width": 0.0945,
+    "height": 0.0277
+   },
+   "placement_novo": {
+    "x": 0.5879,
+    "y": 0.2361,
+    "width": 0.0945,
+    "height": 0.0277
+   },
+   "cm_atual": {
+    "centro_do_meio": 10.0,
+    "topo_da_gola": 7.8
+   },
+   "tamanho_cm": [
+    8.7,
+    2.55
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 92280,
+   "placement": {
+    "x": 0.3123,
+    "y": 0.1554,
+    "width": 0.3734,
+    "height": 0.5346
+   }
+  },
+  "origem": "design/c08-plano-de-sabado/yd_results.json SABP",
+  "criar": true,
+  "idempotency_label": "peito13:lento-c08-plano-de-sabado-preta-40-p13"
+ },
+ {
+  "old_id": "e1f39bf8-19e6-4da0-9c84-15ca00fd8196",
+  "grupo": "manual",
+  "name": "Camiseta Low Cortisol Club (Off-White) — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+  "old_external_reference": "lento-c09-low-cortisol-club-off-white-v2-40",
+  "external_reference": "lento-c09-low-cortisol-club-off-white-v2-40-p13",
+  "idempotency_key": "2bdd17f7-06ff-5251-ba55-a50ebfb6cf63",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 94823,
+   "placement_atual": {
+    "x": 0.602,
+    "y": 0.279,
+    "width": 0.073,
+    "height": 0.0456
+   },
+   "placement_novo": {
+    "x": 0.6007,
+    "y": 0.2421,
+    "width": 0.073,
+    "height": 0.0456
+   },
+   "cm_atual": {
+    "centro_do_meio": 13.12,
+    "topo_da_gola": 11.7
+   },
+   "tamanho_cm": [
+    6.72,
+    4.2
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 94988,
+   "placement": {
+    "x": 0.308,
+    "y": 0.2093,
+    "width": 0.384,
+    "height": 0.2716
+   }
+  },
+  "origem": "frente medida no mockup (registro c09 LCOW2 dizia x 0.5641 y 0.2389 w 0.081); costas: design/c09-clubs/yd_results.json LCOW2",
+  "criar": false,
+  "idempotency_label": "peito13:lento-c09-low-cortisol-club-off-white-v2-40-p13"
+ },
+ {
+  "old_id": "1ac56d7f-77a1-4088-aaa3-a51eb6b266dc",
+  "grupo": "manual",
+  "name": "Camiseta Caipirinha Social Club — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+  "old_external_reference": "lento-c09-caipirinha-social-club-40",
+  "external_reference": "lento-c09-caipirinha-social-club-40-p13",
+  "idempotency_key": "918b8668-d08b-5690-8ac1-1555b3327387",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 96122,
+   "placement_atual": {
+    "x": 0.619,
+    "y": 0.274,
+    "width": 0.093,
+    "height": 0.0317
+   },
+   "placement_novo": {
+    "x": 0.5907,
+    "y": 0.2421,
+    "width": 0.093,
+    "height": 0.0317
+   },
+   "cm_atual": {
+    "centro_do_meio": 15.61,
+    "topo_da_gola": 11.24
+   },
+   "tamanho_cm": [
+    8.57,
+    2.92
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 95013,
+   "placement": {
+    "x": 0.3327,
+    "y": 0.1659,
+    "width": 0.3345,
+    "height": 0.348
+   }
+  },
+  "origem": "frente medida (= c12 peito-fotos/placements-medidos.json); costas: c09 CAIP",
+  "criar": false,
+  "idempotency_label": "peito13:lento-c09-caipirinha-social-club-40-p13"
+ },
+ {
+  "old_id": "092b0463-8707-4c2e-bb18-cbfe5fc88108",
+  "grupo": "manual",
+  "name": "Camiseta Creative Juice — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+  "old_external_reference": "lento-c09-creative-juice-off-white-40",
+  "external_reference": "lento-c09-creative-juice-off-white-40-p13",
+  "idempotency_key": "ae9b5bf8-ebc3-5f8a-9ad9-dadda39e2461",
+  "colors": [
+   "Off-White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 96118,
+   "placement_atual": {
+    "x": 0.603,
+    "y": 0.258,
+    "width": 0.091,
+    "height": 0.0311
+   },
+   "placement_novo": {
+    "x": 0.5917,
+    "y": 0.2421,
+    "width": 0.091,
+    "height": 0.0311
+   },
+   "cm_atual": {
+    "centro_do_meio": 14.05,
+    "topo_da_gola": 9.76
+   },
+   "tamanho_cm": [
+    8.38,
+    2.86
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 95012,
+   "placement": {
+    "x": 0.292,
+    "y": 0.172,
+    "width": 0.416,
+    "height": 0.5245
+   }
+  },
+  "origem": "frente medida; costas MEDIDA (o dono ampliou à mão; registro c09 CJOW dizia x 0.3315 y 0.1659 w 0.337)",
+  "criar": false,
+  "idempotency_label": "peito13:lento-c09-creative-juice-off-white-40-p13"
+ },
+ {
+  "old_id": "03e3c5bd-9da8-4b61-af5c-f4e08fe307fa",
+  "grupo": "manual",
+  "name": "Camiseta Espresso Yourself — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+  "old_external_reference": "lento-c12-espresso-yourself-40",
+  "external_reference": "lento-c12-espresso-yourself-40-p13",
+  "idempotency_key": "14bf7ea0-9ff5-5551-a5a8-5d5a55f64969",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 96111,
+   "placement_atual": {
+    "x": 0.604,
+    "y": 0.281,
+    "width": 0.068,
+    "height": 0.0662
+   },
+   "placement_novo": {
+    "x": 0.6032,
+    "y": 0.2421,
+    "width": 0.068,
+    "height": 0.0662
+   },
+   "cm_atual": {
+    "centro_do_meio": 13.08,
+    "topo_da_gola": 11.88
+   },
+   "tamanho_cm": [
+    6.26,
+    6.1
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 95183,
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.4837
+   }
+  },
+  "origem": "frente medida; costas: c12 yd_results",
+  "criar": false,
+  "idempotency_label": "peito13:lento-c12-espresso-yourself-40-p13"
+ },
+ {
+  "old_id": "05fc43f1-428e-49c4-9faf-6feb7fb2472b",
+  "grupo": "manual",
+  "name": "Camiseta Go Slow — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+  "old_external_reference": "lento-c12-go-slow-40",
+  "external_reference": "lento-c12-go-slow-40-p13",
+  "idempotency_key": "a2c62f58-ee7b-52a8-b1af-3cb70ee11ac2",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 96112,
+   "placement_atual": {
+    "x": 0.618,
+    "y": 0.284,
+    "width": 0.072,
+    "height": 0.0391
+   },
+   "placement_novo": {
+    "x": 0.6012,
+    "y": 0.2421,
+    "width": 0.072,
+    "height": 0.0391
+   },
+   "cm_atual": {
+    "centro_do_meio": 14.55,
+    "topo_da_gola": 12.16
+   },
+   "tamanho_cm": [
+    6.63,
+    3.6
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 95182,
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.3893
+   }
+  },
+  "origem": "frente medida; costas: c12 yd_results",
+  "criar": false,
+  "idempotency_label": "peito13:lento-c12-go-slow-40-p13"
+ },
+ {
+  "old_id": "60d05ca4-5ce9-4a00-a802-466a300a9f6a",
+  "grupo": "manual",
+  "name": "Camiseta Low Endurance Culture — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+  "old_external_reference": "lento-c12-low-endurance-culture-40",
+  "external_reference": "lento-c12-low-endurance-culture-40-p13",
+  "idempotency_key": "6a8e1782-ca83-5a84-902c-a11f18249a0c",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 96113,
+   "placement_atual": {
+    "x": 0.606,
+    "y": 0.263,
+    "width": 0.089,
+    "height": 0.0618
+   },
+   "placement_novo": {
+    "x": 0.5927,
+    "y": 0.2421,
+    "width": 0.089,
+    "height": 0.0618
+   },
+   "cm_atual": {
+    "centro_do_meio": 14.23,
+    "topo_da_gola": 10.22
+   },
+   "tamanho_cm": [
+    8.2,
+    5.69
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 95181,
+   "placement": {
+    "x": 0.293,
+    "y": 0.173,
+    "width": 0.414,
+    "height": 0.3578
+   }
+  },
+  "origem": "frente medida; costas: c12 yd_results",
+  "criar": false,
+  "idempotency_label": "peito13:lento-c12-low-endurance-culture-40-p13"
+ },
+ {
+  "old_id": "d74b6c31-fd4e-4e0b-bcf3-d0c03b332938",
+  "grupo": "manual",
+  "name": "Camiseta Long Coffee Zero Hurry — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+  "old_external_reference": "lento-c12-long-coffee-zero-hurry-40",
+  "external_reference": "lento-c12-long-coffee-zero-hurry-40-p13",
+  "idempotency_key": "ec5ca535-2ea0-560e-8bca-1f6611994d51",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 96115,
+   "placement_atual": {
+    "x": 0.617,
+    "y": 0.267,
+    "width": 0.083,
+    "height": 0.037
+   },
+   "placement_novo": {
+    "x": 0.5957,
+    "y": 0.2421,
+    "width": 0.083,
+    "height": 0.037
+   },
+   "cm_atual": {
+    "centro_do_meio": 14.97,
+    "topo_da_gola": 10.59
+   },
+   "tamanho_cm": [
+    7.64,
+    3.41
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 95180,
+   "placement": {
+    "x": 0.3254,
+    "y": 0.173,
+    "width": 0.3493,
+    "height": 0.5222
+   }
+  },
+  "origem": "frente medida; costas: c12 yd_results",
+  "criar": false,
+  "idempotency_label": "peito13:lento-c12-long-coffee-zero-hurry-40-p13"
+ },
+ {
+  "old_id": "a10adc5e-b57a-4751-859f-25194a686d7f",
+  "grupo": "manual",
+  "name": "Camiseta Running Late Club — Oversized Classic",
+  "description": "Camiseta oversized LENTO, linha Clubs. Edição limitada.",
+  "old_external_reference": "lento-c12-running-late-club-40",
+  "external_reference": "lento-c12-running-late-club-40-p13",
+  "idempotency_key": "f76b6d99-f03e-5c45-8821-886c0313d951",
+  "colors": [
+   "Off-White",
+   "Branca"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2"
+  ],
+  "front": {
+   "artwork_id": 96157,
+   "placement_atual": {
+    "x": 0.625,
+    "y": 0.278,
+    "width": 0.059,
+    "height": 0.0258
+   },
+   "placement_novo": {
+    "x": 0.6077,
+    "y": 0.2421,
+    "width": 0.059,
+    "height": 0.0258
+   },
+   "cm_atual": {
+    "centro_do_meio": 14.6,
+    "topo_da_gola": 11.6
+   },
+   "tamanho_cm": [
+    5.43,
+    2.38
+   ],
+   "proporcao_ok": true
+  },
+  "back": {
+   "artwork_id": 95179,
+   "placement": {
+    "x": 0.2985,
+    "y": 0.173,
+    "width": 0.403,
+    "height": 0.522
+   }
+  },
+  "origem": "frente medida: arte 96157 LENTO-peito-lento-social-club.png (o registro c12 apontava a 96116 Running-Late-Club); costas: c12 yd_results",
+  "criar": false,
+  "idempotency_label": "peito13:lento-c12-running-late-club-40-p13"
+ }
+]

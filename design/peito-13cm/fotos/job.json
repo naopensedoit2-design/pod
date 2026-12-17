@@ -1,0 +1,409 @@
+{
+ "_doc": "Fotos de frente com o peito a 13 cm do meio (placement novo de mapa.json). Mesmo enquadramento e mesmo 'fill' do detalhe das fotos de hoje (conferidos contra as fotos atuais com o placement antigo). Uso: python3 design/tools/photos.py design/peito-13cm/fotos/job.json. Plano de Sábado: sabado.py.",
+ "out": "out",
+ "items": [
+  {
+   "name": "e01-classic-offwhite-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../e01-social-club/E01-frente-600dpi.png",
+   "placement": {
+    "x": 0.5838,
+    "y": 0.2421,
+    "width": 0.1068,
+    "height": 0.0456
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "e01-classic-offwhite-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../e01-social-club/E01-frente-600dpi.png",
+   "placement": {
+    "x": 0.5838,
+    "y": 0.2421,
+    "width": 0.1068,
+    "height": 0.0456
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.42
+  },
+  {
+   "name": "camiseta-e02-run-club-off-white-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E02-frente-off.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0447
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-e02-run-club-off-white-off-white-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E02-frente-off.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0447
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.55
+  },
+  {
+   "name": "camiseta-e02-run-club-preta-preta-2-frente",
+   "base": "40",
+   "color": "Preta",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E02-frente-preta.png",
+   "placement": {
+    "x": 0.5836,
+    "y": 0.2361,
+    "width": 0.1032,
+    "height": 0.0447
+   },
+   "dark": true,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-e02-run-club-preta-preta-4-detalhe-frente-liso",
+   "base": "40",
+   "color": "Preta",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E02-frente-preta.png",
+   "placement": {
+    "x": 0.5836,
+    "y": 0.2361,
+    "width": 0.1032,
+    "height": 0.0447
+   },
+   "dark": true,
+   "kind": "detail",
+   "fill": 0.55
+  },
+  {
+   "name": "camiseta-e03-nothing-to-prove-off-white-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E03-frente-off.png",
+   "placement": {
+    "x": 0.592,
+    "y": 0.2421,
+    "width": 0.0903,
+    "height": 0.0543
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-e03-nothing-to-prove-off-white-off-white-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E03-frente-off.png",
+   "placement": {
+    "x": 0.592,
+    "y": 0.2421,
+    "width": 0.0903,
+    "height": 0.0543
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.55
+  },
+  {
+   "name": "camiseta-e03-nothing-to-prove-preta-preta-2-frente",
+   "base": "40",
+   "color": "Preta",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E03-frente-preta.png",
+   "placement": {
+    "x": 0.59,
+    "y": 0.2361,
+    "width": 0.0903,
+    "height": 0.0543
+   },
+   "dark": true,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-e03-nothing-to-prove-preta-preta-4-detalhe-frente-liso",
+   "base": "40",
+   "color": "Preta",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E03-frente-preta.png",
+   "placement": {
+    "x": 0.59,
+    "y": 0.2361,
+    "width": 0.0903,
+    "height": 0.0543
+   },
+   "dark": true,
+   "kind": "detail",
+   "fill": 0.55
+  },
+  {
+   "name": "camiseta-e07-chess-dept-off-white-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E07-frente-off.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0425
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-e07-chess-dept-off-white-off-white-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E07-frente-off.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0425
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.55
+  },
+  {
+   "name": "camiseta-e07-chess-dept-preta-preta-2-frente",
+   "base": "40",
+   "color": "Preta",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E07-frente-preta.png",
+   "placement": {
+    "x": 0.5836,
+    "y": 0.2361,
+    "width": 0.1032,
+    "height": 0.0425
+   },
+   "dark": true,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-e07-chess-dept-preta-preta-4-detalhe-frente-liso",
+   "base": "40",
+   "color": "Preta",
+   "side": "front",
+   "art": "../../c01-lancamento/max/E07-frente-preta.png",
+   "placement": {
+    "x": 0.5836,
+    "y": 0.2361,
+    "width": 0.1032,
+    "height": 0.0425
+   },
+   "dark": true,
+   "kind": "detail",
+   "fill": 0.55
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c03-ajustes/MRB2-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-off-white-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c03-ajustes/MRB2-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.4
+  },
+  {
+   "name": "camiseta-caramelo-car2-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c03-ajustes/CAR2-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-caramelo-car2-off-white-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c03-ajustes/CAR2-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.4
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-off-white-2-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-off-white-4-detalhe-frente",
+   "base": "40",
+   "color": "Off-White",
+   "side": "front",
+   "art": "../../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.55
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-branca-2-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../../c03-ajustes/MRB2-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-manga-rosa-brasiliano-mrb2-branca-4-detalhe-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../../c03-ajustes/MRB2-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.4
+  },
+  {
+   "name": "camiseta-caramelo-car2-branca-2-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../../c03-ajustes/CAR2-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-caramelo-car2-branca-4-detalhe-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../../c03-ajustes/CAR2-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.4
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-branca-2-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "full"
+  },
+  {
+   "name": "camiseta-manga-rosa-botanica-branca-4-detalhe-frente",
+   "base": "40",
+   "color": "Branca",
+   "side": "front",
+   "art": "../../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.5856,
+    "y": 0.2421,
+    "width": 0.1032,
+    "height": 0.0473
+   },
+   "dark": false,
+   "kind": "detail",
+   "fill": 0.55
+  }
+ ]
+}

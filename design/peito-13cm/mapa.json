@@ -1,0 +1,1620 @@
+{
+ "data": "2026-12-17",
+ "padrao_peito": "centro a 13 cm do meio, topo a 8,3 cm da costura da gola (base 40)",
+ "produtos": [
+  {
+   "old_id": "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7",
+   "new_id": "27739436-8ad3-4d13-af95-10b9a56d35de",
+   "name": "Camiseta E01 Social Club — Oversized Classic",
+   "external_reference": "lento-e01-ow-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 72911,
+    "back": 72912
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.553,
+     "y": 0.2367,
+     "width": 0.1068,
+     "height": 0.0456
+    },
+    "front": {
+     "x": 0.5838,
+     "y": 0.2421,
+     "width": 0.1068,
+     "height": 0.0456
+    },
+    "back": {
+     "x": 0.3371,
+     "y": 0.1659,
+     "width": 0.3345,
+     "height": 0.2423
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "iqsgzFqa",
+     "new_sku": "GK4bKAPZ",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "l3A6fvag",
+     "new_sku": "Gi4jCkee",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "ZHVJ0NRB",
+     "new_sku": "E3zgxvL0",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "D7LqyqD7",
+     "new_sku": "ZDolE1UH",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "MmT1nAwO",
+     "new_sku": "b59vbdxq",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "Nf15TnZl",
+     "new_sku": "1YePgRWa",
+     "color": "Off-White",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "5aa60b59-41dc-40a5-8f41-75a1df41c99d",
+   "new_id": "fe517648-f460-4a51-a8a9-393c68d69b17",
+   "name": "Camiseta E02 Run Club Off-White — Oversized Classic",
+   "external_reference": "lento-c01-e02-off-max-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77743,
+    "back": 77744
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.553,
+     "y": 0.2367,
+     "width": 0.1032,
+     "height": 0.0447
+    },
+    "front": {
+     "x": 0.5856,
+     "y": 0.2421,
+     "width": 0.1032,
+     "height": 0.0447
+    },
+    "back": {
+     "x": 0.3192,
+     "y": 0.1659,
+     "width": 0.3617,
+     "height": 0.5406
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "2mVutZD5",
+     "new_sku": "L63fpNP7",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "fHbz8gQR",
+     "new_sku": "FYrQfQje",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "nWanNWzF",
+     "new_sku": "FCEhGCGb",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "fgsKFAUq",
+     "new_sku": "8yEBJwK9",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "2Y3JtECW",
+     "new_sku": "AbfAT60s",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "wZDeQzL9",
+     "new_sku": "NTmxHhOZ",
+     "color": "Off-White",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "90ac7372-5e68-438c-8101-638e83a979bf",
+   "new_id": "751194e8-a05c-4b21-b56e-9ccd483c46cc",
+   "name": "Camiseta E02 Run Club Preta — Oversized Classic",
+   "external_reference": "lento-c01-e02-preta-max-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77979,
+    "back": 77980
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.551,
+     "y": 0.2307,
+     "width": 0.1032,
+     "height": 0.0447
+    },
+    "front": {
+     "x": 0.5836,
+     "y": 0.2361,
+     "width": 0.1032,
+     "height": 0.0447
+    },
+    "back": {
+     "x": 0.3182,
+     "y": 0.1609,
+     "width": 0.3617,
+     "height": 0.5406
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "rTj3JUS0",
+     "new_sku": "VNXtfjAB",
+     "color": "Preta",
+     "size": "P"
+    },
+    {
+     "old_sku": "viOaQRiX",
+     "new_sku": "iDq0hUGv",
+     "color": "Preta",
+     "size": "M"
+    },
+    {
+     "old_sku": "fgBOMlAf",
+     "new_sku": "thTcLaAl",
+     "color": "Preta",
+     "size": "G"
+    },
+    {
+     "old_sku": "uT1IAYhl",
+     "new_sku": "Xizz5lUx",
+     "color": "Preta",
+     "size": "GG"
+    },
+    {
+     "old_sku": "13wx04yW",
+     "new_sku": "WHBAUuFT",
+     "color": "Preta",
+     "size": "G1"
+    },
+    {
+     "old_sku": "cjSc9pnB",
+     "new_sku": "hqQVekPv",
+     "color": "Preta",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "64b055bd-2afc-4bdf-82d7-73eae0ba6e03",
+   "new_id": "86176218-2409-4488-a36d-d075a64f0cae",
+   "name": "Camiseta E03 Nothing to Prove Off-White — Oversized Classic",
+   "external_reference": "lento-c01-e03-off-max-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77981,
+    "back": 77982
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.5594,
+     "y": 0.2367,
+     "width": 0.0903,
+     "height": 0.0543
+    },
+    "front": {
+     "x": 0.592,
+     "y": 0.2421,
+     "width": 0.0903,
+     "height": 0.0543
+    },
+    "back": {
+     "x": 0.2838,
+     "y": 0.1659,
+     "width": 0.4325,
+     "height": 0.4459
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "LEA3JGhO",
+     "new_sku": "Y5LKlSOD",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "WijngyFn",
+     "new_sku": "wAsapykH",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "jY1e7mey",
+     "new_sku": "4GzgvnIw",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "o0VlyZJl",
+     "new_sku": "hJcNNbtx",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "Zve6LC9r",
+     "new_sku": "p6WsVdrW",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "gZmUfFX5",
+     "new_sku": "xxm3r8Hj",
+     "color": "Off-White",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "91e856fd-1945-4a4b-8d2e-9873d52645f3",
+   "new_id": "f76a5272-3df2-4a2b-bdad-60329d207089",
+   "name": "Camiseta E03 Nothing to Prove Preta — Oversized Classic",
+   "external_reference": "lento-c01-e03-preta-max-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77983,
+    "back": 77984
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.5574,
+     "y": 0.2307,
+     "width": 0.0903,
+     "height": 0.0543
+    },
+    "front": {
+     "x": 0.59,
+     "y": 0.2361,
+     "width": 0.0903,
+     "height": 0.0543
+    },
+    "back": {
+     "x": 0.2828,
+     "y": 0.1609,
+     "width": 0.4325,
+     "height": 0.4459
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "fcsPdROr",
+     "new_sku": "M5qm3Pc2",
+     "color": "Preta",
+     "size": "P"
+    },
+    {
+     "old_sku": "AWrlGWCo",
+     "new_sku": "QazGiLEX",
+     "color": "Preta",
+     "size": "M"
+    },
+    {
+     "old_sku": "ePk61TWk",
+     "new_sku": "xpgWezvI",
+     "color": "Preta",
+     "size": "G"
+    },
+    {
+     "old_sku": "Yz3OLGjI",
+     "new_sku": "YvgLRLMx",
+     "color": "Preta",
+     "size": "GG"
+    },
+    {
+     "old_sku": "fZZ5hLnC",
+     "new_sku": "nT3UXOJJ",
+     "color": "Preta",
+     "size": "G1"
+    },
+    {
+     "old_sku": "UsCA4Jn1",
+     "new_sku": "yoe1MXyQ",
+     "color": "Preta",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "a568cf08-c013-47fd-89ea-28eb75c3d5cf",
+   "new_id": "d2967cf8-42df-4e76-abda-9cfd0a4b497a",
+   "name": "Camiseta E07 Chess Dept. Off-White — Oversized Classic",
+   "external_reference": "lento-c01-e07-off-max-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77986,
+    "back": 77987
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.553,
+     "y": 0.2367,
+     "width": 0.1032,
+     "height": 0.0425
+    },
+    "front": {
+     "x": 0.5856,
+     "y": 0.2421,
+     "width": 0.1032,
+     "height": 0.0425
+    },
+    "back": {
+     "x": 0.3083,
+     "y": 0.1659,
+     "width": 0.3835,
+     "height": 0.5406
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "8SAUaWTH",
+     "new_sku": "kKiSMUZD",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "9k6kgG0Q",
+     "new_sku": "eJNVhJ9W",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "lwDLSDB3",
+     "new_sku": "755ttfZ1",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "hyEHxQ0V",
+     "new_sku": "iXeDvEAh",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "m2WDBtwz",
+     "new_sku": "fz6uCN8p",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "5vttMWDg",
+     "new_sku": "MddNJxqK",
+     "color": "Off-White",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "fed2085d-05d7-48e2-895e-e4fd64878b9b",
+   "new_id": "c1e6aefa-6fd3-4a77-ab7c-dd342233b8e0",
+   "name": "Camiseta E07 Chess Dept. Preta — Oversized Classic",
+   "external_reference": "lento-c01-e07-preta-max-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77988,
+    "back": 77989
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.551,
+     "y": 0.2307,
+     "width": 0.1032,
+     "height": 0.0425
+    },
+    "front": {
+     "x": 0.5836,
+     "y": 0.2361,
+     "width": 0.1032,
+     "height": 0.0425
+    },
+    "back": {
+     "x": 0.3073,
+     "y": 0.1609,
+     "width": 0.3835,
+     "height": 0.5406
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "izlnUGgg",
+     "new_sku": "DpKoOPwg",
+     "color": "Preta",
+     "size": "P"
+    },
+    {
+     "old_sku": "Gdgz3X9t",
+     "new_sku": "yLobQVVw",
+     "color": "Preta",
+     "size": "M"
+    },
+    {
+     "old_sku": "ds3d8p16",
+     "new_sku": "kYn5HHfG",
+     "color": "Preta",
+     "size": "G"
+    },
+    {
+     "old_sku": "Wk8vCoe8",
+     "new_sku": "8XFidQ5I",
+     "color": "Preta",
+     "size": "GG"
+    },
+    {
+     "old_sku": "04c764wT",
+     "new_sku": "lgNwTvxY",
+     "color": "Preta",
+     "size": "G1"
+    },
+    {
+     "old_sku": "Rm9KNHZ8",
+     "new_sku": "PFTpd40y",
+     "color": "Preta",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "f2747595-8b85-4061-87ec-3090d8f1330e",
+   "new_id": "a670fe33-624f-411f-a6f7-390cc54b30fc",
+   "name": "Camiseta Manga Rosa Brasiliano — Oversized Classic",
+   "external_reference": "lento-c02-manga-rosa-brasiliano-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77973,
+    "back": 77974
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.553,
+     "y": 0.2367,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "front": {
+     "x": 0.5856,
+     "y": 0.2421,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "back": {
+     "x": 0.2844,
+     "y": 0.155,
+     "width": 0.4312,
+     "height": 0.4041
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "CaE8itNK",
+     "new_sku": "lpsHyStv",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "jW1LCr8X",
+     "new_sku": "bfHcChkl",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "QmGB47gm",
+     "new_sku": "pdrHyxbb",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "viXFZO7j",
+     "new_sku": "jORkFhFn",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "j7J2WKpq",
+     "new_sku": "YgtlLJXD",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "DN0xW639",
+     "new_sku": "RtNd3NVl",
+     "color": "Off-White",
+     "size": "G2"
+    },
+    {
+     "old_sku": "6Zx5dCIX",
+     "new_sku": "SaYVCUet",
+     "color": "Branca",
+     "size": "P"
+    },
+    {
+     "old_sku": "dIGL2qlm",
+     "new_sku": "29ewYG7H",
+     "color": "Branca",
+     "size": "M"
+    },
+    {
+     "old_sku": "CDq3pO8Z",
+     "new_sku": "WJGR7dFx",
+     "color": "Branca",
+     "size": "G"
+    },
+    {
+     "old_sku": "InLSbAO8",
+     "new_sku": "j38CYMrn",
+     "color": "Branca",
+     "size": "GG"
+    },
+    {
+     "old_sku": "QTD90HFj",
+     "new_sku": "KKxOvTwV",
+     "color": "Branca",
+     "size": "G1"
+    },
+    {
+     "old_sku": "WNzU4mBI",
+     "new_sku": "34aJ7Tzk",
+     "color": "Branca",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "11b06553-146e-4277-8266-03c6c606b5ca",
+   "new_id": "d6e02c43-9270-49bd-8dff-08c3058bd0b0",
+   "name": "Camiseta Manga Rosa Brasiliano — Oversized Classic",
+   "external_reference": "lento-c03-manga-rosa-brasiliano-v2-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77973,
+    "back": 80382
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.553,
+     "y": 0.2367,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "front": {
+     "x": 0.5856,
+     "y": 0.2421,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "back": {
+     "x": 0.312,
+     "y": 0.199,
+     "width": 0.363,
+     "height": 0.3413
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "4aW7li2L",
+     "new_sku": "KC8QFccd",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "T6PsmjgK",
+     "new_sku": "FlD8iAoJ",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "vDxUoYon",
+     "new_sku": "o7lnkdM6",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "vc6L71ox",
+     "new_sku": "qb6uOQtm",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "hMnPo3El",
+     "new_sku": "M18wJtDV",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "q029XdUo",
+     "new_sku": "4N7LHWxt",
+     "color": "Off-White",
+     "size": "G2"
+    },
+    {
+     "old_sku": "LeN2L07E",
+     "new_sku": "ipCKH3O7",
+     "color": "Branca",
+     "size": "P"
+    },
+    {
+     "old_sku": "I3m9HjCn",
+     "new_sku": "yrN7fP3l",
+     "color": "Branca",
+     "size": "M"
+    },
+    {
+     "old_sku": "GaXuAeSv",
+     "new_sku": "jhBd3I2h",
+     "color": "Branca",
+     "size": "G"
+    },
+    {
+     "old_sku": "YcxIURBP",
+     "new_sku": "EFCZObnc",
+     "color": "Branca",
+     "size": "GG"
+    },
+    {
+     "old_sku": "K2pkH7bu",
+     "new_sku": "N2FLcAvp",
+     "color": "Branca",
+     "size": "G1"
+    },
+    {
+     "old_sku": "zionRG4s",
+     "new_sku": "Ppi8yBA4",
+     "color": "Branca",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "7da44587-0d66-403c-9d31-c1c6421e9566",
+   "new_id": "ce9b724f-b083-471c-b169-a339ad6e52f1",
+   "name": "Camiseta Caramelo — Oversized Classic",
+   "external_reference": "lento-c02-caramelo-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77975,
+    "back": 77976
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.553,
+     "y": 0.2367,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "front": {
+     "x": 0.5856,
+     "y": 0.2421,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "back": {
+     "x": 0.2839,
+     "y": 0.155,
+     "width": 0.4321,
+     "height": 0.5181
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "Zk4eBZpK",
+     "new_sku": "Czf7bYiU",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "qVvpAzzi",
+     "new_sku": "R4e20q4i",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "Prc34pIN",
+     "new_sku": "Mpige3PQ",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "smA3gAhf",
+     "new_sku": "iEodh9LS",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "5Axb5psK",
+     "new_sku": "M0qfDQyI",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "UhYMJXZU",
+     "new_sku": "JLUaHuL0",
+     "color": "Off-White",
+     "size": "G2"
+    },
+    {
+     "old_sku": "yc49GyVi",
+     "new_sku": "BvV9OmGX",
+     "color": "Branca",
+     "size": "P"
+    },
+    {
+     "old_sku": "xcOmv5c9",
+     "new_sku": "qJkXh1ll",
+     "color": "Branca",
+     "size": "M"
+    },
+    {
+     "old_sku": "AjcF774F",
+     "new_sku": "Rtx8lH3v",
+     "color": "Branca",
+     "size": "G"
+    },
+    {
+     "old_sku": "FfzYJXDf",
+     "new_sku": "bo9NmS6q",
+     "color": "Branca",
+     "size": "GG"
+    },
+    {
+     "old_sku": "AEZnqPkO",
+     "new_sku": "Y7K7Duo7",
+     "color": "Branca",
+     "size": "G1"
+    },
+    {
+     "old_sku": "zJfube5Q",
+     "new_sku": "5tIfYOeR",
+     "color": "Branca",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "73557114-1df4-4e66-be0e-2b44cdf1da58",
+   "new_id": "4c3db78f-ac80-49b7-b0ba-c50d5a7d517b",
+   "name": "Camiseta Caramelo — Oversized Classic",
+   "external_reference": "lento-c03-caramelo-v2-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77975,
+    "back": 80381
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.553,
+     "y": 0.2367,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "front": {
+     "x": 0.5856,
+     "y": 0.2421,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "back": {
+     "x": 0.2842,
+     "y": 0.155,
+     "width": 0.4315,
+     "height": 0.499
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "GCYFtqkN",
+     "new_sku": "Cvb4IlYj",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "zqhN1soY",
+     "new_sku": "ZdtnYUz5",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "ChVwJDKA",
+     "new_sku": "j9GNPlZv",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "qXZKgPvL",
+     "new_sku": "oY9RWVq0",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "x4gsXwfx",
+     "new_sku": "9gd0XD6y",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "9dl9HcGb",
+     "new_sku": "wv4XncEH",
+     "color": "Off-White",
+     "size": "G2"
+    },
+    {
+     "old_sku": "MEsQWuug",
+     "new_sku": "AlJzaTpE",
+     "color": "Branca",
+     "size": "P"
+    },
+    {
+     "old_sku": "CT9Tddn9",
+     "new_sku": "RtLZqpuA",
+     "color": "Branca",
+     "size": "M"
+    },
+    {
+     "old_sku": "lgfCW0Tk",
+     "new_sku": "qnBQ2qKx",
+     "color": "Branca",
+     "size": "G"
+    },
+    {
+     "old_sku": "yg0f4wXf",
+     "new_sku": "buhlGXY1",
+     "color": "Branca",
+     "size": "GG"
+    },
+    {
+     "old_sku": "JEu976ff",
+     "new_sku": "h8a1wUBQ",
+     "color": "Branca",
+     "size": "G1"
+    },
+    {
+     "old_sku": "FOMoXRxW",
+     "new_sku": "qBQvIQNp",
+     "color": "Branca",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "7aa083e2-ae0a-4c52-abc6-04478931d086",
+   "new_id": "bce3361a-bd7e-44bf-90f3-7fadcee94324",
+   "name": "Camiseta Manga Rosa Botânica — Oversized Classic",
+   "external_reference": "lento-c02-manga-rosa-botanica-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 77977,
+    "back": 77978
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.553,
+     "y": 0.2367,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "front": {
+     "x": 0.5856,
+     "y": 0.2421,
+     "width": 0.1032,
+     "height": 0.0473
+    },
+    "back": {
+     "x": 0.2958,
+     "y": 0.155,
+     "width": 0.4083,
+     "height": 0.5403
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "FBETA11b",
+     "new_sku": "nSeWs2vK",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "Ue8CM66t",
+     "new_sku": "nmhN5vFW",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "bjixLmTp",
+     "new_sku": "Kco0wDTt",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "I2Ay8x7B",
+     "new_sku": "IfpagsOG",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "tPxU4LBa",
+     "new_sku": "2PdpTUrX",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "HtyAbiqc",
+     "new_sku": "fPP3hdUZ",
+     "color": "Off-White",
+     "size": "G2"
+    },
+    {
+     "old_sku": "iNbNInsI",
+     "new_sku": "QaK91Vvi",
+     "color": "Branca",
+     "size": "P"
+    },
+    {
+     "old_sku": "fcZfcTrL",
+     "new_sku": "sAqE0RE9",
+     "color": "Branca",
+     "size": "M"
+    },
+    {
+     "old_sku": "woqPRzgL",
+     "new_sku": "c6CB1JDJ",
+     "color": "Branca",
+     "size": "G"
+    },
+    {
+     "old_sku": "nCL38dFu",
+     "new_sku": "9ouvRSFw",
+     "color": "Branca",
+     "size": "GG"
+    },
+    {
+     "old_sku": "STOnE96U",
+     "new_sku": "APObQvsb",
+     "color": "Branca",
+     "size": "G1"
+    },
+    {
+     "old_sku": "JDZMT0kG",
+     "new_sku": "8dbxXcOc",
+     "color": "Branca",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "85e9ba08-c44f-4a22-b447-2c128d2e3a10",
+   "new_id": "26b86f07-9298-40b0-81b2-335d45df10a0",
+   "name": "Camiseta Plano de Sábado (Laranja) — Oversized Classic",
+   "external_reference": "lento-c08-plano-de-sabado-off-laranja-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 92269,
+    "back": 92270
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.5573,
+     "y": 0.2367,
+     "width": 0.0945,
+     "height": 0.0277
+    },
+    "front": {
+     "x": 0.5899,
+     "y": 0.2421,
+     "width": 0.0945,
+     "height": 0.0277
+    },
+    "back": {
+     "x": 0.3133,
+     "y": 0.1604,
+     "width": 0.3734,
+     "height": 0.5346
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "IdcJtZYC",
+     "new_sku": "6r6MffW2",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "s1QvAfLl",
+     "new_sku": "MQHc6uGz",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "LJpeMz5W",
+     "new_sku": "HmhPeryu",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "uPVErwhe",
+     "new_sku": "u1UxtEZS",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "Bee2vumm",
+     "new_sku": "gEO9AAzx",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "Z0yMDQBM",
+     "new_sku": "ajM2XP7T",
+     "color": "Off-White",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "f9b11749-2bde-41b1-8528-ff404fe001dd",
+   "new_id": "f2bc7069-33fd-44b8-b25c-416ba6e26850",
+   "name": "Camiseta Plano de Sábado (Verde) — Oversized Classic",
+   "external_reference": "lento-c08-plano-de-sabado-off-verde-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 92272,
+    "back": 92274
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.5573,
+     "y": 0.2367,
+     "width": 0.0945,
+     "height": 0.0277
+    },
+    "front": {
+     "x": 0.5899,
+     "y": 0.2421,
+     "width": 0.0945,
+     "height": 0.0277
+    },
+    "back": {
+     "x": 0.3133,
+     "y": 0.1604,
+     "width": 0.3734,
+     "height": 0.5346
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "9we5eLH5",
+     "new_sku": "Qe7LlsOG",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "rdito5q8",
+     "new_sku": "OiQd99gl",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "YMwcrF7v",
+     "new_sku": "XYfHpMgR",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "JE8Sw9yA",
+     "new_sku": "i14iV7ix",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "FHAEBpr1",
+     "new_sku": "oo5HFXeM",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "SUmSIOMg",
+     "new_sku": "sXoo0Bth",
+     "color": "Off-White",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "d725aac3-a970-4491-bebd-f5c3cf2db163",
+   "new_id": "67894abf-3aba-41df-9d54-e2fa869dc0a8",
+   "name": "Camiseta Plano de Sábado (Rosa) — Oversized Classic",
+   "external_reference": "lento-c08-plano-de-sabado-off-rosa-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 92276,
+    "back": 92277
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.5573,
+     "y": 0.2367,
+     "width": 0.0945,
+     "height": 0.0277
+    },
+    "front": {
+     "x": 0.5899,
+     "y": 0.2421,
+     "width": 0.0945,
+     "height": 0.0277
+    },
+    "back": {
+     "x": 0.3133,
+     "y": 0.1604,
+     "width": 0.3734,
+     "height": 0.5346
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "TCFWEChg",
+     "new_sku": "oXxLStHC",
+     "color": "Off-White",
+     "size": "P"
+    },
+    {
+     "old_sku": "PXtToA4c",
+     "new_sku": "RqlejZTA",
+     "color": "Off-White",
+     "size": "M"
+    },
+    {
+     "old_sku": "EjtH6RFe",
+     "new_sku": "4G0pFGPo",
+     "color": "Off-White",
+     "size": "G"
+    },
+    {
+     "old_sku": "ecnahvuB",
+     "new_sku": "aScrb2P6",
+     "color": "Off-White",
+     "size": "GG"
+    },
+    {
+     "old_sku": "DNfDHRKu",
+     "new_sku": "7IWE2L0P",
+     "color": "Off-White",
+     "size": "G1"
+    },
+    {
+     "old_sku": "YDkIsTEx",
+     "new_sku": "4VqzuWhv",
+     "color": "Off-White",
+     "size": "G2"
+    }
+   ]
+  },
+  {
+   "old_id": "0339138a-a526-44b6-8e06-e1ba4b9abde5",
+   "new_id": "a37e2f8e-926c-4215-9417-3e73efdb6d7f",
+   "name": "Camiseta Plano de Sábado (Preta) — Oversized Classic",
+   "external_reference": "lento-c08-plano-de-sabado-preta-40-p13",
+   "status": "Ativo",
+   "media_status": "ready",
+   "production_cost_cents": [
+    3063
+   ],
+   "artworks": {
+    "front": 92279,
+    "back": 92280
+   },
+   "placements": {
+    "front_antigo": {
+     "x": 0.5553,
+     "y": 0.2307,
+     "width": 0.0945,
+     "height": 0.0277
+    },
+    "front": {
+     "x": 0.5879,
+     "y": 0.2361,
+     "width": 0.0945,
+     "height": 0.0277
+    },
+    "back": {
+     "x": 0.3123,
+     "y": 0.1554,
+     "width": 0.3734,
+     "height": 0.5346
+    }
+   },
+   "skus": [
+    {
+     "old_sku": "lG3zcUin",
+     "new_sku": "khw0FEdV",
+     "color": "Preta",
+     "size": "P"
+    },
+    {
+     "old_sku": "rkuZBOWT",
+     "new_sku": "uymOipRx",
+     "color": "Preta",
+     "size": "M"
+    },
+    {
+     "old_sku": "yC06Qgrs",
+     "new_sku": "iQNUl977",
+     "color": "Preta",
+     "size": "G"
+    },
+    {
+     "old_sku": "lGsTkToI",
+     "new_sku": "VBLYdbz1",
+     "color": "Preta",
+     "size": "GG"
+    },
+    {
+     "old_sku": "nxmjTx79",
+     "new_sku": "MChoJv1U",
+     "color": "Preta",
+     "size": "G1"
+    },
+    {
+     "old_sku": "jqWGR5Ld",
+     "new_sku": "J9HRCtEi",
+     "color": "Preta",
+     "size": "G2"
+    }
+   ]
+  }
+ ],
+ "pendentes": [
+  {
+   "old_id": "e1f39bf8-19e6-4da0-9c84-15ca00fd8196",
+   "name": "Camiseta Low Cortisol Club (Off-White) — Oversized Classic",
+   "motivo": "peito aplicado à mão pelo dono em 10/12, fora do padrão antigo (10 cm / 7,8 cm): o padrão novo o move para DENTRO e para CIMA, não para fora e 0,5 cm abaixo. Aguarda decisão do dono.",
+   "peito_hoje_cm": {
+    "centro_do_meio": 13.12,
+    "topo_da_gola": 11.7
+   },
+   "artworks": {
+    "front": 94823,
+    "back": 94988
+   },
+   "placements": {
+    "front_atual": {
+     "x": 0.602,
+     "y": 0.279,
+     "width": 0.073,
+     "height": 0.0456
+    },
+    "front_proposto_13_8_3": {
+     "x": 0.6007,
+     "y": 0.2421,
+     "width": 0.073,
+     "height": 0.0456
+    },
+    "back": {
+     "x": 0.308,
+     "y": 0.2093,
+     "width": 0.384,
+     "height": 0.2716
+    }
+   }
+  },
+  {
+   "old_id": "1ac56d7f-77a1-4088-aaa3-a51eb6b266dc",
+   "name": "Camiseta Caipirinha Social Club — Oversized Classic",
+   "motivo": "peito aplicado à mão pelo dono em 10/12, fora do padrão antigo (10 cm / 7,8 cm): o padrão novo o move para DENTRO e para CIMA, não para fora e 0,5 cm abaixo. Aguarda decisão do dono.",
+   "peito_hoje_cm": {
+    "centro_do_meio": 15.61,
+    "topo_da_gola": 11.24
+   },
+   "artworks": {
+    "front": 96122,
+    "back": 95013
+   },
+   "placements": {
+    "front_atual": {
+     "x": 0.619,
+     "y": 0.274,
+     "width": 0.093,
+     "height": 0.0317
+    },
+    "front_proposto_13_8_3": {
+     "x": 0.5907,
+     "y": 0.2421,
+     "width": 0.093,
+     "height": 0.0317
+    },
+    "back": {
+     "x": 0.3327,
+     "y": 0.1659,
+     "width": 0.3345,
+     "height": 0.348
+    }
+   }
+  },
+  {
+   "old_id": "092b0463-8707-4c2e-bb18-cbfe5fc88108",
+   "name": "Camiseta Creative Juice — Oversized Classic",
+   "motivo": "peito aplicado à mão pelo dono em 10/12, fora do padrão antigo (10 cm / 7,8 cm): o padrão novo o move para DENTRO e para CIMA, não para fora e 0,5 cm abaixo. Aguarda decisão do dono.",
+   "peito_hoje_cm": {
+    "centro_do_meio": 14.05,
+    "topo_da_gola": 9.76
+   },
+   "artworks": {
+    "front": 96118,
+    "back": 95012
+   },
+   "placements": {
+    "front_atual": {
+     "x": 0.603,
+     "y": 0.258,
+     "width": 0.091,
+     "height": 0.0311
+    },
+    "front_proposto_13_8_3": {
+     "x": 0.5917,
+     "y": 0.2421,
+     "width": 0.091,
+     "height": 0.0311
+    },
+    "back": {
+     "x": 0.292,
+     "y": 0.172,
+     "width": 0.416,
+     "height": 0.5245
+    }
+   }
+  },
+  {
+   "old_id": "03e3c5bd-9da8-4b61-af5c-f4e08fe307fa",
+   "name": "Camiseta Espresso Yourself — Oversized Classic",
+   "motivo": "peito aplicado à mão pelo dono em 10/12, fora do padrão antigo (10 cm / 7,8 cm): o padrão novo o move para DENTRO e para CIMA, não para fora e 0,5 cm abaixo. Aguarda decisão do dono.",
+   "peito_hoje_cm": {
+    "centro_do_meio": 13.08,
+    "topo_da_gola": 11.88
+   },
+   "artworks": {
+    "front": 96111,
+    "back": 95183
+   },
+   "placements": {
+    "front_atual": {
+     "x": 0.604,
+     "y": 0.281,
+     "width": 0.068,
+     "height": 0.0662
+    },
+    "front_proposto_13_8_3": {
+     "x": 0.6032,
+     "y": 0.2421,
+     "width": 0.068,
+     "height": 0.0662
+    },
+    "back": {
+     "x": 0.293,
+     "y": 0.173,
+     "width": 0.414,
+     "height": 0.4837
+    }
+   }
+  },
+  {
+   "old_id": "05fc43f1-428e-49c4-9faf-6feb7fb2472b",
+   "name": "Camiseta Go Slow — Oversized Classic",
+   "motivo": "peito aplicado à mão pelo dono em 10/12, fora do padrão antigo (10 cm / 7,8 cm): o padrão novo o move para DENTRO e para CIMA, não para fora e 0,5 cm abaixo. Aguarda decisão do dono.",
+   "peito_hoje_cm": {
+    "centro_do_meio": 14.55,
+    "topo_da_gola": 12.16
+   },
+   "artworks": {
+    "front": 96112,
+    "back": 95182
+   },
+   "placements": {
+    "front_atual": {
+     "x": 0.618,
+     "y": 0.284,
+     "width": 0.072,
+     "height": 0.0391
+    },
+    "front_proposto_13_8_3": {
+     "x": 0.6012,
+     "y": 0.2421,
+     "width": 0.072,
+     "height": 0.0391
+    },
+    "back": {
+     "x": 0.293,
+     "y": 0.173,
+     "width": 0.414,
+     "height": 0.3893
+    }
+   }
+  },
+  {
+   "old_id": "60d05ca4-5ce9-4a00-a802-466a300a9f6a",
+   "name": "Camiseta Low Endurance Culture — Oversized Classic",
+   "motivo": "peito aplicado à mão pelo dono em 10/12, fora do padrão antigo (10 cm / 7,8 cm): o padrão novo o move para DENTRO e para CIMA, não para fora e 0,5 cm abaixo. Aguarda decisão do dono.",
+   "peito_hoje_cm": {
+    "centro_do_meio": 14.23,
+    "topo_da_gola": 10.22
+   },
+   "artworks": {
+    "front": 96113,
+    "back": 95181
+   },
+   "placements": {
+    "front_atual": {
+     "x": 0.606,
+     "y": 0.263,
+     "width": 0.089,
+     "height": 0.0618
+    },
+    "front_proposto_13_8_3": {
+     "x": 0.5927,
+     "y": 0.2421,
+     "width": 0.089,
+     "height": 0.0618
+    },
+    "back": {
+     "x": 0.293,
+     "y": 0.173,
+     "width": 0.414,
+     "height": 0.3578
+    }
+   }
+  },
+  {
+   "old_id": "d74b6c31-fd4e-4e0b-bcf3-d0c03b332938",
+   "name": "Camiseta Long Coffee Zero Hurry — Oversized Classic",
+   "motivo": "peito aplicado à mão pelo dono em 10/12, fora do padrão antigo (10 cm / 7,8 cm): o padrão novo o move para DENTRO e para CIMA, não para fora e 0,5 cm abaixo. Aguarda decisão do dono.",
+   "peito_hoje_cm": {
+    "centro_do_meio": 14.97,
+    "topo_da_gola": 10.59
+   },
+   "artworks": {
+    "front": 96115,
+    "back": 95180
+   },
+   "placements": {
+    "front_atual": {
+     "x": 0.617,
+     "y": 0.267,
+     "width": 0.083,
+     "height": 0.037
+    },
+    "front_proposto_13_8_3": {
+     "x": 0.5957,
+     "y": 0.2421,
+     "width": 0.083,
+     "height": 0.037
+    },
+    "back": {
+     "x": 0.3254,
+     "y": 0.173,
+     "width": 0.3493,
+     "height": 0.5222
+    }
+   }
+  },
+  {
+   "old_id": "a10adc5e-b57a-4751-859f-25194a686d7f",
+   "name": "Camiseta Running Late Club — Oversized Classic",
+   "motivo": "peito aplicado à mão pelo dono em 10/12, fora do padrão antigo (10 cm / 7,8 cm): o padrão novo o move para DENTRO e para CIMA, não para fora e 0,5 cm abaixo. Aguarda decisão do dono.",
+   "peito_hoje_cm": {
+    "centro_do_meio": 14.6,
+    "topo_da_gola": 11.6
+   },
+   "artworks": {
+    "front": 96157,
+    "back": 95179
+   },
+   "placements": {
+    "front_atual": {
+     "x": 0.625,
+     "y": 0.278,
+     "width": 0.059,
+     "height": 0.0258
+    },
+    "front_proposto_13_8_3": {
+     "x": 0.6077,
+     "y": 0.2421,
+     "width": 0.059,
+     "height": 0.0258
+    },
+    "back": {
+     "x": 0.2985,
+     "y": 0.173,
+     "width": 0.403,
+     "height": 0.522
+    }
+   }
+  }
+ ]
+}

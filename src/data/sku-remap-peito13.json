@@ -1,0 +1,260 @@
+{
+ "_doc": "Peito a 13 cm (dono, 17/12/2026: \"Pode recriar\"). A YouDraw não move o peito de um produto pronto: 16 produtos da Oversized Classic foram recriados com o logo 13 cm do meio e 0,5 cm mais baixo (costas, custo, cores e tamanhos iguais). scripts/migrate.mjs troca uma única vez variants.yd_sku antigo -> novo (patch sku-remap:peito13:v1). O sku da loja (id do catálogo da Meta) e products.yd_product_id ficam como estão. Origem: design/peito-13cm/mapa.json.",
+ "patchId": "sku-remap:peito13:v1",
+ "produtos": [
+  {
+   "old_id": "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7",
+   "new_id": "27739436-8ad3-4d13-af95-10b9a56d35de",
+   "name": "Camiseta E01 Social Club — Oversized Classic",
+   "ref": "lento-e01-ow-40-p13",
+   "skus": [
+    ["iqsgzFqa", "GK4bKAPZ", "Off-White", "P"],
+    ["l3A6fvag", "Gi4jCkee", "Off-White", "M"],
+    ["ZHVJ0NRB", "E3zgxvL0", "Off-White", "G"],
+    ["D7LqyqD7", "ZDolE1UH", "Off-White", "GG"],
+    ["MmT1nAwO", "b59vbdxq", "Off-White", "G1"],
+    ["Nf15TnZl", "1YePgRWa", "Off-White", "G2"]
+   ]
+  },
+  {
+   "old_id": "5aa60b59-41dc-40a5-8f41-75a1df41c99d",
+   "new_id": "fe517648-f460-4a51-a8a9-393c68d69b17",
+   "name": "Camiseta E02 Run Club Off-White — Oversized Classic",
+   "ref": "lento-c01-e02-off-max-40-p13",
+   "skus": [
+    ["2mVutZD5", "L63fpNP7", "Off-White", "P"],
+    ["fHbz8gQR", "FYrQfQje", "Off-White", "M"],
+    ["nWanNWzF", "FCEhGCGb", "Off-White", "G"],
+    ["fgsKFAUq", "8yEBJwK9", "Off-White", "GG"],
+    ["2Y3JtECW", "AbfAT60s", "Off-White", "G1"],
+    ["wZDeQzL9", "NTmxHhOZ", "Off-White", "G2"]
+   ]
+  },
+  {
+   "old_id": "90ac7372-5e68-438c-8101-638e83a979bf",
+   "new_id": "751194e8-a05c-4b21-b56e-9ccd483c46cc",
+   "name": "Camiseta E02 Run Club Preta — Oversized Classic",
+   "ref": "lento-c01-e02-preta-max-40-p13",
+   "skus": [
+    ["rTj3JUS0", "VNXtfjAB", "Preta", "P"],
+    ["viOaQRiX", "iDq0hUGv", "Preta", "M"],
+    ["fgBOMlAf", "thTcLaAl", "Preta", "G"],
+    ["uT1IAYhl", "Xizz5lUx", "Preta", "GG"],
+    ["13wx04yW", "WHBAUuFT", "Preta", "G1"],
+    ["cjSc9pnB", "hqQVekPv", "Preta", "G2"]
+   ]
+  },
+  {
+   "old_id": "64b055bd-2afc-4bdf-82d7-73eae0ba6e03",
+   "new_id": "86176218-2409-4488-a36d-d075a64f0cae",
+   "name": "Camiseta E03 Nothing to Prove Off-White — Oversized Classic",
+   "ref": "lento-c01-e03-off-max-40-p13",
+   "skus": [
+    ["LEA3JGhO", "Y5LKlSOD", "Off-White", "P"],
+    ["WijngyFn", "wAsapykH", "Off-White", "M"],
+    ["jY1e7mey", "4GzgvnIw", "Off-White", "G"],
+    ["o0VlyZJl", "hJcNNbtx", "Off-White", "GG"],
+    ["Zve6LC9r", "p6WsVdrW", "Off-White", "G1"],
+    ["gZmUfFX5", "xxm3r8Hj", "Off-White", "G2"]
+   ]
+  },
+  {
+   "old_id": "91e856fd-1945-4a4b-8d2e-9873d52645f3",
+   "new_id": "f76a5272-3df2-4a2b-bdad-60329d207089",
+   "name": "Camiseta E03 Nothing to Prove Preta — Oversized Classic",
+   "ref": "lento-c01-e03-preta-max-40-p13",
+   "skus": [
+    ["fcsPdROr", "M5qm3Pc2", "Preta", "P"],
+    ["AWrlGWCo", "QazGiLEX", "Preta", "M"],
+    ["ePk61TWk", "xpgWezvI", "Preta", "G"],
+    ["Yz3OLGjI", "YvgLRLMx", "Preta", "GG"],
+    ["fZZ5hLnC", "nT3UXOJJ", "Preta", "G1"],
+    ["UsCA4Jn1", "yoe1MXyQ", "Preta", "G2"]
+   ]
+  },
+  {
+   "old_id": "a568cf08-c013-47fd-89ea-28eb75c3d5cf",
+   "new_id": "d2967cf8-42df-4e76-abda-9cfd0a4b497a",
+   "name": "Camiseta E07 Chess Dept. Off-White — Oversized Classic",
+   "ref": "lento-c01-e07-off-max-40-p13",
+   "skus": [
+    ["8SAUaWTH", "kKiSMUZD", "Off-White", "P"],
+    ["9k6kgG0Q", "eJNVhJ9W", "Off-White", "M"],
+    ["lwDLSDB3", "755ttfZ1", "Off-White", "G"],
+    ["hyEHxQ0V", "iXeDvEAh", "Off-White", "GG"],
+    ["m2WDBtwz", "fz6uCN8p", "Off-White", "G1"],
+    ["5vttMWDg", "MddNJxqK", "Off-White", "G2"]
+   ]
+  },
+  {
+   "old_id": "fed2085d-05d7-48e2-895e-e4fd64878b9b",
+   "new_id": "c1e6aefa-6fd3-4a77-ab7c-dd342233b8e0",
+   "name": "Camiseta E07 Chess Dept. Preta — Oversized Classic",
+   "ref": "lento-c01-e07-preta-max-40-p13",
+   "skus": [
+    ["izlnUGgg", "DpKoOPwg", "Preta", "P"],
+    ["Gdgz3X9t", "yLobQVVw", "Preta", "M"],
+    ["ds3d8p16", "kYn5HHfG", "Preta", "G"],
+    ["Wk8vCoe8", "8XFidQ5I", "Preta", "GG"],
+    ["04c764wT", "lgNwTvxY", "Preta", "G1"],
+    ["Rm9KNHZ8", "PFTpd40y", "Preta", "G2"]
+   ]
+  },
+  {
+   "old_id": "f2747595-8b85-4061-87ec-3090d8f1330e",
+   "new_id": "a670fe33-624f-411f-a6f7-390cc54b30fc",
+   "name": "Camiseta Manga Rosa Brasiliano — Oversized Classic",
+   "ref": "lento-c02-manga-rosa-brasiliano-40-p13",
+   "skus": [
+    ["CaE8itNK", "lpsHyStv", "Off-White", "P"],
+    ["jW1LCr8X", "bfHcChkl", "Off-White", "M"],
+    ["QmGB47gm", "pdrHyxbb", "Off-White", "G"],
+    ["viXFZO7j", "jORkFhFn", "Off-White", "GG"],
+    ["j7J2WKpq", "YgtlLJXD", "Off-White", "G1"],
+    ["DN0xW639", "RtNd3NVl", "Off-White", "G2"],
+    ["6Zx5dCIX", "SaYVCUet", "Branca", "P"],
+    ["dIGL2qlm", "29ewYG7H", "Branca", "M"],
+    ["CDq3pO8Z", "WJGR7dFx", "Branca", "G"],
+    ["InLSbAO8", "j38CYMrn", "Branca", "GG"],
+    ["QTD90HFj", "KKxOvTwV", "Branca", "G1"],
+    ["WNzU4mBI", "34aJ7Tzk", "Branca", "G2"]
+   ]
+  },
+  {
+   "old_id": "11b06553-146e-4277-8266-03c6c606b5ca",
+   "new_id": "d6e02c43-9270-49bd-8dff-08c3058bd0b0",
+   "name": "Camiseta Manga Rosa Brasiliano — Oversized Classic",
+   "ref": "lento-c03-manga-rosa-brasiliano-v2-40-p13",
+   "skus": [
+    ["4aW7li2L", "KC8QFccd", "Off-White", "P"],
+    ["T6PsmjgK", "FlD8iAoJ", "Off-White", "M"],
+    ["vDxUoYon", "o7lnkdM6", "Off-White", "G"],
+    ["vc6L71ox", "qb6uOQtm", "Off-White", "GG"],
+    ["hMnPo3El", "M18wJtDV", "Off-White", "G1"],
+    ["q029XdUo", "4N7LHWxt", "Off-White", "G2"],
+    ["LeN2L07E", "ipCKH3O7", "Branca", "P"],
+    ["I3m9HjCn", "yrN7fP3l", "Branca", "M"],
+    ["GaXuAeSv", "jhBd3I2h", "Branca", "G"],
+    ["YcxIURBP", "EFCZObnc", "Branca", "GG"],
+    ["K2pkH7bu", "N2FLcAvp", "Branca", "G1"],
+    ["zionRG4s", "Ppi8yBA4", "Branca", "G2"]
+   ]
+  },
+  {
+   "old_id": "7da44587-0d66-403c-9d31-c1c6421e9566",
+   "new_id": "ce9b724f-b083-471c-b169-a339ad6e52f1",
+   "name": "Camiseta Caramelo — Oversized Classic",
+   "ref": "lento-c02-caramelo-40-p13",
+   "skus": [
+    ["Zk4eBZpK", "Czf7bYiU", "Off-White", "P"],
+    ["qVvpAzzi", "R4e20q4i", "Off-White", "M"],
+    ["Prc34pIN", "Mpige3PQ", "Off-White", "G"],
+    ["smA3gAhf", "iEodh9LS", "Off-White", "GG"],
+    ["5Axb5psK", "M0qfDQyI", "Off-White", "G1"],
+    ["UhYMJXZU", "JLUaHuL0", "Off-White", "G2"],
+    ["yc49GyVi", "BvV9OmGX", "Branca", "P"],
+    ["xcOmv5c9", "qJkXh1ll", "Branca", "M"],
+    ["AjcF774F", "Rtx8lH3v", "Branca", "G"],
+    ["FfzYJXDf", "bo9NmS6q", "Branca", "GG"],
+    ["AEZnqPkO", "Y7K7Duo7", "Branca", "G1"],
+    ["zJfube5Q", "5tIfYOeR", "Branca", "G2"]
+   ]
+  },
+  {
+   "old_id": "73557114-1df4-4e66-be0e-2b44cdf1da58",
+   "new_id": "4c3db78f-ac80-49b7-b0ba-c50d5a7d517b",
+   "name": "Camiseta Caramelo — Oversized Classic",
+   "ref": "lento-c03-caramelo-v2-40-p13",
+   "skus": [
+    ["GCYFtqkN", "Cvb4IlYj", "Off-White", "P"],
+    ["zqhN1soY", "ZdtnYUz5", "Off-White", "M"],
+    ["ChVwJDKA", "j9GNPlZv", "Off-White", "G"],
+    ["qXZKgPvL", "oY9RWVq0", "Off-White", "GG"],
+    ["x4gsXwfx", "9gd0XD6y", "Off-White", "G1"],
+    ["9dl9HcGb", "wv4XncEH", "Off-White", "G2"],
+    ["MEsQWuug", "AlJzaTpE", "Branca", "P"],
+    ["CT9Tddn9", "RtLZqpuA", "Branca", "M"],
+    ["lgfCW0Tk", "qnBQ2qKx", "Branca", "G"],
+    ["yg0f4wXf", "buhlGXY1", "Branca", "GG"],
+    ["JEu976ff", "h8a1wUBQ", "Branca", "G1"],
+    ["FOMoXRxW", "qBQvIQNp", "Branca", "G2"]
+   ]
+  },
+  {
+   "old_id": "7aa083e2-ae0a-4c52-abc6-04478931d086",
+   "new_id": "bce3361a-bd7e-44bf-90f3-7fadcee94324",
+   "name": "Camiseta Manga Rosa Botânica — Oversized Classic",
+   "ref": "lento-c02-manga-rosa-botanica-40-p13",
+   "skus": [
+    ["FBETA11b", "nSeWs2vK", "Off-White", "P"],
+    ["Ue8CM66t", "nmhN5vFW", "Off-White", "M"],
+    ["bjixLmTp", "Kco0wDTt", "Off-White", "G"],
+    ["I2Ay8x7B", "IfpagsOG", "Off-White", "GG"],
+    ["tPxU4LBa", "2PdpTUrX", "Off-White", "G1"],
+    ["HtyAbiqc", "fPP3hdUZ", "Off-White", "G2"],
+    ["iNbNInsI", "QaK91Vvi", "Branca", "P"],
+    ["fcZfcTrL", "sAqE0RE9", "Branca", "M"],
+    ["woqPRzgL", "c6CB1JDJ", "Branca", "G"],
+    ["nCL38dFu", "9ouvRSFw", "Branca", "GG"],
+    ["STOnE96U", "APObQvsb", "Branca", "G1"],
+    ["JDZMT0kG", "8dbxXcOc", "Branca", "G2"]
+   ]
+  },
+  {
+   "old_id": "85e9ba08-c44f-4a22-b447-2c128d2e3a10",
+   "new_id": "26b86f07-9298-40b0-81b2-335d45df10a0",
+   "name": "Camiseta Plano de Sábado (Laranja) — Oversized Classic",
+   "ref": "lento-c08-plano-de-sabado-off-laranja-40-p13",
+   "skus": [
+    ["IdcJtZYC", "6r6MffW2", "Off-White", "P"],
+    ["s1QvAfLl", "MQHc6uGz", "Off-White", "M"],
+    ["LJpeMz5W", "HmhPeryu", "Off-White", "G"],
+    ["uPVErwhe", "u1UxtEZS", "Off-White", "GG"],
+    ["Bee2vumm", "gEO9AAzx", "Off-White", "G1"],
+    ["Z0yMDQBM", "ajM2XP7T", "Off-White", "G2"]
+   ]
+  },
+  {
+   "old_id": "f9b11749-2bde-41b1-8528-ff404fe001dd",
+   "new_id": "f2bc7069-33fd-44b8-b25c-416ba6e26850",
+   "name": "Camiseta Plano de Sábado (Verde) — Oversized Classic",
+   "ref": "lento-c08-plano-de-sabado-off-verde-40-p13",
+   "skus": [
+    ["9we5eLH5", "Qe7LlsOG", "Off-White", "P"],
+    ["rdito5q8", "OiQd99gl", "Off-White", "M"],
+    ["YMwcrF7v", "XYfHpMgR", "Off-White", "G"],
+    ["JE8Sw9yA", "i14iV7ix", "Off-White", "GG"],
+    ["FHAEBpr1", "oo5HFXeM", "Off-White", "G1"],
+    ["SUmSIOMg", "sXoo0Bth", "Off-White", "G2"]
+   ]
+  },
+  {
+   "old_id": "d725aac3-a970-4491-bebd-f5c3cf2db163",
+   "new_id": "67894abf-3aba-41df-9d54-e2fa869dc0a8",
+   "name": "Camiseta Plano de Sábado (Rosa) — Oversized Classic",
+   "ref": "lento-c08-plano-de-sabado-off-rosa-40-p13",
+   "skus": [
+    ["TCFWEChg", "oXxLStHC", "Off-White", "P"],
+    ["PXtToA4c", "RqlejZTA", "Off-White", "M"],
+    ["EjtH6RFe", "4G0pFGPo", "Off-White", "G"],
+    ["ecnahvuB", "aScrb2P6", "Off-White", "GG"],
+    ["DNfDHRKu", "7IWE2L0P", "Off-White", "G1"],
+    ["YDkIsTEx", "4VqzuWhv", "Off-White", "G2"]
+   ]
+  },
+  {
+   "old_id": "0339138a-a526-44b6-8e06-e1ba4b9abde5",
+   "new_id": "a37e2f8e-926c-4215-9417-3e73efdb6d7f",
+   "name": "Camiseta Plano de Sábado (Preta) — Oversized Classic",
+   "ref": "lento-c08-plano-de-sabado-preta-40-p13",
+   "skus": [
+    ["lG3zcUin", "khw0FEdV", "Preta", "P"],
+    ["rkuZBOWT", "uymOipRx", "Preta", "M"],
+    ["yC06Qgrs", "iQNUl977", "Preta", "G"],
+    ["lGsTkToI", "VBLYdbz1", "Preta", "GG"],
+    ["nxmjTx79", "MChoJv1U", "Preta", "G1"],
+    ["jqWGR5Ld", "J9HRCtEi", "Preta", "G2"]
+   ]
+  }
+ ]
+}
