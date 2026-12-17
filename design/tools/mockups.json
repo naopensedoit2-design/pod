@@ -4,7 +4,9 @@
   "label": "Oversized Classic",
   "catalog_name": "Camiseta Oversized Classic",
   "cm_per_px": 0.0921,
-  "front_offset_cm": 10.0,
+  "front_offset_cm": 13.0,
+  "front_top_cm": 8.3,
+  "_peito": "Padrão do dono em 17/12/2026: centro do logo a 13 cm do meio e topo a 8,3 cm da costura da gola (antes 10 cm e 7,8 cm).",
   "sizes": [
    "P",
    "M",

@@ -115,9 +115,9 @@ nav a:hover,nav a:focus-visible{background:var(--cream);outline:none}
 <section class="band peito" id="peito">
  <div class="in">
   <div>
-   <h2>Peito na Classic: 12 ou 13 cm do meio</h2>
+   <h2>Peito na Classic: 13 cm do meio</h2>
    <p>Hoje o logo do peito fica a 10 cm do meio da camiseta, o que parece nem centro, nem peito. Como você pediu, as duas opções novas afastam o logo e o descem 0,5 cm. A Texture e as fotos com modelo continuam como estão.</p>
-   <p>Falta você escolher entre 12 e 13 cm. Depois disso, vale para os 19 produtos da Classic com logo no peito e para tudo o que for criado daqui para frente.</p>
+   <p>Você escolheu 13 cm em 17/12. Já é o padrão para tudo o que for criado na Classic. Nos 19 produtos que já estão na loja, a troca depende da YouDraw: a posição da arte só muda refazendo o produto ou mexendo no editor.</p>
   </div>
   <img src="mockups/peito-classic-10-12-13.jpg" alt="Logo do Run Club no peito da camiseta Classic Off-White e Preta: hoje a 10 cm do meio, e as opções a 12 e a 13 cm, meio centímetro mais baixas">
  </div>
@@ -274,7 +274,7 @@ document.getElementById('grupos').innerHTML=G.map(g=>`
 const S=[['Agora','dez a fev · verão',['Texture + E03','30.1 Premium + Varsity','Heavy Boxy + motos','Cropped e Baby Look'],1],['Março','fim do verão',['Manga longa + Pista','Pôster e quadro, se o custo fechar'],0],['Abril','criar e testar para o frio',['Moletom careca + E07','Moletom Boxy capuz + E02'],0],['Depois','se as premium venderem',['Soft Double + Long Coffee','Canguru + Enduro 125'],0]];
 document.getElementById('steps').innerHTML=S.map(([w,y,l,now])=>`<div class="step ${now?'now':''}"><div class="w">${w}</div><div class="y">${y}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
-const T=[['Escolher o peito da Classic: 12 ou 13 cm','Com a escolha, gravo o padrão e preparo a troca nos 19 produtos da Classic com logo no peito.','Você',1],
+const T=[['Trocar o peito dos 19 produtos da Classic para 13 cm','A YouDraw não muda a posição de um produto pronto pela API: ou você arrasta no editor, ou eu refaço os produtos e troco na loja.','Você escolhe',1],
 ['Marcar "Quero este" nas combinações que você quer','A marcação fica salva só neste aparelho. Me diga quais escolheu.','Você',1],
 ['Conferir o custo do pôster e do quadro por tamanho','No editor da YouDraw, sem criar nada. Com isso fecho o preço.','Eu',0],
 ['Criar na YouDraw','Uso as artes que já estão na sua conta. Não tem custo, mas cria produtos na sua conta.','Seu "pode"',1],

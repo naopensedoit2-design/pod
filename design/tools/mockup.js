@@ -51,7 +51,7 @@ function placement(base, color, side, art, opts = {}) {
   if (side === "front") {
     const off = opts.center ? 0 : opts.frontOffset ?? b.front_offset_cm;
     left = g.cx + off / s - wpx / 2;
-    top = g.seam + (opts.frontTop ?? 7.8) / s;
+    top = g.seam + (opts.frontTop ?? b.front_top_cm ?? 7.8) / s;
   } else {
     left = g.cx + (opts.backOffset ?? 0) / s - wpx / 2;
     top = g.seam + (opts.backTop ?? 8.0) / s;

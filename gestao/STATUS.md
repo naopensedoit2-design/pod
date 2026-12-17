@@ -17,7 +17,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
   - Custo lido na API em 17/12 e preço pela regra de pelo menos 20% de lucro depois de R$ 30 de anúncio.
   - Crítica do diretor de arte: os mais fortes são capuz Boxy + E02, careca + E07 e pôster E07. Saíram a Areia na 30.1 e a LT350 no canguru (virou Enduro 125).
   - Nada criado na YouDraw, nada na loja, nenhum crédito gasto.
-- **Peito (dono, 17/12):** fotos com modelo e Texture não mudam. Na Classic, o logo vai de 10 cm para 12 ou 13 cm do meio e desce 0,5 cm. A prévia está em `mockups/peito-classic-10-12-13.jpg`. Falta o dono escolher; depois, reposicionar os 19 produtos da Classic com peito (com o "pode" dele) e gerar as fotos de frente de novo.
+- **Peito (dono, 17/12): Classic a 13 cm do meio e topo a 8,3 cm da gola** (antes 10 e 7,8). Fotos com modelo e Texture não mudam. O padrão foi gravado em `design/tools/mockups.json` (base 40, `front_offset_cm` 13 e `front_top_cm` 8,3), e o `mockup.js` agora lê o `front_top_cm`. A API da YouDraw não muda a posição de um produto pronto (só nome, descrição e status, pelo PATCH): os 19 produtos da Classic com peito precisam ser arrastados no editor pelo dono ou recriados por mim, com o "pode" dele e troca dos SKUs na loja. Falta ele decidir o caminho.
 - `design/tools/mockups.json`: calibradas as bases 72, 78, 70, 79, 46, 50, 66 e 61 (o `seam` foi medido a olho).
 - **Pendente:**
   - custo do pôster e do quadro por tamanho, no editor;
