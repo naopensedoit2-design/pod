@@ -385,3 +385,18 @@ export function adminAlertEmail(settings: StoreSettings, baseUrl: string, order:
 ${button(`${baseUrl}/admin/pedidos/${order.id}`, "Abrir no painel", "#111")}`;
   return { subject: `⚠️ ${title} — pedido #${order.number}`, html: layout(settings, baseUrl, title, body) };
 }
+
+/** Newsletter de 18/12/2026: desconto progressivo + cupom de membro CLUBE10 (aprovado pelo Gestor). `unsubUrl`: sair da lista. */
+export function newsletterProgressivoEmail(settings: StoreSettings, baseUrl: string, unsubUrl: string) {
+  const loja = `${baseUrl}/produtos?utm_source=email&utm_medium=newsletter&utm_campaign=progressivo-membro`;
+  const body = `<span style="display:none;max-height:0;overflow:hidden;opacity:0">Desconto de fim de ano + um mimo seu. Só até 21/12.</span>
+<h1 style="font-size:22px;margin:8px 0 12px">Mais 10% pra quem é de casa.</h1>
+<p>Você entrou pro clube da LENTO e a gente não esqueceu.</p>
+<p>O desconto de fim de ano está no ar: <strong>2 camisetas 15% off, 3 com 20% off e ecobag de brinde, 4 ou mais 25% off.</strong> Frete grátis pra todo o Brasil. No Pix, mais 10%.</p>
+<p>Como você é membro, tem <strong>mais 10% por cima</strong>. É só usar o cupom abaixo na sua primeira compra (vale para 1 ou 2 camisetas, até 21/12).</p>
+<p style="font-size:22px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:12px 18px;display:inline-block"><strong>CLUBE10</strong></p>
+${button(loja, "Escolher minha camiseta", settings.theme.button)}
+<p>Sem pressa, mas o relógio do fim de ano anda.</p>
+<p style="color:#777;font-size:12px;margin-top:28px">Você recebe este e-mail porque se inscreveu na newsletter da LENTO. <a href="${unsubUrl}" style="color:#777">Sair da lista</a>.</p>`;
+  return { subject: "Mais 10% pra quem é de casa", html: layout(settings, baseUrl, "Mais 10% pra quem é de casa", body) };
+}
