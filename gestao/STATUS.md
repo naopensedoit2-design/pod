@@ -2,6 +2,9 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 18/12/2026 — newsletter ENVIADA (progressivo + CLUBE10)
+- Saiu às 09:51 (Brasília) pelo cron da Vercel: **5 enviados, 0 falhas, 0 pulados** (log `[newsletter] progressivo+CLUBE10`). Não reenvia (marca `newsletter:progressivo-clube10:v1`). Acompanhar: pedidos com cupom CLUBE10 até 21/12 e o painel do Resend (entregas e descadastros).
+
 ## 18/12/2026 — TikTok: perfil, conteúdo e pixel (sem TikTok Shop, decisão do dono)
 - **TikTok Shop fora:** a YouDraw não integra com ele, e o prazo de postagem é de cerca de 2 dias úteis.
 - **Pixel do TikTok pronto e DESLIGADO** (commit `af3bed9`): liga com `NEXT_PUBLIC_TIKTOK_PIXEL_ID` na Vercel (Production) e um redeploy. Eventos: ViewContent, AddToCart, InitiateCheckout e CompletePayment, com `event_id` `pedido-<n>`. Origem "TikTok" no card do pedido.
