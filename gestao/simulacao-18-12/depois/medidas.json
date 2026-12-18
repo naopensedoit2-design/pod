@@ -1,0 +1,238 @@
+[
+ {
+  "profile": "celular",
+  "steps": [
+   {
+    "name": "home",
+    "start": 13,
+    "wallMs": 1753,
+    "ttfb": 571,
+    "dcl": 739,
+    "load": 1429,
+    "lcp": 996,
+    "bytes": 844,
+    "seloCarrinhoVazio": [],
+    "faixa": "Desconto progressivo até 31/12: 2 peças 15% OFF · 3 peças 20% OFF + ecobag de brinde · 4 ou mais 25% OFF. Frete grátis acima de R$ 90 pra todo o Brasil. Ver produtos",
+    "shot": "celular-01-home.jpg",
+    "ok": true,
+    "ms": 1795
+   },
+   {
+    "name": "produto",
+    "start": 1808,
+    "prazo": "Pedidos de hoje chegam no início de janeiro (até 12 dias úteis)",
+    "onHome": true,
+    "h1Ms": 1050,
+    "wallMs": 2557,
+    "title": "Camiseta E02 Run Club Off-White — Oversized Classic",
+    "price": "R$ 107,91 no pix | R$ 119,90 no cartão · ou 3x de R$ 39,97 sem juros | Cor: Off-White",
+    "comprarNaTela": [
+     {
+      "top": 1289,
+      "bottom": 1341,
+      "visible": false,
+      "vh": 664
+     },
+     {
+      "top": 604,
+      "bottom": 652,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "dialogs": [
+     "Carrinho"
+    ],
+    "shot": "celular-02-produto.jpg",
+    "full": "celular-03-produto-inteiro.jpg",
+    "ok": true,
+    "ms": 2841
+   },
+   {
+    "name": "tamanho",
+    "start": 4649,
+    "tapMs": 54,
+    "taps": 1,
+    "shot": "celular-04-tamanho.jpg",
+    "ok": true,
+    "ms": 118
+   },
+   {
+    "name": "adicionar",
+    "start": 4767,
+    "tapMs": 99,
+    "taps": 1,
+    "prazoSacola": "Pedidos de hoje chegam no início de janeiro (até 12 dias úteis)",
+    "freteSacola": "Frete grátis",
+    "finalizarNaTela": [
+     {
+      "top": 460,
+      "bottom": 516,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "shot": "celular-05-sacola.jpg",
+    "ok": true,
+    "ms": 769
+   },
+   {
+    "name": "checkout",
+    "start": 5536,
+    "formMs": 86,
+    "initiateCheckoutMs": 86,
+    "topo": "Voltar Compra segura FINALIZAR COMPRA Seu pedido · 1 peça ver R$ 107,91 no Pix 1 SEUS DADOS CPF Para a nota fiscal e o envio. CONTINUAR 2 ENTREGA Precisa de ajuda para comprar? Chama no WhatsApp R$ 107,91 no Pix CONTINUAR",
+    "shot": "celular-06-checkout-abre.jpg",
+    "full": "celular-07-checkout-inteiro.jpg",
+    "ok": true,
+    "ms": 189
+   },
+   {
+    "name": "seus-dados",
+    "start": 5725,
+    "wallMs": 478,
+    "errs": [],
+    "primeiroCampo": "document",
+    "emailAntesDoCpf": 0,
+    "focoNoEmail": true,
+    "shot": "celular-11-entrega-abre.jpg",
+    "ok": true,
+    "ms": 507
+   },
+   {
+    "name": "entrega",
+    "start": 6232,
+    "wallMs": 1799,
+    "freteAntesDoCep": true,
+    "enderecoMs": 795,
+    "freteMs": 798,
+    "etapa2": "2 ENTREGA CEP Não sei meu CEP Avenida Paulista Bela Vista · São Paulo/SP Alterar NÚMERO COMPLEMENTO Frete grátis · pedidos de hoje chegam no início de janeiro Total no Pix 10% OFF no Pix R$ 107,91 ou R$ 119,90 no cartão, em 3x de R$ 39,97 sem juros Na próxima tela, toque em Pix para pagar R$ 107,91. Também aceita e cartão Tem cupom de desconto? O pagamento abre na página segura da InfinitePay (Pix ou cartão). IR PARA O PAGAMENTO Pagamento seguro InfinitePay Troca de tamanho grátis Frete grátis Ao finalizar você concorda com nossos termos e a política de trocas.",
+    "pagarNaTela": [
+     {
+      "top": 978,
+      "bottom": 1034,
+      "visible": false,
+      "vh": 664
+     }
+    ],
+    "pagarNaTelaDigitando": [
+     {
+      "top": 978,
+      "bottom": 1034,
+      "visible": false,
+      "vh": 664
+     },
+     {
+      "top": 604,
+      "bottom": 652,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "shot": "celular-13-entrega-pronta.jpg",
+    "shotDigitando": "celular-12-entrega-digitando.jpg",
+    "full": "celular-14-entrega-inteira.jpg",
+    "ok": true,
+    "ms": 1799
+   }
+  ],
+  "pixel": [
+   {
+    "call": "init",
+    "event": "401002402350096",
+    "path": "/",
+    "t": 746
+   },
+   {
+    "call": "track",
+    "event": "PageView",
+    "path": "/",
+    "t": 746
+   },
+   {
+    "call": "track",
+    "event": "ViewContent",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic",
+    "t": 2426
+   },
+   {
+    "call": "track",
+    "event": "AddToCart",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic",
+    "t": 4817
+   },
+   {
+    "call": "track",
+    "event": "InitiateCheckout",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/checkout",
+    "t": 5622
+   }
+  ],
+  "interesse": [
+   {
+    "type": "view",
+    "t": 2427,
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic"
+   },
+   {
+    "type": "add_to_cart",
+    "t": 4818,
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic"
+   },
+   {
+    "type": "checkout_view",
+    "t": 5620,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_cpf",
+    "t": 5762,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_email",
+    "t": 6013,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_nome",
+    "t": 6088,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_celular",
+    "t": 6100,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_cep",
+    "t": 6189,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_endereco",
+    "t": 6671,
+    "path": "/checkout"
+   }
+  ],
+  "lead": 2,
+  "console": [],
+  "pageErrors": [],
+  "badResponses": [],
+  "blocked": 0,
+  "notes": [],
+  "totalMs": 8031
+ }
+]

@@ -5,6 +5,19 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 ## 18/12/2026 — newsletter ENVIADA (progressivo + CLUBE10)
 - Saiu às 09:51 (Brasília) pelo cron da Vercel: **5 enviados, 0 falhas, 0 pulados** (log `[newsletter] progressivo+CLUBE10`). Não reenvia (marca `newsletter:progressivo-clube10:v1`). Acompanhar: pedidos com cupom CLUBE10 até 21/12 e o painel do Resend (entregas e descadastros).
 
+## 18/12/2026 (manhã) — Compra de teste, simulação da jornada e ajustes do checkout (pode do dono: "Ok")
+- **Item de teste** `/produto/item-de-teste` (R$ 5,00; R$ 4,50 no Pix), oculto, `noindex`, fora da vitrine, da busca, das coleções e dos 3 feeds, sem SKU da YouDraw. **Cupom TESTE18:** frete grátis, 1 uso, até 31/12. O dono criou #1014, #1015 e #1016 (não mexer). **Depende do dono:** pagar o teste e depois apagar o item e o cupom no painel.
+- **Simulação** em `gestao/simulacao-18-12/` (`relatorio.md`; depois dos ajustes, em `depois/`). O checkout funciona e é rápido. Os 29 carrinhos do pixel são cerca de 11 pessoas, e o `InitiateCheckout` só disparava no envio até 14/12.
+- **#1011 (15/12):** a InfinitePay respondeu "Invalid checkout link params". O formato dos campos é normal, então o campo exato não aparece sem ver os valores. **Correção:** quando os parâmetros são recusados, o link sai de novo sem o pré-preenchimento do cliente. Também entraram o alerta por e-mail (1 por pedido) e o "Tentar de novo", que refaz o link do mesmo pedido; na 2ª falha aparece o WhatsApp. Nada foi reenviado ao cliente do #1011; isso depende do dono.
+- **No ar** (commit `ade3901`, conferido no celular):
+  - CPF primeiro ("Para a nota fiscal e o envio"); e-mail, nome e celular aparecem com o CPF válido;
+  - aviso da InfinitePay junto ao botão;
+  - "Pedidos de hoje chegam no início de janeiro" no produto, na sacola e na entrega;
+  - pop-up do clube só na home; sem selo "00";
+  - "Frete grátis acima de R$ 90" na faixa e nos benefícios.
+  - Nenhum texto de presente de Natal foi encontrado no site.
+- **Funil por passo:** desde 18/12, a ordem é CPF → e-mail → nome → celular (`checkout-steps.mjs`).
+
 ## 18/12/2026 — TikTok: perfil, conteúdo e pixel (sem TikTok Shop, decisão do dono)
 - **TikTok Shop fora:** a YouDraw não integra com ele, e o prazo de postagem é de cerca de 2 dias úteis.
 - **Pixel do TikTok pronto e DESLIGADO** (commit `af3bed9`): liga com `NEXT_PUBLIC_TIKTOK_PIXEL_ID` na Vercel (Production) e um redeploy. Eventos: ViewContent, AddToCart, InitiateCheckout e CompletePayment, com `event_id` `pedido-<n>`. Origem "TikTok" no card do pedido.
