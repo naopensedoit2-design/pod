@@ -42,6 +42,8 @@ export const settingsSchema = z.object({
     .default([
       { label: "Mais vendidos", href: "/produtos?ordem=mais-vendidos", highlight: false },
       { label: "Camisetas", href: "/colecao/camisetas", highlight: false },
+      { label: "Moletons", href: "/colecao/moletons", highlight: false },
+      { label: "Feminino", href: "/colecao/feminino", highlight: false },
       { label: "Acessórios", href: "/colecao/acessorios", highlight: false },
       { label: "Ver tudo", href: "/produtos", highlight: false },
       { label: "Lançamentos", href: "/produtos?novidades=1", highlight: true },

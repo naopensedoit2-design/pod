@@ -176,9 +176,10 @@ export function promoFirstDay(p: PromoPhase): string | null {
 
 // ----------------------------------------------------------------------------- regra da fase (leve N ou faixas)
 
-/** Camiseta pelo título do produto ("Camiseta …"): o que conta para o brinde e para as regras só de camisetas. */
+/** Peça de roupa pelo título ("Camiseta …", "Moletom …", "Baby Look …"): o que conta para o brinde e para as regras só de
+ * camisetas. A ecobag fica fora. */
 export function isShirt(title: string): boolean {
-  return /^camiseta/i.test(title.trim());
+  return /^(camiseta|moletom|baby look)/i.test(title.trim());
 }
 
 /** Linha do carrinho para as contas. `title`: título do produto (decide se a peça conta nas regras só de camisetas). */

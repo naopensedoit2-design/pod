@@ -1,0 +1,548 @@
+{
+ "_doc": "Fotos da loja dos lançamentos de 18/12 (photos.py). Placements = os da YouDraw (design/produtos-x-estampas/yd_novos.json).",
+ "out": "out",
+ "items": [
+  {
+   "name": "e03-texture-bege-costeiro-1-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E03-costas-off.png",
+   "placement": {
+    "x": 0.3285,
+    "y": 0.2417,
+    "width": 0.3429,
+    "height": 0.3536
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Bege Costeiro",
+   "dark": false
+  },
+  {
+   "name": "e03-texture-bege-costeiro-2-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E03-frente-off.png",
+   "placement": {
+    "x": 0.5589,
+    "y": 0.2307,
+    "width": 0.0839,
+    "height": 0.0505
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Bege Costeiro",
+   "dark": false
+  },
+  {
+   "name": "e03-texture-bege-costeiro-3-detalhe-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E03-costas-off.png",
+   "placement": {
+    "x": 0.3285,
+    "y": 0.2417,
+    "width": 0.3429,
+    "height": 0.3536
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "81",
+   "color": "Bege Costeiro",
+   "dark": false
+  },
+  {
+   "name": "e03-texture-bege-costeiro-4-detalhe-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E03-frente-off.png",
+   "placement": {
+    "x": 0.5589,
+    "y": 0.2307,
+    "width": 0.0839,
+    "height": 0.0505
+   },
+   "kind": "detail",
+   "fill": 0.55,
+   "base": "81",
+   "color": "Bege Costeiro",
+   "dark": false
+  },
+  {
+   "name": "e03-texture-preto-1-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E03-costas-preta.png",
+   "placement": {
+    "x": 0.3285,
+    "y": 0.2417,
+    "width": 0.3429,
+    "height": 0.3536
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e03-texture-preto-2-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E03-frente-preta.png",
+   "placement": {
+    "x": 0.5589,
+    "y": 0.2307,
+    "width": 0.0839,
+    "height": 0.0505
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e03-texture-preto-3-detalhe-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E03-costas-preta.png",
+   "placement": {
+    "x": 0.3285,
+    "y": 0.2417,
+    "width": 0.3429,
+    "height": 0.3536
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "81",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e03-texture-preto-4-detalhe-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E03-frente-preta.png",
+   "placement": {
+    "x": 0.5589,
+    "y": 0.2307,
+    "width": 0.0839,
+    "height": 0.0505
+   },
+   "kind": "detail",
+   "fill": 0.55,
+   "base": "81",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e07-moletom-careca-off-white-1-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E07-costas-off.png",
+   "placement": {
+    "x": 0.3359,
+    "y": 0.2255,
+    "width": 0.3282,
+    "height": 0.4628
+   },
+   "kind": "full",
+   "base": "79",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "e07-moletom-careca-off-white-2-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E07-frente-off.png",
+   "placement": {
+    "x": 0.5902,
+    "y": 0.2938,
+    "width": 0.104,
+    "height": 0.0428
+   },
+   "kind": "full",
+   "base": "79",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "e07-moletom-careca-off-white-3-detalhe-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E07-costas-off.png",
+   "placement": {
+    "x": 0.3359,
+    "y": 0.2255,
+    "width": 0.3282,
+    "height": 0.4628
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "79",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "e07-moletom-careca-off-white-4-detalhe-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E07-frente-off.png",
+   "placement": {
+    "x": 0.5902,
+    "y": 0.2938,
+    "width": 0.104,
+    "height": 0.0428
+   },
+   "kind": "detail",
+   "fill": 0.55,
+   "base": "79",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "e07-moletom-careca-preto-1-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E07-costas-preta.png",
+   "placement": {
+    "x": 0.3359,
+    "y": 0.2255,
+    "width": 0.3282,
+    "height": 0.4628
+   },
+   "kind": "full",
+   "base": "79",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e07-moletom-careca-preto-2-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E07-frente-preta.png",
+   "placement": {
+    "x": 0.5902,
+    "y": 0.2938,
+    "width": 0.104,
+    "height": 0.0428
+   },
+   "kind": "full",
+   "base": "79",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e07-moletom-careca-preto-3-detalhe-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E07-costas-preta.png",
+   "placement": {
+    "x": 0.3359,
+    "y": 0.2255,
+    "width": 0.3282,
+    "height": 0.4628
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "79",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e07-moletom-careca-preto-4-detalhe-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E07-frente-preta.png",
+   "placement": {
+    "x": 0.5902,
+    "y": 0.2938,
+    "width": 0.104,
+    "height": 0.0428
+   },
+   "kind": "detail",
+   "fill": 0.55,
+   "base": "79",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e02-moletom-capuz-off-white-1-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E02-costas-off.png",
+   "placement": {
+    "x": 0.3631,
+    "y": 0.3391,
+    "width": 0.2738,
+    "height": 0.4093
+   },
+   "kind": "full",
+   "base": "46",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "e02-moletom-capuz-off-white-2-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E02-frente-off.png",
+   "placement": {
+    "x": 0.5807,
+    "y": 0.4182,
+    "width": 0.093,
+    "height": 0.0402
+   },
+   "kind": "full",
+   "base": "46",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "e02-moletom-capuz-off-white-3-detalhe-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E02-costas-off.png",
+   "placement": {
+    "x": 0.3631,
+    "y": 0.3391,
+    "width": 0.2738,
+    "height": 0.4093
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "46",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "e02-moletom-capuz-off-white-4-detalhe-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E02-frente-off.png",
+   "placement": {
+    "x": 0.5807,
+    "y": 0.4182,
+    "width": 0.093,
+    "height": 0.0402
+   },
+   "kind": "detail",
+   "fill": 0.55,
+   "base": "46",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "e02-moletom-capuz-preto-1-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E02-costas-preta.png",
+   "placement": {
+    "x": 0.3631,
+    "y": 0.3391,
+    "width": 0.2738,
+    "height": 0.4093
+   },
+   "kind": "full",
+   "base": "46",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e02-moletom-capuz-preto-2-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E02-frente-preta.png",
+   "placement": {
+    "x": 0.5807,
+    "y": 0.4182,
+    "width": 0.093,
+    "height": 0.0402
+   },
+   "kind": "full",
+   "base": "46",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e02-moletom-capuz-preto-3-detalhe-costas",
+   "side": "back",
+   "art": "../c01-lancamento/max/E02-costas-preta.png",
+   "placement": {
+    "x": 0.3631,
+    "y": 0.3391,
+    "width": 0.2738,
+    "height": 0.4093
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "46",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "e02-moletom-capuz-preto-4-detalhe-frente",
+   "side": "front",
+   "art": "../c01-lancamento/max/E02-frente-preta.png",
+   "placement": {
+    "x": 0.5807,
+    "y": 0.4182,
+    "width": 0.093,
+    "height": 0.0402
+   },
+   "kind": "detail",
+   "fill": 0.55,
+   "base": "46",
+   "color": "Preto",
+   "dark": true
+  },
+  {
+   "name": "pista-manga-longa-off-white-1-costas",
+   "side": "back",
+   "art": "../c15-artes-do-dono/final/run-club-pista-cafe.png",
+   "placement": {
+    "x": 0.3683,
+    "y": 0.1747,
+    "width": 0.2635,
+    "height": 0.449
+   },
+   "kind": "full",
+   "base": "70",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "pista-manga-longa-off-white-2-frente",
+   "side": "front",
+   "art": "vazio.png",
+   "placement": {
+    "x": 0.5,
+    "y": 0.3,
+    "width": 0.01,
+    "height": 0.01
+   },
+   "kind": "full",
+   "base": "70",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "pista-manga-longa-off-white-3-detalhe-costas",
+   "side": "back",
+   "art": "../c15-artes-do-dono/final/run-club-pista-cafe.png",
+   "placement": {
+    "x": 0.3683,
+    "y": 0.1747,
+    "width": 0.2635,
+    "height": 0.449
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "70",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "manga-rosa-botanica-baby-look-off-white-1-costas",
+   "side": "back",
+   "art": "../c02-brasiliano/MRV-costas.png",
+   "placement": {
+    "x": 0.3089,
+    "y": 0.1535,
+    "width": 0.3822,
+    "height": 0.5057
+   },
+   "kind": "full",
+   "base": "61",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "manga-rosa-botanica-baby-look-off-white-2-frente",
+   "side": "front",
+   "art": "../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.5876,
+    "y": 0.2915,
+    "width": 0.1115,
+    "height": 0.0511
+   },
+   "kind": "full",
+   "base": "61",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "manga-rosa-botanica-baby-look-off-white-3-detalhe-costas",
+   "side": "back",
+   "art": "../c02-brasiliano/MRV-costas.png",
+   "placement": {
+    "x": 0.3089,
+    "y": 0.1535,
+    "width": 0.3822,
+    "height": 0.5057
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "61",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "manga-rosa-botanica-baby-look-off-white-4-detalhe-frente",
+   "side": "front",
+   "art": "../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.5876,
+    "y": 0.2915,
+    "width": 0.1115,
+    "height": 0.0511
+   },
+   "kind": "detail",
+   "fill": 0.55,
+   "base": "61",
+   "color": "Off White",
+   "dark": false
+  },
+  {
+   "name": "manga-rosa-botanica-baby-look-branco-1-costas",
+   "side": "back",
+   "art": "../c02-brasiliano/MRV-costas.png",
+   "placement": {
+    "x": 0.3089,
+    "y": 0.1535,
+    "width": 0.3822,
+    "height": 0.5057
+   },
+   "kind": "full",
+   "base": "61",
+   "color": "Branco",
+   "dark": false
+  },
+  {
+   "name": "manga-rosa-botanica-baby-look-branco-2-frente",
+   "side": "front",
+   "art": "../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.5876,
+    "y": 0.2915,
+    "width": 0.1115,
+    "height": 0.0511
+   },
+   "kind": "full",
+   "base": "61",
+   "color": "Branco",
+   "dark": false
+  },
+  {
+   "name": "manga-rosa-botanica-baby-look-branco-3-detalhe-costas",
+   "side": "back",
+   "art": "../c02-brasiliano/MRV-costas.png",
+   "placement": {
+    "x": 0.3089,
+    "y": 0.1535,
+    "width": 0.3822,
+    "height": 0.5057
+   },
+   "kind": "detail",
+   "fill": 0.62,
+   "base": "61",
+   "color": "Branco",
+   "dark": false
+  },
+  {
+   "name": "manga-rosa-botanica-baby-look-branco-4-detalhe-frente",
+   "side": "front",
+   "art": "../c02-brasiliano/MRV-frente.png",
+   "placement": {
+    "x": 0.5876,
+    "y": 0.2915,
+    "width": 0.1115,
+    "height": 0.0511
+   },
+   "kind": "detail",
+   "fill": 0.55,
+   "base": "61",
+   "color": "Branco",
+   "dark": false
+  }
+ ]
+}

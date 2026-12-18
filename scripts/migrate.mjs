@@ -1620,6 +1620,63 @@ async function applyYdRelinkPeito13(sql) {
   });
 }
 
+/**
+ * Lançamentos de 18/12/2026 (dono: "lance os novos itens na loja, se precisa categoria, pode criar"). 9 produtos da
+ * YouDraw viram 6 na loja (src/data/c16-produtos.json; os de mais de uma origem juntam as cores pelos SKUs): Texture,
+ * moletons Careca e Capuz Boxy, Manga Longa, Baby Look e Ecobag. Preço sem "de", em Lançamentos (is_new). Cria as
+ * categorias Moletons e Feminino e põe as duas no menu. Fotos de product-photos.json (versão c16-v1). Uma vez.
+ */
+async function applyLancamentosC16(sql) {
+  const id = "product:c16-lancamentos:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const prods = JSON.parse(readFileSync(new URL("../src/data/c16-produtos.json", import.meta.url), "utf8"));
+  const photos = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"));
+  await sql.begin(async (tx) => {
+    const cats = { camisetas: await findTshirtCategoryId(tx) };
+    for (const [slug, name, sort] of [["acessorios", "Acessórios", 20], ["moletons", "Moletons", 5], ["feminino", "Feminino", 8]]) {
+      let [c] = await tx`select id from categories where slug = ${slug} order by id limit 1`;
+      if (!c) [c] = await tx`insert into categories (name, slug, sort_order) values (${name}, ${slug}, ${sort}) returning id`;
+      cats[slug] = c.id;
+    }
+    for (const p of prods) {
+      let [prod] = await tx`select id, slug from products where yd_product_id = ${p.yd} order by id limit 1`;
+      if (!prod) {
+        const slug = await uniqueSlug(tx, p.title);
+        [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                          values (${p.title}, ${slug}, ${p.desc}, ${cats[p.cat] ?? null}, 'active', ${p.price}, null, true, ${p.yd}, now(), 'Cor', 'Tamanho') returning id, slug`;
+      }
+      for (const [i, [color, hex, size, sku, cost]] of p.rows.entries()) {
+        const [v] = await tx`select id from variants where product_id = ${prod.id} and yd_sku = ${sku} limit 1`;
+        if (v) continue;
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      }
+      const ph = photos[p.yd];
+      if (ph?.images?.length) {
+        await tx`delete from product_images where product_id = ${prod.id}`;
+        for (const [i, img] of ph.images.entries()) {
+          await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt ?? ""}, ${img.color ?? ""}, ${i})`;
+        }
+        await tx`insert into data_patches (id) values (${`product-photos:${p.yd}:${ph.version}`}) on conflict do nothing`;
+      }
+      await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
+      console.log(`[migrate] lançamentos: /produto/${prod.slug} (${p.rows.length} variações, R$ ${(p.price / 100).toFixed(2)}, ${ph?.images?.length ?? 0} fotos).`);
+    }
+    // Menu do topo: Moletons e Feminino depois de Camisetas (só se o menu salvo ainda não tem os links).
+    const [row] = await tx`select data from settings where id = 'store'`;
+    const menu = row?.data?.menu;
+    if (Array.isArray(menu)) {
+      const add = [{ label: "Moletons", href: "/colecao/moletons", highlight: false }, { label: "Feminino", href: "/colecao/feminino", highlight: false }]
+        .filter((m) => !menu.some((x) => x.href === m.href));
+      const at = menu.findIndex((x) => x.href === "/colecao/camisetas");
+      menu.splice(at >= 0 ? at + 1 : menu.length, 0, ...add);
+      await tx`update settings set data = jsonb_set(data, '{menu}', ${JSON.stringify(menu)}::jsonb) where id = 'store'`;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -1670,6 +1727,7 @@ try {
   await safeStep("skus-conferidos", () => applySkusConferidos(sql));
   await safeStep("dopamine-off-white-v2", () => applyDopamineOffWhiteV2(sql));
   await safeStep("clubs-c12", () => applyClubsC12(sql));
+  await safeStep("lancamentos-c16", () => applyLancamentosC16(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
   await applyProductPhotos(sql);
   await applyProductFixes(sql);

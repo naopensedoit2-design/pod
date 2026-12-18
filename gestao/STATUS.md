@@ -2,6 +2,14 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 18/12/2026 — Lançamentos: 6 produtos novos na loja (pode do dono: "lance os novos itens")
+- **Loja:** patch `product:c16-lancamentos:v1` (dados em `src/data/c16-produtos.json`, fotos em `public/products/c16/`, versão `c16-v1`). Todos ativos, em Lançamentos, sem preço "de".
+  - Camiseta E03 Nothing to Prove — Oversized Texture (Bege Costeiro e Preto) R$ 199,90; Moletom E07 Chess Dept. — Careca (Off-White e Preto) R$ 229,90; Moletom E02 Run Club — Capuz Boxy (Off-White e Preto) R$ 349,90; Camiseta Lento Run Club Pista — Manga Longa R$ 169,90; Baby Look Manga Rosa Botânica (Off-White e Branca) R$ 129,90; Ecobag Espresso Yourself R$ 69,90.
+  - Categorias novas: Moletons e Feminino (no menu, depois de Camisetas). A ecobag fica em Acessórios.
+  - Fotos com `design/tools/photos.py` (job em `design/c16-lancamento/job.json`): costas, frente e detalhes por cor; a ecobag usa o mockup.
+- **Promoção:** moletom e baby look passam a contar no desconto progressivo e no brinde, como as camisetas (`isShirt` em `src/lib/promo.ts`). A ecobag continua fora.
+- **Atenção:** a E03 Preto, o Moletom E07 Preto e o Moletom E02 Preto são produtos irmãos na YouDraw, ligados pelos SKUs e não por id. Não usar "Importar todos" no painel, porque duplicaria esses produtos.
+
 ## 18/12/2026 (madrugada) — Peito a 13 cm: troca concluída (pode do dono: "Pode religar")
 - **Loja religada aos 16 produtos novos:** commit `2b1ea6f`, deploy READY. O patch `yd-product-relink:peito13:v1` trocou `products.yd_product_id`, copiou os `data_patches` e atualizou os manifestos (catalog-sync, fotos e correções).
   - Log: 13 produtos religados; o catalog-sync disse "nada a fazer"; nada foi reimportado nem duplicado.
