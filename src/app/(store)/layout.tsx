@@ -33,7 +33,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
       <StoreHeader settings={settings} />
       <main className="min-h-[50vh]">{children}</main>
       <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
-      <CartDrawer pricing={pricing} suggestions={suggestions} />
+      <CartDrawer pricing={pricing} suggestions={suggestions} deliveryDaysMax={settings.sales.deliveryDaysMax} />
       {/* usePathname no popup: no Suspense para não travar a pré-renderização (Cache Components) */}
       {settings.club.popupEnabled && (
         <Suspense fallback={null}>

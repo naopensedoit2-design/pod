@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { cn } from "@/lib/format";
+import { cn, formatBRL } from "@/lib/format";
 import {
   GIFT,
   bundleMissing,
@@ -152,10 +152,10 @@ function Rotator({ items, step, className }: { items: ReactNode[]; step: number;
  * O BRASIL", sem contador. No progressivo: "DESCONTO PROGRESSIVO: 2 PEÇAS 15% · 3 PEÇAS 20% + ECOBAG · 4 OU MAIS 25%".
  * Sem promoção: `children` (faixas configuradas no painel).
  */
-export function PromoTopBar({ children }: { children?: ReactNode }) {
+export function PromoTopBar({ children, freeShippingFromCents = 0 }: { children?: ReactNode; freeShippingFromCents?: number }) {
   const promo = usePromo();
   if (!promo) return <>{children}</>;
-  if (promo.bundle?.kind === "tiers") return <TiersBar promo={promo} rule={promo.bundle} />;
+  if (promo.bundle?.kind === "tiers") return <TiersBar promo={promo} rule={promo.bundle} freeFrom={freeShippingFromCents} />;
   if (promo.bundle) return <BundleBar promo={promo} rule={promo.bundle} />;
   if (promo.endsAt != null) return <CountdownBar promo={promo} endsAt={promo.endsAt} />;
   return <>{children}</>;
@@ -293,9 +293,11 @@ function stepText(s: TierStep, pct: string) {
  * Faixa do desconto progressivo. Desktop: as faixas numa linha (frete grátis e o último dia nas telas largas).
  * Celular: "até 25% off", as primeiras faixas e a última com o frete se alternam (3,5 s cada).
  */
-function TiersBar({ promo, rule }: { promo: PromoPhase; rule: TiersRule }) {
+function TiersBar({ promo, rule, freeFrom }: { promo: PromoPhase; rule: TiersRule; freeFrom: number }) {
   const t = useNow();
-  const step = t ? Math.floor(t / 3500) % 3 : 0;
+  const step = t ? Math.floor(t / 3500) % 4 : 0;
+  // Mesmo texto da sacola (TrustSeals): o frete grátis tem piso (a ecobag sozinha paga frete), então a faixa diz qual.
+  const acima = freeFrom > 0 ? ` acima de ${formatBRL(freeFrom).replace(/,00$/, "")}` : "";
   const steps = tierSteps(rule);
   const top = steps[steps.length - 1];
   const lastDay = promoLastDay(promo);
@@ -305,7 +307,7 @@ function TiersBar({ promo, rule }: { promo: PromoPhase; rule: TiersRule }) {
     <Link
       href="/produtos"
       className="group block bg-black text-cream"
-      aria-label={`${promo.label}${lastDay ? ` até ${lastDay}` : ""}: ${tiersText(rule, true)}. Frete grátis pra todo o Brasil. Ver produtos`}
+      aria-label={`${promo.label}${lastDay ? ` até ${lastDay}` : ""}: ${tiersText(rule, true)}. Frete grátis${acima} pra todo o Brasil. Ver produtos`}
     >
       <div className="font-wide mx-auto flex h-11 max-w-[1600px] items-center justify-center gap-2.5 px-4 uppercase lg:px-12">
         <LiveDot />
@@ -320,7 +322,7 @@ function TiersBar({ promo, rule }: { promo: PromoPhase; rule: TiersRule }) {
           ))}
           <span className="hidden h-[3px] w-[3px] shrink-0 rounded-full bg-brand xl:inline-block" aria-hidden />
           <span className="hidden xl:inline">
-            <strong className="font-extrabold text-cream">Frete grátis</strong>
+            <strong className="font-extrabold text-cream">Frete grátis{acima}</strong>
             {lastDay && <span className="text-cream/55"> · até {lastDay}</span>}
           </span>
           <span className="ml-1 hidden text-cream/40 transition-colors group-hover:text-cream 2xl:inline" aria-hidden>
@@ -344,7 +346,11 @@ function TiersBar({ promo, rule }: { promo: PromoPhase; rule: TiersRule }) {
               ))}
             </span>,
             <span key="t" className="text-cream">
-              {stepText(top, "font-extrabold text-brand")} · Frete <span className="text-brand">grátis</span>
+              {stepText(top, "font-extrabold text-brand")}
+            </span>,
+            <span key="g" className="text-cream">
+              Frete <span className="text-brand">grátis</span>
+              {acima}
             </span>,
           ]}
         />

@@ -136,7 +136,7 @@ export const PROMO_PHASES: readonly PromoPhase[] = [
       eyebrow: "Fim de ano",
       title:
         "Desconto progressivo de fim de ano, até 31/12: 2 peças 15% off, 3 peças 20% off e ecobag de brinde, 4 ou mais 25% off, frete grátis para todo o Brasil. Três pessoas de costas vestindo as camisetas Dopamine azul royal, Espresso Yourself e Long Coffee Zero Hurry",
-      subtitle: "Frete grátis pra todo o Brasil",
+      subtitle: "Frete grátis acima de R$ 90 pra todo o Brasil",
       ctaLabel: "Montar meu kit",
       href: "/produtos",
       imageDesktop: "/banners/hero-1-progressivo-v3-desktop.jpg",

@@ -37,7 +37,7 @@ Prints nesta pasta (`celular-*`, `desktop-*`); tempos e textos em `medidas-*.jso
    - mandar um aviso por e-mail ao dono a cada `checkout_error`;
    - incluir no teste de fumaça diário a criação do link, sem pagar.
 
-2. **Prazo em dezembro.** "Chega em até 12 dias úteis" aparece no produto e na Entrega. Quem compra hoje (18/12) recebe por volta de 06/01. No fim de ano, quem pensa em presente desiste ao ler isso, e os anúncios rodam justamente agora.
+2. **Prazo em dezembro.** "Chega em até 12 dias úteis" aparece no produto e na Entrega. Quem compra hoje (18/12) recebe por volta de 07/01. No fim de ano, quem pensa em presente desiste ao ler isso, e os anúncios rodam justamente agora.
    **Correção sugerida:**
    - dizer de frente, no anúncio e no produto, que a peça chega em janeiro;
    - oferecer um cartão-presente digital para entregar no Natal;

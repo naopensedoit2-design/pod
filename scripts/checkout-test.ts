@@ -6,10 +6,13 @@ import type { Order, OrderItem } from "../src/db/schema";
 import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminderEmail } from "../src/lib/email-templates";
 import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
+import { createCheckoutLink } from "../src/lib/infinitepay";
 import { posVendaConfig } from "../src/lib/pos-venda";
 import { CHECKOUT_STEPS, CHECKOUT_STEP_TYPES, STEP_PAGAR, stepOfField, stepsFromForm } from "../src/lib/checkout-steps.mjs";
 import { comoData } from "../src/lib/growth-queries.mjs";
-import { isValidCpf } from "../src/lib/format";
+import { formatCpf, isValidCpf } from "../src/lib/format";
+import { STEP1_FIELDS, showContactFields } from "../src/lib/checkout-fields";
+import { arrivalDate, arrivalText } from "../src/lib/arrival";
 import { createSafeStorage } from "../src/lib/safe-storage";
 import { parseSettings } from "../src/lib/settings-schema";
 
@@ -220,7 +223,7 @@ const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof payme
 
 // --- "último passo" do checkout (src/lib/checkout-steps.mjs)
 {
-  check("passos: ordem da tela e tipo de evento de cada um", CHECKOUT_STEPS.map((x) => x.type), ["checkout_passo_email", "checkout_passo_nome", "checkout_passo_celular", "checkout_passo_cpf", "checkout_passo_cep", "checkout_passo_endereco"]);
+  check("passos: ordem da tela e tipo de evento de cada um", CHECKOUT_STEPS.map((x) => x.type), ["checkout_passo_cpf", "checkout_passo_email", "checkout_passo_nome", "checkout_passo_celular", "checkout_passo_cep", "checkout_passo_endereco"]);
   check("passos: o degrau final é o 'checkout' de sempre", [STEP_PAGAR.type, CHECKOUT_STEP_TYPES.includes("checkout")], ["checkout", false]);
   check("campo → passo", ["email", "name", "phone", "document", "cep", "street", "number", "complement", "neighborhood", "city", "state", "couponInput"].map((id) => stepOfField(id)), ["email", "nome", "celular", "cpf", "cep", "endereco", "endereco", "endereco", "endereco", "endereco", "endereco", null]);
   const vazio = { email: "", name: "", phone: "", document: "", cep: "", street: "", number: "" };
@@ -233,4 +236,62 @@ const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof payme
   check("comoData aceita Date e texto do banco, e recusa lixo", [comoData(new Date("2026-12-14T05:46:53.980Z"))?.toISOString(), comoData("2026-12-14T05:46:53.980Z")?.toISOString(), comoData("2026-12-14 05:46:53.98+00")?.toISOString(), comoData(null), comoData("lixo")], ["2026-12-14T05:46:53.980Z", "2026-12-14T05:46:53.980Z", "2026-12-14T05:46:53.980Z", null, null]);
 }
 
-console.log(`\n${n} conferências ok.`);
+// --- CPF primeiro (18/12): ordem da etapa 1, máscara, validação e quando e-mail, nome e celular aparecem
+{
+  check("etapa 1 começa pelo CPF", [...STEP1_FIELDS], ["document", "email", "name", "phone"]);
+  check("máscara do CPF enquanto digita", ["111", "1114447", "11144477735", "111.444.777-3599"].map(formatCpf), ["111", "111.444.7", "111.444.777-35", "111.444.777-35"]);
+  check("CPF válido e inválido", [isValidCpf("111.444.777-35"), isValidCpf("111.444.777-34"), isValidCpf("111.111.111-11"), isValidCpf("")], [true, false, false, false]);
+  const vazio = { document: "", email: "", name: "", phone: "" };
+  check("sem CPF: e-mail, nome e celular escondidos", showContactFields(vazio, {}, isValidCpf), false);
+  check("CPF pela metade ou errado: continuam escondidos", [showContactFields({ ...vazio, document: "111.444.7" }, {}, isValidCpf), showContactFields({ ...vazio, document: "111.444.777-34" }, {}, isValidCpf)], [false, false]);
+  check("CPF completo e válido: aparecem", showContactFields({ ...vazio, document: "111.444.777-35" }, {}, isValidCpf), true);
+  check("e-mail já preenchido (aparelho ou preenchimento automático): aparecem mesmo sem CPF", showContactFields({ ...vazio, email: "teste@example.com" }, {}, isValidCpf), true);
+  check("erro no e-mail a mostrar: aparecem", showContactFields(vazio, { email: "Informe seu e-mail." }, isValidCpf), true);
+}
+
+// --- prazo em época do mês (src/lib/arrival.ts): sem data exata, pulando fim de semana e feriado
+{
+  const brt = (s: string) => new Date(`${s}T12:00:00-03:00`).getTime();
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  check("18/12 + 12 dias úteis (pula fins de semana, 25/12 e 01/01) = 07/01", iso(arrivalDate(brt("2026-12-18"), 12)), "2027-01-07");
+  check("18/12 → início de janeiro", arrivalText(brt("2026-12-18"), 12), "Pedidos de hoje chegam no início de janeiro");
+  check("02/12 → meados de dezembro", arrivalText(brt("2026-12-02"), 12), "Pedidos de hoje chegam em meados de dezembro");
+  check("12/01 → fim de janeiro", arrivalText(brt("2027-01-12"), 12), "Pedidos de hoje chegam no fim de janeiro");
+  check("23h59 de 18/12 em Brasília ainda é 18/12", iso(arrivalDate(new Date("2026-12-18T23:59:00-03:00").getTime(), 1)), "2026-12-21");
+  check("sem prazo configurado: nada", [arrivalText(brt("2026-12-18"), 0), arrivalText(brt("2026-12-18"), null)], [null, null]);
+  check("sem palavras proibidas", /produ|sob demanda|sob encomenda|natal|presente/i.test(arrivalText(brt("2026-12-18"), 12) ?? ""), false);
+}
+
+// --- link de pagamento: a InfinitePay recusou os parâmetros (#1011) → tenta uma vez sem o pré-preenchimento do cliente
+void (async () => {
+  const calls: Record<string, unknown>[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (_url: string, init: { body: string }) => {
+    const b = JSON.parse(init.body) as Record<string, unknown>;
+    calls.push(b);
+    if (b.customer) return new Response(JSON.stringify({ message: "Invalid checkout link params" }), { status: 422 });
+    return new Response(JSON.stringify({ url: "https://checkout.infinitepay.io/x" }), { status: 200 });
+  }) as unknown as typeof fetch;
+  try {
+    const input = {
+      orderNsu: "1",
+      items: [{ description: "E01 · Branco Gelo / P", quantity: 1, priceCents: 13990 }],
+      redirectUrl: "https://example.com/r",
+      webhookUrl: "https://example.com/w",
+      customer: { name: "Teste Simulacao", email: "teste@example.com", phone: "+5511999990000" },
+      address: { cep: "01310100", street: "Av", number: "1", neighborhood: "B", city: "C", state: "SP" },
+      pixDiscountPercent: 10,
+      installmentsNoInterest: 3,
+    };
+    const r = await createCheckoutLink({ handle: "loja", apiKey: "" }, input);
+    check("link: recusado com cliente, sai sem ele", [r.url, calls.length, "customer" in calls[1], "address" in calls[1], (calls[1].items as unknown[]).length], ["https://checkout.infinitepay.io/x", 2, false, false, 1]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+})().then(
+  () => console.log(`\n${n} conferências ok.`),
+  (err) => {
+    console.error(err);
+    process.exit(1);
+  },
+);

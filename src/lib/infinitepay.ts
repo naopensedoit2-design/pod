@@ -126,6 +126,15 @@ export async function createCheckoutLink(
     if (opts.discounts.pix <= 0) delete opts.discounts;
     res = await post();
   }
+  // Pedido #1011 (15/12): "Invalid checkout link params". Cliente e endereço são só pré-preenchimento da página da InfinitePay
+  // (require_delivery_address: false; o pedido se liga pelo order_nsu): se ela recusar os parâmetros, tenta uma vez sem eles,
+  // e a pessoa digita lá. Um dado fora do formato que ela espera (telefone, endereço) não pode mais impedir o pagamento.
+  if (!res.ok && res.status >= 400 && res.status < 500 && (body.customer || body.address)) {
+    console.warn(`[infinitepay] parâmetros recusados (HTTP ${res.status}); tentando sem o pré-preenchimento do cliente:`, (await res.text()).slice(0, 200));
+    delete body.customer;
+    delete body.address;
+    res = await post();
+  }
   const text = await res.text();
   let json: Record<string, unknown> | null = null;
   try {

@@ -24,12 +24,13 @@ function markSeen() {
   document.cookie = `${KEY}=1; max-age=${DAYS * 86400}; path=/; samesite=lax`;
 }
 
-/** "Entre pro clube": saída pelo topo no desktop; no celular após 25 s ou 50% de rolagem. Uma vez a cada 7 dias. */
+/** "Entre pro clube", só na home: saída pelo topo no desktop; no celular após 25 s ou 50% de rolagem. Uma vez a cada 7 dias. */
 export function ClubPopup({ percent }: { percent: number }) {
   const pathname = usePathname();
   const cartOpen = useCart((s) => s.open);
   const [open, setOpen] = useState(false);
-  const blocked = pathname.startsWith("/checkout") || pathname.startsWith("/pedido") || cartOpen;
+  // Só na home (18/12, aprovado pelo dono): nunca no produto, na sacola, no checkout nem no pedido, onde interrompia a compra.
+  const blocked = pathname !== "/" || cartOpen;
 
   useEffect(() => {
     if (blocked || open || seen()) return;

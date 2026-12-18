@@ -654,6 +654,20 @@ async function reportPedidos(sql) {
     const msg = String(f.message ?? "").replace(/[^\s@"']+@[^\s@"']+/g, "<e-mail>").replace(/\d{5,}/g, "<n>").slice(0, 400);
     console.log(`[pedidos] falha no link #${f.number} @${f.t}: ${msg}`);
   }
+  // Formato (nunca o valor) dos campos que vão para a InfinitePay nos pedidos com falha: o que ela pode ter recusado
+  const formas = await sql`
+    select o.number,
+           length(regexp_replace(o.phone, '\\D', '', 'g'))::int as tel_digitos, left(regexp_replace(o.phone, '\\D', '', 'g'), 2) = '55' as tel_55,
+           array_length(regexp_split_to_array(trim(o.name), '\\s+'), 1)::int as nome_palavras, length(o.name)::int as nome_len,
+           o.name ~ '[^[:alpha:][:space:]''.-]' as nome_simbolo, o.email ~ '[A-Z]' as email_maiuscula, o.email ~ '\\s' as email_espaco,
+           length(regexp_replace(o.cep, '\\D', '', 'g'))::int as cep_digitos, length(o.street)::int as rua_len,
+           o.street_number ~ '^\\d+$' as numero_so_digitos, length(o.street_number)::int as numero_len,
+           length(o.complement)::int as compl_len, length(o.neighborhood)::int as bairro_len, length(o.city)::int as cidade_len, o.state
+    from orders o where exists (select 1 from order_events e where e.order_id = o.id and e.type = 'checkout_error') and o.created_at >= ${desde}`;
+  for (const f of formas) {
+    const { number, ...forma } = f;
+    console.log(`[pedidos] formato dos campos #${number}: ${JSON.stringify(forma)}`);
+  }
   const dias = await sql`
     select to_char(created_at at time zone 'America/Sao_Paulo', 'DD/MM') as dia, type,
            count(distinct session_id)::int as sessoes, count(*)::int as eventos
@@ -828,6 +842,31 @@ async function applyTesteDeCompra18(sql) {
     `[migrate] teste 18/12: item-de-teste ${p?.status ?? "não existe"} R$ ${((p?.price_cents ?? 0) / 100).toFixed(2)} · ` +
       `cupom TESTE18 ${c ? `${c.type} ${c.used_count}/${c.max_uses} até ${c.fim} ${c.is_active ? "ativo" : "inativo"}` : "não existe"}`,
   );
+}
+
+/**
+ * Frete alinhado (18/12, aprovado pelo dono): a faixa de benefícios dizia "Frete grátis pra todo o Brasil", mas a sacola
+ * diz "Frete grátis acima de R$ 90" (a ecobag sozinha paga frete). A faixa passa a dizer o piso, lido das configurações. Uma vez.
+ */
+async function applyFreteAlinhado(sql) {
+  const id = "store:frete-alinhado:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const [row] = await sql`select data from settings where id = 'store'`;
+  const bars = row?.data?.bars;
+  const piso = Number(row?.data?.sales?.freeShippingThresholdCents ?? 0);
+  let n = 0;
+  if (Array.isArray(bars?.benefits) && piso > 0) {
+    const reais = (piso / 100).toFixed(2).replace(".", ",").replace(/,00$/, "");
+    bars.benefits = bars.benefits.map((b) => {
+      if (!/frete grátis/i.test(b?.strong ?? "") || !/todo o brasil/i.test(b?.text ?? "")) return b;
+      n++;
+      return { ...b, text: `acima de R$ ${reais} pra todo o Brasil` };
+    });
+    if (n) await sql`update settings set data = jsonb_set(data, '{bars}', (${JSON.stringify(bars)})::text::jsonb), updated_at = now() where id = 'store'`;
+  }
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(`[migrate] frete alinhado: ${n} benefício(s) com o piso do frete grátis.`);
 }
 
 /** C15 (15/12): os 5 produtos novos entraram com "de R$ 179,90"; a loja não usa preço "de" nas Classic. Tira, uma vez. */
@@ -1787,6 +1826,7 @@ try {
   await safeStep("prazo-12", () => applyPrazo12(sql));
   await safeStep("teste-de-compra", () => applyTesteDeCompra(sql));
   await safeStep("teste-de-compra-18-12", () => applyTesteDeCompra18(sql));
+  await safeStep("frete-alinhado", () => applyFreteAlinhado(sql));
   await safeStep("c15-sem-de", () => applyC15SemDe(sql));
   await safeStep("c15-novos", () => applyC15Novos(sql));
   await safeStep("e02-mais-vendida", () => applyE02MaisVendida(sql));

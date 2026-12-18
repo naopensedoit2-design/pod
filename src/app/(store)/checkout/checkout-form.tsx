@@ -15,7 +15,9 @@ import { stepOfField, stepsFromForm, type CheckoutStepKey } from "@/lib/checkout
 import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf, onlyDigits, whatsappHref } from "@/lib/format";
 import { bundleMissing, quoteCart, type QuoteCoupon } from "@/lib/promo";
 import { safeLocal } from "@/lib/safe-storage";
-import { checkCouponAction, createOrderAction, type CheckoutResult } from "../actions";
+import { useArrivalText } from "@/components/store/arrival";
+import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
+import { checkCouponAction, createOrderAction, ensurePaymentLinkAction, type CheckoutResult } from "../actions";
 
 type Form = {
   email: string;
@@ -41,7 +43,7 @@ const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
  */
 type Step = 1 | 2;
 const STEP_FIELDS = {
-  1: ["email", "name", "phone", "document"],
+  1: STEP1_FIELDS,
   2: ["cep", "street", "number", "neighborhood", "city", "state"],
 } as const satisfies Record<1 | 2, readonly (keyof Form)[]>;
 const stepOf = (k: string): 1 | 2 => ((STEP_FIELDS[1] as readonly string[]).includes(k) ? 1 : 2);
@@ -87,7 +89,7 @@ function goToStep(step: Step) {
   el.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
 }
 
-const FIELD_ORDER = ["email", "name", "phone", "document", "cep", "street", "number", "complement", "neighborhood", "city", "state"] as const;
+const FIELD_ORDER = ["document", "email", "name", "phone", "cep", "street", "number", "complement", "neighborhood", "city", "state"] as const;
 
 /** Sem resposta do servidor por tanto tempo: o aviso "está demorando" aparece. */
 const SLOW_AFTER_MS = 8_000;
@@ -95,13 +97,14 @@ const SLOW_AFTER_MS = 8_000;
 const GIVE_UP_AFTER_MS = 30_000;
 
 /** Falha no envio do pedido que não é de um campo: o que mostrar e se o "Tentar de novo" adianta. */
-type Failure = { kind: "offline" | "slow" | "changed" | "link" | "server" | "other"; message: string; retry: boolean };
+type Failure = { kind: "offline" | "slow" | "changed" | "link" | "server" | "other"; message: string; retry: boolean; contact?: boolean };
 
 const FAILURE_TEXT = {
   offline: "Sem conexão agora. Seus dados continuam aqui: toque em “Tentar de novo” quando a internet voltar.",
   slow: "O pagamento está demorando para abrir. Seus dados continuam aqui: toque em “Tentar de novo”.",
   changed: "Os valores do seu pedido mudaram (promoção ou preço). O novo total já está na tela: confira e toque em “Tentar de novo”.",
-  link: "Não conseguimos abrir o pagamento agora. Seus dados estão salvos: toque em “Tentar de novo” ou fale com a gente.",
+  link: "Não conseguimos abrir o pagamento agora. Seu pedido e seus dados estão salvos: toque em “Tentar de novo”.",
+  linkAgain: "O pagamento ainda não abriu. Seu pedido está guardado: chame a gente no WhatsApp que a gente resolve com você agora.",
 } as const;
 
 /** O CPF nunca fica gravado no aparelho (celular compartilhado): tudo o mais do formulário segue como estava. */
@@ -218,7 +221,8 @@ function SubmitFailure({
   ref?: React.Ref<HTMLDivElement>;
 }) {
   const neutral = failure.kind === "changed";
-  const showWhatsApp = Boolean(waHref) && !neutral;
+  // Falha do link de pagamento: o contato aparece na segunda falha (a primeira oferece só "Tentar de novo").
+  const showWhatsApp = Boolean(waHref) && !neutral && (failure.kind !== "link" || Boolean(failure.contact));
   return (
     <div
       ref={ref}
@@ -296,6 +300,7 @@ export function CheckoutForm({
   testMode,
   whatsapp,
   delivery,
+  deliveryDaysMax,
 }: {
   pricing: PricingConfig;
   testMode: boolean;
@@ -303,6 +308,8 @@ export function CheckoutForm({
   whatsapp: string;
   /** Prazo sem CEP ("10 a 15"), das Configurações → Vendas e frete; null = não mostra. */
   delivery: string | null;
+  /** Teto do prazo em dias úteis (Configurações): vira "pedidos de hoje chegam no início de janeiro". */
+  deliveryDaysMax?: number;
 }) {
   const router = useRouter();
   const promo = usePromo();
@@ -349,6 +356,9 @@ export function CheckoutForm({
   const mainButtonRef = useRef<HTMLButtonElement>(null);
   const [mainButtonVisible, setMainButtonVisible] = useState(false);
   const viewedCheckout = useRef(false);
+  const arrivalLine = useArrivalText(quote?.days ?? deliveryDaysMax);
+  /** Pedido criado cujo link falhou: o "Tentar de novo" refaz só o link dele. */
+  const linkToken = useRef<string | null>(null);
   // "Último passo" do checkout (src/lib/checkout-steps.mjs): até que campo a pessoa chegou, sem dado pessoal (só o passo, o id
   // anônimo da sessão e o produto). Cada passo sai uma vez por carga da página; o servidor também guarda um por sessão a cada 6 h.
   const stepsSent = useRef(new Set<CheckoutStepKey>());
@@ -475,6 +485,8 @@ export function CheckoutForm({
     // CPF: com os 11 números digitados, já confere (a pessoa vê o erro antes de sair do campo)
     if (k === "document" && onlyDigits(v).length === 11) {
       setErrors((er) => ({ ...er, document: isValidCpf(v) ? "" : "O CPF não parece certo. Confira os 11 números." }));
+      // CPF certo e e-mail ainda vazio: o cursor já vai para o e-mail, que acabou de aparecer logo abaixo
+      if (isValidCpf(v) && !form.email.trim()) window.setTimeout(() => document.getElementById("email")?.focus(), 0);
     } else if (errors[k]) setErrors((er) => ({ ...er, [k]: "" }));
   };
 
@@ -629,8 +641,36 @@ export function CheckoutForm({
   }
 
   /** Mostra uma falha que não é de campo, perto do botão (o efeito abaixo rola até ela). */
-  function showFailure(kind: Failure["kind"], message: string, retry: boolean) {
-    setFailure({ kind, message, retry });
+  function showFailure(kind: Failure["kind"], message: string, retry: boolean, contact = false) {
+    setFailure({ kind, message, retry, contact });
+  }
+
+  /**
+   * "Tentar de novo" depois de o link falhar: o pedido já existe, então só refaz o link dele (sem pedido novo).
+   * Falhou de novo: a mensagem passa a oferecer o WhatsApp.
+   */
+  async function retryLink(token: string) {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    submitted.current = true;
+    setSubmitting(true);
+    setFailure(null);
+    let r: Awaited<ReturnType<typeof ensurePaymentLinkAction>>;
+    try {
+      r = await ensurePaymentLinkAction(token);
+    } catch {
+      r = { ok: false, error: FAILURE_TEXT.linkAgain };
+    }
+    if (r.ok) {
+      setSubmitting(true);
+      window.location.href = r.url;
+      return;
+    }
+    inFlight.current = false;
+    submitted.current = false;
+    setSubmitting(false);
+    if (r.paid) router.push(`/pedido/${token}`);
+    else showFailure("link", FAILURE_TEXT.linkAgain, true, true);
   }
 
   /** Cria o pedido e leva à InfinitePay. Também é o "Tentar de novo": roda de novo do começo, com os valores da tela. */
@@ -730,7 +770,10 @@ export function CheckoutForm({
     }
     // Erro geral: o aviso aparece em cima do botão, onde a pessoa está olhando, com "Tentar de novo" quando adianta.
     if (res.refresh) showFailure("changed", FAILURE_TEXT.changed, true);
-    else if (res.kind === "link") showFailure("link", FAILURE_TEXT.link, true);
+    else if (res.kind === "link") {
+      linkToken.current = res.token ?? null;
+      showFailure("link", FAILURE_TEXT.link, true);
+    }
     else showFailure("other", res.error, false);
   }
 
@@ -756,13 +799,22 @@ export function CheckoutForm({
   const fieldOk = (k: keyof Form) => Boolean(form[k].trim()) && !localErrors[k];
   const suggestion = emailSuggestion(form.email);
   const step1Ready = stepErrors(form, 1).length === 0;
+  // E-mail, nome e celular aparecem com o CPF válido, ou se já têm algo (dados guardados no aparelho, erro a mostrar).
+  const showContact = showContactFields(form, errors, isValidCpf);
   // A Entrega é a última etapa (o botão dela já leva ao pagamento): só fica "pronta" a etapa 1.
   const stateOf = (s: 1 | 2): "open" | "done" | "next" => (step === s ? "open" : s === 1 && step1Ready ? "done" : "next");
   const lookupHere = cepLookup?.cep === cepDigits ? cepLookup : null;
   /** Campo de endereço que veio do CEP e fica no cartão (sem "Alterar"); o que não veio vira campo para digitar. */
   const inCard = (k: keyof CepAddress) => !editAddress && lookupHere?.status === "found" && Boolean(lookupHere.filled[k]) && Boolean(form[k].trim());
   const showAddress = cepDigits.length === 8 && lookupHere != null && lookupHere.status !== "loading";
-  const deliveryLine = quote?.days ? `chega em até ${daysText(quote.days)}` : delivery ? `chega em ${delivery}` : "";
+  const arrival = arrivalLine;
+  const deliveryLine = arrival
+    ? `${arrival.charAt(0).toLowerCase()}${arrival.slice(1)}`
+    : quote?.days
+      ? `chega em até ${daysText(quote.days)}`
+      : delivery
+        ? `chega em ${delivery}`
+        : "";
   const shippingLabel = quote ? (shipping === 0 ? "Frete grátis" : `Frete ${formatBRL(shipping)}`) : freeShipping ? "Frete grátis" : "";
   // "em 3x de R$ 39,97 sem juros" (só quando há parcelas; com 1x a linha do cartão já basta)
   const cardInstallments = /^ou \d+x de /.test(p.installmentLabel) ? `em ${p.installmentLabel.slice(3)}` : "";
@@ -893,6 +945,20 @@ export function CheckoutForm({
           <StepTitle n={1} title="Seus dados" state={stateOf(1)} onEdit={() => showStep(1)} />
           {step === 1 ? (
             <div className="mt-4 space-y-4">
+              {/* CPF primeiro e em destaque (pedido do dono, 18/12): é o dado que mais trava, então vem antes, com o porquê.
+                  Sem código padrão de preenchimento automático: "off" evita que o navegador ponha ali o telefone (e que o CPF
+                  fique no histórico do aparelho). Com o CPF completo e válido, e-mail, nome e celular aparecem logo abaixo
+                  (e o preenchimento automático do celular age neles ao tocar no e-mail). */}
+              <div className="border-2 border-neutral-900 p-3">
+                {input(
+                  "document",
+                  "CPF",
+                  { inputMode: "numeric", autoComplete: "off", enterKeyHint: "next", required: true, placeholder: "000.000.000-00", maxLength: 14 },
+                  { hint: "Para a nota fiscal e o envio." },
+                )}
+              </div>
+              {showContact && (
+              <>
               {input(
                 "email",
                 "E-mail",
@@ -921,13 +987,7 @@ export function CheckoutForm({
                 saveLead();
               } })}
               {input("phone", "Celular (WhatsApp)", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true, placeholder: "(11) 99999-9999" }, { hint: "Para avisar sobre a entrega." })}
-              {/* CPF não tem código padrão de preenchimento automático: "off" evita que o navegador ponha ali o telefone (e que
-                  o CPF fique guardado no histórico de campos do aparelho). A tecla do teclado é "Concluir": fecha o teclado. */}
-              {input(
-                "document",
-                "CPF",
-                { inputMode: "numeric", autoComplete: "off", enterKeyHint: "done", required: true, placeholder: "000.000.000-00" },
-                { hint: "Para registrar o envio no seu nome." },
+              </>
               )}
               <button ref={mainButtonRef} type="button" onClick={continueToDelivery} className={primaryButton}>
                 Continuar
@@ -1152,8 +1212,9 @@ export function CheckoutForm({
                     Modo de teste: a InfinitePay ainda não está configurada. O pagamento será simulado.
                   </p>
                 )}
-                {failure && <SubmitFailure ref={failureRef} failure={failure} waHref={waHref} busy={submitting} onRetry={() => void send()} />}
-                <button ref={mainButtonRef} type="submit" disabled={submitting || !hydrated || !lines.length} className={cn(primaryButton, "mt-4")}>
+                {failure && <SubmitFailure ref={failureRef} failure={failure} waHref={waHref} busy={submitting} onRetry={() => void (failure.kind === "link" && linkToken.current ? retryLink(linkToken.current) : send())} />}
+                <p className="mt-4 text-[15px] text-neutral-700">O pagamento abre na página segura da InfinitePay (Pix ou cartão).</p>
+                <button ref={mainButtonRef} type="submit" disabled={submitting || !hydrated || !lines.length} className={cn(primaryButton, "mt-3")}>
                   {submitting ? "Abrindo pagamento…" : "Ir para o pagamento"}
                 </button>
                 {submitting && slowNotice && (

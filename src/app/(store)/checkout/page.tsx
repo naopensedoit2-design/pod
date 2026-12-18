@@ -20,6 +20,7 @@ export default async function CheckoutPage() {
         testMode={isPaymentTestMode(settings)}
         whatsapp={settings.company.whatsapp}
         delivery={deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax)}
+        deliveryDaysMax={settings.sales.deliveryDaysMax}
       />
     </>
   );

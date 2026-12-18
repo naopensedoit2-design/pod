@@ -23,7 +23,7 @@ export function StoreHeader({ settings }: { settings: StoreSettings }) {
         </div>
       )}
       {/* Com promoção em vigor (src/lib/promo.ts) só a faixa dela; sem promoção, as faixas configuradas no painel. */}
-      <PromoTopBar>
+      <PromoTopBar freeShippingFromCents={settings.sales.freeShippingThresholdCents}>
         {bars.promoEnabled && <PromoBar text={bars.promoText} href={bars.promoHref} endsAt={bars.promoEndsAt} />}
         <MessageBar messages={bars.messages} />
       </PromoTopBar>

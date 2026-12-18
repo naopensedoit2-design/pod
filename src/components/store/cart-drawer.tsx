@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { cn, formatBRL } from "@/lib/format";
+import { cn, daysText, formatBRL } from "@/lib/format";
 import { quoteCart } from "@/lib/promo";
 import { cartCount, cartSubtotal, promoLines, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
 import { BundleProgress, PromoLine } from "./promo-bar";
+import { useArrivalText } from "./arrival";
 import { usePricing, usePromo } from "./promo-client";
 import { CardPhoto } from "./card-photo";
 import { GiftNote } from "./gift-note";
@@ -27,7 +28,17 @@ export type CartSuggestion = {
 
 const SUGGESTIONS_SHOWN = 2;
 
-export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing: PricingConfig; suggestions?: CartSuggestion[] }) {
+export function CartDrawer({
+  pricing: basePricing,
+  suggestions = [],
+  deliveryDaysMax,
+}: {
+  pricing: PricingConfig;
+  suggestions?: CartSuggestion[];
+  /** Teto do prazo em dias úteis: "Pedidos de hoje chegam no início de janeiro" embaixo do botão. */
+  deliveryDaysMax?: number;
+}) {
+  const arrival = useArrivalText(deliveryDaysMax);
   const { lines, open, setOpen, setQuantity, remove, hydrated } = useCart();
   const promo = usePromo();
   const pricing = usePricing(basePricing);
@@ -236,6 +247,11 @@ export function CartDrawer({ pricing: basePricing, suggestions = [] }: { pricing
               Finalizar compra
             </Link>
             <TrustSeals freeShipping={missing === 0} freeShippingFromCents={threshold} className="mt-2.5" />
+            {arrival && (
+              <p className="mt-1.5 text-center text-xs text-neutral-700">
+                {arrival} (até {daysText(deliveryDaysMax ?? 0)})
+              </p>
+            )}
             <PromoLine compact bundle={false} className="mt-2 justify-center" />
             <button type="button" onClick={() => setOpen(false)} className="mt-1 h-11 w-full text-center text-xs tracking-wide text-neutral-600 underline">
               Continuar comprando

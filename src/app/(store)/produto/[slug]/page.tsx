@@ -106,6 +106,7 @@ async function ProductContent({ params }: { params: PageProps<"/produto/[slug]">
         storeRating={{ average: storeReviews.average, count: storeReviews.count }}
         whatsapp={settings.company.whatsapp}
         delivery={deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax)}
+        deliveryDaysMax={settings.sales.deliveryDaysMax}
       />
       <ReviewsSection productId={product.id} data={reviewData} />
       <StoreReviews data={storeReviews} />

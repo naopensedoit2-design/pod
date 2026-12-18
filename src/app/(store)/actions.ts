@@ -14,6 +14,7 @@ import { welcomeEmail } from "@/lib/email-templates";
 import { assuredInstallments } from "@/lib/pricing-server";
 import { formatBRL, isValidCpf, onlyDigits, pixPrice, variantLabel } from "@/lib/format";
 import { addEvent, markOrderPaid, processPaidOrder } from "@/lib/fulfillment";
+import { alertPaymentLinkFailure } from "@/lib/link-alert";
 import {
   createCheckoutLink,
   getInfinitePayConfig,
@@ -110,6 +111,8 @@ export type CheckoutResult =
       refresh?: { serverNow: number; prices: Record<number, number> };
       /** "link": o pedido foi criado, mas a InfinitePay não devolveu o link de pagamento (a tela oferece "Tentar de novo"). */
       kind?: "link";
+      /** Com kind "link": o pedido já existe; o "Tentar de novo" refaz só o link dele (ensurePaymentLinkAction), sem pedido novo. */
+      token?: string;
     };
 
 export async function createOrderAction(input: CheckoutInput): Promise<CheckoutResult> {
@@ -327,7 +330,9 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   } catch (err) {
     console.error("[checkout] InfinitePay", err);
     await addEvent(order.id, "checkout_error", `Falha ao criar link de pagamento: ${(err as Error).message}`);
-    return { ok: false, kind: "link", error: "Não conseguimos abrir o pagamento agora. Tente novamente em instantes." };
+    const reason = (err as Error).message ?? "";
+    after(() => alertPaymentLinkFailure({ id: order.id, number: order.number, totalCents: total }, reason, baseUrl));
+    return { ok: false, kind: "link", token, error: "Não conseguimos abrir o pagamento agora. Tente novamente em instantes." };
   }
 }
 

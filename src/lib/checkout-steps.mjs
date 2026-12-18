@@ -9,10 +9,11 @@
 
 /** @type {readonly { key: CheckoutStepKey, type: string, label: string }[]} */
 export const CHECKOUT_STEPS = [
+  // Desde 18/12 o CPF é o primeiro campo do checkout.
+  { key: "cpf", type: "checkout_passo_cpf", label: "CPF" },
   { key: "email", type: "checkout_passo_email", label: "e-mail" },
   { key: "nome", type: "checkout_passo_nome", label: "nome" },
   { key: "celular", type: "checkout_passo_celular", label: "celular" },
-  { key: "cpf", type: "checkout_passo_cpf", label: "CPF" },
   { key: "cep", type: "checkout_passo_cep", label: "CEP" },
   { key: "endereco", type: "checkout_passo_endereco", label: "endereço" },
 ];

@@ -27,9 +27,12 @@ export function CartButton() {
         <path d="M5 8h14l-1 13H6L5 8z" strokeLinejoin="round" />
         <path d="M9 8V6a3 3 0 0 1 6 0v2" />
       </svg>
-      <span className="absolute top-2 right-1.5 min-w-[22px] rounded-[3px] bg-brand px-1 text-center text-[11px] leading-[18px] font-bold text-white tabular-nums lg:-top-1.5 lg:-right-2">
-        {String(hydrated ? count : 0).padStart(2, "0")}
-      </span>
+      {/* Carrinho vazio: sem selo (o "00" vermelho parecia notificação) */}
+      {hydrated && count > 0 && (
+        <span className="absolute top-2 right-1.5 min-w-[22px] rounded-[3px] bg-brand px-1 text-center text-[11px] leading-[18px] font-bold text-white tabular-nums lg:-top-1.5 lg:-right-2">
+          {String(count).padStart(2, "0")}
+        </span>
+      )}
     </button>
   );
 }

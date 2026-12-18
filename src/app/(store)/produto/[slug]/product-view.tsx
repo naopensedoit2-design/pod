@@ -11,6 +11,7 @@ import type { ProductDetail } from "@/lib/catalog";
 import { RatingSummary } from "@/components/store/reviews";
 import { StoreRatingLink } from "@/components/store/store-reviews";
 import { PromoLine } from "@/components/store/promo-bar";
+import { useArrivalText } from "@/components/store/arrival";
 import { usePricing } from "@/components/store/promo-client";
 import { WhatsAppHelp } from "@/components/store/whatsapp-help";
 import { cn, daysText, formatBRL, formatCep, pixPrice, variantLabel, whatsappHref } from "@/lib/format";
@@ -30,9 +31,12 @@ type Props = {
   whatsapp?: string;
   /** Prazo prometido ("até 12 dias úteis" ou "10 a 15 dias úteis"), das Configurações → Vendas e frete; null = não mostra. */
   delivery?: string | null;
+  /** Teto do prazo em dias úteis: vira "Pedidos de hoje chegam no início de janeiro" (src/lib/arrival.ts). */
+  deliveryDaysMax?: number;
 };
 
-export function ProductView({ product, colors, sizes, pricing: basePricing, sizeChart, rating, storeRating, whatsapp = "", delivery = null }: Props) {
+export function ProductView({ product, colors, sizes, pricing: basePricing, sizeChart, rating, storeRating, whatsapp = "", delivery = null, deliveryDaysMax }: Props) {
+  const arrival = useArrivalText(deliveryDaysMax);
   // Pix da promoção em vigor (src/lib/promo.ts); troca sozinho na virada da fase.
   const pricing = usePricing(basePricing);
   const hasColor = colors.length > 0;
@@ -305,7 +309,7 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
                   <circle cx="6.5" cy="17.5" r="1.8" />
                   <circle cx="17" cy="17.5" r="1.8" />
                 </svg>
-                <span>Feita para você: chega em {delivery}</span>
+                <span>{arrival ? `${arrival} (${delivery})` : `Chega em ${delivery}`}</span>
               </p>
             )}
             {waHref && <WhatsAppHelp href={waHref} className="mt-3" />}

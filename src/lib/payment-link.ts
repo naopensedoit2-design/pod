@@ -14,6 +14,7 @@ import {
 } from "@/lib/infinitepay";
 import { promoAt, promoById } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
+import { alertPaymentLinkFailure } from "@/lib/link-alert";
 import { assuredInstallments } from "@/lib/pricing-server";
 import { getSettingsFresh } from "@/lib/settings";
 
@@ -174,6 +175,7 @@ export async function ensurePaymentLink(orderId: number, baseUrl: string): Promi
     } catch (err) {
       console.error(`[link] pedido #${order.number}: InfinitePay não criou o link:`, (err as Error).message?.slice(0, 200));
       await addEvent(order.id, "checkout_error", `Falha ao criar o link de pagamento de novo: ${(err as Error).message}`);
+      await alertPaymentLinkFailure(order, (err as Error).message ?? "", baseUrl);
       return { ok: false, code: "failed", error: "Não conseguimos abrir o pagamento agora." };
     }
 
