@@ -146,6 +146,7 @@ export async function getProductBySlug(slug: string) {
   return {
     id: p.id,
     slug: p.slug,
+    status: p.status,
     title: p.title,
     description: p.description,
     priceCents: p.priceCents,

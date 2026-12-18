@@ -783,6 +783,44 @@ async function applyTesteDeCompra(sql) {
   console.log("[migrate] item e cupom de teste de compra criados.");
 }
 
+/**
+ * 2ª compra de teste do dono (18/12), mesmo molde do applyTesteDeCompra: item oculto ("unlisted": só pelo link
+ * /produto/item-de-teste; fora da vitrine, da busca, das coleções e dos feeds, que só leem "active"), sem SKU da YouDraw
+ * (nada vai para a fábrica; o aviso interno "falha YouDraw" é esperado), R$ 5,00 (mínimo da InfinitePay é R$ 1,00; no Pix
+ * de 10% fica R$ 4,50). O título não começa com "Camiseta/Moletom/Baby Look": fica fora do desconto progressivo e do brinde
+ * (isShirt em src/lib/promo.ts). Cupom TESTE18: frete grátis, 1 uso, até 31/12. Uma vez; apagar pelo painel depois.
+ */
+async function applyTesteDeCompra18(sql) {
+  const id = "store:teste-de-compra-18-12:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql.begin(async (tx) => {
+    const [exists] = await tx`select id from products where slug = 'item-de-teste'`;
+    if (!exists) {
+      const [prod] = await tx`
+        insert into products (title, slug, description, status, price_cents, option1_name, category_id, is_new, is_featured)
+        values ('ITEM DE TESTE — não comprar', 'item-de-teste',
+                'Produto de teste interno da LENTO. Não é enviado. Não compre.', 'unlisted', 500, 'Tamanho', null, false, false)
+        returning id`;
+      await tx`insert into variants (product_id, option1, sku, yd_sku, sort_order) values (${prod.id}, 'Único', 'TESTE-1812', null, 0)`;
+      await tx`insert into product_images (product_id, url, alt, color, sort_order)
+               values (${prod.id}, '/brand/lento-emblem.png', 'Item de teste', '', 0)`;
+      // sem esta marca, o applyStorePatches do próximo deploy põe o item a "de R$ 179,90 por R$ 109,90"
+      await tx`insert into data_patches (id) values (${"price:10990:" + prod.id}) on conflict do nothing`;
+    }
+    await tx`insert into coupons (code, type, value, max_uses, ends_at, is_active, description)
+             values ('TESTE18', 'free_shipping', 0, 1, '2026-12-31T23:59:59-03:00', true, 'Só para a compra de teste do dono (18/12)')
+             on conflict (code) do nothing`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+  const [p] = await sql`select status, price_cents from products where slug = 'item-de-teste'`;
+  const [c] = await sql`select type, max_uses, used_count, is_active, to_char(ends_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as fim from coupons where code = 'TESTE18'`;
+  console.log(
+    `[migrate] teste 18/12: item-de-teste ${p?.status ?? "não existe"} R$ ${((p?.price_cents ?? 0) / 100).toFixed(2)} · ` +
+      `cupom TESTE18 ${c ? `${c.type} ${c.used_count}/${c.max_uses} até ${c.fim} ${c.is_active ? "ativo" : "inativo"}` : "não existe"}`,
+  );
+}
+
 /** C15 (15/12): os 5 produtos novos entraram com "de R$ 179,90"; a loja não usa preço "de" nas Classic. Tira, uma vez. */
 async function applyC15SemDe(sql) {
   const id = "pricing:c15-sem-de:v1";
@@ -1739,6 +1777,7 @@ try {
   await safeStep("pix-20", () => applyPix20(sql));
   await safeStep("prazo-12", () => applyPrazo12(sql));
   await safeStep("teste-de-compra", () => applyTesteDeCompra(sql));
+  await safeStep("teste-de-compra-18-12", () => applyTesteDeCompra18(sql));
   await safeStep("c15-sem-de", () => applyC15SemDe(sql));
   await safeStep("c15-novos", () => applyC15Novos(sql));
   await safeStep("e02-mais-vendida", () => applyE02MaisVendida(sql));

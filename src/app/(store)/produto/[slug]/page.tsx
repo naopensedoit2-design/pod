@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/produto/[slug]">)
     title: p.seoTitle || p.title,
     description,
     openGraph: { title: p.title, description, images: p.images[0] ? [p.images[0].url] : undefined },
+    // oculto ("unlisted", ex.: item de teste): abre pelo link, mas fora do Google também
+    ...(p.status === "unlisted" ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
