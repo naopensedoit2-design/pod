@@ -10,6 +10,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
   - `calendario-14-dias.md` (19/12 a 01/01).
   - `anuncios-teste.md`: R$ 25/dia × 7, teto de R$ 175, NÃO aprovado.
   - `design/tiktok/`: 9 vídeos 9:16, 8 imagens de carrossel e a foto de perfil.
+- **Teste pago APROVADO pelo dono em 18/12** (R$ 25/dia × 7, teto de R$ 175). Falta a conta TikTok Business, o Ads Manager com cartão e o login do conector TikTok for Business no Claude; até lá, não dá para criar a campanha.
 - **Depende do dono:**
   - criar a conta TikTok Business;
   - ID do pixel;
