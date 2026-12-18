@@ -645,6 +645,15 @@ async function reportPedidos(sql) {
         ` · eventos: ${ev.map((e) => `${e.type}@${e.t}`).join(", ")}`,
     );
   }
+  // Falhas ao gerar o link de pagamento: o motivo devolvido, sem dado pessoal (e-mails e números longos mascarados)
+  const falhas = await sql`
+    select o.number, e.message, to_char(e.created_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as t
+    from order_events e join orders o on o.id = e.order_id
+    where e.type = 'checkout_error' and e.created_at >= ${desde} order by e.created_at`;
+  for (const f of falhas) {
+    const msg = String(f.message ?? "").replace(/[^\s@"']+@[^\s@"']+/g, "<e-mail>").replace(/\d{5,}/g, "<n>").slice(0, 400);
+    console.log(`[pedidos] falha no link #${f.number} @${f.t}: ${msg}`);
+  }
   const dias = await sql`
     select to_char(created_at at time zone 'America/Sao_Paulo', 'DD/MM') as dia, type,
            count(distinct session_id)::int as sessoes, count(*)::int as eventos
