@@ -1,0 +1,234 @@
+[
+ {
+  "profile": "celular-4g-lento",
+  "steps": [
+   {
+    "name": "home",
+    "start": 24,
+    "wallMs": 4082,
+    "ttfb": 388,
+    "dcl": 1290,
+    "load": 3750,
+    "lcp": 2644,
+    "bytes": 612,
+    "dialogs": [
+     "Carrinho"
+    ],
+    "shot": "celular-4g-lento-01-home.jpg",
+    "ok": true,
+    "ms": 4154
+   },
+   {
+    "name": "produto",
+    "start": 4178,
+    "onHome": true,
+    "h1Ms": 1349,
+    "wallMs": 1362,
+    "title": "Camiseta E02 Run Club Off-White — Oversized Classic",
+    "price": "R$ 107,91 no pix | R$ 119,90 no cartão · ou 3x de R$ 39,97 sem juros | Cor: Off-White",
+    "comprarNaTela": [
+     {
+      "top": 1289,
+      "bottom": 1341,
+      "visible": false,
+      "vh": 664
+     },
+     {
+      "top": 604,
+      "bottom": 652,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "dialogs": [
+     "Carrinho"
+    ],
+    "shot": "celular-4g-lento-02-produto.jpg",
+    "full": "celular-4g-lento-03-produto-inteiro.jpg",
+    "ok": true,
+    "ms": 2129
+   },
+   {
+    "name": "tamanho",
+    "start": 6307,
+    "tapMs": 207,
+    "taps": 1,
+    "shot": "celular-4g-lento-04-tamanho.jpg",
+    "ok": true,
+    "ms": 392
+   },
+   {
+    "name": "adicionar",
+    "start": 6699,
+    "tapMs": 316,
+    "taps": 1,
+    "drawer": "DESCONTO PROGRESSIVO: ATÉ 25% OFF 2 PEÇAS 15% · 3 PEÇAS 20% + ECOBAG 4 OU MAIS 25% · FRETE GRÁTIS 01 HOME | CAMISETAS | CAMISETA E02 RUN CLUB OFF-WHITE — OVERSIZED CLASSIC 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF ",
+    "finalizarNaTela": [
+     {
+      "top": 498,
+      "bottom": 554,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "shot": "celular-4g-lento-05-sacola.jpg",
+    "ok": true,
+    "ms": 1009
+   },
+   {
+    "name": "checkout",
+    "start": 7708,
+    "formMs": 328,
+    "initiateCheckoutMs": 316,
+    "topo": "Voltar Compra segura FINALIZAR COMPRA Seu pedido · 1 peça ver R$ 107,91 no Pix 1 SEUS DADOS E-MAIL NOME COMPLETO CELULAR (WHATSAPP) Para avisar sobre a entrega. CPF Para registrar o envio no seu nome. CONTINUAR 2 ENTREGA Precisa de ajuda para comprar? Chama no WhatsApp R$ 107,91 no Pix CONTINUAR",
+    "shot": "celular-4g-lento-06-checkout-abre.jpg",
+    "full": "celular-4g-lento-07-checkout-inteiro.jpg",
+    "ok": true,
+    "ms": 692
+   },
+   {
+    "name": "seus-dados",
+    "start": 8400,
+    "wallMs": 685,
+    "errs": [],
+    "shot": "celular-4g-lento-09-entrega-abre.jpg",
+    "ok": true,
+    "ms": 730
+   },
+   {
+    "name": "entrega",
+    "start": 9130,
+    "wallMs": 2570,
+    "freteAntesDoCep": true,
+    "enderecoMs": 858,
+    "freteMs": 864,
+    "etapa2": "2 ENTREGA CEP Não sei meu CEP Avenida Paulista Bela Vista · São Paulo/SP Alterar NÚMERO COMPLEMENTO Frete grátis · chega em até 12 dias úteis Total no Pix 10% OFF no Pix R$ 107,91 ou R$ 119,90 no cartão, em 3x de R$ 39,97 sem juros Na próxima tela, toque em Pix para pagar R$ 107,91. Também aceita e cartão Tem cupom de desconto? IR PARA O PAGAMENTO Pagamento seguro InfinitePay Troca de tamanho grátis Frete grátis Ao finalizar você concorda com nossos termos e a política de trocas.",
+    "pagarNaTela": [
+     {
+      "top": 898,
+      "bottom": 954,
+      "visible": false,
+      "vh": 664
+     }
+    ],
+    "pagarNaTelaDigitando": [
+     {
+      "top": 898,
+      "bottom": 954,
+      "visible": false,
+      "vh": 664
+     },
+     {
+      "top": 604,
+      "bottom": 652,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "shot": "celular-4g-lento-11-entrega-pronta.jpg",
+    "shotDigitando": "celular-4g-lento-10-entrega-digitando.jpg",
+    "full": "celular-4g-lento-12-entrega-inteira.jpg",
+    "ok": true,
+    "ms": 2570
+   }
+  ],
+  "pixel": [
+   {
+    "call": "init",
+    "event": "401002402350096",
+    "path": "/",
+    "t": 831
+   },
+   {
+    "call": "track",
+    "event": "PageView",
+    "path": "/",
+    "t": 831
+   },
+   {
+    "call": "track",
+    "event": "ViewContent",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic",
+    "t": 5333
+   },
+   {
+    "call": "track",
+    "event": "AddToCart",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic",
+    "t": 6808
+   },
+   {
+    "call": "track",
+    "event": "InitiateCheckout",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/checkout",
+    "t": 8024
+   }
+  ],
+  "interesse": [
+   {
+    "type": "view",
+    "t": 5332,
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic"
+   },
+   {
+    "type": "add_to_cart",
+    "t": 6809,
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic"
+   },
+   {
+    "type": "checkout_view",
+    "t": 8024,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_email",
+    "t": 8452,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_nome",
+    "t": 8554,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_celular",
+    "t": 8650,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_cpf",
+    "t": 8746,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_cep",
+    "t": 9050,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_endereco",
+    "t": 9863,
+    "path": "/checkout"
+   }
+  ],
+  "lead": 2,
+  "console": [],
+  "pageErrors": [],
+  "badResponses": [],
+  "blocked": 0,
+  "notes": [],
+  "totalMs": 11700
+ }
+]

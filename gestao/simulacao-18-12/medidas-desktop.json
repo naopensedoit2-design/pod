@@ -1,0 +1,222 @@
+[
+ {
+  "profile": "desktop",
+  "steps": [
+   {
+    "name": "home",
+    "start": 24,
+    "wallMs": 2600,
+    "ttfb": 1178,
+    "dcl": 1402,
+    "load": 2265,
+    "lcp": 1916,
+    "bytes": 927,
+    "dialogs": [
+     "Carrinho"
+    ],
+    "shot": "desktop-01-home.jpg",
+    "ok": true,
+    "ms": 2687
+   },
+   {
+    "name": "produto",
+    "start": 2711,
+    "onHome": true,
+    "h1Ms": 1139,
+    "wallMs": 1142,
+    "title": "Camiseta E02 Run Club Off-White — Oversized Classic",
+    "price": "R$ 107,91 no pix | R$ 119,90 no cartão · ou 3x de R$ 39,97 sem juros | Cor: Off-White",
+    "comprarNaTela": [
+     {
+      "top": 749,
+      "bottom": 801,
+      "visible": true,
+      "vh": 900
+     }
+    ],
+    "dialogs": [
+     "Carrinho"
+    ],
+    "shot": "desktop-02-produto.jpg",
+    "full": "desktop-03-produto-inteiro.jpg",
+    "ok": true,
+    "ms": 1550
+   },
+   {
+    "name": "tamanho",
+    "start": 4261,
+    "tapMs": 53,
+    "taps": 1,
+    "shot": "desktop-04-tamanho.jpg",
+    "ok": true,
+    "ms": 167
+   },
+   {
+    "name": "adicionar",
+    "start": 4428,
+    "tapMs": 94,
+    "taps": 1,
+    "drawer": "Rastreie seu pedido Seja membro DESCONTO PROGRESSIVO: 2 PEÇAS 15% 3 PEÇAS 20% + ECOBAG 4 OU MAIS 25% FRETE GRÁTIS · ATÉ 31/12 MAIS VENDIDOS CAMISETAS MOLETONS FEMININO ACESSÓRIOS VER TUDO LANÇAMENTOS 01 HOME | CAMISETAS | CAMISETA E02 RUN CLUB OFF-WHITE — OVERSIZED CLASSIC 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF no Pix · Parcele em até 3x sem juros · Edição limitada & troca grátis · Frete grátis pra todo o Brasil CAMISETA E02 RUN CLUB OFF-WHITE — OVERSIZED CLASSIC MAIS VENDIDA R$ 107,91 no pix R$ 119,90 no cartão · ou 3x ",
+    "finalizarNaTela": [
+     {
+      "top": 734,
+      "bottom": 790,
+      "visible": true,
+      "vh": 900
+     }
+    ],
+    "shot": "desktop-05-sacola.jpg",
+    "ok": true,
+    "ms": 777
+   },
+   {
+    "name": "checkout",
+    "start": 5205,
+    "formMs": 107,
+    "initiateCheckoutMs": 106,
+    "topo": "Voltar Compra segura FINALIZAR COMPRA 1 SEUS DADOS E-MAIL NOME COMPLETO CELULAR (WHATSAPP) Para avisar sobre a entrega. CPF Para registrar o envio no seu nome. CONTINUAR 2 ENTREGA Precisa de ajuda para comprar? Chama no WhatsApp RESUMO Falta 1 peça para 15% OFF 2 PEÇAS 15% OFF 3 PEÇAS 20% OFF + ECOBAG 4 OU MAIS 25% OFF Ver peças 1 Camiseta E02 Run Club Off-White — Oversized Classic Off-White / M R$ 119,90 Subtotal R$ 119,90 Frete Grátis Total no cartão R$ 119,90 ou 3x de R$ 39,97 sem juros NO PIX · 10% OFF Você economiza R$ 11,99 R$ 107,91",
+    "shot": "desktop-06-checkout-abre.jpg",
+    "full": "desktop-07-checkout-inteiro.jpg",
+    "ok": true,
+    "ms": 258
+   },
+   {
+    "name": "seus-dados",
+    "start": 5463,
+    "wallMs": 223,
+    "errs": [],
+    "shot": "desktop-09-entrega-abre.jpg",
+    "ok": true,
+    "ms": 295
+   },
+   {
+    "name": "entrega",
+    "start": 5758,
+    "wallMs": 2004,
+    "freteAntesDoCep": true,
+    "enderecoMs": 799,
+    "freteMs": 938,
+    "etapa2": "2 ENTREGA CEP Não sei meu CEP Avenida Paulista Bela Vista · São Paulo/SP Alterar NÚMERO COMPLEMENTO Frete grátis · chega em até 12 dias úteis Total no Pix 10% OFF no Pix R$ 107,91 ou R$ 119,90 no cartão, em 3x de R$ 39,97 sem juros Na próxima tela, toque em Pix para pagar R$ 107,91. Também aceita e cartão Tem cupom de desconto? IR PARA O PAGAMENTO Pagamento seguro InfinitePay Troca de tamanho grátis Frete grátis Ao finalizar você concorda com nossos termos e a política de trocas.",
+    "pagarNaTela": [
+     {
+      "top": 952,
+      "bottom": 1008,
+      "visible": false,
+      "vh": 900
+     }
+    ],
+    "pagarNaTelaDigitando": [
+     {
+      "top": 952,
+      "bottom": 1008,
+      "visible": false,
+      "vh": 900
+     }
+    ],
+    "shot": "desktop-11-entrega-pronta.jpg",
+    "shotDigitando": "desktop-10-entrega-digitando.jpg",
+    "full": "desktop-12-entrega-inteira.jpg",
+    "ok": true,
+    "ms": 2005
+   }
+  ],
+  "pixel": [
+   {
+    "call": "init",
+    "event": "401002402350096",
+    "path": "/",
+    "t": 1417
+   },
+   {
+    "call": "track",
+    "event": "PageView",
+    "path": "/",
+    "t": 1418
+   },
+   {
+    "call": "track",
+    "event": "ViewContent",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic",
+    "t": 3426
+   },
+   {
+    "call": "track",
+    "event": "AddToCart",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic",
+    "t": 4473
+   },
+   {
+    "call": "track",
+    "event": "InitiateCheckout",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/checkout",
+    "t": 5311
+   }
+  ],
+  "interesse": [
+   {
+    "type": "view",
+    "t": 3430,
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic"
+   },
+   {
+    "type": "add_to_cart",
+    "t": 4474,
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic"
+   },
+   {
+    "type": "checkout_view",
+    "t": 5309,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_email",
+    "t": 5482,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_nome",
+    "t": 5502,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_celular",
+    "t": 5521,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_cpf",
+    "t": 5534,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_cep",
+    "t": 5670,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_endereco",
+    "t": 6358,
+    "path": "/checkout"
+   }
+  ],
+  "lead": 2,
+  "console": [],
+  "pageErrors": [],
+  "badResponses": [],
+  "blocked": 0,
+  "notes": [],
+  "totalMs": 7763
+ }
+]

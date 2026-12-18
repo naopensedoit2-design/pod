@@ -1,0 +1,245 @@
+[
+ {
+  "profile": "celular",
+  "steps": [
+   {
+    "name": "home",
+    "start": 14,
+    "wallMs": 1039,
+    "ttfb": 152,
+    "dcl": 411,
+    "load": 706,
+    "lcp": 516,
+    "bytes": 833,
+    "dialogs": [
+     "Carrinho"
+    ],
+    "shot": "celular-01-home.jpg",
+    "ok": true,
+    "ms": 1081
+   },
+   {
+    "name": "produto",
+    "start": 1095,
+    "onHome": true,
+    "h1Ms": 1029,
+    "wallMs": 1032,
+    "title": "Camiseta E02 Run Club Off-White — Oversized Classic",
+    "price": "R$ 107,91 no pix | R$ 119,90 no cartão · ou 3x de R$ 39,97 sem juros | Cor: Off-White",
+    "comprarNaTela": [
+     {
+      "top": 1289,
+      "bottom": 1341,
+      "visible": false,
+      "vh": 664
+     },
+     {
+      "top": 604,
+      "bottom": 652,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "dialogs": [
+     "Carrinho"
+    ],
+    "shot": "celular-02-produto.jpg",
+    "full": "celular-03-produto-inteiro.jpg",
+    "ok": true,
+    "ms": 1300
+   },
+   {
+    "name": "tamanho",
+    "start": 2395,
+    "tapMs": 54,
+    "taps": 1,
+    "shot": "celular-04-tamanho.jpg",
+    "ok": true,
+    "ms": 123
+   },
+   {
+    "name": "adicionar",
+    "start": 2518,
+    "tapMs": 95,
+    "taps": 1,
+    "drawer": "DESCONTO PROGRESSIVO: ATÉ 25% OFF 2 PEÇAS 15% · 3 PEÇAS 20% + ECOBAG 4 OU MAIS 25% · FRETE GRÁTIS 01 HOME | CAMISETAS | CAMISETA E02 RUN CLUB OFF-WHITE — OVERSIZED CLASSIC 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF NO PIX PARCELE EM ATÉ 3X SEM JUROS EDIÇÃO LIMITADA & TROCA GRÁTIS FRETE GRÁTIS PRA TODO O BRASIL 10% OFF ",
+    "finalizarNaTela": [
+     {
+      "top": 498,
+      "bottom": 554,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "shot": "celular-05-sacola.jpg",
+    "ok": true,
+    "ms": 732
+   },
+   {
+    "name": "checkout",
+    "start": 3250,
+    "formMs": 106,
+    "initiateCheckoutMs": 104,
+    "topo": "Voltar Compra segura FINALIZAR COMPRA Seu pedido · 1 peça ver R$ 107,91 no Pix 1 SEUS DADOS E-MAIL NOME COMPLETO CELULAR (WHATSAPP) Para avisar sobre a entrega. CPF Para registrar o envio no seu nome. CONTINUAR 2 ENTREGA Precisa de ajuda para comprar? Chama no WhatsApp R$ 107,91 no Pix CONTINUAR",
+    "shot": "celular-06-checkout-abre.jpg",
+    "full": "celular-07-checkout-inteiro.jpg",
+    "ok": true,
+    "ms": 224
+   },
+   {
+    "name": "seus-dados",
+    "start": 3474,
+    "wallMs": 165,
+    "errs": [],
+    "shot": "celular-09-entrega-abre.jpg",
+    "ok": true,
+    "ms": 192
+   },
+   {
+    "name": "entrega",
+    "start": 3666,
+    "wallMs": 1819,
+    "freteAntesDoCep": true,
+    "enderecoMs": 792,
+    "freteMs": 796,
+    "etapa2": "2 ENTREGA CEP Não sei meu CEP Avenida Paulista Bela Vista · São Paulo/SP Alterar NÚMERO COMPLEMENTO Frete grátis · chega em até 12 dias úteis Total no Pix 10% OFF no Pix R$ 107,91 ou R$ 119,90 no cartão, em 3x de R$ 39,97 sem juros Na próxima tela, toque em Pix para pagar R$ 107,91. Também aceita e cartão Tem cupom de desconto? IR PARA O PAGAMENTO Pagamento seguro InfinitePay Troca de tamanho grátis Frete grátis Ao finalizar você concorda com nossos termos e a política de trocas.",
+    "pagarNaTela": [
+     {
+      "top": 898,
+      "bottom": 954,
+      "visible": false,
+      "vh": 664
+     }
+    ],
+    "pagarNaTelaDigitando": [
+     {
+      "top": 898,
+      "bottom": 954,
+      "visible": false,
+      "vh": 664
+     },
+     {
+      "top": 604,
+      "bottom": 652,
+      "visible": true,
+      "vh": 664
+     }
+    ],
+    "shot": "celular-11-entrega-pronta.jpg",
+    "shotDigitando": "celular-10-entrega-digitando.jpg",
+    "full": "celular-12-entrega-inteira.jpg",
+    "ok": true,
+    "ms": 1819
+   }
+  ],
+  "pixel": [
+   {
+    "call": "init",
+    "event": "401002402350096",
+    "path": "/",
+    "t": 335
+   },
+   {
+    "call": "track",
+    "event": "PageView",
+    "path": "/",
+    "t": 335
+   },
+   {
+    "call": "track",
+    "event": "ViewContent",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic",
+    "t": 1692
+   },
+   {
+    "call": "track",
+    "event": "AddToCart",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic",
+    "t": 2566
+   },
+   {
+    "call": "track",
+    "event": "InitiateCheckout",
+    "value": 119.9,
+    "ids": [
+     "camiseta-e02-run-club-off-white-oversized-classic"
+    ],
+    "path": "/checkout",
+    "t": 3354
+   }
+  ],
+  "interesse": [
+   {
+    "type": "view",
+    "t": 1693,
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic"
+   },
+   {
+    "type": "add_to_cart",
+    "t": 2567,
+    "path": "/produto/camiseta-e02-run-club-off-white-oversized-classic"
+   },
+   {
+    "type": "checkout_view",
+    "t": 3355,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_email",
+    "t": 3487,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_nome",
+    "t": 3505,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_celular",
+    "t": 3520,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_cpf",
+    "t": 3535,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_cep",
+    "t": 3626,
+    "path": "/checkout"
+   },
+   {
+    "type": "checkout_passo_endereco",
+    "t": 4443,
+    "path": "/checkout"
+   }
+  ],
+  "lead": 2,
+  "console": [
+   {
+    "type": "error",
+    "text": "Access to fetch at 'https://viacep.com.br/ws/01310100/json/' from origin 'https://lentoclub.com.br' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "path": "/checkout"
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "path": "/checkout"
+   }
+  ],
+  "pageErrors": [],
+  "badResponses": [],
+  "blocked": 0,
+  "notes": [],
+  "totalMs": 5485
+ }
+]
