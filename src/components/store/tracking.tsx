@@ -8,7 +8,7 @@ import { safeLocal } from "@/lib/safe-storage";
 type Win = Window & {
   fbq?: (...args: unknown[]) => void;
   gtag?: (...args: unknown[]) => void;
-  ttq?: { track: (event: string, data?: unknown) => void; page: () => void };
+  ttq?: { track: (event: string, data?: unknown, options?: { event_id?: string }) => void; page: () => void };
 };
 
 type TrackEvent = "AddToCart" | "InitiateCheckout" | "AddPaymentInfo" | "Purchase" | "ViewContent" | "Lead";
@@ -140,11 +140,29 @@ export function track(
       ViewContent: "ViewContent",
       Lead: "SubmitForm",
     };
-    w.ttq?.track(tt[event], payload);
+    // TikTok: o produto vai em `contents` (formato do pixel do TikTok) e o event_id é o mesmo da Meta (pedido-<número>),
+    // para deduplicar se um dia houver a Events API do TikTok. Nada de dado pessoal: o mesmo que o pixel da Meta recebe.
+    // O script do TikTok é afterInteractive e pode chegar depois do ViewContent (que sai na hidratação): nesse caso o
+    // evento entra na fila padrão do pixel (o array window.ttq, que o script reaproveita e envia ao carregar).
+    if (!w.ttq && tiktokEnabled) (window as unknown as { ttq: unknown[] }).ttq = [];
+    if (w.ttq) {
+      const ttPayload = {
+        value,
+        currency: "BRL",
+        content_type: payload.content_type,
+        contents: data.contentIds?.map((id) => ({ content_id: String(id), ...(data.contentName ? { content_name: data.contentName } : {}) })),
+      };
+      const args: unknown[] = data.eventId ? [tt[event], ttPayload, { event_id: data.eventId }] : [tt[event], ttPayload];
+      if (typeof w.ttq.track === "function") w.ttq.track(...(args as [string, unknown, { event_id?: string }?]));
+      else (w.ttq as unknown as unknown[]).push(["track", ...args]);
+    }
   } catch {
     // pixel bloqueado pelo navegador: ignore
   }
 }
+
+/** ID do pixel do TikTok vindo da Vercel (embutido no build). Com ele, eventos anteriores ao script entram na fila. */
+const tiktokEnabled = Boolean(process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID);
 
 type StoredUtm = { at: number; data: Record<string, string> };
 
@@ -186,6 +204,11 @@ function UtmCapture() {
         data.utm_source = "meta";
         data.utm_medium ??= "fbclid";
       }
+      // Mesma ideia para o TikTok: anúncio com ttclid e sem UTM conta como origem TikTok (src/lib/order-origin.ts).
+      if (data.ttclid && !data.utm_source) {
+        data.utm_source = "tiktok";
+        data.utm_medium ??= "ttclid";
+      }
       const raw = JSON.stringify({ at: Date.now(), data });
       setLocal("loja-utm", raw);
       setCookie("loja-utm", raw);
@@ -200,7 +223,9 @@ export function TrackingScripts({ metaPixelId, ga4Id, tiktokPixelId }: { metaPix
   // O pixel da Meta agora é inline no topo da loja (meta-pixel-inline.tsx): dispara sem esperar o React hidratar.
   void metaPixelId;
   const ga = ga4Id.replace(/[^A-Z0-9-]/gi, "");
-  const tt = tiktokPixelId.replace(/[^A-Z0-9]/gi, "");
+  // Pixel do TikTok: o ID vem da variável NEXT_PUBLIC_TIKTOK_PIXEL_ID da Vercel (embutida no build; precisa de redeploy)
+  // ou, na falta dela, do campo do painel. Sem nenhum dos dois, nenhum script do TikTok é carregado.
+  const tt = (process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID || tiktokPixelId).replace(/[^A-Z0-9]/gi, "");
   return (
     <>
       <UtmCapture />
@@ -214,7 +239,7 @@ export function TrackingScripts({ metaPixelId, ga4Id, tiktokPixelId }: { metaPix
       )}
       {tt && (
         <Script id="tiktok-pixel" strategy="afterInteractive">
-          {`!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('${tt}');ttq.page();}(window,document,'ttq');`}
+          {`if(!navigator.webdriver&&location.hostname!=='localhost')!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('${tt}');ttq.page();}(window,document,'ttq');`}
         </Script>
       )}
     </>
