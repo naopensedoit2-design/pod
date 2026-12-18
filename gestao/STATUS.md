@@ -2,6 +2,21 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 18/12/2026 — TikTok: perfil, conteúdo e pixel (sem TikTok Shop, decisão do dono)
+- **TikTok Shop fora:** a YouDraw não integra com ele, e o prazo de postagem é de cerca de 2 dias úteis.
+- **Pixel do TikTok pronto e DESLIGADO** (commit `af3bed9`): liga com `NEXT_PUBLIC_TIKTOK_PIXEL_ID` na Vercel (Production) e um redeploy. Eventos: ViewContent, AddToCart, InitiateCheckout e CompletePayment, com `event_id` `pedido-<n>`. Origem "TikTok" no card do pedido.
+- **Kit do social media:**
+  - `gestao/tiktok/README.md`: conta, bio, link com UTM, Ads Manager, pixel e rotina.
+  - `calendario-14-dias.md` (19/12 a 01/01).
+  - `anuncios-teste.md`: R$ 25/dia × 7, teto de R$ 175, NÃO aprovado.
+  - `design/tiktok/`: 9 vídeos 9:16, 8 imagens de carrossel e a foto de perfil.
+- **Depende do dono:**
+  - criar a conta TikTok Business;
+  - ID do pixel;
+  - Metricool: o plano grátis só tem a marca Eu Casei de Lafer;
+  - aprovar a verba do teste;
+  - som da biblioteca do TikTok nos vídeos sem música.
+
 ## 18/12/2026 — Lançamentos: 6 produtos novos na loja (pode do dono: "lance os novos itens")
 - **Loja:** patch `product:c16-lancamentos:v1` (dados em `src/data/c16-produtos.json`, fotos em `public/products/c16/`, versão `c16-v1`). Todos ativos, em Lançamentos, sem preço "de".
   - Camiseta E03 Nothing to Prove — Oversized Texture (Bege Costeiro e Preto) R$ 199,90; Moletom E07 Chess Dept. — Careca (Off-White e Preto) R$ 229,90; Moletom E02 Run Club — Capuz Boxy (Off-White e Preto) R$ 349,90; Camiseta Lento Run Club Pista — Manga Longa R$ 169,90; Baby Look Manga Rosa Botânica (Off-White e Branca) R$ 129,90; Ecobag Espresso Yourself R$ 69,90.
