@@ -1,5 +1,5 @@
 {
- "_doc": "Peito a 13 cm (dono, 17/12/2026: \"Pode recriar\"). A YouDraw não move o peito de um produto pronto: 16 produtos da Oversized Classic foram recriados com o logo 13 cm do meio e 0,5 cm mais baixo (costas, custo, cores e tamanhos iguais). scripts/migrate.mjs troca uma única vez variants.yd_sku antigo -> novo (patch sku-remap:peito13:v1). O sku da loja (id do catálogo da Meta) e products.yd_product_id ficam como estão. Origem: design/peito-13cm/mapa.json.",
+ "_doc": "Peito a 13 cm (dono, 17/12/2026: \"Pode recriar\"). A YouDraw não move o peito de um produto pronto: 16 produtos da Oversized Classic foram recriados com o logo 13 cm do meio e 0,5 cm mais baixo (costas, custo, cores e tamanhos iguais). scripts/migrate.mjs troca uma única vez variants.yd_sku antigo -> novo (patch sku-remap:peito13:v1). O sku da loja (id do catálogo da Meta) fica como está. Em 18/12 (\"Pode religar\") products.yd_product_id passou de old_id para new_id (patch yd-product-relink:peito13:v1), e os manifestos (catalog-sync, product-photos, product-fixes) usam os ids novos. Origem: design/peito-13cm/mapa.json.",
  "patchId": "sku-remap:peito13:v1",
  "produtos": [
   {

@@ -1543,8 +1543,8 @@ async function applyHeroEcobag(sql) {
 /**
  * Peito a 13 cm (dono, 17/12/2026: "Pode recriar"). A YouDraw não move o peito de um produto pronto, então 16 produtos da
  * Oversized Classic foram recriados com o logo 13 cm do meio e 0,5 cm mais baixo (costas, custo, cores e tamanhos iguais).
- * As variações passam a apontar para os SKUs novos. Só muda variants.yd_sku: o sku da loja (id do catálogo da Meta) e
- * products.yd_product_id ficam como estão, para o catalog-sync não importar nem juntar nada de novo. Os produtos antigos
+ * As variações passam a apontar para os SKUs novos. Só muda variants.yd_sku: o sku da loja (id do catálogo da Meta) fica
+ * como está; o products.yd_product_id foi religado depois, em applyYdRelinkPeito13 (roda antes). Os produtos antigos
  * seguem ativos na YouDraw (pedido criado antes da troca, com o SKU antigo em order_items, continua sendo produzido).
  * Pares em src/data/sku-remap-peito13.json (origem: design/peito-13cm/mapa.json). Uma vez.
  */
@@ -1577,6 +1577,46 @@ async function applySkuRemapPeito13(sql) {
     if (missing.length) console.log(`[migrate] peito 13 cm: ${missing.length} SKU(s) antigo(s) não achado(s) na loja: ${missing.join("; ")}`);
     if (pre.n) console.warn(`[migrate] peito 13 cm: ${pre.n} variação(ões) já usavam um SKU novo antes da troca.`);
     if (otherSize.length) console.warn(`[migrate] peito 13 cm: tamanho diferente em ${otherSize.length}: ${otherSize.join("; ")}`);
+  });
+}
+
+/**
+ * Peito a 13 cm, 2ª etapa (dono, 18/12/2026: "Pode religar"): os produtos da loja passam a apontar para os 16 produtos
+ * novos da YouDraw (products.yd_product_id antigo -> novo, arquivados incluídos), para os antigos poderem ser inativados.
+ * Os manifestos chaveados pelo id da YouDraw (catalog-sync.json, product-photos.json, product-fixes.json) já usam os ids
+ * novos; para nada ser importado, juntado ou reaplicado de novo, cada registro de data_patches que contém o id antigo
+ * (catalog-sync:import, product-photos, product-fix...) ganha a cópia com o id novo, na mesma transação.
+ * Roda FORA do safeStep e antes das fotos e do catalog-sync: se falhar, o build para (melhor que importar em duplicado).
+ * Pares em src/data/sku-remap-peito13.json. Uma vez.
+ */
+async function applyYdRelinkPeito13(sql) {
+  const id = "yd-product-relink:peito13:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const data = JSON.parse(readFileSync(new URL("../src/data/sku-remap-peito13.json", import.meta.url), "utf8"));
+  const pairs = data.produtos.map((p) => ({ from: p.old_id, to: p.new_id, ref: p.ref }));
+  if (pairs.some((p) => !/^[0-9a-f-]{36}$/.test(p.from) || !/^[0-9a-f-]{36}$/.test(p.to))) throw new Error("sku-remap-peito13.json: id inválido");
+  await sql.begin(async (tx) => {
+    await tx`select pg_advisory_xact_lock(hashtext('lento-catalog-sync'))`;
+    const byStatus = {};
+    const semLoja = [];
+    let n = 0;
+    let marks = 0;
+    for (const p of pairs) {
+      const rows = await tx`update products set yd_product_id = ${p.to}, updated_at = now() where yd_product_id = ${p.from} returning status`;
+      if (!rows.length) semLoja.push(p.ref);
+      for (const r of rows) { n++; byStatus[r.status] = (byStatus[r.status] ?? 0) + 1; }
+      const m = await tx`insert into data_patches (id)
+                         select replace(id, ${p.from}, ${p.to}) from data_patches where strpos(id, ${p.from}) > 0
+                         on conflict do nothing returning id`;
+      marks += m.length;
+    }
+    const [left] = await tx`select count(*)::int as n from products where yd_product_id = any(${pairs.map((p) => p.from)})`;
+    if (left.n) throw new Error(`${left.n} produto(s) ainda com id antigo`);
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    const st = Object.entries(byStatus).map(([s, c]) => `${c} ${s}`).join(", ") || "nenhum";
+    console.log(`[migrate] peito 13 cm: ${n} produto(s) religado(s) aos ids novos da YouDraw (${st}); ${marks} registro(s) de data_patches copiados para os ids novos.`);
+    if (semLoja.length) console.log(`[migrate] peito 13 cm: sem produto próprio na loja (ok para os irmãos do Plano de Sábado): ${semLoja.join(", ")}`);
   });
 }
 
@@ -1630,6 +1670,7 @@ try {
   await safeStep("skus-conferidos", () => applySkusConferidos(sql));
   await safeStep("dopamine-off-white-v2", () => applyDopamineOffWhiteV2(sql));
   await safeStep("clubs-c12", () => applyClubsC12(sql));
+  await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
   await applyProductPhotos(sql);
   await applyProductFixes(sql);
   await applyStorePatches(sql);

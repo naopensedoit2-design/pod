@@ -1,6 +1,6 @@
 {
  "_sobre": "Fotos de produto em alta resolução (3:4), geradas a partir das artes de impressão, e cores das bolinhas (swatches) quando a cor informada pela YouDraw não bate com a foto. A chave é o ID do produto na YouDraw. Ao publicar, scripts/migrate.mjs aplica cada versão uma única vez; a importação pela YouDraw também usa estes dados.",
- "e2354630-30dc-4d79-8aa7-9ea3dd93c2b7": {
+ "27739436-8ad3-4d13-af95-10b9a56d35de": {
   "version": "peito13-v1",
   "images": [
    {
@@ -629,7 +629,7 @@
    }
   ]
  },
- "f2747595-8b85-4061-87ec-3090d8f1330e": {
+ "a670fe33-624f-411f-a6f7-390cc54b30fc": {
   "version": "c02-v1-sem-modelo",
   "images": [
    {
@@ -674,7 +674,7 @@
    }
   ]
  },
- "7da44587-0d66-403c-9d31-c1c6421e9566": {
+ "ce9b724f-b083-471c-b169-a339ad6e52f1": {
   "version": "c02-v1-sem-modelo",
   "images": [
    {
@@ -719,7 +719,7 @@
    }
   ]
  },
- "7aa083e2-ae0a-4c52-abc6-04478931d086": {
+ "bce3361a-bd7e-44bf-90f3-7fadcee94324": {
   "version": "peito13-v1",
   "images": [
    {
@@ -769,7 +769,7 @@
    }
   ]
  },
- "5aa60b59-41dc-40a5-8f41-75a1df41c99d": {
+ "fe517648-f460-4a51-a8a9-393c68d69b17": {
   "version": "peito13-v1",
   "images": [
    {
@@ -809,7 +809,7 @@
    }
   ]
  },
- "90ac7372-5e68-438c-8101-638e83a979bf": {
+ "751194e8-a05c-4b21-b56e-9ccd483c46cc": {
   "version": "peito13-v1",
   "images": [
    {
@@ -844,7 +844,7 @@
    }
   ]
  },
- "64b055bd-2afc-4bdf-82d7-73eae0ba6e03": {
+ "86176218-2409-4488-a36d-d075a64f0cae": {
   "version": "peito13-v1",
   "images": [
    {
@@ -874,7 +874,7 @@
    }
   ]
  },
- "91e856fd-1945-4a4b-8d2e-9873d52645f3": {
+ "f76a5272-3df2-4a2b-bdad-60329d207089": {
   "version": "peito13-v1",
   "images": [
    {
@@ -904,7 +904,7 @@
    }
   ]
  },
- "a568cf08-c013-47fd-89ea-28eb75c3d5cf": {
+ "d2967cf8-42df-4e76-abda-9cfd0a4b497a": {
   "version": "peito13-v1",
   "images": [
    {
@@ -934,7 +934,7 @@
    }
   ]
  },
- "fed2085d-05d7-48e2-895e-e4fd64878b9b": {
+ "c1e6aefa-6fd3-4a77-ab7c-dd342233b8e0": {
   "version": "peito13-v1",
   "images": [
    {
@@ -1094,7 +1094,7 @@
    }
   ]
  },
- "73557114-1df4-4e66-be0e-2b44cdf1da58": {
+ "4c3db78f-ac80-49b7-b0ba-c50d5a7d517b": {
   "version": "peito13-v1",
   "images": [
    {
@@ -1149,7 +1149,7 @@
    }
   ]
  },
- "11b06553-146e-4277-8266-03c6c606b5ca": {
+ "d6e02c43-9270-49bd-8dff-08c3058bd0b0": {
   "version": "peito13-v1",
   "images": [
    {
@@ -1604,7 +1604,7 @@
    }
   ]
  },
- "85e9ba08-c44f-4a22-b447-2c128d2e3a10": {
+ "26b86f07-9298-40b0-81b2-335d45df10a0": {
   "version": "peito13-v1",
   "images": [
    {
