@@ -490,7 +490,7 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
     - sem aumentar o orçamento.
 
 ## 12/12/2026: anúncios só para o público quente
-- **Dados da conta desde o início** (R$ 395 gastos, 20 carrinhos vindos de anúncio, nenhuma venda por anúncio):
+- **Dados da conta desde o início** (R$ 395 gastos — ERRADO: somava ECL e Luminar; o gasto da LENTO até 18/12 é R$ 225,78, ver correção abaixo, 20 carrinhos vindos de anúncio, nenhuma venda por anúncio):
   - os 20 carrinhos foram de homens; as mulheres levaram 52% da verba e não puseram nada no carrinho;
   - todos os carrinhos vieram de 25 a 54 anos, e o melhor grupo é 35 a 54 (70% dos carrinhos com 1/3 da verba);
   - 55 anos ou mais levaram 31% da verba e 18 a 24, 7%, ambos sem nenhum carrinho;
