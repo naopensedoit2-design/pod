@@ -632,3 +632,9 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - **Tokens da noite:** os lotes E1, E2 e E3 gastaram cerca de 1,3 milhão de tokens em agentes.
 - **Pendências do dono (de manhã):** Configurações → Vendas e frete (prazo de 0 até 12); Termos e Privacidade sem "produção"; ok para trocar o texto do anúncio; abrir o painel Crescimento e a compra de teste (o e-mail "falta só o pagamento" e o botão que leva à InfinitePay se veem criando um pedido de teste sem pagar).
 - **Fila seguinte (precisa de decisão ou de dado novo):** texto do e-mail "Chegou!" convidando a mandar foto vestindo (ok do dono); dica de Apple Pay no iPhone; reavaliar o desenho completo de UX se, com 20 checkouts, menos de 30% pagarem.
+
+
+## 18/12 (noite) — ajustes pós-simulação do Pix
+- No ar (`86a87df`): aviso no checkout "No Pix, a InfinitePay manda um código no seu WhatsApp..."; campo "Celular com WhatsApp"; preço riscado de R$ 200 da E01 Texture removido (venda segue R$ 149,90). Conferido no ar: vitrine sem preço riscado de R$ 200.
+- Ainda existe 1 preço riscado: Camiseta Plano de Sábado (de R$ 179,90 por R$ 119,90). Aguarda decisão do dono (regra: sem "de/por").
+- Pendente: perguntar à InfinitePay se dá para desligar o código por WhatsApp no Pix; aba Outlet (decisão do desconto).
