@@ -986,7 +986,7 @@ export function CheckoutForm({
                 checkOnBlur("name")();
                 saveLead();
               } })}
-              {input("phone", "Celular (WhatsApp)", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true, placeholder: "(11) 99999-9999" }, { hint: "Para avisar sobre a entrega." })}
+              {input("phone", "Celular com WhatsApp", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true, placeholder: "(11) 99999-9999" }, { hint: "Para o código do Pix e o aviso da entrega." })}
               </>
               )}
               <button ref={mainButtonRef} type="button" onClick={continueToDelivery} className={primaryButton}>
@@ -1214,6 +1214,7 @@ export function CheckoutForm({
                 )}
                 {failure && <SubmitFailure ref={failureRef} failure={failure} waHref={waHref} busy={submitting} onRetry={() => void (failure.kind === "link" && linkToken.current ? retryLink(linkToken.current) : send())} />}
                 <p className="mt-4 text-[15px] text-neutral-700">O pagamento abre na página segura da InfinitePay (Pix ou cartão).</p>
+                <p className="mt-1 text-[14px] text-neutral-600">No Pix, a InfinitePay manda um código no seu WhatsApp para confirmar. Deixe o celular por perto.</p>
                 <button ref={mainButtonRef} type="submit" disabled={submitting || !hydrated || !lines.length} className={cn(primaryButton, "mt-3")}>
                   {submitting ? "Abrindo pagamento…" : "Ir para o pagamento"}
                 </button>

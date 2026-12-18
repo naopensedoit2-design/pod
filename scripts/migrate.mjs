@@ -869,6 +869,17 @@ async function applyFreteAlinhado(sql) {
   console.log(`[migrate] frete alinhado: ${n} benefício(s) com o piso do frete grátis.`);
 }
 
+/** E01 Social Club Texture (18/12, aprovado pelo dono): sai o "de R$ 200,00" riscado; o preço de venda fica. Uma vez. */
+async function applyE01TextureSemDe(sql) {
+  const id = "pricing:e01-texture-sem-de:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const r = await sql`update products set compare_at_cents = null, updated_at = now()
+                      where slug = 'camiseta-e01-social-club-oversized-texture' and compare_at_cents is not null returning id, price_cents`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(`[migrate] E01 Texture: preço "de" removido de ${r.length} produto(s) (venda ${r.map((x) => x.price_cents).join(", ")}).`);
+}
+
 /** C15 (15/12): os 5 produtos novos entraram com "de R$ 179,90"; a loja não usa preço "de" nas Classic. Tira, uma vez. */
 async function applyC15SemDe(sql) {
   const id = "pricing:c15-sem-de:v1";
@@ -1827,6 +1838,7 @@ try {
   await safeStep("teste-de-compra", () => applyTesteDeCompra(sql));
   await safeStep("teste-de-compra-18-12", () => applyTesteDeCompra18(sql));
   await safeStep("frete-alinhado", () => applyFreteAlinhado(sql));
+  await safeStep("e01-texture-sem-de", () => applyE01TextureSemDe(sql));
   await safeStep("c15-sem-de", () => applyC15SemDe(sql));
   await safeStep("c15-novos", () => applyC15Novos(sql));
   await safeStep("e02-mais-vendida", () => applyE02MaisVendida(sql));
