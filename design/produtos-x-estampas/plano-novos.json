@@ -1,0 +1,463 @@
+[
+ {
+  "slug": "e03-texture-bege",
+  "external_reference": "lento-px-e03-texture-bege",
+  "idempotency_key": "589f532e-a32d-5843-9991-8c29a7a1ea68",
+  "name": "Camiseta E03 Nothing to Prove Bege Costeiro — Oversized Texture",
+  "catalog_product_id": 81,
+  "colors": [
+   "Bege Costeiro"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G2",
+   "G3"
+  ],
+  "description": "Edição limitada. Estampa em DTF, produzida sob demanda.",
+  "designs": [
+   {
+    "side": "front",
+    "artwork_id": 77981,
+    "placement": {
+     "x": 0.5589,
+     "y": 0.2307,
+     "width": 0.0839,
+     "height": 0.0505
+    },
+    "info": {
+     "cm": [
+      8.32,
+      5.01
+     ],
+     "dpi": 300
+    }
+   },
+   {
+    "side": "back",
+    "artwork_id": 77982,
+    "placement": {
+     "x": 0.3285,
+     "y": 0.2417,
+     "width": 0.3429,
+     "height": 0.3536
+    },
+    "info": {
+     "cm": [
+      34,
+      35.06
+     ],
+     "dpi": 265
+    }
+   }
+  ]
+ },
+ {
+  "slug": "e03-texture-preto",
+  "external_reference": "lento-px-e03-texture-preto",
+  "idempotency_key": "f47f3145-c5f1-5938-b0bd-18a5c6f3bd75",
+  "name": "Camiseta E03 Nothing to Prove Preto — Oversized Texture",
+  "catalog_product_id": 81,
+  "colors": [
+   "Preto"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G2",
+   "G3"
+  ],
+  "description": "Edição limitada. Estampa em DTF, produzida sob demanda.",
+  "designs": [
+   {
+    "side": "front",
+    "artwork_id": 77983,
+    "placement": {
+     "x": 0.5589,
+     "y": 0.2307,
+     "width": 0.0839,
+     "height": 0.0505
+    },
+    "info": {
+     "cm": [
+      8.32,
+      5.01
+     ],
+     "dpi": 300
+    }
+   },
+   {
+    "side": "back",
+    "artwork_id": 77984,
+    "placement": {
+     "x": 0.3285,
+     "y": 0.2417,
+     "width": 0.3429,
+     "height": 0.3536
+    },
+    "info": {
+     "cm": [
+      34,
+      35.06
+     ],
+     "dpi": 265
+    }
+   }
+  ]
+ },
+ {
+  "slug": "e07-moletom-careca-off",
+  "external_reference": "lento-px-e07-moletom-careca-off",
+  "idempotency_key": "4a2d1130-446a-50de-8602-72154e95e65b",
+  "name": "Moletom E07 Chess Dept. Off White — Careca 2 Cabos",
+  "catalog_product_id": 79,
+  "colors": [
+   "Off White"
+  ],
+  "sizes": [
+   "PP",
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "description": "Edição limitada. Estampa em DTF, produzida sob demanda.",
+  "designs": [
+   {
+    "side": "front",
+    "artwork_id": 77986,
+    "placement": {
+     "x": 0.5902,
+     "y": 0.2938,
+     "width": 0.104,
+     "height": 0.0428
+    },
+    "info": {
+     "cm": [
+      9.5,
+      3.91
+     ],
+     "dpi": 300
+    }
+   },
+   {
+    "side": "back",
+    "artwork_id": 77987,
+    "placement": {
+     "x": 0.3359,
+     "y": 0.2255,
+     "width": 0.3282,
+     "height": 0.4628
+    },
+    "info": {
+     "cm": [
+      30,
+      42.3
+     ],
+     "dpi": 270
+    }
+   }
+  ]
+ },
+ {
+  "slug": "e07-moletom-careca-preto",
+  "external_reference": "lento-px-e07-moletom-careca-preto",
+  "idempotency_key": "638c4949-6936-5960-a1d3-f70fc4d2c1a5",
+  "name": "Moletom E07 Chess Dept. Preto — Careca 2 Cabos",
+  "catalog_product_id": 79,
+  "colors": [
+   "Preto"
+  ],
+  "sizes": [
+   "PP",
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "description": "Edição limitada. Estampa em DTF, produzida sob demanda.",
+  "designs": [
+   {
+    "side": "front",
+    "artwork_id": 77988,
+    "placement": {
+     "x": 0.5902,
+     "y": 0.2938,
+     "width": 0.104,
+     "height": 0.0428
+    },
+    "info": {
+     "cm": [
+      9.5,
+      3.91
+     ],
+     "dpi": 300
+    }
+   },
+   {
+    "side": "back",
+    "artwork_id": 77989,
+    "placement": {
+     "x": 0.3359,
+     "y": 0.2255,
+     "width": 0.3282,
+     "height": 0.4628
+    },
+    "info": {
+     "cm": [
+      30,
+      42.3
+     ],
+     "dpi": 270
+    }
+   }
+  ]
+ },
+ {
+  "slug": "e02-moletom-capuz-off",
+  "external_reference": "lento-px-e02-moletom-capuz-off",
+  "idempotency_key": "af3e21b1-8af0-53f7-a307-25244d39bd2d",
+  "name": "Moletom E02 Run Club Off White — Oversized Boxy com Capuz",
+  "catalog_product_id": 46,
+  "colors": [
+   "Off White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2"
+  ],
+  "description": "Edição limitada. Estampa em DTF, produzida sob demanda.",
+  "designs": [
+   {
+    "side": "front",
+    "artwork_id": 77743,
+    "placement": {
+     "x": 0.5807,
+     "y": 0.4182,
+     "width": 0.093,
+     "height": 0.0402
+    },
+    "info": {
+     "cm": [
+      9.5,
+      4.11
+     ],
+     "dpi": 300
+    }
+   },
+   {
+    "side": "back",
+    "artwork_id": 77744,
+    "placement": {
+     "x": 0.3631,
+     "y": 0.3391,
+     "width": 0.2738,
+     "height": 0.4093
+    },
+    "info": {
+     "cm": [
+      28,
+      41.86
+     ],
+     "dpi": 272
+    }
+   }
+  ]
+ },
+ {
+  "slug": "e02-moletom-capuz-preto",
+  "external_reference": "lento-px-e02-moletom-capuz-preto",
+  "idempotency_key": "d514081e-950e-59dc-a3ce-a47aed51b8e9",
+  "name": "Moletom E02 Run Club Preto — Oversized Boxy com Capuz",
+  "catalog_product_id": 46,
+  "colors": [
+   "Preto"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2"
+  ],
+  "description": "Edição limitada. Estampa em DTF, produzida sob demanda.",
+  "designs": [
+   {
+    "side": "front",
+    "artwork_id": 77979,
+    "placement": {
+     "x": 0.5807,
+     "y": 0.4182,
+     "width": 0.093,
+     "height": 0.0402
+    },
+    "info": {
+     "cm": [
+      9.5,
+      4.11
+     ],
+     "dpi": 300
+    }
+   },
+   {
+    "side": "back",
+    "artwork_id": 77980,
+    "placement": {
+     "x": 0.3631,
+     "y": 0.3391,
+     "width": 0.2738,
+     "height": 0.4093
+    },
+    "info": {
+     "cm": [
+      28,
+      41.86
+     ],
+     "dpi": 272
+    }
+   }
+  ]
+ },
+ {
+  "slug": "run-club-pista-manga-longa",
+  "external_reference": "lento-px-run-club-pista-manga-longa",
+  "idempotency_key": "abf99d15-0c71-59f0-af70-6bfaa3cd3495",
+  "name": "Camiseta Lento Run Club Pista — Manga Longa",
+  "catalog_product_id": 70,
+  "colors": [
+   "Off White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2",
+   "G3"
+  ],
+  "description": "Edição limitada. Estampa em DTF, produzida sob demanda.",
+  "designs": [
+   {
+    "side": "back",
+    "artwork_id": 107540,
+    "placement": {
+     "x": 0.3683,
+     "y": 0.1747,
+     "width": 0.2635,
+     "height": 0.449
+    },
+    "info": {
+     "cm": [
+      23.5,
+      40.05
+     ],
+     "dpi": 300
+    }
+   }
+  ]
+ },
+ {
+  "slug": "manga-rosa-botanica-baby-look",
+  "external_reference": "lento-px-manga-rosa-botanica-baby-look",
+  "idempotency_key": "1070ff51-52bf-55c5-9d5f-f1e0c0a323b9",
+  "name": "Camiseta Manga Rosa Botânica — Baby Look 30.1 Premium",
+  "catalog_product_id": 61,
+  "colors": [
+   "Off White",
+   "Branco"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG"
+  ],
+  "description": "Edição limitada. Estampa em DTF, produzida sob demanda.",
+  "designs": [
+   {
+    "side": "front",
+    "artwork_id": 77977,
+    "placement": {
+     "x": 0.5876,
+     "y": 0.2915,
+     "width": 0.1115,
+     "height": 0.0511
+    },
+    "info": {
+     "cm": [
+      7,
+      3.21
+     ],
+     "dpi": 407
+    }
+   },
+   {
+    "side": "back",
+    "artwork_id": 77978,
+    "placement": {
+     "x": 0.3089,
+     "y": 0.1535,
+     "width": 0.3822,
+     "height": 0.5057
+    },
+    "info": {
+     "cm": [
+      24,
+      31.76
+     ],
+     "dpi": 364
+    }
+   }
+  ]
+ },
+ {
+  "slug": "espresso-yourself-ecobag",
+  "external_reference": "lento-px-espresso-yourself-ecobag",
+  "idempotency_key": "eb3dd779-b0af-5b8f-94dd-1e7f204156ee",
+  "name": "Ecobag Espresso Yourself — Ecobag Classic",
+  "catalog_product_id": 28,
+  "colors": [
+   "Bege"
+  ],
+  "sizes": [
+   "Único"
+  ],
+  "description": "Ecobag LENTO. Estampa produzida sob demanda.",
+  "designs": [
+   {
+    "side": "front",
+    "artwork_id": 95183,
+    "placement": {
+     "x": 0.2791,
+     "y": 0.3906,
+     "width": 0.4027,
+     "height": 0.4705
+    },
+    "info": {
+     "cm": [
+      21,
+      24.54
+     ],
+     "dpi": 545
+    }
+   }
+  ]
+ }
+]

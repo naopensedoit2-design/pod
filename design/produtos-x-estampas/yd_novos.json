@@ -1,0 +1,804 @@
+[
+ {
+  "new_id": "91a86b3a-75b7-4d99-b25c-0b43ca3f7696",
+  "name": "Camiseta E03 Nothing to Prove Bege Costeiro — Oversized Texture",
+  "external_reference": "lento-px-e03-texture-bege",
+  "catalog_product_id": 81,
+  "base": "Camiseta Oversized Texture",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Bege Costeiro"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G2",
+   "G3"
+  ],
+  "custo_cents": [
+   9382
+  ],
+  "personalization": "2 Lados Personalizados",
+  "artes": {
+   "front": 77981,
+   "back": 77982
+  },
+  "placements": {
+   "front": {
+    "x": 0.5589,
+    "y": 0.2307,
+    "width": 0.0839,
+    "height": 0.0505
+   },
+   "back": {
+    "x": 0.3285,
+    "y": 0.2417,
+    "width": 0.3429,
+    "height": 0.3536
+   }
+  },
+  "tamanho_cm_dpi": {
+   "front": {
+    "cm": [
+     8.32,
+     5.01
+    ],
+    "dpi": 300
+   },
+   "back": {
+    "cm": [
+     34,
+     35.06
+    ],
+    "dpi": 265
+   }
+  },
+  "skus": [
+   {
+    "sku": "LJY9RSp7",
+    "color": "Bege Costeiro",
+    "size": "P"
+   },
+   {
+    "sku": "prE7cs9v",
+    "color": "Bege Costeiro",
+    "size": "G"
+   },
+   {
+    "sku": "AxIEdCFb",
+    "color": "Bege Costeiro",
+    "size": "M"
+   },
+   {
+    "sku": "95Hzuf2A",
+    "color": "Bege Costeiro",
+    "size": "G2"
+   },
+   {
+    "sku": "0vIOzMO7",
+    "color": "Bege Costeiro",
+    "size": "GG"
+   },
+   {
+    "sku": "jhQlaBhq",
+    "color": "Bege Costeiro",
+    "size": "G3"
+   }
+  ]
+ },
+ {
+  "new_id": "7a77eb6d-fefa-43fb-a4e7-e12266f60e7e",
+  "name": "Camiseta E03 Nothing to Prove Preto — Oversized Texture",
+  "external_reference": "lento-px-e03-texture-preto",
+  "catalog_product_id": 81,
+  "base": "Camiseta Oversized Texture",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Preto"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G2",
+   "G3"
+  ],
+  "custo_cents": [
+   9382
+  ],
+  "personalization": "2 Lados Personalizados",
+  "artes": {
+   "front": 77983,
+   "back": 77984
+  },
+  "placements": {
+   "front": {
+    "x": 0.5589,
+    "y": 0.2307,
+    "width": 0.0839,
+    "height": 0.0505
+   },
+   "back": {
+    "x": 0.3285,
+    "y": 0.2417,
+    "width": 0.3429,
+    "height": 0.3536
+   }
+  },
+  "tamanho_cm_dpi": {
+   "front": {
+    "cm": [
+     8.32,
+     5.01
+    ],
+    "dpi": 300
+   },
+   "back": {
+    "cm": [
+     34,
+     35.06
+    ],
+    "dpi": 265
+   }
+  },
+  "skus": [
+   {
+    "sku": "XBkL0Vzt",
+    "color": "Preto",
+    "size": "P"
+   },
+   {
+    "sku": "6IfiVk0B",
+    "color": "Preto",
+    "size": "G"
+   },
+   {
+    "sku": "wXc08hV9",
+    "color": "Preto",
+    "size": "M"
+   },
+   {
+    "sku": "e7YuJTsP",
+    "color": "Preto",
+    "size": "GG"
+   },
+   {
+    "sku": "0EqkTdO3",
+    "color": "Preto",
+    "size": "G3"
+   },
+   {
+    "sku": "3L9chhBS",
+    "color": "Preto",
+    "size": "G2"
+   }
+  ]
+ },
+ {
+  "new_id": "0c2afc36-f7e7-4bde-990c-d9082467cc62",
+  "name": "Moletom E07 Chess Dept. Off White — Careca 2 Cabos",
+  "external_reference": "lento-px-e07-moletom-careca-off",
+  "catalog_product_id": 79,
+  "base": "Moletom Careca 2 Cabos",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Off White"
+  ],
+  "sizes": [
+   "PP",
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "custo_cents": [
+   11313
+  ],
+  "personalization": "2 Lados Personalizados",
+  "artes": {
+   "front": 77986,
+   "back": 77987
+  },
+  "placements": {
+   "front": {
+    "x": 0.5902,
+    "y": 0.2938,
+    "width": 0.104,
+    "height": 0.0428
+   },
+   "back": {
+    "x": 0.3359,
+    "y": 0.2255,
+    "width": 0.3282,
+    "height": 0.4628
+   }
+  },
+  "tamanho_cm_dpi": {
+   "front": {
+    "cm": [
+     9.5,
+     3.91
+    ],
+    "dpi": 300
+   },
+   "back": {
+    "cm": [
+     30,
+     42.3
+    ],
+    "dpi": 270
+   }
+  },
+  "skus": [
+   {
+    "sku": "ksKufoY3",
+    "color": "Off White",
+    "size": "P"
+   },
+   {
+    "sku": "gg2PXYlZ",
+    "color": "Off White",
+    "size": "M"
+   },
+   {
+    "sku": "EBxF6caX",
+    "color": "Off White",
+    "size": "G"
+   },
+   {
+    "sku": "GaU9l4ig",
+    "color": "Off White",
+    "size": "GG"
+   },
+   {
+    "sku": "URAIcCSi",
+    "color": "Off White",
+    "size": "G1"
+   },
+   {
+    "sku": "UB7jizLL",
+    "color": "Off White",
+    "size": "G2"
+   },
+   {
+    "sku": "RjHJGO5v",
+    "color": "Off White",
+    "size": "PP"
+   },
+   {
+    "sku": "0ECDdub8",
+    "color": "Off White",
+    "size": "G3"
+   }
+  ]
+ },
+ {
+  "new_id": "4f03f549-63b3-45fc-8697-07db2eb4738f",
+  "name": "Moletom E07 Chess Dept. Preto — Careca 2 Cabos",
+  "external_reference": "lento-px-e07-moletom-careca-preto",
+  "catalog_product_id": 79,
+  "base": "Moletom Careca 2 Cabos",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Preto"
+  ],
+  "sizes": [
+   "PP",
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "custo_cents": [
+   11313
+  ],
+  "personalization": "2 Lados Personalizados",
+  "artes": {
+   "front": 77988,
+   "back": 77989
+  },
+  "placements": {
+   "front": {
+    "x": 0.5902,
+    "y": 0.2938,
+    "width": 0.104,
+    "height": 0.0428
+   },
+   "back": {
+    "x": 0.3359,
+    "y": 0.2255,
+    "width": 0.3282,
+    "height": 0.4628
+   }
+  },
+  "tamanho_cm_dpi": {
+   "front": {
+    "cm": [
+     9.5,
+     3.91
+    ],
+    "dpi": 300
+   },
+   "back": {
+    "cm": [
+     30,
+     42.3
+    ],
+    "dpi": 270
+   }
+  },
+  "skus": [
+   {
+    "sku": "VTCRJI56",
+    "color": "Preto",
+    "size": "P"
+   },
+   {
+    "sku": "5ldEDWH2",
+    "color": "Preto",
+    "size": "M"
+   },
+   {
+    "sku": "aTjjBlSJ",
+    "color": "Preto",
+    "size": "G"
+   },
+   {
+    "sku": "beK0uOax",
+    "color": "Preto",
+    "size": "GG"
+   },
+   {
+    "sku": "WGFsZr2F",
+    "color": "Preto",
+    "size": "G1"
+   },
+   {
+    "sku": "FLiMYfj5",
+    "color": "Preto",
+    "size": "G2"
+   },
+   {
+    "sku": "EenUOF4b",
+    "color": "Preto",
+    "size": "PP"
+   },
+   {
+    "sku": "YBedtcZV",
+    "color": "Preto",
+    "size": "G3"
+   }
+  ]
+ },
+ {
+  "new_id": "64ad9b79-03d9-494c-bc6a-866e70bed4ee",
+  "name": "Moletom E02 Run Club Off White — Oversized Boxy com Capuz",
+  "external_reference": "lento-px-e02-moletom-capuz-off",
+  "catalog_product_id": 46,
+  "base": "Moletom Oversized Boxy Premium 3 Cabos",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Off White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2"
+  ],
+  "custo_cents": [
+   19292
+  ],
+  "personalization": "2 Lados Personalizados",
+  "artes": {
+   "front": 77743,
+   "back": 77744
+  },
+  "placements": {
+   "front": {
+    "x": 0.5807,
+    "y": 0.4182,
+    "width": 0.093,
+    "height": 0.0402
+   },
+   "back": {
+    "x": 0.3631,
+    "y": 0.3391,
+    "width": 0.2738,
+    "height": 0.4093
+   }
+  },
+  "tamanho_cm_dpi": {
+   "front": {
+    "cm": [
+     9.5,
+     4.11
+    ],
+    "dpi": 300
+   },
+   "back": {
+    "cm": [
+     28,
+     41.86
+    ],
+    "dpi": 272
+   }
+  },
+  "skus": [
+   {
+    "sku": "WxttQcON",
+    "color": "Off White",
+    "size": "GG"
+   },
+   {
+    "sku": "6sdSRMBQ",
+    "color": "Off White",
+    "size": "P"
+   },
+   {
+    "sku": "WsEMbDiT",
+    "color": "Off White",
+    "size": "G2"
+   },
+   {
+    "sku": "NaPUvQxK",
+    "color": "Off White",
+    "size": "M"
+   },
+   {
+    "sku": "0PJnOx7w",
+    "color": "Off White",
+    "size": "G"
+   },
+   {
+    "sku": "7JJ6fuwF",
+    "color": "Off White",
+    "size": "XG"
+   }
+  ]
+ },
+ {
+  "new_id": "cf1fc579-7751-40b2-a6fd-9565f71e2017",
+  "name": "Moletom E02 Run Club Preto — Oversized Boxy com Capuz",
+  "external_reference": "lento-px-e02-moletom-capuz-preto",
+  "catalog_product_id": 46,
+  "base": "Moletom Oversized Boxy Premium 3 Cabos",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Preto"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2"
+  ],
+  "custo_cents": [
+   19292
+  ],
+  "personalization": "2 Lados Personalizados",
+  "artes": {
+   "front": 77979,
+   "back": 77980
+  },
+  "placements": {
+   "front": {
+    "x": 0.5807,
+    "y": 0.4182,
+    "width": 0.093,
+    "height": 0.0402
+   },
+   "back": {
+    "x": 0.3631,
+    "y": 0.3391,
+    "width": 0.2738,
+    "height": 0.4093
+   }
+  },
+  "tamanho_cm_dpi": {
+   "front": {
+    "cm": [
+     9.5,
+     4.11
+    ],
+    "dpi": 300
+   },
+   "back": {
+    "cm": [
+     28,
+     41.86
+    ],
+    "dpi": 272
+   }
+  },
+  "skus": [
+   {
+    "sku": "FsUzrok5",
+    "color": "Preto",
+    "size": "M"
+   },
+   {
+    "sku": "zIlZ1J1P",
+    "color": "Preto",
+    "size": "GG"
+   },
+   {
+    "sku": "UuwBlRP3",
+    "color": "Preto",
+    "size": "P"
+   },
+   {
+    "sku": "YhkE0Ue4",
+    "color": "Preto",
+    "size": "G2"
+   },
+   {
+    "sku": "fckZDkJD",
+    "color": "Preto",
+    "size": "G"
+   },
+   {
+    "sku": "6S2v9zY5",
+    "color": "Preto",
+    "size": "XG"
+   }
+  ]
+ },
+ {
+  "new_id": "687b871e-7456-40cf-9955-1d949f782211",
+  "name": "Camiseta Lento Run Club Pista — Manga Longa",
+  "external_reference": "lento-px-run-club-pista-manga-longa",
+  "catalog_product_id": 70,
+  "base": "Camiseta Manga Longa",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Off White"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG",
+   "G2",
+   "G3"
+  ],
+  "custo_cents": [
+   7194
+  ],
+  "personalization": "1 Lado Personalizado",
+  "artes": {
+   "back": 107540
+  },
+  "placements": {
+   "back": {
+    "x": 0.3683,
+    "y": 0.1747,
+    "width": 0.2635,
+    "height": 0.449
+   }
+  },
+  "tamanho_cm_dpi": {
+   "back": {
+    "cm": [
+     23.5,
+     40.05
+    ],
+    "dpi": 300
+   }
+  },
+  "skus": [
+   {
+    "sku": "EJ4zEq4D",
+    "color": "Off White",
+    "size": "G"
+   },
+   {
+    "sku": "w54NGrGB",
+    "color": "Off White",
+    "size": "G2"
+   },
+   {
+    "sku": "O31wcXYF",
+    "color": "Off White",
+    "size": "M"
+   },
+   {
+    "sku": "JrBRHWnj",
+    "color": "Off White",
+    "size": "P"
+   },
+   {
+    "sku": "qyTxmTZ5",
+    "color": "Off White",
+    "size": "G3"
+   },
+   {
+    "sku": "bje92ufZ",
+    "color": "Off White",
+    "size": "GG"
+   },
+   {
+    "sku": "MszRhqUD",
+    "color": "Off White",
+    "size": "XG"
+   }
+  ]
+ },
+ {
+  "new_id": "5175f062-6c15-4eab-993e-2da637ae729a",
+  "name": "Camiseta Manga Rosa Botânica — Baby Look 30.1 Premium",
+  "external_reference": "lento-px-manga-rosa-botanica-baby-look",
+  "catalog_product_id": 61,
+  "base": "Baby Look 30.1 Premium",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Off White",
+   "Branco"
+  ],
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "XG"
+  ],
+  "custo_cents": [
+   4492
+  ],
+  "personalization": "2 Lados Personalizados",
+  "artes": {
+   "front": 77977,
+   "back": 77978
+  },
+  "placements": {
+   "front": {
+    "x": 0.5876,
+    "y": 0.2915,
+    "width": 0.1115,
+    "height": 0.0511
+   },
+   "back": {
+    "x": 0.3089,
+    "y": 0.1535,
+    "width": 0.3822,
+    "height": 0.5057
+   }
+  },
+  "tamanho_cm_dpi": {
+   "front": {
+    "cm": [
+     7,
+     3.21
+    ],
+    "dpi": 407
+   },
+   "back": {
+    "cm": [
+     24,
+     31.76
+    ],
+    "dpi": 364
+   }
+  },
+  "skus": [
+   {
+    "sku": "JHRl2uxI",
+    "color": "Off White",
+    "size": "P"
+   },
+   {
+    "sku": "kEx8rM7k",
+    "color": "Branco",
+    "size": "M"
+   },
+   {
+    "sku": "oNw108mH",
+    "color": "Off White",
+    "size": "M"
+   },
+   {
+    "sku": "SKb7Omv4",
+    "color": "Off White",
+    "size": "G"
+   },
+   {
+    "sku": "u8Pz0w5D",
+    "color": "Branco",
+    "size": "G"
+   },
+   {
+    "sku": "j6AjtakY",
+    "color": "Branco",
+    "size": "XG"
+   },
+   {
+    "sku": "WMDOQFLP",
+    "color": "Off White",
+    "size": "XG"
+   },
+   {
+    "sku": "vO4kKKtv",
+    "color": "Branco",
+    "size": "P"
+   },
+   {
+    "sku": "fYx74ZTn",
+    "color": "Branco",
+    "size": "GG"
+   },
+   {
+    "sku": "S1dJBrTF",
+    "color": "Off White",
+    "size": "GG"
+   }
+  ]
+ },
+ {
+  "new_id": "78110a4e-bef4-437d-9ad1-61daf5bb319a",
+  "name": "Ecobag Espresso Yourself — Ecobag Classic",
+  "external_reference": "lento-px-espresso-yourself-ecobag",
+  "catalog_product_id": 28,
+  "base": "Ecobag Classic",
+  "status": "Ativo",
+  "media_status": "ready",
+  "colors": [
+   "Bege"
+  ],
+  "sizes": [
+   "Único"
+  ],
+  "custo_cents": [
+   2703
+  ],
+  "personalization": "1 Lado Personalizado",
+  "artes": {
+   "front": 95183
+  },
+  "placements": {
+   "front": {
+    "x": 0.2791,
+    "y": 0.3906,
+    "width": 0.4027,
+    "height": 0.4705
+   }
+  },
+  "tamanho_cm_dpi": {
+   "front": {
+    "cm": [
+     21,
+     24.54
+    ],
+    "dpi": 545
+   }
+  },
+  "skus": [
+   {
+    "sku": "agc5cbtz",
+    "color": "Bege",
+    "size": "Único"
+   }
+  ]
+ }
+]
