@@ -3,13 +3,25 @@
 import { createPortal } from "react-dom";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 const noop = () => () => {};
 import type { MenuItem } from "@/lib/settings-schema";
 import { cn } from "@/lib/format";
 import { cartCount, useCart } from "./cart-store";
+
+/**
+ * Faixa, menu, busca e carrinho da loja: somem só no checkout, que tem cabeçalho próprio (checkout-header.tsx).
+ * Decide pelo endereço, não por um marcador na página: com Cache Components o Next guarda a página do checkout escondida
+ * na memória depois do "Voltar", e um seletor CSS que procurava o marcador continuava escondendo o cabeçalho.
+ * display: contents não cria caixa, então o cabeçalho continua grudando no topo como antes.
+ */
+export function StoreChrome({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const inCheckout = pathname === "/checkout" || pathname.startsWith("/checkout/");
+  return <div className={inCheckout ? "hidden" : "contents"}>{children}</div>;
+}
 
 export function CartButton() {
   const count = useCart((s) => cartCount(s.lines));

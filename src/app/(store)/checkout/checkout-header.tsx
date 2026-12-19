@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 
 /**
  * Cabeçalho próprio do checkout: "Voltar", a logo e "Compra segura". Sem faixa de promoção, menu, busca nem carrinho
- * (o cabeçalho da loja some aqui pelo CSS `body:has([data-checkout-page]) .store-chrome`, em globals.css): menos saídas
+ * (o cabeçalho da loja some aqui pelo StoreChrome, em header-client.tsx): menos saídas
  * no meio da compra e o primeiro campo mais perto do topo.
  */
 export function CheckoutHeader({ logoUrl, logoHeight, name }: { logoUrl: string; logoHeight: number; name: string }) {

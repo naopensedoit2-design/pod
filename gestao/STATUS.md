@@ -2,6 +2,11 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+## 19/12/2026 — Prazo em dias úteis e "Voltar" do checkout (pedido do dono por voz)
+- Prazo: sai "Pedidos de hoje chegam no início de janeiro"; entra **"Chega em até 12 dias úteis"** no produto, na sacola e na entrega do checkout (o dono: "é só botar os 12 dias úteis que já foi combinado"). `src/lib/arrival.ts` ficou sem uso nas telas.
+- Corrigido: depois do "Voltar" do checkout o cabeçalho da loja (menu e carrinho) sumia até recarregar. Com Cache Components a página do checkout fica guardada escondida e o CSS `body:has([data-checkout-page])` continuava valendo. Agora o `StoreChrome` (header-client.tsx) decide pelo endereço.
+- **CPF continua primeiro no checkout:** o dono gosta assim, não mudar.
+
 ## 18/12/2026 — newsletter ENVIADA (progressivo + CLUBE10)
 - Saiu às 09:51 (Brasília) pelo cron da Vercel: **5 enviados, 0 falhas, 0 pulados** (log `[newsletter] progressivo+CLUBE10`). Não reenvia (marca `newsletter:progressivo-clube10:v1`). Acompanhar: pedidos com cupom CLUBE10 até 21/12 e o painel do Resend (entregas e descadastros).
 

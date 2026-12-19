@@ -12,8 +12,6 @@ export default async function CheckoutPage() {
   const settings = await getSettings();
   return (
     <>
-      {/* marca a página: o CSS esconde o cabeçalho da loja (faixa, menu, busca, carrinho) e entra o cabeçalho do checkout */}
-      <div data-checkout-page hidden />
       <CheckoutHeader logoUrl={settings.brand.logoUrl} logoHeight={settings.brand.logoHeight} name={settings.brand.name} />
       <CheckoutForm
         pricing={getPricing(settings)}

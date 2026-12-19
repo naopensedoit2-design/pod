@@ -15,7 +15,6 @@ import { stepOfField, stepsFromForm, type CheckoutStepKey } from "@/lib/checkout
 import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf, onlyDigits, whatsappHref } from "@/lib/format";
 import { bundleMissing, quoteCart, type QuoteCoupon } from "@/lib/promo";
 import { safeLocal } from "@/lib/safe-storage";
-import { useArrivalText } from "@/components/store/arrival";
 import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
 import { checkCouponAction, createOrderAction, ensurePaymentLinkAction, type CheckoutResult } from "../actions";
 
@@ -300,7 +299,6 @@ export function CheckoutForm({
   testMode,
   whatsapp,
   delivery,
-  deliveryDaysMax,
 }: {
   pricing: PricingConfig;
   testMode: boolean;
@@ -308,7 +306,7 @@ export function CheckoutForm({
   whatsapp: string;
   /** Prazo sem CEP ("10 a 15"), das Configurações → Vendas e frete; null = não mostra. */
   delivery: string | null;
-  /** Teto do prazo em dias úteis (Configurações): vira "pedidos de hoje chegam no início de janeiro". */
+  /** Teto do prazo em dias úteis (Configurações): sem uso aqui desde 19/12 (o checkout mostra "chega em até N dias úteis"). */
   deliveryDaysMax?: number;
 }) {
   const router = useRouter();
@@ -356,7 +354,6 @@ export function CheckoutForm({
   const mainButtonRef = useRef<HTMLButtonElement>(null);
   const [mainButtonVisible, setMainButtonVisible] = useState(false);
   const viewedCheckout = useRef(false);
-  const arrivalLine = useArrivalText(quote?.days ?? deliveryDaysMax);
   /** Pedido criado cujo link falhou: o "Tentar de novo" refaz só o link dele. */
   const linkToken = useRef<string | null>(null);
   // "Último passo" do checkout (src/lib/checkout-steps.mjs): até que campo a pessoa chegou, sem dado pessoal (só o passo, o id
@@ -807,10 +804,7 @@ export function CheckoutForm({
   /** Campo de endereço que veio do CEP e fica no cartão (sem "Alterar"); o que não veio vira campo para digitar. */
   const inCard = (k: keyof CepAddress) => !editAddress && lookupHere?.status === "found" && Boolean(lookupHere.filled[k]) && Boolean(form[k].trim());
   const showAddress = cepDigits.length === 8 && lookupHere != null && lookupHere.status !== "loading";
-  const arrival = arrivalLine;
-  const deliveryLine = arrival
-    ? `${arrival.charAt(0).toLowerCase()}${arrival.slice(1)}`
-    : quote?.days
+  const deliveryLine = quote?.days
       ? `chega em até ${daysText(quote.days)}`
       : delivery
         ? `chega em ${delivery}`
