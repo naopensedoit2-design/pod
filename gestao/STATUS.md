@@ -643,3 +643,5 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - No ar (`86a87df`): aviso no checkout "No Pix, a InfinitePay manda um código no seu WhatsApp..."; campo "Celular com WhatsApp"; preço riscado de R$ 200 da E01 Texture removido (venda segue R$ 149,90). Conferido no ar: vitrine sem preço riscado de R$ 200.
 - Ainda existe 1 preço riscado: Camiseta Plano de Sábado (de R$ 179,90 por R$ 119,90). Aguarda decisão do dono (regra: sem "de/por").
 - Pendente: perguntar à InfinitePay se dá para desligar o código por WhatsApp no Pix; aba Outlet (decisão do desconto).
+
+- 19/12: campanha ativa "LENTO | Remarketing | Catálogo | Visitantes 30d" (120257341076590321) foi criada pelo dono em outro chat e fica ligada. Entra no teto de R$ 100 (gasto LENTO desde 11/12: R$ 56,27 até a manhã de 19/12). Frio parado em R$ 23,90.
