@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 /**
  * Cabeçalho próprio do checkout: "Voltar", a logo e "Compra segura". Sem faixa de promoção, menu, busca nem carrinho
- * (o cabeçalho da loja some aqui pelo StoreChrome, em header-client.tsx): menos saídas
+ * (o cabeçalho da loja some aqui pelo CSS `body:has([data-checkout-page]) .store-chrome`, em globals.css, com a marca do
+ * CheckoutMarker abaixo): menos saídas
  * no meio da compra e o primeiro campo mais perto do topo.
  */
 export function CheckoutHeader({ logoUrl, logoHeight, name }: { logoUrl: string; logoHeight: number; name: string }) {
@@ -34,4 +36,19 @@ export function CheckoutHeader({ logoUrl, logoHeight, name }: { logoUrl: string;
       </div>
     </header>
   );
+}
+
+/**
+ * Marca da página do checkout para o CSS esconder o cabeçalho da loja. Vem já no HTML (sem piscar o cabeçalho) e sai no
+ * "Voltar": com Cache Components o Next guarda a página do checkout escondida na memória e desliga os efeitos dela; sem
+ * tirar a marca, o cabeçalho da loja (menu e carrinho) continuava sumido no produto até recarregar (corrigido em 19/12).
+ */
+export function CheckoutMarker() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    el?.setAttribute("data-checkout-page", "");
+    return () => el?.removeAttribute("data-checkout-page");
+  }, []);
+  return <div ref={ref} data-checkout-page hidden />;
 }

@@ -1,15 +1,16 @@
 import Link from "next/link";
 import type { StoreSettings } from "@/lib/settings-schema";
 import { cn } from "@/lib/format";
-import { CartButton, MobileMenu, SearchButton, StoreChrome } from "./header-client";
+import { CartButton, MobileMenu, SearchButton } from "./header-client";
 import { MessageBar, PromoBar } from "./top-bars";
 import { PromoTopBar } from "./promo-bar";
 
 export function StoreHeader({ settings }: { settings: StoreSettings }) {
   const { bars, brand, menu } = settings;
   return (
-    // StoreChrome: no checkout tudo isto some e entra o cabeçalho próprio da página.
-    <StoreChrome>
+    // store-chrome: no checkout o CSS esconde tudo isto (globals.css) e entra o cabeçalho próprio da página.
+    // display: contents não cria caixa, então o cabeçalho continua grudando no topo como antes.
+    <div className="store-chrome contents">
       {bars.utilityLinks.length > 0 && (
         <div className="hidden bg-white lg:block">
           <div className="mx-auto flex h-[22px] max-w-[1600px] items-center gap-5 px-12 text-[12px] text-neutral-800">
@@ -67,6 +68,6 @@ export function StoreHeader({ settings }: { settings: StoreSettings }) {
           </div>
         </div>
       </header>
-    </StoreChrome>
+    </div>
   );
 }
