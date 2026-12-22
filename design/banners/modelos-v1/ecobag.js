@@ -13,7 +13,7 @@ const css = `@font-face{font-family:Archivo;src:url(${f('design/banners/modelos-
 const ph=(n,pos,x='')=>`style="${x};background:url('${P(n)}') ${pos}/cover no-repeat"`;
 const tiers=(fs,lw,gap)=>[['2 peças','15'],['3 peças','20'],['4 ou mais','25']].map(r=>`<div style="display:flex;align-items:center;gap:${gap}px;margin-top:${fs*.12}px"><div class=w style="width:${lw}px;font-size:${fs*.2}px">${r[0]}</div><div class=c style="font-size:${fs}px">${r[1]}% OFF</div></div>`).join('');
 const trio=(x)=>['dopamine-azul-royal__meio-fio-noite|50% 40%','espresso-yourself-off-white__cafe-balcao|60% 55%','long-coffee-zero-hurry-off-white__praia-meio-dia|50% 50%'].map(s=>{const[a,b]=s.split('|');return `<div ${ph(a,b,x)}></div>`}).join('');
-const ECO=f('public/products/eco/ecobag-sabadin-1.webp');
+const ECO=f('public/products/eco/v2/ecobag-sabadin-1-frente.webp');
 const bag=(x)=>`<div style="${x};background:#E4D9C2;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="${ECO}" style="height:88%;mix-blend-mode:multiply"></div>`;
 const txt=(fs)=>`<div class=w style="font-size:${fs*.2}px;color:${BLUE}">Ecobag Sabadin</div><div class=c style="font-size:${fs}px;margin-top:${fs*.1}px">3 peças</div><div class=c style="font-size:${fs}px;color:#0d0d0d">+ ecobag<br>de brinde</div>`;
 const pages={

@@ -453,7 +453,7 @@ export const GIFT: { minUnits: number; ydSku: string; title: string; image: stri
   minUnits: 3,
   ydSku: "r9GciK7y",
   title: "Ecobag Sabadin",
-  image: "/products/eco/ecobag-sabadin-1.webp",
+  image: "/products/eco/v2/ecobag-sabadin-1-frente.webp",
 };
 
 /** Peças que contam para o brinde: só camisetas (pelo título do produto), fora as SALE. */
