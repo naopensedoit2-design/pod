@@ -7,7 +7,8 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 > - **Na YouDraw nada muda:** SKU, referência e nome do produto continuam "Texture". Nunca renomear lá, para não confundir o fornecedor.
 > - Produto novo nessa base: o nome na loja já sai "Camiseta <estampa> — Heavy". Se a importação trouxer "Oversized Texture", trocar só o nome na loja.
 > - Hoje são 2: **E01 Social Club — Heavy** (YouDraw: E01 Texture Off White, Azul Mediterrâneo, Bege Costeiro arte vinho) e **E03 Nothing to Prove — Heavy** (YouDraw: E03 Texture Preto e Bege Costeiro). O endereço da página da E03 continua `/produto/camiseta-e03-nothing-to-prove-oversized-texture`, para não quebrar links e anúncios.
-> - Pendente: a estampa do peito da E03 está alta (2 a 3 cm da gola; na E01 fica uns 8 cm abaixo). Ajuste na YouDraw só com aprovação do dono.
+> - **Posição do peito na base Texture/Heavy (base 81), padrão por produto (dono, 22/12):** a referência é a **E01 Social Club Heavy**, que o dono comprou e veio perfeita: peito em `x 0.5512, y 0.314, largura 0.0992` (fração da área frontal da base 81; ver `design/piloto/job-texture-4cores.json`). Todo produto novo nessa base usa a altura `y 0.314`, com o centro em `x ≈ 0.601`. Cada produto guarda a própria instrução, porque a projeção do mockup nem sempre acerta.
+> - **E03 Nothing to Prove Heavy:** hoje o peito está em `y 0.2307` (alto, colado na gola). O certo é `x 0.5589, y 0.314, largura 0.0839, altura 0.0505`: o mesmo tamanho e o mesmo centro, só mais baixo. O dono aprovou a correção em 22/12. A API da YouDraw não move a arte de um produto pronto, então corrigir é **criar o produto de novo na YouDraw**, o que gera SKUs novos (como no `design/peito-13cm`). Está aguardando o dono decidir isso, porque ele pediu para manter os SKUs.
 
 
 ## 22/12/2026 — Frete grátis pra todo pedido nos textos e banner Run Club sem "troca grátis" (pedido do dono, publicado)
