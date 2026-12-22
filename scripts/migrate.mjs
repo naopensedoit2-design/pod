@@ -1756,6 +1756,19 @@ async function applyHeroEcobag(sql) {
   });
 }
 
+/** Slide da ecobag de brinde com a Sabadin como sai da YouDraw hoje (dono, 22/12/2026: "Trocar as duas"). Só troca as imagens. Uma vez. */
+async function applyHeroEcobagV2(sql) {
+  const id = "banner:hero-ecobag:v2";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql.begin(async (tx) => {
+    const d = await tx`update banners set image_desktop = '/banners/hero-2-ecobag-brinde-v2-desktop.jpg' where image_desktop = '/banners/hero-2-ecobag-brinde-desktop.jpg' returning id`;
+    const m = await tx`update banners set image_mobile = '/banners/hero-2-ecobag-brinde-v2-mobile.jpg' where image_mobile = '/banners/hero-2-ecobag-brinde-mobile.jpg' returning id`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] hero ecobag v2: imagem nova em ${d.length} (computador) e ${m.length} (celular) slide(s).`);
+  });
+}
+
 /**
  * Peito a 13 cm (dono, 17/12/2026: "Pode recriar"). A YouDraw não move o peito de um produto pronto, então 16 produtos da
  * Oversized Classic foram recriados com o logo 13 cm do meio e 0,5 cm mais baixo (costas, custo, cores e tamanhos iguais).
@@ -1980,6 +1993,7 @@ try {
   await safeStep("promo-por-fase", () => applyPromoPorFase(sql));
   await safeStep("hero-v2", () => applyHeroV2(sql));
   await safeStep("hero-ecobag", () => applyHeroEcobag(sql));
+  await safeStep("hero-ecobag-v2", () => applyHeroEcobagV2(sql));
   await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
   await safeStep("privacidade-lembretes", () => applyPrivacidadeLembretes(sql));
   await safeStep("checkout-passos", () => marcarInicioDosPassos(sql));
