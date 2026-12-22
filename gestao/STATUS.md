@@ -2,6 +2,13 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+
+## 22/12/2026 — Frete grátis pra todo pedido nos textos e banner Run Club sem "troca grátis" (pedido do dono, publicado)
+- Faixa do progressivo: saiu o "Frete grátis acima de R$ 1" (o mínimo de R$ 1 do painel agora conta como frete grátis pra todo o Brasil); subtítulo do 1º slide sem "acima de R$ 90"; selo do checkout só "Frete grátis".
+- Banner Run Club: arte refeita ("Frete grátis ✦ 3x sem juros", sem "troca grátis") e texto do banner no banco (patch `banner:run-club:sem-troca:v1`). As faixas de cima já estavam certas no painel.
+- Conferido no ar: nenhum "acima de R$ 1/90" nem "troca grátis" na home; 1 peça de R$ 119,90 sai com frete grátis no checkout. Teste de fumaça atualizado para o CPF primeiro (mudança de 18/12) e passando.
+- Atenção: a faixa de benefícios do painel diz "Parcele em até 6x sem juros", mas o 6x só vale a partir de R$ 200.
+- Pendente: botão "Pedir avaliação" no pedido do painel (pedido chegou sem contexto; aguardando confirmação do dono).
 ## 19/12/2026 — Prazo em dias úteis e "Voltar" do checkout (pedido do dono por voz)
 - Prazo: sai "Pedidos de hoje chegam no início de janeiro"; entra **"Chega em até 12 dias úteis"** no produto, na sacola e na entrega do checkout (o dono: "é só botar os 12 dias úteis que já foi combinado"). `src/lib/arrival.ts` ficou sem uso nas telas.
 - Corrigido: depois do "Voltar" do checkout o cabeçalho da loja (menu e carrinho) sumia até recarregar. Com Cache Components a página do checkout fica guardada escondida e o CSS `body:has([data-checkout-page])` continuava valendo. Agora o `CheckoutMarker` (checkout-header.tsx) tira a marca quando o checkout sai da tela.

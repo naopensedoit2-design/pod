@@ -147,23 +147,25 @@ async function runDevice(browser, deviceName, slug) {
     await step(deviceName, "Finalizar compra leva ao checkout", async () => {
       await page.getByRole("link", { name: "Finalizar compra" }).tap();
       await page.waitForURL("**/checkout", { timeout: 30000 });
-      await page.locator("#email").waitFor({ state: "visible", timeout: 20000 });
-      return "etapa 1 (seus dados) na tela";
+      // desde 18/12 o CPF vem primeiro; e-mail, nome e celular aparecem com o CPF válido
+      await page.locator("#document").waitFor({ state: "visible", timeout: 20000 });
+      return "etapa 1 (CPF primeiro) na tela";
     });
 
     await step(deviceName, "etapa 1 não deixa pular o CPF", async () => {
       const go = page.locator("#etapa-1").getByRole("button", { name: "Continuar" });
-      await page.locator("#email").fill("teste@example.com");
-      await page.locator("#name").fill("Teste Fumaca");
-      await page.locator("#phone").fill("11999999999");
       await go.tap();
       await page.locator("#document-error").waitFor({ state: "visible", timeout: 5000 });
       if (await page.locator("#cep").count()) throw new Error("a etapa 2 abriu sem o CPF");
       // CPF de exemplo (dígitos válidos, de documentação): só existe neste navegador de teste
       await page.locator("#document").fill("52998224725");
+      await page.locator("#email").waitFor({ state: "visible", timeout: 5000 });
+      await page.locator("#email").fill("teste@example.com");
+      await page.locator("#name").fill("Teste Fumaca");
+      await page.locator("#phone").fill("11999999999");
       await go.tap();
       await page.locator("#cep").waitFor({ state: "visible", timeout: 5000 });
-      return "sem CPF: aviso no campo; com CPF: abre a entrega";
+      return "sem CPF: aviso no campo; com CPF: abre os outros campos e a entrega";
     });
 
     await step(deviceName, "CEP público calcula frete e prazo", async () => {
