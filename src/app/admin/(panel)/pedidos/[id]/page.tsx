@@ -55,6 +55,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
         description={
           <span className="flex flex-wrap items-center gap-2">
             {formatDateTime(order.createdAt)} · <Pill tone={STATUS_TONE[order.status]}>{ORDER_STATUS_LABEL[order.status] ?? order.status}</Pill>
+            {order.archivedAt && <Pill tone="gray">arquivado</Pill>}
             <Pill tone={origin.tone}>origem: {origin.short}</Pill>
           </span>
         }

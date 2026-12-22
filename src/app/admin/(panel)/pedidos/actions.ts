@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { after } from "next/server";
-import { eq } from "drizzle-orm";
+import { and, inArray, isNotNull, isNull, ne, or, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth";
@@ -21,6 +21,7 @@ import {
 import { sendEmail } from "@/lib/email";
 import { orderPaidEmail, reviewRequestEmail } from "@/lib/email-templates";
 import { reviewProductsFor } from "@/lib/review-reward";
+import { ARCHIVABLE_PAID_STATUS } from "@/lib/order-archive";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 
@@ -129,4 +130,26 @@ export async function sendOnTheWayAction(orderId: number): Promise<ActionResult>
   if (r.status === "enviado") return { ok: true, message: "E-mail \"a caminho\" enviado." };
   if (r.status === "falhou") return { ok: false, message: r.error ?? "Falha no envio." };
   return { ok: false, message: "Só para pedido pago, com rastreio e ainda não entregue." };
+}
+
+/** Arquiva ou desarquiva os pedidos marcados na lista. Só muda onde eles aparecem no painel: nada é cancelado nem avisado. */
+export async function archiveOrdersAction(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  await requireAdmin();
+  const ids = [...new Set(formData.getAll("ids").map(Number))].filter((n) => Number.isInteger(n) && n > 0).slice(0, 200);
+  if (!ids.length) return { ok: false, message: "Marque pelo menos um pedido." };
+  const restore = formData.get("modo") === "desarquivar";
+  const changed = await db
+    .update(orders)
+    .set({ archivedAt: restore ? null : new Date() })
+    .where(
+      restore
+        ? and(inArray(orders.id, ids), isNotNull(orders.archivedAt))
+        : and(inArray(orders.id, ids), isNull(orders.archivedAt), or(ne(orders.paymentStatus, "paid"), inArray(orders.status, ARCHIVABLE_PAID_STATUS))),
+    )
+    .returning({ id: orders.id });
+  for (const o of changed) await addEvent(o.id, "note", restore ? "Pedido desarquivado no painel." : "Pedido arquivado no painel (não foi cancelado).");
+  refresh();
+  const n = changed.length;
+  if (!n) return { ok: false, message: restore ? "Nenhum pedido desarquivado." : "Nenhum pedido arquivado. Pedido pago só pode ser arquivado depois da entrega." };
+  return { ok: true, message: `${n} ${n === 1 ? "pedido" : "pedidos"} ${restore ? "de volta à lista" : n === 1 ? "arquivado" : "arquivados"}.` };
 }

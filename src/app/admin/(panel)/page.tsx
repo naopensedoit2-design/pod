@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { desc } from "drizzle-orm";
+import { desc, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { Card, PageHeader, Pill, STATUS_TONE } from "@/components/admin/ui";
@@ -22,7 +22,7 @@ export default async function DashboardPage() {
     getDashboardStats(),
     getDailySales(),
     getTopProducts(),
-    db.query.orders.findMany({ orderBy: [desc(orders.createdAt)], limit: 8 }),
+    db.query.orders.findMany({ where: isNull(orders.archivedAt), orderBy: [desc(orders.createdAt)], limit: 8 }),
     getSettingsFresh(),
   ]);
   const setup = getSetupStatus(settings);

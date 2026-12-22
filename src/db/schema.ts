@@ -253,6 +253,8 @@ export const orders = pgTable(
     shippedAt: timestamp("shipped_at", { withTimezone: true }),
     deliveredAt: timestamp("delivered_at", { withTimezone: true }),
     canceledAt: timestamp("canceled_at", { withTimezone: true }),
+    /** Fora da lista principal do painel (não cancela nem muda o pedido). Pagamento aprovado desarquiva sozinho. */
+    archivedAt: timestamp("archived_at", { withTimezone: true }),
 
     customerNote: text("customer_note").notNull().default(""),
     adminNote: text("admin_note").notNull().default(""),

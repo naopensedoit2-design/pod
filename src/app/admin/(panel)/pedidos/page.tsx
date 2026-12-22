@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { and, count, desc, eq, ilike, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, ilike, isNotNull, isNull, ne, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { EmptyState, PageHeader, Pill, STATUS_TONE, inputClass } from "@/components/admin/ui";
 import { getOrderOrigin } from "@/lib/order-origin";
 import { cn, formatBRL, formatDateTime, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
+import { canArchiveOrder } from "@/lib/order-archive";
 import { orderDiscountLabel } from "@/lib/promo";
+import { OrderSelection } from "./order-selection";
 
 export const metadata: Metadata = { title: "Pedidos" };
 
@@ -19,6 +21,7 @@ const TABS = [
   { key: "shipped", label: "Enviados" },
   { key: "delivered", label: "Entregues" },
   { key: "canceled", label: "Cancelados" },
+  { key: "arquivados", label: "Arquivados" },
 ];
 
 const PER_PAGE = 40;
@@ -32,12 +35,17 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
   const showCanceled = sp.cancelados === "1";
   const hideCanceled = status === "" && !showCanceled;
 
+  const archivedTab = status === "arquivados";
+
   const where: SQL[] = [];
+  if (archivedTab) where.push(isNotNull(orders.archivedAt));
+  // Arquivados só aparecem na aba deles, na busca e em "Precisa de ação" (ali nada pode se esconder).
+  else if (!q && status !== "acao") where.push(isNull(orders.archivedAt));
   if (status === "acao") {
     where.push(
       sql`${orders.paymentStatus} = 'paid' and ${orders.status} = 'paid' and (${orders.ydOrderId} is null or ${orders.ydStatus} = 'pending_payment' or ${orders.ydError} is not null)`,
     );
-  } else if (status) where.push(eq(orders.status, status));
+  } else if (status && !archivedTab) where.push(eq(orders.status, status));
   else if (hideCanceled) where.push(ne(orders.status, "canceled"));
   if (q) {
     const num = Number(q.replace(/\D/g, ""));
@@ -46,10 +54,11 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
   }
   const filter = where.length ? and(...where) : undefined;
 
-  const [rows, [{ total }], [{ canceledCount }]] = await Promise.all([
+  const [rows, [{ total }], [{ canceledCount }], [{ archivedCount }]] = await Promise.all([
     db.query.orders.findMany({ where: filter, orderBy: [desc(orders.createdAt)], limit: PER_PAGE, offset: (page - 1) * PER_PAGE }),
     db.select({ total: count() }).from(orders).where(filter),
-    db.select({ canceledCount: count() }).from(orders).where(eq(orders.status, "canceled")),
+    db.select({ canceledCount: count() }).from(orders).where(and(eq(orders.status, "canceled"), isNull(orders.archivedAt))),
+    db.select({ archivedCount: count() }).from(orders).where(isNotNull(orders.archivedAt)),
   ]);
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const qs = (extra: Record<string, string | number>) => {
@@ -83,6 +92,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
           >
             {t.label}
             {t.key === "canceled" && canceledCount > 0 && <span className="ml-1 opacity-60">{canceledCount}</span>}
+            {t.key === "arquivados" && archivedCount > 0 && <span className="ml-1 opacity-60">{archivedCount}</span>}
           </Link>
         ))}
         {status === "" && canceledCount > 0 && (
@@ -102,11 +112,15 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
       {rows.length === 0 ? (
         <EmptyState title="Nenhum pedido encontrado">Quando alguém comprar, os pedidos aparecem aqui.</EmptyState>
       ) : (
+        <OrderSelection key={status} restore={archivedTab}>
         <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white">
           <table className="w-full text-sm">
             <thead className="border-b bg-neutral-50 text-left text-xs text-neutral-500">
               <tr>
-                <th className="px-4 py-2.5 font-medium">Pedido</th>
+                <th className="w-10 py-2.5 pl-3">
+                  <span className="sr-only">Marcar</span>
+                </th>
+                <th className="px-3 py-2.5 font-medium">Pedido</th>
                 <th className="px-3 py-2.5 font-medium">Cliente</th>
                 <th className="px-3 py-2.5 font-medium">Total</th>
                 <th className="px-3 py-2.5 font-medium">Status</th>
@@ -117,7 +131,19 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
             <tbody className="divide-y">
               {rows.map((o) => (
                 <tr key={o.id} className={cn("hover:bg-neutral-50", o.status === "canceled" && "opacity-50")}>
-                  <td className="px-4 py-3">
+                  <td className="pl-1">
+                    <label className="flex h-11 w-10 items-center justify-center" title={archivedTab || canArchiveOrder(o) ? undefined : "Pedido pago: arquive depois da entrega"}>
+                      <input
+                        type="checkbox"
+                        name="ids"
+                        value={o.id}
+                        disabled={archivedTab ? false : Boolean(o.archivedAt) || !canArchiveOrder(o)}
+                        aria-label={`Marcar o pedido #${o.number}`}
+                        className="h-5 w-5 accent-neutral-900 disabled:opacity-30"
+                      />
+                    </label>
+                  </td>
+                  <td className="px-3 py-3">
                     <Link href={`/admin/pedidos/${o.id}`} className="font-semibold hover:underline">
                       #{o.number}
                     </Link>
@@ -134,6 +160,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
                   </td>
                   <td className="px-3 py-3">
                     <Pill tone={STATUS_TONE[o.status]}>{ORDER_STATUS_LABEL[o.status] ?? o.status}</Pill>
+                    {o.archivedAt && !archivedTab && <p className="mt-1 text-xs text-neutral-500">Arquivado</p>}
                   </td>
                   <td className="px-3 py-3">
                     {(() => {
@@ -159,6 +186,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
             </tbody>
           </table>
         </div>
+        </OrderSelection>
       )}
 
       {pages > 1 && (

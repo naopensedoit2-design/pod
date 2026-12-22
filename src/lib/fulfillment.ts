@@ -83,6 +83,7 @@ export async function markOrderPaid(orderId: number, info: PaymentInfo): Promise
       paymentStatus: "paid",
       status: sql`case when ${orders.status} = 'pending_payment' then 'paid' else ${orders.status} end`,
       paidAt: now,
+      archivedAt: null, // pedido arquivado que foi pago volta para a lista do painel
       transactionNsu: info.transactionNsu ?? undefined,
       invoiceSlug: info.invoiceSlug ?? undefined,
       captureMethod: info.captureMethod ?? undefined,
