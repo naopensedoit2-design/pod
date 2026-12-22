@@ -1696,12 +1696,17 @@
   }
  },
  "287534c9-313e-411c-b1d2-695b1bbf8212": {
-  "version": "eco-v1",
+  "version": "eco-v2",
   "images": [
    {
-    "url": "/products/eco/ecobag-sabadin-1.webp",
+    "url": "/products/eco/v2/ecobag-sabadin-1-frente.webp",
     "color": "",
     "alt": "Ecobag Sabadin — Lento Run Club, frente"
+   },
+   {
+    "url": "/products/eco/v2/ecobag-sabadin-2-verso.webp",
+    "color": "",
+    "alt": "Ecobag Sabadin — Lento Run Club, verso com o logo Lento Social Club"
    }
   ]
  },
