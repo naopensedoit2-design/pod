@@ -667,3 +667,5 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - 19/12: campanha ativa "LENTO | Remarketing | Catálogo | Visitantes 30d" (120257341076590321) foi criada pelo dono em outro chat e fica ligada. Entra no teto de R$ 100 (gasto LENTO desde 11/12: R$ 56,27 até a manhã de 19/12). Frio parado em R$ 23,90.
 
 - 19/12: preço riscado da Plano de Sábado removido (cf3cc44, só R$ 119,90). Nenhum produto ativo tem mais "de/por".
+
+- 22/12: gasto LENTO desde 11/12 = R$ 81,60 (Frio 41,86; "LENTO Vendas Claude Duet 20DEZ26" 7,37, campanha do dono criada em outro chat; Quente 15,75; Remarketing antigo 14,99; Teste v2 1,51; Catálogo 0,12; Remarketing catálogo 0). Frio: 65 visitas, 16 carrinhos (R$ 2,62 cada), 3 checkouts e 1 compra na Meta. Aba SALE (2 moletons a 13%) em andamento com o operador-loja.
