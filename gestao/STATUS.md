@@ -669,3 +669,5 @@ Artes no tamanho máximo, Manga Rosa vermelha, Torra Lenta Branca, 8 produtos cr
 - 19/12: preço riscado da Plano de Sábado removido (cf3cc44, só R$ 119,90). Nenhum produto ativo tem mais "de/por".
 
 - 22/12: gasto LENTO desde 11/12 = R$ 81,60 (Frio 41,86; "LENTO Vendas Claude Duet 20DEZ26" 7,37, campanha do dono criada em outro chat; Quente 15,75; Remarketing antigo 14,99; Teste v2 1,51; Catálogo 0,12; Remarketing catálogo 0). Frio: 65 visitas, 16 carrinhos (R$ 2,62 cada), 3 checkouts e 1 compra na Meta. Aba SALE (2 moletons a 13%) em andamento com o operador-loja.
+
+- 22/12: aba SALE no ar (149ce9e): Moletom E07 Careca R$ 199,90 (Pix R$ 179,91) e Moletom E02 Capuz Boxy R$ 304,90 (Pix R$ 274,41), 13% abaixo do preço anterior, sem preço riscado. Link /produtos?sale=1, "Sale" no menu e seção na home. Fora do desconto progressivo (src/lib/sale.ts, navegador, servidor e link da InfinitePay); Pix 10% vale. Também ficaram fora do cupom CLUBE10 (já vencido). 20% descartado: sobra cerca de R$ 6 por peça. Prints em gestao/simulacao-18-12/sale/.
