@@ -1991,7 +1991,7 @@
   ]
  },
  "ff73a146-46d4-4d02-9c1c-8ce923d84f74": {
-  "version": "eco-v2",
+  "version": "eco-v3",
   "images": [
    {
     "url": "/products/eco/v2/ecobag-low-cortisol-1-frente.webp",
@@ -2002,11 +2002,21 @@
     "url": "/products/eco/v2/ecobag-low-cortisol-2-verso.webp",
     "color": "",
     "alt": "Ecobag Low Cortisol Club, verso com o logo LENTO creative dept."
+   },
+   {
+    "url": "/products/eco/v2/ecobag-low-cortisol-3-zoom-frente.webp",
+    "color": "",
+    "alt": "Ecobag Low Cortisol Club, zoom da estampa da frente no tecido"
+   },
+   {
+    "url": "/products/eco/v2/ecobag-low-cortisol-4-zoom-verso.webp",
+    "color": "",
+    "alt": "Ecobag Low Cortisol Club, zoom do logo do verso no tecido"
    }
   ]
  },
  "18aee5a8-294f-41e9-8ed3-09cb7fbbd1c4": {
-  "version": "eco-v2",
+  "version": "eco-v3",
   "images": [
    {
     "url": "/products/eco/v2/ecobag-run-club-1-frente.webp",
@@ -2017,6 +2027,16 @@
     "url": "/products/eco/v2/ecobag-run-club-2-verso.webp",
     "color": "",
     "alt": "Ecobag Lento Run Club, verso com o logo Run Club"
+   },
+   {
+    "url": "/products/eco/v2/ecobag-run-club-3-zoom-frente.webp",
+    "color": "",
+    "alt": "Ecobag Lento Run Club, zoom da estampa da frente no tecido"
+   },
+   {
+    "url": "/products/eco/v2/ecobag-run-club-4-zoom-verso.webp",
+    "color": "",
+    "alt": "Ecobag Lento Run Club, zoom do logo do verso no tecido"
    }
   ]
  },
@@ -2626,7 +2646,7 @@
   ]
  },
  "78110a4e-bef4-437d-9ad1-61daf5bb319a": {
-  "version": "eco-v2",
+  "version": "eco-v3",
   "images": [
    {
     "url": "/products/eco/v2/ecobag-espresso-yourself-1-frente.webp",
@@ -2639,9 +2659,14 @@
     "alt": "Ecobag Espresso Yourself, verso com o logo LENTO club"
    },
    {
-    "url": "/products/eco/v2/ecobag-espresso-yourself-3-detalhe.webp",
+    "url": "/products/eco/v2/ecobag-espresso-yourself-3-zoom-frente.webp",
     "color": "",
-    "alt": "Ecobag Espresso Yourself, detalhe da estampa"
+    "alt": "Ecobag Espresso Yourself, zoom da estampa da frente no tecido"
+   },
+   {
+    "url": "/products/eco/v2/ecobag-espresso-yourself-4-zoom-verso.webp",
+    "color": "",
+    "alt": "Ecobag Espresso Yourself, zoom do logo do verso no tecido"
    }
   ]
  }
