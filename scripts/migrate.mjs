@@ -912,6 +912,45 @@ async function applyFreteAlinhado(sql) {
   console.log(`[migrate] frete alinhado: ${n} benefício(s) com o piso do frete grátis.`);
 }
 
+/**
+ * Aba SALE (20/12, aprovado pelo dono): os 2 moletons com 13% a menos, arredondado para ,90 e sem preço "de" riscado.
+ * Careca E07 R$ 229,90 → R$ 199,90; Capuz Boxy E02 R$ 349,90 → R$ 304,90. Só troca se o preço ainda for o antigo (não
+ * desfaz uma mudança feita no painel). Entra também o item "Sale" no menu, antes de "Ver tudo". As regras (fora do
+ * progressivo, selo e lista) ficam em src/lib/sale.ts. Uma vez.
+ */
+async function applySaleMoletons(sql) {
+  const id = "sale:moletons-13:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const precos = [
+    ["moletom-e07-chess-dept-careca", 22990, 19990],
+    ["moletom-e02-run-club-capuz-boxy", 34990, 30490],
+  ];
+  const feitos = [];
+  await sql.begin(async (tx) => {
+    for (const [slug, antes, depois] of precos) {
+      const r = await tx`update products set price_cents = ${depois}, compare_at_cents = null, updated_at = now()
+                         where slug = ${slug} and price_cents = ${antes} returning id`;
+      for (const { id: pid } of r) {
+        await tx`update variants set price_cents = ${depois} where product_id = ${pid} and price_cents is not null`;
+        await tx`insert into data_patches (id) values (${"price:10990:" + pid}) on conflict do nothing`;
+        feitos.push(`${slug} R$ ${(depois / 100).toFixed(2)}`);
+      }
+    }
+    const [row] = await tx`select data from settings where id = 'store'`;
+    const menu = Array.isArray(row?.data?.menu) ? row.data.menu : null;
+    if (menu && !menu.some((m) => /sale=1/.test(m?.href ?? ""))) {
+      const item = { label: "Sale", href: "/produtos?sale=1", highlight: true };
+      const i = menu.findIndex((m) => m?.href === "/produtos");
+      const novo = i >= 0 ? [...menu.slice(0, i), item, ...menu.slice(i)] : [...menu, item];
+      await tx`update settings set data = jsonb_set(data, '{menu}', (${JSON.stringify(novo)})::text::jsonb), updated_at = now() where id = 'store'`;
+      feitos.push("menu com Sale");
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+  console.log(`[migrate] SALE: ${feitos.join(" · ") || "nada mudou (preços já diferentes dos antigos)"}.`);
+}
+
 /** Camiseta Plano de Sábado (19/12, aprovado pelo dono): sai o "de R$ 179,90" riscado; fica só R$ 119,90. Uma vez. */
 async function applyPlanoDeSabadoSemDe(sql) {
   const id = "pricing:plano-de-sabado-sem-de:v1";
@@ -1894,6 +1933,7 @@ try {
   await safeStep("frete-alinhado", () => applyFreteAlinhado(sql));
   await safeStep("e01-texture-sem-de", () => applyE01TextureSemDe(sql));
   await safeStep("plano-de-sabado-sem-de", () => applyPlanoDeSabadoSemDe(sql));
+  await safeStep("sale-moletons", () => applySaleMoletons(sql));
   await safeStep("c15-sem-de", () => applyC15SemDe(sql));
   await safeStep("c15-novos", () => applyC15Novos(sql));
   await safeStep("e02-mais-vendida", () => applyE02MaisVendida(sql));

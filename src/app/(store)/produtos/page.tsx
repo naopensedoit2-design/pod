@@ -4,6 +4,7 @@ import { BenefitsBar } from "@/components/store/benefits-bar";
 import { Breadcrumb, GridSkeleton, ListingGrid, ListingHeader } from "@/components/store/listing";
 import { getCategories, listProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
+import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
 import { getPricing } from "@/lib/pricing-server";
 import bannerAvif from "@/data/banner-avif.json";
 
@@ -37,24 +38,26 @@ async function Results({ searchParams }: { searchParams: PageProps<"/produtos">[
   const sp = await searchParams;
   const get = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   const q = get("q")?.slice(0, 80);
-  const ofertas = get("ofertas") === "1";
+  // Aba SALE (src/lib/sale.ts). "ofertas=1" (links antigos, faixa do painel) cai na mesma lista: sem preço "de/por" na loja,
+  // a lista antiga de ofertas ficaria vazia.
+  const sale = get("sale") === "1" || get("ofertas") === "1";
   const novidades = get("novidades") === "1";
   const categoria = get("categoria");
   const sort = get("ordem") ?? (novidades ? "novidades" : undefined);
 
   const [settings, products, categories] = await Promise.all([
     getSettings(),
-    listProducts({ q, ofertas, novidades, sort, category: categoria }),
+    sale ? listProducts({ slugs: [...SALE_SLUGS], sort }) : listProducts({ q, novidades, sort, category: categoria }),
     getCategories(),
   ]);
-  const title = q ? `Busca: “${q}”` : ofertas ? settings.home.saleTitle : novidades ? settings.home.newArrivalsTitle : "Ver tudo";
+  const title = q ? `Busca: “${q}”` : sale ? SALE_LABEL : novidades ? settings.home.newArrivalsTitle : "Ver tudo";
   const chips = [
-    { label: "Tudo", href: "/produtos", active: !ofertas && !novidades && !categoria && !q },
+    { label: "Tudo", href: "/produtos", active: !sale && !novidades && !categoria && !q },
     { label: "Lançamentos", href: "/produtos?novidades=1", active: novidades },
-    { label: "Ofertas", href: "/produtos?ofertas=1", active: ofertas },
+    { label: SALE_LABEL, href: "/produtos?sale=1", active: sale },
     ...categories.map((c) => ({ label: c.name, href: `/colecao/${c.slug}`, active: categoria === c.slug })),
   ];
-  const plain = !q && !ofertas && !novidades && !categoria;
+  const plain = !q && !sale && !novidades && !categoria;
   return (
     <>
       {plain && <NightStrip />}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { cn, daysText, formatBRL } from "@/lib/format";
 import { quoteCart } from "@/lib/promo";
+import { isSaleSlug, SALE_NOTE } from "@/lib/sale";
 import { cartCount, cartSubtotal, promoLines, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
 import { BundleProgress, PromoLine } from "./promo-bar";
@@ -158,6 +159,7 @@ export function CartDrawer({
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium">{l.title}</p>
                           <p className="text-xs text-neutral-500">{l.variantLabel}</p>
+                          {isSaleSlug(l.slug) && <p className="mt-0.5 text-[11px] font-semibold text-brand">{SALE_NOTE}</p>}
                           {off && promo?.bundle && (
                             <p className="mt-1 text-[11px] font-semibold text-brand">
                               {promo.bundle.kind === "tiers"

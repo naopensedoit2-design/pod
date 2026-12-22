@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ProductCard as Card } from "@/lib/catalog";
 import { discountPercent } from "@/lib/format";
+import { isSaleSlug, SALE_LABEL } from "@/lib/sale";
 import type { PricingConfig } from "./pricing";
 import { CardPhoto } from "./card-photo";
 import { CardPrice } from "./card-price";
@@ -22,11 +23,13 @@ export function Badge({ children, tone = "black" }: { children: React.ReactNode;
   );
 }
 
-export function ProductBadges({ product, size = "card" }: { product: Pick<Card, "priceCents" | "compareAtCents" | "tags" | "isNew" | "soldOut">; size?: "card" | "pdp" }) {
+export function ProductBadges({ product, size = "card" }: { product: Pick<Card, "slug" | "priceCents" | "compareAtCents" | "tags" | "isNew" | "soldOut">; size?: "card" | "pdp" }) {
   const off = discountPercent(product.priceCents, product.compareAtCents);
+  const sale = isSaleSlug(product.slug);
   return (
     <div className={size === "card" ? "flex flex-col items-start gap-1.5" : "flex flex-wrap items-center gap-2"}>
       {product.soldOut && <Badge tone="white">Esgotado</Badge>}
+      {sale && <Badge tone="brand">{SALE_LABEL}</Badge>}
       {off > 0 && size === "card" && <Badge>{off}% off</Badge>}
       {product.tags.map((t) => (
         <Badge key={t} tone="brand">

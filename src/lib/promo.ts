@@ -21,6 +21,7 @@
  */
 import type { Banner } from "@/db/schema";
 import { pixPrice } from "./format";
+import { isSaleSlug } from "./sale";
 
 export type PromoId = "black-prorrogada" | "leve2" | "progressivo";
 
@@ -182,8 +183,16 @@ export function isShirt(title: string): boolean {
   return /^(camiseta|moletom|baby look)/i.test(title.trim());
 }
 
-/** Linha do carrinho para as contas. `title`: título do produto (decide se a peça conta nas regras só de camisetas). */
-export type PromoLineInput = { key: number; unitPriceCents: number; quantity: number; title: string };
+/**
+ * Linha do carrinho para as contas. `title`: título do produto (decide se a peça conta nas regras só de camisetas).
+ * `slug`: endereço do produto; peça SALE (src/lib/sale.ts) fica fora de toda regra de fase, do brinde e do cupom que soma.
+ */
+export type PromoLineInput = { key: number; unitPriceCents: number; quantity: number; title: string; slug?: string };
+
+/** Peça SALE: preço já reduzido, fica fora do desconto progressivo (e de qualquer regra de fase). */
+export function isSaleLine(l: { slug?: string | null }): boolean {
+  return isSaleSlug(l.slug);
+}
 
 export type BundleResult = {
   /** Peças que contam para a regra, unidade por unidade (nas regras só de camisetas, só as camisetas). */
@@ -226,7 +235,8 @@ export function bundleDiscount(lines: readonly PromoLineInput[], rule: BundleRul
     price: l.unitPriceCents,
     qty: Math.max(0, Math.floor(l.quantity)),
     order,
-    counts: !rule?.onlyShirts || isShirt(l.title),
+    // SALE nunca conta (nem na regra que conta toda peça); nas regras só de camisetas, só as camisetas
+    counts: !isSaleLine(l) && (!rule?.onlyShirts || isShirt(l.title)),
   }));
   const counted = all.filter((l) => l.counts && l.qty > 0);
   const res: BundleResult = {
@@ -364,7 +374,7 @@ export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: Prom
   let stackLimit = false;
   let stackCents = 0;
   if (coupon?.stack) {
-    const shirts = input.lines.filter((l) => isShirt(l.title));
+    const shirts = input.lines.filter((l) => isShirt(l.title) && !isSaleLine(l));
     const shirtUnits = shirts.reduce((s, l) => s + Math.max(0, Math.floor(l.quantity)), 0);
     if (shirtUnits < 1 || shirtUnits > coupon.stack.maxUnits) {
       stackLimit = true;
@@ -446,9 +456,9 @@ export const GIFT: { minUnits: number; ydSku: string; title: string; image: stri
   image: "/products/eco/ecobag-sabadin-1.webp",
 };
 
-/** Peças que contam para o brinde: só camisetas (pelo título do produto). */
-export function giftUnits(lines: readonly { title: string; quantity: number }[]): number {
-  return lines.reduce((n, l) => n + (isShirt(l.title) ? l.quantity : 0), 0);
+/** Peças que contam para o brinde: só camisetas (pelo título do produto), fora as SALE. */
+export function giftUnits(lines: readonly { title: string; quantity: number; slug?: string | null }[]): number {
+  return lines.reduce((n, l) => n + (isShirt(l.title) && !isSaleLine(l) ? l.quantity : 0), 0);
 }
 
 /** Quantas camisetas faltam para o brinde (0 = já ganhou ou não há brinde). */

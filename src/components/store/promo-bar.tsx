@@ -594,7 +594,7 @@ function TiersProgress({ label, rule, units, excluded, className }: { label: str
           </li>
         ))}
       </ol>
-      {excluded > 0 && <p className="mt-1.5 text-[12px] text-neutral-500">Só as camisetas contam para o desconto.</p>}
+      {excluded > 0 && <p className="mt-1.5 text-[12px] text-neutral-500">Itens SALE e ecobags ficam fora do desconto.</p>}
     </div>
   );
 }

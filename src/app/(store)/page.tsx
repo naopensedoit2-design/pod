@@ -5,6 +5,7 @@ import { ProductGrid } from "@/components/store/product-card";
 import type { PricingConfig } from "@/components/store/pricing";
 import { getBanners, listProducts, type ProductCard } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
+import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
 import { getPricing } from "@/lib/pricing-server";
 import { getStoreReviews } from "@/lib/reviews";
 import { StoreReviews } from "@/components/store/store-reviews";
@@ -32,7 +33,7 @@ function Section({ title, href, products, pricing, priority = 0 }: { title: stri
 export default async function HomePage() {
   const settings = await getSettings();
   const pinSlug = settings.home.pinnedProductSlug.trim();
-  const [banners, flaggedNew, newest, maisVendidos, storeReviews, pinned, todas] = await Promise.all([
+  const [banners, flaggedNew, newest, maisVendidos, storeReviews, pinned, todas, sale] = await Promise.all([
     getBanners(),
     listProducts({ novidades: true, limit: 8 }),
     listProducts({ sort: "novidades", limit: 8 }),
@@ -40,6 +41,7 @@ export default async function HomePage() {
     getStoreReviews(),
     pinSlug ? listProducts({ slugs: [pinSlug], limit: 1 }) : Promise.resolve([]),
     listProducts({ limit: 12 }),
+    listProducts({ slugs: [...SALE_SLUGS] }),
   ]);
   // Lançamentos: os marcados como novidade primeiro, completando com os mais recentes.
   // O produto fixo (Configurações → Página inicial) entra em 1º lugar na primeira seção, sem repetir.
@@ -83,6 +85,8 @@ export default async function HomePage() {
       )}
 
       <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} />
+      {/* Aba SALE (src/lib/sale.ts): só as peças com preço reduzido, sem "de/por" */}
+      <Section title={SALE_LABEL} href="/produtos?sale=1" products={sale} pricing={pricing} />
       <Section title="Todas as camisetas" href="/produtos" products={todas} pricing={pricing} />
       <StoreReviews data={storeReviews} />
     </>

@@ -135,6 +135,8 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   });
 
   const lines: (typeof orderItems.$inferInsert)[] = [];
+  // Endereço de cada variação: a peça SALE (src/lib/sale.ts) fica fora da regra da fase e do brinde
+  const slugOf = new Map<number, string>();
   let subtotal = 0;
   for (const [variantId, quantity] of merged) {
     const v = rows.find((r) => r.id === variantId);
@@ -144,6 +146,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     const unit = v.priceCents ?? v.product.priceCents;
     const image = v.product.images.find((i) => i.color && i.color === v.option1)?.url ?? v.product.images[0]?.url ?? null;
     subtotal += unit * quantity;
+    slugOf.set(v.id, v.product.slug);
     lines.push({
       orderId: 0,
       productId: v.productId,
@@ -179,7 +182,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     coupon = { code: c.coupon.code, label: c.label, discountCents: c.discountCents, freeShipping: c.freeShipping };
   }
   const q = quoteCart({
-    lines: lines.map((l) => ({ key: l.variantId ?? 0, unitPriceCents: l.unitPriceCents, quantity: l.quantity, title: l.title })),
+    lines: lines.map((l) => ({ key: l.variantId ?? 0, unitPriceCents: l.unitPriceCents, quantity: l.quantity, title: l.title, slug: slugOf.get(l.variantId ?? 0) })),
     promo,
     coupon,
     pixPercent,
@@ -213,7 +216,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   // Brinde (src/lib/promo.ts): a partir de N camisetas, a ecobag vai junto, de graça, no mesmo pacote da YouDraw.
   // Fica fora das contas: não entra na regra da fase (Leve 2, progressivo), no cupom, no Pix nem no link de pagamento.
   const giftLines: (typeof orderItems.$inferInsert)[] = [];
-  if (GIFT && giftUnits(lines.map((l) => ({ title: l.title, quantity: l.quantity }))) >= GIFT.minUnits) {
+  if (GIFT && giftUnits(lines.map((l) => ({ title: l.title, quantity: l.quantity, slug: slugOf.get(l.variantId ?? 0) }))) >= GIFT.minUnits) {
     const g = await db.query.variants.findFirst({
       where: and(eq(variants.ydSku, GIFT.ydSku), eq(variants.isActive, true)),
       with: { product: { columns: { title: true, status: true }, with: { images: { columns: { url: true }, orderBy: (i, { asc }) => [asc(i.sortOrder), asc(i.id)], limit: 1 } } } },

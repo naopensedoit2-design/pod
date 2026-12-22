@@ -192,6 +192,26 @@ check("CLUBE10: 2 Classic + ecobag paga → ecobag fora do cupom", [m4.couponCen
 const m5 = q([line(1, CLASSIC, 2)], M, null);
 check("CLUBE10: fora de promoção também vale 10%", [m5.bundleCents, m5.couponCents], [0, 2398]);
 
+// --- Aba SALE (20/12/2026, src/lib/sale.ts): moletons com preço reduzido ficam fora do progressivo, do brinde e do CLUBE10
+const SALE_E07 = 19990;
+const sale = (key: number, quantity = 1): PromoLineInput => ({ key, unitPriceCents: SALE_E07, quantity, title: "Moletom E07 Chess Dept. — Careca", slug: "moletom-e07-chess-dept-careca" });
+const molNormal = (key: number, quantity = 1): PromoLineInput => ({ key, unitPriceCents: SALE_E07, quantity, title: "Moletom E07 Chess Dept. — Careca", slug: "outro-moletom" });
+const s1 = q([sale(1), line(2, CLASSIC)]);
+check("SALE: 1 moletom SALE + 1 camiseta → progressivo não conta o moletom (sem desconto)", [s1.bundle.units, s1.bundle.excludedUnits, s1.bundleCents], [1, 1, 0]);
+check("SALE: 1 moletom SALE + 1 camiseta → total 319,80, Pix 10% sobre tudo", [s1.itemsCents, s1.pixItemsCents], [31980, 28782]);
+const s2 = q([sale(1), line(2, CLASSIC, 2)]);
+check("SALE: moletom SALE + 2 camisetas → 15% só nas camisetas", [s2.bundle.units, s2.bundle.percent, s2.bundleCents, s2.bundle.byLine[1]], [2, 15, 3598, undefined]);
+check("SALE: moletom SALE + 2 camisetas no cartão = 199,90 + 203,82", s2.itemsCents, 40372, true);
+const s3 = q([sale(1, 2), line(2, CLASSIC)]);
+check("SALE: 2 moletons SALE + 1 camiseta → não chega à faixa de 2 peças", [s3.bundle.units, s3.bundleCents], [1, 0]);
+check("SALE: o mesmo moletom fora da SALE conta normalmente", q([molNormal(1), line(2, CLASSIC)]).bundle.units, 2);
+check("SALE: brinde não conta o moletom SALE (2 camisetas + SALE = 2)", giftUnits([{ title: CAM, quantity: 2 }, { title: "Moletom E07 Chess Dept. — Careca", quantity: 1, slug: "moletom-e07-chess-dept-careca" }]), 2);
+const sL = quoteCart({ lines: [sale(1), line(2, CLASSIC)], promo: A, coupon: null, pixPercent: 10 });
+check("SALE: regra que conta toda peça (Leve 2) também deixa o SALE de fora", [sL.bundle.units, sL.bundleCents], [1, 0]);
+const sM = q([sale(1), line(2, CLASSIC)], M);
+check("SALE: CLUBE10 que soma não dá desconto no moletom SALE (só na camiseta)", [sM.couponCents, sM.stackLimit], [1199, false]);
+check("SALE: só moletom SALE com CLUBE10 → cupom não vale", [q([sale(1)], M).coupon, q([sale(1)], M).stackLimit], [null, true]);
+
 // Parcelas sem juros: 3x até R$ 199,99; 6x a partir de R$ 200 (decisão do dono, 15/12: o 6x só cabe na margem em pedido maior)
 check("parcelas: R$ 119,90 → 3x sem juros", installmentsFor(11990, painel), 3);
 check("parcelas: R$ 199,99 → 3x sem juros", installmentsFor(19999, painel), 3);
