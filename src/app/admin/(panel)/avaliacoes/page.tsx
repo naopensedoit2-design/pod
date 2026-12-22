@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, or } from "drizzle-orm";
 import { db } from "@/db";
 import { orders, products, reviews } from "@/db/schema";
 import { ActionButton } from "@/components/admin/action-button";
 import { ActionForm } from "@/components/admin/form-state";
 import { Card, EmptyState, Field, PageHeader, Pill, inputClass } from "@/components/admin/ui";
 import { cn, formatDate } from "@/lib/format";
-import { addWhatsappReviewAction, deleteReviewAction, markReviewVideoAction, setReviewStatusAction } from "./actions";
+import { addWhatsappReviewAction, deleteReviewAction, markReviewVideoAction, rejectReviewVideoAction, setReviewStatusAction } from "./actions";
 import { rewardPercent } from "@/lib/review-reward";
 
 export const metadata: Metadata = { title: "Avaliações" };
@@ -31,7 +31,14 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
       .from(reviews)
       .leftJoin(products, eq(reviews.productId, products.id))
       .leftJoin(orders, eq(reviews.orderId, orders.id))
-      .where(status === "all" ? undefined : eq(reviews.status, status))
+      .where(
+        status === "all"
+          ? undefined
+          : status === "pending"
+            ? // vídeo que chegou depois da aprovação também espera decisão
+              or(eq(reviews.status, "pending"), and(eq(reviews.status, "approved"), isNotNull(reviews.videoUrl), eq(reviews.hasVideo, false)))
+            : eq(reviews.status, status),
+      )
       .orderBy(desc(reviews.createdAt))
       .limit(200),
     db.select({ id: products.id, title: products.title }).from(products).orderBy(asc(products.title)),
@@ -73,6 +80,8 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
                 {r.orderId && <Pill tone="blue">Compra verificada · pedido #{orderNumber}</Pill>}
                 {r.photoUrl && <Pill tone="green">Com foto</Pill>}
                 {r.hasVideo && <Pill tone="green">Com vídeo</Pill>}
+                {r.videoUrl && !r.hasVideo && <Pill tone="yellow">Vídeo para aprovar</Pill>}
+                {(r.photoUrl || r.videoUrl) && !r.mediaConsent && <Pill tone="gray">Não autorizou mostrar foto/vídeo na loja</Pill>}
               </span>
             }
           >
@@ -97,11 +106,12 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
                 <img src={r.photoUrl} alt="Foto enviada pelo cliente" className="h-40 w-auto rounded border object-cover" />
               </a>
             )}
+            {r.videoUrl && <video src={r.videoUrl} controls muted playsInline preload="metadata" className="mt-3 h-64 w-auto max-w-full rounded border bg-neutral-100" />}
             {r.orderId && (
               <p className="mt-3 text-xs text-neutral-600">
                 {r.couponCode
                   ? `Cupom ${r.couponCode} gerado.`
-                  : `Ao aprovar, o cliente recebe por e-mail um cupom de ${rewardPercent(r)}% (compras acima de R$ 100, 60 dias, uso único).`}
+                  : `Ao aprovar, o cliente recebe por e-mail um cupom de ${rewardPercent({ ...r, hasVideo: r.hasVideo || Boolean(r.videoUrl) })}% (compras acima de R$ 100, 60 dias, uso único).`}
               </p>
             )}
             <div className="mt-4 flex flex-wrap gap-2">
@@ -109,19 +119,29 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
                 <ActionButton
                   action={setReviewStatusAction.bind(null, r.id, "approved")}
                   variant="primary"
-                  confirm={r.orderId && !r.couponCode ? `Aprovar? O cliente recebe na hora, por e-mail, um cupom de ${rewardPercent(r)}%.` : undefined}
+                  confirm={r.orderId && !r.couponCode ? `Aprovar? O cliente recebe na hora, por e-mail, um cupom de ${rewardPercent({ ...r, hasVideo: r.hasVideo || Boolean(r.videoUrl) })}%.` : undefined}
                 >
                   Aprovar
                 </ActionButton>
               )}
               {r.status !== "rejected" && (
-                <ActionButton action={setReviewStatusAction.bind(null, r.id, "rejected")} variant="secondary">
+                <ActionButton action={setReviewStatusAction.bind(null, r.id, "rejected")} variant="secondary" confirm={r.videoUrl ? "Rejeitar? O vídeo é apagado de vez." : undefined}>
                   Rejeitar
                 </ActionButton>
               )}
-              {r.orderId && !r.hasVideo && (
+              {r.videoUrl && !r.hasVideo && r.status === "approved" && (
+                <ActionButton action={markReviewVideoAction.bind(null, r.id)} variant="primary" confirm="Aprovar o vídeo? O cupom do cliente sobe para 20%, se ainda não foi usado.">
+                  Aprovar vídeo (20%)
+                </ActionButton>
+              )}
+              {r.videoUrl && (
+                <ActionButton action={rejectReviewVideoAction.bind(null, r.id)} variant="secondary" confirm="Recusar o vídeo? Ele é apagado de vez. O texto e a foto continuam.">
+                  Recusar vídeo
+                </ActionButton>
+              )}
+              {r.orderId && !r.hasVideo && !r.videoUrl && r.status !== "rejected" && (
                 <ActionButton action={markReviewVideoAction.bind(null, r.id)} variant="secondary" confirm="Confirmar que o vídeo vestindo chegou pelo WhatsApp? O cupom sobe para 20%.">
-                  Vídeo recebido (20%)
+                  Vídeo recebido pelo WhatsApp (20%)
                 </ActionButton>
               )}
               <ActionButton action={deleteReviewAction.bind(null, r.id)} variant="danger" confirm="Excluir esta avaliação?">

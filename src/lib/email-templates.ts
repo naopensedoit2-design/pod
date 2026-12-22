@@ -358,7 +358,7 @@ function reviewLadder(settings: StoreSettings, baseUrl: string, order: Order) {
   return `<p style="margin:18px 0 4px;font-weight:bold">Como ficou a sua peça?</p>
 <p style="margin:0 0 14px">${stars}</p>
 <p>Conta pra gente e sua próxima peça sai com até <strong style="color:${red}">20% off</strong>:</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${tier("Escrever", "2 ou 3 frases sobre a peça", 10)}${tier("Foto vestindo", "uma foto no espelho já vale", 15)}${tier("Vídeo vestindo", "só 6 segundos, pelo WhatsApp", 20, true)}</table>`;
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${tier("Escrever", "2 ou 3 frases sobre a peça", 10)}${tier("Foto vestindo", "uma foto no espelho já vale", 15)}${tier("Vídeo vestindo", "até 15 segundos, direto no site", 20, true)}</table>`;
 }
 
 const REVIEW_RULES =
@@ -380,7 +380,7 @@ export function orderDeliveredEmail(settings: StoreSettings, baseUrl: string, or
 ${reviewProductRow(prod)}
 ${reviewLadder(settings, baseUrl, order)}
 ${button(orderReviewUrl(baseUrl, order), "Avaliar minha peça", settings.theme.primary)}
-<p>Fotos aprovadas podem aparecer na página da peça, só com a sua autorização.</p>
+<p>Foto e vídeo só aparecem na loja se você autorizar.</p>
 <p style="color:#777;font-size:13px">Algum problema com o pedido? Responda este e-mail ou chame no WhatsApp aqui embaixo.</p>
 <p style="color:#777;font-size:12px">${REVIEW_RULES}</p>`;
   return {
@@ -413,12 +413,12 @@ export function reviewCouponEmail(settings: StoreSettings, baseUrl: string, orde
 <p>${upgraded ? "Recebemos e aprovamos seu conteúdo. O mesmo cupom agora vale mais:" : "Sua avaliação já está na loja. Aqui está o seu cupom de agradecimento:"}</p>
 <p style="font-size:24px;letter-spacing:.12em;border:2px dashed ${red};color:${red};padding:12px 18px;display:inline-block;margin:6px 0"><strong>${esc(code)}</strong></p>
 <p><strong>${pct}% off</strong> na próxima compra acima de R$ 100${ate ? `, até ${ate}` : ""}.</p>
-${!upgraded && pct < 20 ? `<p>Quer mais? ${pct < 15 ? "Uma foto vestindo sobe o cupom pra 15%, e um vídeo de 6 segundos, pra 20%." : "Um vídeo de 6 segundos vestindo sobe o cupom pra 20%."} É só mandar pelo WhatsApp aqui embaixo.</p>` : ""}
+${!upgraded && pct < 20 ? `<p>Quer mais? Um vídeo de até 15 segundos vestindo sobe o cupom pra 20%. É só mandar <a href="${orderReviewUrl(baseUrl, order)}" style="color:${red}">na página do seu pedido</a>.</p>` : ""}
 ${button(`${baseUrl}/produtos`, "Escolher a próxima", settings.theme.button)}
 <p style="color:#777;font-size:12px">Uso único, sem somar com outras promoções.</p>`;
   return {
     subject: upgraded ? `Seu cupom subiu pra ${pct}% ✦ ${settings.brand.name}` : `Seu cupom de ${pct}% chegou ✦ ${settings.brand.name}`,
-    html: layout(settings, baseUrl, "Seu cupom", body, `Oi! Avaliei o pedido #${order.number} e quero mandar meu vídeo vestindo.`),
+    html: layout(settings, baseUrl, "Seu cupom", body, `Oi! Avaliei o pedido #${order.number} e tenho uma dúvida sobre o cupom.`),
   };
 }
 

@@ -343,7 +343,11 @@ export const reviews = pgTable(
     orderId: integer("order_id").references(() => orders.id, { onDelete: "set null" }),
     /** Foto vestindo (URL em /media) enviada com a avaliação. */
     photoUrl: text("photo_url"),
-    /** Vídeo vestindo recebido pelo WhatsApp (o dono marca no painel). */
+    /** Vídeo vestindo enviado pela página do pedido (URL em /media). Só vale 20% e só aparece na loja com hasVideo. */
+    videoUrl: text("video_url"),
+    /** O cliente autorizou mostrar a foto e o vídeo na loja. Sem isso, a loja mostra só o texto. */
+    mediaConsent: boolean("media_consent").notNull().default(false),
+    /** Vídeo aprovado pelo dono (enviado pelo site ou recebido pelo WhatsApp). */
     hasVideo: boolean("has_video").notNull().default(false),
     /** Cupom de agradecimento gerado na aprovação (10% texto, 15% foto, 20% vídeo). */
     couponCode: text("coupon_code"),

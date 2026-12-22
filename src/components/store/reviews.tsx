@@ -104,6 +104,18 @@ export function ReviewsSection({ productId, data }: { productId: number; data: P
                 <p className="mt-1 text-[12px] text-emerald-700">Compra verificada{r.rewarded ? " · ganhou cupom de agradecimento" : ""}</p>
               )}
               <p className="mt-2 text-[14px] leading-relaxed whitespace-pre-line text-neutral-800">{r.body}</p>
+              {r.videoUrl && (
+                <video
+                  src={r.videoUrl}
+                  controls
+                  muted
+                  playsInline
+                  preload={r.photoUrl ? "none" : "metadata"}
+                  poster={r.photoUrl ?? undefined}
+                  aria-label={`Vídeo de ${r.name} vestindo a peça`}
+                  className="mt-3 h-64 w-auto max-w-full rounded bg-neutral-100"
+                />
+              )}
               {r.photoUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={r.photoUrl} alt={`Foto de ${r.name} vestindo a peça`} loading="lazy" className="mt-3 h-40 w-auto max-w-full rounded object-cover" />

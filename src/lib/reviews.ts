@@ -13,6 +13,8 @@ export type PublicReview = {
   source: string;
   /** Foto vestindo enviada pela página do pedido (aparece depois de aprovada). */
   photoUrl: string | null;
+  /** Vídeo vestindo aprovado. */
+  videoUrl: string | null;
   /** Ganhou cupom de agradecimento: a loja marca a avaliação (transparência). */
   rewarded: boolean;
   createdAt: string;
@@ -51,7 +53,8 @@ export async function getProductReviews(productId: number): Promise<ProductRevie
         rating: r.rating,
         body: r.body,
         source: r.source,
-        photoUrl: r.photoUrl,
+        photoUrl: r.mediaConsent ? r.photoUrl : null,
+        videoUrl: r.mediaConsent && r.hasVideo ? r.videoUrl : null,
         rewarded: Boolean(r.couponCode),
         createdAt: r.createdAt.toISOString(),
       })),
@@ -85,7 +88,8 @@ export async function getStoreReviews(): Promise<ProductReviews> {
         rating: r.rating,
         body: r.body,
         source: r.source,
-        photoUrl: r.photoUrl,
+        photoUrl: r.mediaConsent ? r.photoUrl : null,
+        videoUrl: r.mediaConsent && r.hasVideo ? r.videoUrl : null,
         rewarded: Boolean(r.couponCode),
         createdAt: r.createdAt.toISOString(),
       })),

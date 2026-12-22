@@ -96,6 +96,7 @@ export async function submitOrderReviewAction(_prev: ReviewFormState, fd: FormDa
     rating: v.rating,
     body: v.body,
     photoUrl,
+    mediaConsent: fd.get("consent") === "on",
     source: "pedido",
     status: "pending",
   });

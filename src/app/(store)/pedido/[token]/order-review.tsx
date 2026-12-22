@@ -1,17 +1,19 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { CopyCode } from "@/components/store/copy-code";
 import { cn } from "@/lib/format";
 import { submitOrderReviewAction, type ReviewFormState } from "../../review-actions";
+import { compressVideo } from "./compress-video";
 
 type Product = { title: string; variant: string; imageUrl: string | null } | null;
-type Existing = { status: string; couponCode: string | null; pct: number; endsAt: string | null } | null;
+type Existing = { status: string; video: "enviado" | "aprovado" | null; couponCode: string | null; pct: number; endsAt: string | null } | null;
 
 const TIERS = [
   { t: "Escrever", d: "2 ou 3 frases sobre a peça", pct: 10 },
   { t: "Foto vestindo", d: "uma foto no espelho já vale", pct: 15 },
-  { t: "Vídeo vestindo", d: "só 6 segundos, pelo WhatsApp", pct: 20, top: true },
+  { t: "Vídeo vestindo", d: "até 15 segundos, sem som", pct: 20, top: true },
 ];
 const RULES = "Em compras acima de R$ 100, com qualquer nota. Um cupom por pedido, de uso único, válido por 60 dias, sem somar com outras promoções. Avaliações com cupom aparecem marcadas na loja.";
 
@@ -30,6 +32,96 @@ async function shrink(file: File): Promise<File> {
   } catch {
     return file;
   }
+}
+
+/** Escolher o vídeo: comprime no celular (até 15 s, sem som) e mostra a prévia do que vai ser enviado. */
+function VideoPicker({ onReady, waVideo }: { onReady: (b: Blob | null, busy: boolean) => void; waVideo: string | null }) {
+  const [pct, setPct] = useState<number | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [cut, setCut] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+
+  async function pick(f: File) {
+    setFailed(false);
+    setPreview(null);
+    setPct(0);
+    onReady(null, true);
+    try {
+      const out = await compressVideo(f, setPct);
+      setCut(out.cut);
+      setPreview(URL.createObjectURL(out.blob));
+      onReady(out.blob, false);
+    } catch {
+      setFailed(true);
+      onReady(null, false);
+    } finally {
+      setPct(null);
+    }
+  }
+
+  return (
+    <div className="mt-3">
+      <label className={cn("flex min-h-12 items-center justify-between gap-3 border border-dashed border-neutral-400 px-4 py-2 text-sm focus-within:border-black", pct === null && "cursor-pointer")}>
+        <span>
+          <strong>Vídeo vestindo</strong> <span className="text-neutral-500">(opcional, sobe pra 20%)</span>
+          <span className="block text-[13px] text-neutral-500">Até 15 segundos, sem som</span>
+        </span>
+        <span className="shrink-0 text-xs font-bold tracking-wider uppercase underline">{preview ? "Trocar" : "Escolher"}</span>
+        <input
+          type="file"
+          accept="video/*"
+          disabled={pct !== null}
+          className="sr-only"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) void pick(f);
+          }}
+        />
+      </label>
+      <div role="status">
+        {pct !== null && <p className="mt-2 text-[13px] text-neutral-700">Preparando o vídeo… {pct}%. Deixe esta página aberta.</p>}
+        {preview && <p className="mt-2 text-[13px] text-emerald-700">Vídeo pronto.{cut ? " Usamos os primeiros 15 segundos." : ""}</p>}
+        {failed && (
+          <p className="mt-2 text-[13px] text-red-600">
+            Não deu pra preparar esse vídeo neste celular. Tente de novo com a página aberta
+            {waVideo ? (
+              <>
+                {" "}ou <a href={waVideo} target="_blank" rel="noreferrer" className="font-bold underline">mande pelo WhatsApp</a>.
+              </>
+            ) : (
+              "."
+            )}
+          </p>
+        )}
+      </div>
+      {preview && <video src={preview} controls muted playsInline className="mt-2 h-48 w-auto max-w-full bg-neutral-100" />}
+    </div>
+  );
+}
+
+async function uploadVideo(token: string, blob: Blob, consent: boolean): Promise<string | null> {
+  try {
+    const res = await fetch("/api/avaliacao/video", {
+      method: "POST",
+      headers: { "Content-Type": blob.type, "x-pedido": token, "x-autoriza": consent ? "1" : "0" },
+      body: blob,
+    });
+    if (res.ok) return null;
+    return ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Não foi possível enviar o vídeo.";
+  } catch {
+    return "A conexão caiu no envio do vídeo.";
+  }
+}
+
+function Consent({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm">
+      <input type="checkbox" name="consent" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-black" />
+      <span>Autorizo a LENTO a mostrar minha foto e meu vídeo na página da peça. <span className="text-neutral-500">(opcional, o cupom não depende disso)</span></span>
+    </label>
+  );
 }
 
 function Tiers() {
@@ -53,13 +145,38 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
   const [rating, setRating] = useState(nota >= 1 && nota <= 5 ? nota : 0);
   const [photo, setPhoto] = useState<File | null>(null);
   const [photoName, setPhotoName] = useState("");
-  const startRef = useRef<HTMLFormElement>(null);
+  const [video, setVideo] = useState<Blob | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [videoError, setVideoError] = useState<string | null>(null);
+  const [videoSent, setVideoSent] = useState(false);
+  const autoSent = useRef(false);
+  const router = useRouter();
+  const onVideo = (b: Blob | null, working: boolean) => {
+    setVideo(b);
+    setBusy(working);
+    setVideoError(null);
+  };
 
-  const video = waVideo && (
-    <a href={waVideo} target="_blank" rel="noreferrer" className="font-wide mt-3 flex h-12 w-full items-center justify-center border-2 border-black text-xs font-bold tracking-[0.16em] uppercase sm:w-auto sm:px-8">
-      Mandar vídeo pelo WhatsApp
-    </a>
-  );
+  async function sendVideo() {
+    if (!video) return;
+    setSending(true);
+    setVideoError(null);
+    const error = await uploadVideo(token, video, consent);
+    setSending(false);
+    if (error) return setVideoError(error);
+    setVideoSent(true);
+    router.refresh();
+  }
+
+  // O texto é gravado primeiro; o vídeo escolhido no formulário sobe em seguida. Se falhar, a pessoa tenta só o vídeo.
+  useEffect(() => {
+    if (!state?.ok || !video || autoSent.current) return;
+    autoSent.current = true;
+    void sendVideo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   // Já avaliou: estado "valeu", com o cupom quando aprovado.
   if (existing || state?.ok) {
@@ -83,10 +200,32 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
             {state?.ok && !existing ? state.message : "A gente revisa cada avaliação. O cupom chega no seu e-mail assim que ela for aprovada."}
           </p>
         )}
-        {(!existing || existing.pct < 20) && (
-          <p className="mt-3 text-sm text-neutral-700">Quer mais? Um vídeo de 6 segundos vestindo sobe o cupom pra 20%, assim que a gente aprovar.</p>
+        {existing?.status !== "rejected" && existing?.video !== "aprovado" && (
+          videoSent || existing?.video === "enviado" ? (
+            <p role="status" className="mt-3 text-sm text-emerald-700">Vídeo recebido. Quando a gente aprovar, o cupom vale 20%.</p>
+          ) : sending ? (
+            <p role="status" className="mt-3 text-sm text-neutral-700">Enviando o vídeo… Deixe esta página aberta.</p>
+          ) : (
+            <div className="mt-3">
+              {!video && <p className="text-sm text-neutral-700">Quer mais? Um vídeo vestindo sobe o cupom pra 20%, assim que a gente aprovar.</p>}
+              {videoError ? (
+                <p role="alert" className="text-sm text-red-600">
+                  {videoError} Sua avaliação já está salva.
+                  {waVideo && <> Se preferir, <a href={waVideo} target="_blank" rel="noreferrer" className="font-bold underline">mande pelo WhatsApp</a>.</>}
+                </p>
+              ) : null}
+              <VideoPicker onReady={onVideo} waVideo={waVideo} />
+              {video && (
+                <>
+                  <Consent checked={consent} onChange={setConsent} />
+                  <button type="button" onClick={sendVideo} className="font-wide mt-3 flex h-12 w-full items-center justify-center bg-brand text-xs font-bold tracking-[0.18em] text-white uppercase sm:w-auto sm:px-10">
+                    Enviar vídeo
+                  </button>
+                </>
+              )}
+            </div>
+          )
         )}
-        {(!existing || existing.pct < 20) && video}
       </section>
     );
   }
@@ -107,7 +246,7 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
         </div>
       </div>
 
-      <form ref={startRef} action={async (fd) => { if (photo) fd.set("photo", photo); else fd.delete("photo"); return action(fd); }} className="mt-4">
+      <form action={async (fd) => { if (photo) fd.set("photo", photo); else fd.delete("photo"); return action(fd); }} className="mt-4">
         <input type="hidden" name="token" value={token} />
         <input type="hidden" name="rating" value={rating || ""} />
         <p className="text-sm font-bold">Como ficou {product ? <span className="font-normal text-neutral-600">a {product.title}</span> : "a peça"}?</p>
@@ -162,19 +301,21 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
           />
         </label>
 
+        <VideoPicker onReady={onVideo} waVideo={waVideo} />
+        {(photo || video) && <Consent checked={consent} onChange={setConsent} />}
+
         {state && !state.ok && <p className="mt-3 text-sm text-red-600">{state.message}</p>}
         {!rating && <p className="mt-3 text-[13px] text-neutral-500">Toque numa estrela pra começar. Leva 1 minuto.</p>}
 
         <button
-          disabled={pending || !rating}
+          disabled={pending || busy || !rating}
           className="font-wide mt-4 flex h-12 w-full items-center justify-center bg-brand text-xs font-bold tracking-[0.18em] text-white uppercase disabled:opacity-50 sm:w-auto sm:px-10"
         >
-          {pending ? "Enviando…" : "Avaliar minha peça"}
+          {pending ? "Enviando…" : busy ? "Preparando o vídeo…" : "Avaliar minha peça"}
         </button>
       </form>
-      {video}
       <p className="mt-4 text-[12px] leading-relaxed text-neutral-500">
-        {RULES} Fotos aprovadas podem aparecer na página da peça, só com a sua autorização.
+        {RULES} Foto e vídeo só aparecem na loja se você autorizar.
       </p>
     </section>
   );

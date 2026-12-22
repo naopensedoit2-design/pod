@@ -1,4 +1,5 @@
 import "server-only";
+import { eq } from "drizzle-orm";
 import sharp from "sharp";
 import { db } from "@/db";
 import { media } from "@/db/schema";
@@ -46,4 +47,23 @@ export async function importRemoteImage(url: string, name?: string): Promise<str
   const mime = res.headers.get("content-type")?.split(";")[0] ?? "image/jpeg";
   const buf = Buffer.from(await res.arrayBuffer());
   return storeImage(buf, mime, name);
+}
+
+/** Limite do vídeo de avaliação já comprimido no navegador (a Vercel corta o corpo do pedido em ~4,5 MB). */
+export const MAX_VIDEO_BYTES = 4 * 1024 * 1024;
+
+/** Guarda um vídeo MP4 ou WebM (conferido pelos primeiros bytes, não pelo tipo que o navegador declara). */
+export async function storeVideo(buffer: Buffer, name?: string): Promise<string> {
+  if (buffer.length > MAX_VIDEO_BYTES) throw new Error("O vídeo ficou grande demais.");
+  const mime =
+    buffer.subarray(4, 8).toString("latin1") === "ftyp" ? "video/mp4" : buffer.subarray(0, 4).toString("hex") === "1a45dfa3" ? "video/webm" : null;
+  if (!mime) throw new Error("Formato de vídeo não aceito.");
+  const [row] = await db.insert(media).values({ mime, data: buffer, size: buffer.length, name }).returning({ id: media.id });
+  return `/media/${row.id}`;
+}
+
+/** Apaga do banco uma mídia guardada por aqui (libera espaço). Endereço de fora de /media: nada. */
+export async function deleteStoredMedia(url: string | null | undefined) {
+  const id = url?.match(/^\/media\/([0-9a-f-]{36})$/i)?.[1];
+  if (id) await db.delete(media).where(eq(media.id, id));
 }

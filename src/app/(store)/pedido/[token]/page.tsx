@@ -153,6 +153,7 @@ async function OrderContent({
             review
               ? {
                   status: review.status,
+                  video: review.hasVideo ? "aprovado" : review.videoUrl ? "enviado" : null,
                   couponCode: review.status === "approved" ? review.couponCode : null,
                   pct: reviewCoupon?.value ?? 0,
                   endsAt: reviewCoupon?.endsAt ? reviewCoupon.endsAt.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : null,

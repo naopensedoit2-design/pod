@@ -15,7 +15,8 @@ import { getSettingsFresh } from "@/lib/settings";
  *  2. um lembrete único 10 dias depois dele, se a pessoa não avaliou;
  *  3. cupom um por pedido, uso único, 60 dias, em compras acima de R$ 100, sem somar com promoção (o checkout já não soma);
  *  4. o VOLTA10 sai do "Chegou" (fica só no lembrete de carrinho).
- * Escada: 10% escrevendo, 15% com foto vestindo, 20% com vídeo de 6 s (o vídeo chega pelo WhatsApp e o dono marca no painel).
+ * Escada: 10% escrevendo, 15% com foto vestindo, 20% com vídeo de até 15 s, enviado pela página do
+ * pedido (comprimido no navegador, sem áudio) e aprovado pelo dono; recusado, é apagado. O WhatsApp fica de reserva.
  * O cupom só nasce quando o dono aprova a avaliação.
  */
 export const REVIEW_REWARD = { texto: 10, foto: 15, video: 20 } as const;

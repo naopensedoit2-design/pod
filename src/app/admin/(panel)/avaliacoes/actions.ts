@@ -6,6 +6,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { reviews } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth";
+import { deleteStoredMedia } from "@/lib/media";
 import { issueReviewCoupon } from "@/lib/review-reward";
 import { getBaseUrl } from "@/lib/site-url";
 
@@ -19,16 +20,21 @@ function done(message: string) {
 
 export async function setReviewStatusAction(id: string, status: "approved" | "rejected" | "pending") {
   await requireAdmin();
-  await db.update(reviews).set({ status }).where(eq(reviews.id, id));
+  const [r] = await db.select({ videoUrl: reviews.videoUrl }).from(reviews).where(eq(reviews.id, id)).limit(1);
+  // aprovar vale para o vídeo junto; rejeitar apaga o vídeo para não ocupar espaço
+  const video = !r?.videoUrl ? {} : status === "approved" ? { hasVideo: true } : status === "rejected" ? { videoUrl: null, hasVideo: false } : {};
+  await db.update(reviews).set({ status, ...video }).where(eq(reviews.id, id));
+  if (status === "rejected") await deleteStoredMedia(r?.videoUrl);
   if (status === "approved") {
     // avaliação feita pela página do pedido: o cupom de agradecimento nasce agora e vai por e-mail ao cliente
     const c = await issueReviewCoupon(id, await getBaseUrl());
+    if (c.status === "subiu") return done(`Avaliação aprovada. Cupom ${c.code} subiu e o cliente foi avisado.`);
     if (c.status === "criado") return done(`Avaliação aprovada. Cupom ${c.code} enviado ao cliente.`);
   }
   return done(status === "approved" ? "Avaliação aprovada." : status === "rejected" ? "Avaliação rejeitada." : "Voltou para pendente.");
 }
 
-/** O vídeo vestindo chegou pelo WhatsApp: marca na avaliação e, se já aprovada, sobe o cupom para 20% (e avisa o cliente). */
+/** Aprova o vídeo (enviado pelo site depois da avaliação, ou recebido pelo WhatsApp): marca na avaliação e, se já aprovada, sobe o cupom para 20% (e avisa o cliente). */
 export async function markReviewVideoAction(id: string) {
   await requireAdmin();
   await db.update(reviews).set({ hasVideo: true }).where(eq(reviews.id, id));
@@ -38,9 +44,20 @@ export async function markReviewVideoAction(id: string) {
   return done("Vídeo marcado. O cupom de 20% sai quando a avaliação for aprovada.");
 }
 
+/** Recusa só o vídeo: apaga do banco e mantém o resto da avaliação. */
+export async function rejectReviewVideoAction(id: string) {
+  await requireAdmin();
+  const [r] = await db.select({ videoUrl: reviews.videoUrl }).from(reviews).where(eq(reviews.id, id)).limit(1);
+  await db.update(reviews).set({ videoUrl: null, hasVideo: false }).where(eq(reviews.id, id));
+  await deleteStoredMedia(r?.videoUrl);
+  return done("Vídeo recusado e apagado.");
+}
+
 export async function deleteReviewAction(id: string) {
   await requireAdmin();
-  await db.delete(reviews).where(eq(reviews.id, id));
+  const [r] = await db.delete(reviews).where(eq(reviews.id, id)).returning({ photoUrl: reviews.photoUrl, videoUrl: reviews.videoUrl });
+  await deleteStoredMedia(r?.photoUrl);
+  await deleteStoredMedia(r?.videoUrl);
   return done("Avaliação excluída.");
 }
 
