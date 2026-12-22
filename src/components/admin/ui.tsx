@@ -103,7 +103,7 @@ export function Field({ label, hint, children, className }: { label: string; hin
 }
 
 export const inputClass =
-  "block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900";
+  "block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-base text-neutral-900 outline-none sm:text-sm transition placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900";
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
