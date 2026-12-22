@@ -98,6 +98,29 @@ async function applyStorePatches(sql) {
     await sql`insert into data_patches (id) values (${e03}) on conflict do nothing`;
     if (n.length) console.log("[migrate] E03 Nothing to Prove renomeada para Heavy (só o nome).");
   }
+  // 22/12 (pedido do dono): a E03 Nothing to Prove Heavy ganha Azul Mediterrâneo, Chumbo Cassino e Off White, cores que
+  // o dono acrescentou na YouDraw. Mesmo preço; SKUs da YouDraw como estão (src/data/c16-produtos.json). Fotos novas
+  // (mockups da YouDraw, peito na altura da E01) entram por product-photos.json, versão c16-v2.
+  const e03c = "product:e03-heavy:cores:v1";
+  const [ec] = await sql`select 1 from data_patches where id = ${e03c}`;
+  if (!ec) {
+    const [p] = await sql`select id from products where yd_product_id = '91a86b3a-75b7-4d99-b25c-0b43ca3f7696' order by id limit 1`;
+    if (p) {
+      const prods = JSON.parse(readFileSync(new URL("../src/data/c16-produtos.json", import.meta.url), "utf8"));
+      const rows = prods.find((x) => x.key === "e03-texture")?.rows ?? [];
+      let n = 0;
+      for (const [i, [color, hex, size, sku, cost]] of rows.entries()) {
+        const [v] = await sql`select id from variants where product_id = ${p.id} and yd_sku = ${sku} limit 1`;
+        if (v) continue;
+        await sql`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                  values (${p.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+        n++;
+      }
+      await sql`update products set updated_at = now() where id = ${p.id}`;
+      console.log(`[migrate] E03 Heavy: ${n} variações novas (Azul Mediterrâneo, Chumbo Cassino, Off White).`);
+    }
+    await sql`insert into data_patches (id) values (${e03c}) on conflict do nothing`;
+  }
   // 20/12 (pedido do dono): o banner Run Club deixa de prometer "troca grátis" (a arte nova diz "Frete grátis ✦ 3x sem juros").
   const rc = "banner:run-club:sem-troca:v1";
   const [r] = await sql`select 1 from data_patches where id = ${rc}`;

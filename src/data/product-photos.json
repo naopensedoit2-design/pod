@@ -2356,47 +2356,107 @@
   ]
  },
  "91a86b3a-75b7-4d99-b25c-0b43ca3f7696": {
-  "version": "c16-v1",
+  "version": "c16-v2",
   "images": [
    {
-    "url": "/products/c16/e03-texture-bege-costeiro-1-costas.webp",
-    "color": "Bege Costeiro",
-    "alt": "Camiseta E03 Nothing to Prove Bege Costeiro — costas"
-   },
-   {
-    "url": "/products/c16/e03-texture-bege-costeiro-2-frente.webp",
-    "color": "Bege Costeiro",
-    "alt": "Camiseta E03 Nothing to Prove Bege Costeiro — frente"
-   },
-   {
-    "url": "/products/c16/e03-texture-bege-costeiro-3-detalhe-costas.webp",
-    "color": "Bege Costeiro",
-    "alt": "Camiseta E03 Nothing to Prove Bege Costeiro — detalhe da estampa das costas"
-   },
-   {
-    "url": "/products/c16/e03-texture-bege-costeiro-4-detalhe-frente.webp",
-    "color": "Bege Costeiro",
-    "alt": "Camiseta E03 Nothing to Prove Bege Costeiro — detalhe do peito"
-   },
-   {
-    "url": "/products/c16/e03-texture-preto-1-costas.webp",
+    "url": "/products/c16/v2/e03-heavy-preto-1-costas.webp",
     "color": "Preto",
     "alt": "Camiseta E03 Nothing to Prove Preto — costas"
    },
    {
-    "url": "/products/c16/e03-texture-preto-2-frente.webp",
+    "url": "/products/c16/v2/e03-heavy-preto-2-frente.webp",
     "color": "Preto",
     "alt": "Camiseta E03 Nothing to Prove Preto — frente"
    },
    {
-    "url": "/products/c16/e03-texture-preto-3-detalhe-costas.webp",
+    "url": "/products/c16/v2/e03-heavy-preto-3-detalhe-costas.webp",
     "color": "Preto",
     "alt": "Camiseta E03 Nothing to Prove Preto — detalhe da estampa das costas"
    },
    {
-    "url": "/products/c16/e03-texture-preto-4-detalhe-frente.webp",
+    "url": "/products/c16/v2/e03-heavy-preto-4-detalhe-frente.webp",
     "color": "Preto",
     "alt": "Camiseta E03 Nothing to Prove Preto — detalhe do peito"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-bege-costeiro-1-costas.webp",
+    "color": "Bege Costeiro",
+    "alt": "Camiseta E03 Nothing to Prove Bege Costeiro — costas"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-bege-costeiro-2-frente.webp",
+    "color": "Bege Costeiro",
+    "alt": "Camiseta E03 Nothing to Prove Bege Costeiro — frente"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-bege-costeiro-3-detalhe-costas.webp",
+    "color": "Bege Costeiro",
+    "alt": "Camiseta E03 Nothing to Prove Bege Costeiro — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-bege-costeiro-4-detalhe-frente.webp",
+    "color": "Bege Costeiro",
+    "alt": "Camiseta E03 Nothing to Prove Bege Costeiro — detalhe do peito"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-off-white-1-costas.webp",
+    "color": "Off White",
+    "alt": "Camiseta E03 Nothing to Prove Off White — costas"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-off-white-2-frente.webp",
+    "color": "Off White",
+    "alt": "Camiseta E03 Nothing to Prove Off White — frente"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-off-white-3-detalhe-costas.webp",
+    "color": "Off White",
+    "alt": "Camiseta E03 Nothing to Prove Off White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-off-white-4-detalhe-frente.webp",
+    "color": "Off White",
+    "alt": "Camiseta E03 Nothing to Prove Off White — detalhe do peito"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-azul-mediterraneo-1-costas.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta E03 Nothing to Prove Azul Mediterrâneo — costas"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-azul-mediterraneo-2-frente.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta E03 Nothing to Prove Azul Mediterrâneo — frente"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-azul-mediterraneo-3-detalhe-costas.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta E03 Nothing to Prove Azul Mediterrâneo — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-azul-mediterraneo-4-detalhe-frente.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta E03 Nothing to Prove Azul Mediterrâneo — detalhe do peito"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-chumbo-cassino-1-costas.webp",
+    "color": "Chumbo Cassino",
+    "alt": "Camiseta E03 Nothing to Prove Chumbo Cassino — costas"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-chumbo-cassino-2-frente.webp",
+    "color": "Chumbo Cassino",
+    "alt": "Camiseta E03 Nothing to Prove Chumbo Cassino — frente"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-chumbo-cassino-3-detalhe-costas.webp",
+    "color": "Chumbo Cassino",
+    "alt": "Camiseta E03 Nothing to Prove Chumbo Cassino — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c16/v2/e03-heavy-chumbo-cassino-4-detalhe-frente.webp",
+    "color": "Chumbo Cassino",
+    "alt": "Camiseta E03 Nothing to Prove Chumbo Cassino — detalhe do peito"
    }
   ]
  },
