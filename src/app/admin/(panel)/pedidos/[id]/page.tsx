@@ -15,6 +15,7 @@ import { orderDiscountLabel } from "@/lib/promo";
 import {
   generatePixAction,
   markPaidManuallyAction,
+  requestReviewAction,
   resendConfirmationAction,
   sendOnTheWayAction,
   setStatusAction,
@@ -311,6 +312,11 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
                 </ActionButton>
               )}
               {paid && <ActionButton action={resendConfirmationAction.bind(null, order.id)}>Reenviar confirmação</ActionButton>}
+              {paid && (
+                <ActionButton action={requestReviewAction.bind(null, order.id)} confirm={`Enviar e-mail pedindo avaliação para ${order.email}?`}>
+                  Pedir avaliação
+                </ActionButton>
+              )}
             </div>
           </Card>
 

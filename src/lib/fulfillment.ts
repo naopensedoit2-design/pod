@@ -52,7 +52,7 @@ function safeRevalidate(tag: string) {
 }
 
 /** Página do produto comprado, na seção de avaliações (para o e-mail "Chegou!"). Sem produto, null. */
-async function reviewUrlFor(orderId: number, baseUrl: string): Promise<string | null> {
+export async function reviewUrlFor(orderId: number, baseUrl: string): Promise<string | null> {
   const [row] = await db
     .select({ slug: products.slug })
     .from(orderItems)

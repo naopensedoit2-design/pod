@@ -350,6 +350,22 @@ ${button(`${baseUrl}/produtos?novidades=1`, "Ver lançamentos", "#111")}
   return { subject: `Chegou! Conta pra gente o que achou ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido entregue", body) };
 }
 
+/**
+ * Pedido de avaliação enviado à mão pelo painel (botão "Pedir avaliação" no pedido): curto, um botão para a página da peça
+ * comprada, na seção de avaliações ("Avaliar este produto"). `reviewUrl` = mesmo link do e-mail "Chegou!".
+ */
+export function reviewRequestEmail(settings: StoreSettings, baseUrl: string, order: Order, reviewUrl?: string | null) {
+  const nome = (order.name ?? "").trim().split(/\s+/)[0] || "Oi";
+  const avaliar = reviewUrl || `${baseUrl}/produtos`;
+  const body = `<h1 style="font-size:22px;margin:8px 0 12px">${esc(nome)}, o que achou da sua peça?</h1>
+<p>Esperamos que você esteja curtindo o pedido <strong>#${order.number}</strong>.</p>
+<p>A LENTO é uma marca pequena, e a opinião de quem já comprou ajuda muito quem ainda está em dúvida. Leva 30 segundos: é só tocar no botão, ir em <strong>Avaliar este produto</strong> e contar em uma frase.</p>
+${button(avaliar, "Avaliar minha peça", settings.theme.button)}
+<p><strong>Tirou uma foto vestindo?</strong> Responda este e-mail com ela. Se você topar, a gente mostra no nosso Instagram.</p>
+<p>Obrigado!<br><span style="color:#777">LENTO Social Club</span></p>`;
+  return { subject: `${nome}, conta pra gente o que achou? ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Sua avaliação", body) };
+}
+
 export function welcomeEmail(settings: StoreSettings, baseUrl: string) {
   const club = settings.club.popupEnabled;
   const coupon = club ? settings.club.couponCode : settings.sales.welcomeCouponCode;

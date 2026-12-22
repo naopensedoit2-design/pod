@@ -11,6 +11,7 @@ import {
   createProductionPix,
   markOrderPaid,
   processPaidOrder,
+  reviewUrlFor,
   sendOnTheWayEmail,
   setOrderShipped,
   setOrderStatus,
@@ -19,7 +20,7 @@ import {
   getOrderWithItems,
 } from "@/lib/fulfillment";
 import { sendEmail } from "@/lib/email";
-import { orderPaidEmail } from "@/lib/email-templates";
+import { orderPaidEmail, reviewRequestEmail } from "@/lib/email-templates";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 
@@ -101,6 +102,22 @@ export async function resendConfirmationAction(orderId: number): Promise<ActionR
   await addEvent(orderId, "email", r.ok ? "Confirmação reenviada ao cliente." : `Falha ao reenviar: ${r.error}`);
   refresh();
   return r.ok ? { ok: true, message: "E-mail reenviado." } : { ok: false, message: r.error ?? "Falha no envio." };
+}
+
+/** Botão "Pedir avaliação": e-mail ao cliente só quando o dono clica, com o link da peça comprada; registra no histórico. */
+export async function requestReviewAction(orderId: number): Promise<ActionResult> {
+  await requireAdmin();
+  if (!Number.isInteger(orderId) || orderId <= 0) return { ok: false, message: "Pedido inválido." };
+  const order = await getOrderWithItems(orderId);
+  if (!order) return { ok: false, message: "Pedido não encontrado." };
+  if (order.paymentStatus !== "paid") return { ok: false, message: "Só para pedido pago." };
+  const baseUrl = await getBaseUrl();
+  const settings = await getSettingsFresh();
+  const r = await sendEmail({ to: order.email, ...reviewRequestEmail(settings, baseUrl, order, await reviewUrlFor(order.id, baseUrl)), replyTo: settings.company.email || undefined });
+  const dia = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  await addEvent(orderId, "email", r.ok ? `Pedido de avaliação enviado em ${dia}.` : `Falha no pedido de avaliação: ${r.error}`);
+  refresh();
+  return r.ok ? { ok: true, message: "Pedido de avaliação enviado." } : { ok: false, message: r.error ?? "Falha no envio." };
 }
 
 /** "A caminho" com o bilhete da pesquisa, enviado (ou reenviado) à mão: pedido pago, com rastreio e ainda não entregue. */
