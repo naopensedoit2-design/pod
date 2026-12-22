@@ -88,6 +88,16 @@ async function applyStorePatches(sql) {
     }
     await sql`insert into data_patches (id) values (${ben}) on conflict do nothing`;
   }
+  // 22/12 (pedido do dono): a E03 Nothing to Prove leva o nome "Heavy" na loja, como a E01. Só o nome: o endereço da
+  // página (slug), o SKU e o cadastro na YouDraw (base Oversized Texture) ficam iguais.
+  const e03 = "product:e03-nothing-to-prove:heavy:v1";
+  const [e] = await sql`select 1 from data_patches where id = ${e03}`;
+  if (!e) {
+    const n = await sql`update products set title = 'Camiseta E03 Nothing to Prove — Heavy', updated_at = now()
+                        where slug = 'camiseta-e03-nothing-to-prove-oversized-texture' returning id`;
+    await sql`insert into data_patches (id) values (${e03}) on conflict do nothing`;
+    if (n.length) console.log("[migrate] E03 Nothing to Prove renomeada para Heavy (só o nome).");
+  }
   // 20/12 (pedido do dono): o banner Run Club deixa de prometer "troca grátis" (a arte nova diz "Frete grátis ✦ 3x sem juros").
   const rc = "banner:run-club:sem-troca:v1";
   const [r] = await sql`select 1 from data_patches where id = ${rc}`;
