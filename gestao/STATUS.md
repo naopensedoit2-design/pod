@@ -2,6 +2,13 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
+> **Regra de nomes (dono, 22/12): base "Texture" da YouDraw = "Heavy" na loja.**
+> - A base **"Camiseta Oversized Texture"** da YouDraw não é texturizada: é algodão mais pesado e encorpado. Na loja, o nome termina em **"— Heavy"**.
+> - **Na YouDraw nada muda:** SKU, referência e nome do produto continuam "Texture". Nunca renomear lá, para não confundir o fornecedor.
+> - Produto novo nessa base: o nome na loja já sai "Camiseta <estampa> — Heavy". Se a importação trouxer "Oversized Texture", trocar só o nome na loja.
+> - Hoje são 2: **E01 Social Club — Heavy** (YouDraw: E01 Texture Off White, Azul Mediterrâneo, Bege Costeiro arte vinho) e **E03 Nothing to Prove — Heavy** (YouDraw: E03 Texture Preto e Bege Costeiro). O endereço da página da E03 continua `/produto/camiseta-e03-nothing-to-prove-oversized-texture`, para não quebrar links e anúncios.
+> - Pendente: a estampa do peito da E03 está alta (2 a 3 cm da gola; na E01 fica uns 8 cm abaixo). Ajuste na YouDraw só com aprovação do dono.
+
 
 ## 22/12/2026 — Frete grátis pra todo pedido nos textos e banner Run Club sem "troca grátis" (pedido do dono, publicado)
 - Faixa do progressivo: saiu o "Frete grátis acima de R$ 1" (o mínimo de R$ 1 do painel agora conta como frete grátis pra todo o Brasil); subtítulo do 1º slide sem "acima de R$ 90"; selo do checkout só "Frete grátis".
