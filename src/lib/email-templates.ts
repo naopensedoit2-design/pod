@@ -9,7 +9,14 @@ import type { StoreSettings } from "./settings-schema";
 const esc = (s: string | null | undefined) =>
   (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function layout(settings: StoreSettings, baseUrl: string, title: string, body: string) {
+/**
+ * Rodapé dos e-mails (dono, 22/12): sem CPF nem e-mail pessoal; contato@lentoclub.com.br e WhatsApp clicável com uma
+ * mensagem pronta que diz de qual e-mail a pessoa veio (e o número do pedido, quando houver).
+ */
+const CONTATO_EMAIL = "contato@lentoclub.com.br";
+const WA_PADRAO = "Oi! Vim pelo e-mail da LENTO.";
+
+function layout(settings: StoreSettings, baseUrl: string, title: string, body: string, wa: string = WA_PADRAO) {
   const t = settings.theme;
   const logo = settings.brand.logoUrl.startsWith("/brand/")
     ? `${baseUrl}/brand/lento-logo-email.png`
@@ -17,6 +24,7 @@ function layout(settings: StoreSettings, baseUrl: string, title: string, body: s
       ? settings.brand.logoUrl
       : `${baseUrl}${settings.brand.logoUrl}`;
   const c = settings.company;
+  const zap = whatsappHref(c.whatsapp, wa);
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(title)}</title></head>
 <body style="margin:0;background:#f4f2ee;font-family:Helvetica,Arial,sans-serif;color:#111">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;padding:24px 12px"><tr><td align="center">
@@ -25,8 +33,8 @@ function layout(settings: StoreSettings, baseUrl: string, title: string, body: s
 <tr><td align="center" style="padding:28px 24px 8px"><a href="${baseUrl}"><img src="${logo}" alt="${esc(settings.brand.name)}" width="160" style="display:block;border:0;max-width:160px"></a></td></tr>
 <tr><td style="padding:8px 32px 32px;font-size:15px;line-height:1.55">${body}</td></tr>
 <tr><td style="background:#111;color:#bbb;font-size:12px;line-height:1.5;padding:20px 32px;text-align:center">
-${esc(settings.brand.name)}${c.legalName ? ` · ${esc(c.legalName)}` : ""}${c.document ? ` · ${esc(c.document)}` : ""}<br>
-${c.email ? `${esc(c.email)}` : ""}${c.whatsapp ? ` · WhatsApp ${esc(c.whatsapp)}` : ""}
+${esc(settings.brand.name)}<br>
+<a href="mailto:${CONTATO_EMAIL}" style="color:#bbb">${CONTATO_EMAIL}</a>${zap ? ` · <a href="${esc(zap)}" style="color:#bbb">WhatsApp ${esc(c.whatsapp)}</a>` : ""}
 </td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -75,7 +83,7 @@ ${itemsTable(items, order)}
 ${address(order)}
 ${button(`${baseUrl}/pedido/${order.token}`, "Acompanhar pedido", settings.theme.button)}
 <p style="color:#777;font-size:13px">Dúvidas? Responda este e-mail${settings.company.whatsapp ? " ou chame no WhatsApp" : ""}.</p>`;
-  return { subject: `Pedido #${order.number} confirmado ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido confirmado", body) };
+  return { subject: `Pedido #${order.number} confirmado ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido confirmado", body, `Oi! Sou cliente, pedido #${order.number}, tenho uma dúvida sobre a entrega.`) };
 }
 
 /** Lembrete para pedido criado e não pago (uma vez, de 1 h a 48 h depois): leva direto ao pagamento. */
@@ -101,7 +109,7 @@ ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
 <p style="color:#777;font-size:13px">Pagamento seguro pela InfinitePay. Se você já pagou, pode ignorar este e-mail. Dúvidas? É só responder.</p>`;
   return {
     subject: `Seu pedido #${order.number} está te esperando ✦ ${settings.brand.name}`,
-    html: layout(settings, baseUrl, "Pedido aguardando pagamento", body),
+    html: layout(settings, baseUrl, "Pedido aguardando pagamento", body, `Oi! Vim pelo e-mail da LENTO, fiquei com uma dúvida antes de fechar o pedido #${order.number}.`),
   };
 }
 
@@ -163,7 +171,7 @@ ${lista}
 <p style="color:#555;font-size:14px;margin:8px 0 0">Dúvidas? Responda este e-mail${wa ? ` ou <a href="${wa}" style="color:#111">chame no WhatsApp</a>` : ""}.</p>`;
   return {
     subject: `${nome ? `${nome}, falta` : "Falta"} só o pagamento do seu pedido #${order.number}`,
-    html: layout(settings, baseUrl, "Falta só o pagamento", body),
+    html: layout(settings, baseUrl, "Falta só o pagamento", body, `Oi! Vim pelo e-mail da LENTO, fiquei com uma dúvida antes de fechar o pedido #${order.number}.`),
   };
 }
 
@@ -233,7 +241,7 @@ ${button(input.restoreUrl, "Finalizar compra", settings.theme.button)}
 <p style="color:#999;font-size:12px;margin:26px 0 0">Você recebeu porque começou uma compra na LENTO. <a href="${input.stopUrl}" style="color:#999">Parar os lembretes</a>.</p>`;
   return {
     subject: coupon ? `${coupon.percent}% para fechar hoje ✦ sua seleção ainda está aqui` : `Sua seleção ainda está aqui ✦ ${settings.brand.name}`,
-    html: layout(settings, baseUrl, "Sua seleção ainda está aqui", body),
+    html: layout(settings, baseUrl, "Sua seleção ainda está aqui", body, "Oi! Vim pelo e-mail da LENTO, fiquei com uma dúvida antes de fechar o pedido."),
   };
 }
 
@@ -245,7 +253,7 @@ ${order.trackingCode ? `<p style="font-size:18px;letter-spacing:.08em;background
 ${button(track, "Rastrear entrega", settings.theme.button)}
 ${isJtTracking(order.trackingUrl, order.carrier) ? `<p style="color:#555;font-size:14px">No site da J&amp;T, cole o código acima no campo de rastreio, toque em pesquisar e arraste a peça do quebra-cabeça para ver o caminho da sua encomenda.</p>` : ""}
 ${address(order)}`;
-  return { subject: `Pedido #${order.number} enviado — acompanhe a entrega`, html: layout(settings, baseUrl, "Pedido enviado", body) };
+  return { subject: `Pedido #${order.number} enviado — acompanhe a entrega`, html: layout(settings, baseUrl, "Pedido enviado", body, `Oi! Sou cliente, pedido #${order.number}, tenho uma dúvida sobre a entrega.`) };
 }
 
 const primeiroNome = (nome: string) => (nome.trim().split(/\s+/)[0] || "").replace(/^./, (c) => c.toUpperCase());
@@ -329,7 +337,7 @@ ${bilhete(settings, baseUrl, order, cfg)}
 <p style="margin:24px 0 0">${vai.chegar}, tem mais uma surpresa.</p>
 <p style="margin-top:24px">A LENTO é uma marca pequena, feita com calma aqui no Brasil${comeco ? ", e o seu pedido foi um dos primeiros da loja" : ""}. Cada pedido é comemorado por aqui. Obrigado por confiar na gente.</p>
 <p>Com calma,<br><strong>${esc(cfg.assinatura)}</strong><br><span style="color:#777">LENTO Social Club</span></p>`;
-  return { subject: `A caminho, ${nome}! E tem uma surpresa pra você 🎁`, html: layout(settings, baseUrl, "Pedido a caminho", body) };
+  return { subject: `A caminho, ${nome}! E tem uma surpresa pra você 🎁`, html: layout(settings, baseUrl, "Pedido a caminho", body, `Oi! Sou cliente, pedido #${order.number}, tenho uma dúvida sobre a entrega.`) };
 }
 
 /**
@@ -347,7 +355,7 @@ ${button(avaliar, "Avaliar minha peça", settings.theme.button)}
 ${coupon ? `<p style="margin-top:20px">Como agradecimento, sua próxima compra tem desconto com o cupom:</p><p style="font-size:22px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:12px 18px;display:inline-block"><strong>${esc(coupon)}</strong></p>` : ""}
 ${button(`${baseUrl}/produtos?novidades=1`, "Ver lançamentos", "#111")}
 <p style="color:#777;font-size:13px">Algum problema com o pedido? Responda este e-mail que a gente resolve.</p>`;
-  return { subject: `Chegou! Conta pra gente o que achou ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido entregue", body) };
+  return { subject: `Chegou! Conta pra gente o que achou ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido entregue", body, `Oi! Recebi o pedido #${order.number} e queria falar sobre ele.`) };
 }
 
 /**
@@ -363,7 +371,7 @@ export function reviewRequestEmail(settings: StoreSettings, baseUrl: string, ord
 ${button(avaliar, "Avaliar minha peça", settings.theme.button)}
 <p><strong>Tirou uma foto vestindo?</strong> Responda este e-mail com ela. Se você topar, a gente mostra no nosso Instagram.</p>
 <p>Obrigado!<br><span style="color:#777">LENTO Social Club</span></p>`;
-  return { subject: `${nome}, conta pra gente o que achou? ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Sua avaliação", body) };
+  return { subject: `${nome}, conta pra gente o que achou? ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Sua avaliação", body, `Oi! Recebi o pedido #${order.number} e queria falar sobre ele.`) };
 }
 
 export function welcomeEmail(settings: StoreSettings, baseUrl: string) {
@@ -374,7 +382,7 @@ ${club ? `<p>Seu cupom vale ${settings.club.percent}% sobre os produtos na prime
 <p>Obrigado por entrar para o ${esc(settings.brand.name)}. Você vai receber os drops antes de todo mundo.</p>
 ${coupon ? `<p>Seu presente de boas-vindas:</p><p style="font-size:22px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:12px 18px;display:inline-block"><strong>${esc(coupon)}</strong></p>` : ""}
 ${button(`${baseUrl}/produtos`, "Ir para a loja", settings.theme.button)}`;
-  return { subject: `Bem-vindo ao clube ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Bem-vindo", body) };
+  return { subject: `Bem-vindo ao clube ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Bem-vindo", body, "Oi! Acabei de entrar no clube da LENTO.") };
 }
 
 export function adminNewOrderEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[], extra = "") {
