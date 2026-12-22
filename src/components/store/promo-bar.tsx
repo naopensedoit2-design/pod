@@ -297,7 +297,8 @@ function TiersBar({ promo, rule, freeFrom }: { promo: PromoPhase; rule: TiersRul
   const t = useNow();
   const step = t ? Math.floor(t / 3500) % 4 : 0;
   // Mesmo texto da sacola (TrustSeals): o frete grátis tem piso (a ecobag sozinha paga frete), então a faixa diz qual.
-  const acima = freeFrom > 0 ? ` acima de ${formatBRL(freeFrom).replace(/,00$/, "")}` : "";
+  // Mínimo simbólico no painel (até R$ 1: o 0 desliga o frete grátis) = frete grátis em todo pedido: não mostra "acima de R$ 1".
+  const acima = freeFrom > 100 ? ` acima de ${formatBRL(freeFrom).replace(/,00$/, "")}` : "";
   const steps = tierSteps(rule);
   const top = steps[steps.length - 1];
   const lastDay = promoLastDay(promo);
@@ -322,7 +323,7 @@ function TiersBar({ promo, rule, freeFrom }: { promo: PromoPhase; rule: TiersRul
           ))}
           <span className="hidden h-[3px] w-[3px] shrink-0 rounded-full bg-brand xl:inline-block" aria-hidden />
           <span className="hidden xl:inline">
-            <strong className="font-extrabold text-cream">Frete grátis{acima}</strong>
+            <strong className="font-extrabold text-cream">Frete grátis{acima || " pra todo o Brasil"}</strong>
             {lastDay && <span className="text-cream/55"> · até {lastDay}</span>}
           </span>
           <span className="ml-1 hidden text-cream/40 transition-colors group-hover:text-cream 2xl:inline" aria-hidden>
@@ -350,7 +351,7 @@ function TiersBar({ promo, rule, freeFrom }: { promo: PromoPhase; rule: TiersRul
             </span>,
             <span key="g" className="text-cream">
               Frete <span className="text-brand">grátis</span>
-              {acima}
+              {acima || " pra todo o Brasil"}
             </span>,
           ]}
         />

@@ -4,7 +4,7 @@ const icon = { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke
 
 /** Selos curtos sob o botão de compra (carrinho e checkout). */
 export function TrustSeals({ freeShipping, freeShippingFromCents, className }: { freeShipping: boolean; freeShippingFromCents: number; className?: string }) {
-  const shipLabel = freeShipping || freeShippingFromCents <= 0 ? "Frete grátis" : `Frete grátis acima de ${formatBRL(freeShippingFromCents)}`;
+  const shipLabel = freeShipping || freeShippingFromCents <= 100 ? "Frete grátis" : `Frete grátis acima de ${formatBRL(freeShippingFromCents)}`;
   return (
     <ul className={cn("flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] leading-tight font-medium text-neutral-700", className)}>
       <li className="flex items-center gap-1">

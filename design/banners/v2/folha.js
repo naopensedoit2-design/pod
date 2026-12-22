@@ -91,7 +91,7 @@ const banners = [
         <div style="${cond(150)};color:${BLUE}">Run Club.</div>
         <div style="${cond(150)}">Pace: dá pra conversar.</div>
         <div style="display:flex;gap:44px;margin-top:34px;${wide(15, 700)}">
-          <span>Frete grátis</span><span style="color:${RED}">✦</span><span>Troca grátis</span><span style="color:${RED}">✦</span><span>3x sem juros</span></div>
+          <span>Frete grátis</span><span style="color:${RED}">✦</span><span>3x sem juros</span></div>
       </div>
       <div style="margin-top:34px">${cta('Entrar pro clube', BLACK)}</div>
     </div></div>`,
@@ -164,8 +164,8 @@ const mobiles = [
       `${eyebrowM('Depto. de atletismo', RED)}<img src="${LOGO}" style="width:136px">`,
       `<div style="${cond(118)};color:${BLUE}">Run Club.</div>
         <div style="${cond(118)}">Pace: dá pra conversar.</div>
-        <div style="display:flex;justify-content:space-between;margin-top:30px;${wide(25, 700, '.1em')}">
-          <span>Frete grátis</span><span style="color:${RED}">✦</span><span>Troca grátis</span><span style="color:${RED}">✦</span><span>3x sem juros</span></div>`,
+        <div style="display:flex;gap:28px;margin-top:30px;${wide(25, 700, '.1em')}">
+          <span>Frete grátis</span><span style="color:${RED}">✦</span><span>3x sem juros</span></div>`,
       ctaM('Entrar pro clube', BLACK),
     )}</div>`,
   // 5. Desconto progressivo

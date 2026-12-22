@@ -88,6 +88,16 @@ async function applyStorePatches(sql) {
     }
     await sql`insert into data_patches (id) values (${ben}) on conflict do nothing`;
   }
+  // 20/12 (pedido do dono): o banner Run Club deixa de prometer "troca grátis" (a arte nova diz "Frete grátis ✦ 3x sem juros").
+  const rc = "banner:run-club:sem-troca:v1";
+  const [r] = await sql`select 1 from data_patches where id = ${rc}`;
+  if (!r) {
+    await sql`update banners set
+                title = replace(title, 'Frete grátis, troca grátis e 3x sem juros', 'Frete grátis e 3x sem juros'),
+                subtitle = 'Frete grátis · 3x sem juros'
+              where image_desktop = '/banners/hero-3-run-club-desktop.jpg'`;
+    await sql`insert into data_patches (id) values (${rc}) on conflict do nothing`;
+  }
   const prods = await sql`select id from products where id not in (select split_part(id, ':', 3)::int from data_patches where id like 'price:10990:%')`;
   for (const { id } of prods) {
     await sql.begin(async (tx) => {
