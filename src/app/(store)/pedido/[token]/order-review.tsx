@@ -7,8 +7,8 @@ import { cn } from "@/lib/format";
 import { submitOrderReviewAction, type ReviewFormState } from "../../review-actions";
 import { compressVideo } from "./compress-video";
 
-type Product = { title: string; variant: string; imageUrl: string | null } | null;
-type Existing = { status: string; video: "enviado" | "aprovado" | null; couponCode: string | null; pct: number; endsAt: string | null } | null;
+type Piece = { id: number; title: string; imageUrl: string | null; review: { status: string; video: "enviado" | "aprovado" | null } | null };
+type Coupon = { code: string; pct: number; endsAt: string | null; used: boolean } | null;
 
 const TIERS = [
   { t: "Escrever", d: "2 ou 3 frases sobre a peça", pct: 10 },
@@ -35,7 +35,7 @@ async function shrink(file: File): Promise<File> {
 }
 
 /** Escolher o vídeo: comprime no celular (até 15 s, sem som) e mostra a prévia do que vai ser enviado. */
-function VideoPicker({ onReady, waVideo }: { onReady: (b: Blob | null, busy: boolean) => void; waVideo: string | null }) {
+function VideoPicker({ onReady, waVideo, canUpgrade }: { canUpgrade: boolean; onReady: (b: Blob | null, busy: boolean) => void; waVideo: string | null }) {
   const [pct, setPct] = useState<number | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [cut, setCut] = useState(false);
@@ -64,7 +64,7 @@ function VideoPicker({ onReady, waVideo }: { onReady: (b: Blob | null, busy: boo
     <div className="mt-3">
       <label className={cn("flex min-h-12 items-center justify-between gap-3 border border-dashed border-neutral-400 px-4 py-2 text-sm focus-within:border-black", pct === null && "cursor-pointer")}>
         <span>
-          <strong>Vídeo vestindo</strong> <span className="text-neutral-500">(opcional, sobe pra 20%)</span>
+          <strong>Vídeo vestindo</strong> <span className="text-neutral-500">(opcional{canUpgrade ? ", sobe pra 20%" : ""})</span>
           <span className="block text-[13px] text-neutral-500">Até 15 segundos, sem som</span>
         </span>
         <span className="shrink-0 text-xs font-bold tracking-wider uppercase underline">{preview ? "Trocar" : "Escolher"}</span>
@@ -101,11 +101,11 @@ function VideoPicker({ onReady, waVideo }: { onReady: (b: Blob | null, busy: boo
   );
 }
 
-async function uploadVideo(token: string, blob: Blob, consent: boolean): Promise<string | null> {
+async function uploadVideo(token: string, productId: number, blob: Blob, consent: boolean): Promise<string | null> {
   try {
     const res = await fetch("/api/avaliacao/video", {
       method: "POST",
-      headers: { "Content-Type": blob.type, "x-pedido": token, "x-autoriza": consent ? "1" : "0" },
+      headers: { "Content-Type": blob.type, "x-pedido": token, "x-peca": String(productId), "x-autoriza": consent ? "1" : "0" },
       body: blob,
     });
     if (res.ok) return null;
@@ -140,8 +140,17 @@ function Tiers() {
   );
 }
 
-export function OrderReview({ token, product, nota, existing, waVideo }: { token: string; product: Product; nota: number; existing: Existing; waVideo: string | null }) {
-  const [state, action, pending] = useActionState<ReviewFormState, FormData>(submitOrderReviewAction, null);
+/** Uma peça: o formulário ou o "recebida". As outras ficam montadas e escondidas, para não perder texto nem vídeo ao trocar. */
+function PieceReview({ token, piece, nota, waVideo, hidden, canUpgrade, next, onNext }: {
+  token: string;
+  piece: Piece;
+  nota: number;
+  waVideo: string | null;
+  hidden: boolean;
+  canUpgrade: boolean;
+  next: Piece | null;
+  onNext: () => void;
+}) {
   const [rating, setRating] = useState(nota >= 1 && nota <= 5 ? nota : 0);
   const [photo, setPhoto] = useState<File | null>(null);
   const [photoName, setPhotoName] = useState("");
@@ -151,7 +160,6 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
   const [sending, setSending] = useState(false);
   const [videoError, setVideoError] = useState<string | null>(null);
   const [videoSent, setVideoSent] = useState(false);
-  const autoSent = useRef(false);
   const router = useRouter();
   const onVideo = (b: Blob | null, working: boolean) => {
     setVideo(b);
@@ -163,7 +171,7 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
     if (!video) return;
     setSending(true);
     setVideoError(null);
-    const error = await uploadVideo(token, video, consent);
+    const error = await uploadVideo(token, piece.id, video, consent);
     setSending(false);
     if (error) return setVideoError(error);
     setVideoSent(true);
@@ -171,50 +179,37 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
   }
 
   // O texto é gravado primeiro; o vídeo escolhido no formulário sobe em seguida. Se falhar, a pessoa tenta só o vídeo.
-  useEffect(() => {
-    if (!state?.ok || !video || autoSent.current) return;
-    autoSent.current = true;
-    void sendVideo();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state]);
+  const [state, action, pending] = useActionState<ReviewFormState, FormData>(async (prev, fd) => {
+    const res = await submitOrderReviewAction(prev, fd);
+    if (res?.ok) {
+      if (video) void sendVideo();
+      else router.refresh();
+    }
+    return res;
+  }, null);
 
-  // Já avaliou: estado "valeu", com o cupom quando aprovado.
-  if (existing || state?.ok) {
-    const approved = existing?.status === "approved" && existing.couponCode;
+  if (piece.review || state?.ok) {
     return (
-      <section id="avaliar" className="mt-8 scroll-mt-24 border-2 border-brand p-5">
-        <p className="text-[13px] font-bold text-emerald-700">Avaliação recebida</p>
-        <h2 className="font-wide mt-1 text-lg font-extrabold tracking-[0.06em] uppercase">Valeu por avaliar!</h2>
-        {approved ? (
-          <>
-            <p className="mt-2 text-sm text-neutral-700">
-              Seu cupom de <strong>{existing.pct}%</strong> está pronto{existing.endsAt ? `, válido até ${existing.endsAt}` : ""}, em compras acima de R$ 100.
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <p className="font-wide border-2 border-dashed border-brand px-4 py-2 text-xl font-bold tracking-[0.12em] text-brand">{existing.couponCode}</p>
-              <CopyCode code={existing.couponCode!} className="border-2 border-black px-4 py-2.5 text-xs font-bold tracking-[0.14em] uppercase" />
-            </div>
-          </>
-        ) : (
-          <p className="mt-2 text-sm text-neutral-700">
-            {state?.ok && !existing ? state.message : "A gente revisa cada avaliação. O cupom chega no seu e-mail assim que ela for aprovada."}
-          </p>
+      <div hidden={hidden} className="mt-4">
+        <p className="text-sm font-bold text-emerald-700">{piece.review?.status === "approved" ? "Avaliação publicada" : "Avaliação recebida"}: {piece.title}</p>
+        {piece.review?.status !== "approved" && piece.review?.status !== "rejected" && (
+          <p className="mt-1 text-sm text-neutral-700">{state?.ok ? state.message : "A gente revisa cada avaliação antes de publicar."}</p>
         )}
-        {existing?.status !== "rejected" && existing?.video !== "aprovado" && (
-          videoSent || existing?.video === "enviado" ? (
-            <p role="status" className="mt-3 text-sm text-emerald-700">Vídeo recebido. Quando a gente aprovar, o cupom vale 20%.</p>
+        {piece.review?.status !== "rejected" && piece.review?.video !== "aprovado" && (canUpgrade || video || videoSent || piece.review?.video) && (
+          videoSent || piece.review?.video === "enviado" ? (
+            <p role="status" className="mt-3 text-sm text-emerald-700">Vídeo recebido. {canUpgrade ? "Quando a gente aprovar, o cupom vale 20%." : "Agora é só a gente aprovar."}</p>
           ) : sending ? (
             <p role="status" className="mt-3 text-sm text-neutral-700">Enviando o vídeo… Deixe esta página aberta.</p>
           ) : (
             <div className="mt-3">
-              {!video && <p className="text-sm text-neutral-700">Quer mais? Um vídeo vestindo sobe o cupom pra 20%, assim que a gente aprovar.</p>}
+              {!video && canUpgrade && <p className="text-sm text-neutral-700">Quer mais? Um vídeo vestindo sobe o cupom pra 20%, assim que a gente aprovar.</p>}
               {videoError ? (
                 <p role="alert" className="text-sm text-red-600">
                   {videoError} Sua avaliação já está salva.
                   {waVideo && <> Se preferir, <a href={waVideo} target="_blank" rel="noreferrer" className="font-bold underline">mande pelo WhatsApp</a>.</>}
                 </p>
               ) : null}
-              <VideoPicker onReady={onVideo} waVideo={waVideo} />
+              <VideoPicker onReady={onVideo} waVideo={waVideo} canUpgrade={canUpgrade} />
               {video && (
                 <>
                   <Consent checked={consent} onChange={setConsent} />
@@ -226,30 +221,21 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
             </div>
           )
         )}
-      </section>
+        {next && !sending && (
+          <button type="button" onClick={onNext} className="font-wide mt-4 flex min-h-12 w-full items-center justify-center border-2 border-black px-4 py-2 text-xs font-bold tracking-[0.14em] uppercase sm:w-auto sm:px-8">
+            Avaliar a próxima peça
+          </button>
+        )}
+      </div>
     );
   }
 
   return (
-    <section id="avaliar" className="mt-8 scroll-mt-24 border-2 border-brand p-5">
-      <div className="flex items-center gap-4">
-        {product?.imageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={product.imageUrl} alt="" className="aspect-[3/4] w-16 shrink-0 bg-neutral-100 object-contain" />
-        )}
-        <div className="min-w-0">
-          <p className="text-[13px] font-bold text-emerald-700">Pedido entregue</p>
-          <h2 className="font-wide mt-0.5 text-lg leading-tight font-extrabold tracking-[0.06em] uppercase">Chegou! Agora você é da LENTO.</h2>
-          <p className="mt-1 text-sm text-neutral-600">
-            Conta como ficou e sua próxima peça sai com até <strong className="text-brand">20% off</strong>.
-          </p>
-        </div>
-      </div>
-
-      <form action={async (fd) => { if (photo) fd.set("photo", photo); else fd.delete("photo"); return action(fd); }} className="mt-4">
+    <form hidden={hidden} action={async (fd) => { if (photo) fd.set("photo", photo); else fd.delete("photo"); return action(fd); }} className="mt-4">
         <input type="hidden" name="token" value={token} />
+        <input type="hidden" name="productId" value={piece.id} />
         <input type="hidden" name="rating" value={rating || ""} />
-        <p className="text-sm font-bold">Como ficou {product ? <span className="font-normal text-neutral-600">a {product.title}</span> : "a peça"}?</p>
+        <p className="text-sm font-bold">Como ficou <span className="font-normal text-neutral-600">a {piece.title}</span>?</p>
         <div className="mt-1 flex gap-1" role="radiogroup" aria-label="Nota">
           {[1, 2, 3, 4, 5].map((n) => (
             <button
@@ -266,13 +252,13 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
           ))}
         </div>
 
-        <Tiers />
+        {canUpgrade && <Tiers />}
 
-        <label htmlFor="review-body" className="mt-4 block text-sm font-bold">
+        <label htmlFor={`review-body-${piece.id}`} className="mt-4 block text-sm font-bold">
           Sua avaliação
         </label>
         <textarea
-          id="review-body"
+          id={`review-body-${piece.id}`}
           name="body"
           required
           minLength={10}
@@ -284,7 +270,7 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
 
         <label className="mt-3 flex min-h-12 cursor-pointer items-center justify-between gap-3 border border-dashed border-neutral-400 px-4 py-2 text-sm">
           <span>
-            <strong>Foto vestindo</strong> <span className="text-neutral-500">(opcional, sobe pra 15%)</span>
+            <strong>Foto vestindo</strong> <span className="text-neutral-500">(opcional{canUpgrade ? ", sobe pra 15%" : ""})</span>
             {photoName && <span className="block text-[13px] text-emerald-700">{photoName}</span>}
           </span>
           <span className="shrink-0 text-xs font-bold tracking-wider uppercase underline">{photoName ? "Trocar" : "Escolher"}</span>
@@ -301,7 +287,7 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
           />
         </label>
 
-        <VideoPicker onReady={onVideo} waVideo={waVideo} />
+        <VideoPicker onReady={onVideo} waVideo={waVideo} canUpgrade={canUpgrade} />
         {(photo || video) && <Consent checked={consent} onChange={setConsent} />}
 
         {state && !state.ok && <p className="mt-3 text-sm text-red-600">{state.message}</p>}
@@ -311,12 +297,108 @@ export function OrderReview({ token, product, nota, existing, waVideo }: { token
           disabled={pending || busy || !rating}
           className="font-wide mt-4 flex h-12 w-full items-center justify-center bg-brand text-xs font-bold tracking-[0.18em] text-white uppercase disabled:opacity-50 sm:w-auto sm:px-10"
         >
-          {pending ? "Enviando…" : busy ? "Preparando o vídeo…" : "Avaliar minha peça"}
+          {pending ? "Enviando…" : busy ? "Preparando o vídeo…" : "Avaliar esta peça"}
         </button>
       </form>
-      <p className="mt-4 text-[12px] leading-relaxed text-neutral-500">
-        {RULES} Foto e vídeo só aparecem na loja se você autorizar.
-      </p>
+  );
+}
+
+/** Bloco de avaliação do pedido entregue: com mais de uma peça, as fotos lado a lado para escolher. Cupom: um por pedido. */
+export function OrderReview({ token, pieces, nota, coupon, waVideo }: { token: string; pieces: Piece[]; nota: number; coupon: Coupon; waVideo: string | null }) {
+  const [selected, setSelected] = useState((pieces.find((x) => !x.review) ?? pieces[0]).id);
+  const ref = useRef<HTMLElement>(null);
+  const many = pieces.length > 1;
+  const done = pieces.every((x) => x.review);
+  const cover = pieces.find((x) => x.id === selected)?.imageUrl;
+  const canUpgrade = !coupon || (coupon.pct < 20 && !coupon.used);
+  const choose = (id: number) => {
+    setSelected(id);
+    ref.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+
+  return (
+    <section id="avaliar" ref={ref} className="mt-8 scroll-mt-24 border-2 border-brand p-5">
+      <div className="flex items-center gap-4">
+        {!many && cover && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={cover} alt="" className="aspect-[3/4] w-16 shrink-0 bg-neutral-100 object-contain" />
+        )}
+        <div className="min-w-0">
+          <p className="text-[13px] font-bold text-emerald-700">Pedido entregue</p>
+          <h2 className="font-wide mt-0.5 text-lg leading-tight font-extrabold tracking-[0.06em] uppercase">{done ? "Valeu por avaliar!" : "Chegou! Agora você é da LENTO."}</h2>
+          {!done && !coupon && (
+            <p className="mt-1 text-sm text-neutral-600">
+              Conta como ficou e sua próxima peça sai com até <strong className="text-brand">20% off</strong>.
+            </p>
+          )}
+        </div>
+      </div>
+
+      {coupon && (
+        <div className="mt-4">
+          {coupon.used ? (
+            <p className="text-sm text-neutral-700">O cupom deste pedido já foi usado.</p>
+          ) : (
+            <>
+              <p className="text-sm text-neutral-700">
+                Seu cupom de <strong>{coupon.pct}%</strong> está pronto{coupon.endsAt ? `, válido até ${coupon.endsAt}` : ""}, em compras acima de R$ 100.
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <p className="font-wide border-2 border-dashed border-brand px-4 py-2 text-xl font-bold tracking-[0.12em] text-brand">{coupon.code}</p>
+                <CopyCode code={coupon.code} className="border-2 border-black px-4 py-2.5 text-xs font-bold tracking-[0.14em] uppercase" />
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {many && (
+        <div className="mt-5">
+          <p className="text-sm font-bold">Escolha a peça</p>
+          <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {pieces.map((x) => (
+              <button
+                key={x.id}
+                type="button"
+                aria-pressed={x.id === selected}
+                onClick={() => setSelected(x.id)}
+                className={cn("flex min-w-0 flex-col border-2 p-1.5 text-left", x.id === selected ? "border-black" : "border-neutral-200")}
+              >
+                {x.imageUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={x.imageUrl} alt="" className="aspect-[3/4] w-full bg-neutral-100 object-contain" />
+                )}
+                <span className="mt-1.5 line-clamp-3 text-[12px] leading-tight">{x.title}</span>
+                {x.review && <span className="mt-1 text-[12px] font-bold text-emerald-700">✓ Avaliada</span>}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-[13px] text-neutral-500">Avalie quantas quiser. O cupom é um por pedido e vale o maior desconto que você alcançar.</p>
+        </div>
+      )}
+
+      {pieces.map((x) => {
+        const next = pieces.find((y) => !y.review && y.id !== x.id) ?? null;
+        return (
+          <PieceReview
+            key={x.id}
+            token={token}
+            piece={x}
+            nota={x.id === pieces[0].id ? nota : 0}
+            waVideo={waVideo}
+            hidden={x.id !== selected}
+            canUpgrade={canUpgrade}
+            next={next}
+            onNext={() => next && choose(next.id)}
+          />
+        );
+      })}
+
+      {!done && (
+        <p className="mt-4 text-[12px] leading-relaxed text-neutral-500">
+          {RULES} Foto e vídeo só aparecem na loja se você autorizar.
+        </p>
+      )}
     </section>
   );
 }

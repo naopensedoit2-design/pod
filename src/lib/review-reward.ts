@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { and, desc, eq, gte, isNotNull, isNull, lte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, isNotNull, isNull, like, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { coupons, orderItems, orders, products, reviews, type Order, type Review } from "@/db/schema";
 import { sendEmail } from "@/lib/email";
@@ -36,21 +36,31 @@ export function canReviewOrder(o: Pick<Order, "status" | "paymentStatus" | "deli
   return o.paymentStatus === "paid" && (o.status === "delivered" || Boolean(o.deliveredAt));
 }
 
-/** Peça a avaliar: o primeiro item pago do pedido (sem brinde). */
-export async function reviewProductFor(orderId: number) {
-  const [row] = await db
+/** Peças a avaliar: os produtos pagos do pedido (sem brinde), um por produto mesmo que haja dois tamanhos ou cores. */
+export async function reviewProductsFor(orderId: number) {
+  const rows = await db
     .select({ id: products.id, slug: products.slug, title: orderItems.title, variant: orderItems.variantLabel, imageUrl: orderItems.imageUrl })
     .from(orderItems)
     .innerJoin(products, eq(products.id, orderItems.productId))
     .where(and(eq(orderItems.orderId, orderId), sql`${orderItems.unitPriceCents} > 0`))
-    .orderBy(orderItems.id)
-    .limit(1);
-  return row ?? null;
+    .orderBy(orderItems.id);
+  return rows.filter((r, i) => rows.findIndex((x) => x.id === r.id) === i);
 }
 
-export async function reviewForOrder(orderId: number): Promise<Review | null> {
-  const [r] = await db.select().from(reviews).where(eq(reviews.orderId, orderId)).orderBy(desc(reviews.createdAt)).limit(1);
-  return r ?? null;
+/** Avaliações feitas pela página do pedido (uma por peça), da mais nova para a mais antiga. */
+export async function reviewsForOrder(orderId: number): Promise<Review[]> {
+  return db.select().from(reviews).where(eq(reviews.orderId, orderId)).orderBy(desc(reviews.createdAt));
+}
+
+/** Cupom de avaliação do pedido (um por pedido). Achado pela descrição: continua valendo se a avaliação for excluída. */
+export async function reviewCouponForOrder(orderNumber: number) {
+  const [c] = await db
+    .select()
+    .from(coupons)
+    .where(and(like(coupons.code, "CLUBE-%"), like(coupons.description, `Avaliação do pedido #${orderNumber} (%`)))
+    .orderBy(coupons.id)
+    .limit(1);
+  return c ?? null;
 }
 
 function newCode() {
@@ -60,8 +70,8 @@ function newCode() {
 }
 
 /**
- * Na aprovação de uma avaliação feita pelo pedido: cria o cupom (ou sobe o percentual, se o cupom ainda não foi usado e
- * chegou foto ou vídeo depois) e manda o e-mail com o código. Avaliação sem pedido (site aberto, WhatsApp): nada.
+ * Na aprovação de uma avaliação feita pelo pedido: cria o cupom do pedido (um só, mesmo com várias peças avaliadas) ou sobe
+ * o percentual, se ele ainda não foi usado e esta avaliação vale mais (foto ou vídeo), e manda o e-mail com o código. Avaliação sem pedido (site aberto, WhatsApp): nada.
  */
 export async function issueReviewCoupon(reviewId: string, baseUrl: string): Promise<{ status: "criado" | "subiu" | "igual" | "sem-pedido"; code?: string }> {
   const [r] = await db.select().from(reviews).where(eq(reviews.id, reviewId)).limit(1);
@@ -71,10 +81,10 @@ export async function issueReviewCoupon(reviewId: string, baseUrl: string): Prom
   if (!order) return { status: "sem-pedido" };
 
   let status: "criado" | "subiu" | "igual" = "igual";
-  let code = r.couponCode;
-  if (code) {
-    const c = await db.query.coupons.findFirst({ where: eq(coupons.code, code) });
-    if (c && c.value < pct && c.usedCount === 0) {
+  const c = await reviewCouponForOrder(order.number);
+  let code = c?.code ?? null;
+  if (c) {
+    if (c.value < pct && c.usedCount === 0) {
       await db.update(coupons).set({ value: pct, description: `Avaliação do pedido #${order.number} (${pct}%)` }).where(eq(coupons.id, c.id));
       status = "subiu";
     }
@@ -98,9 +108,10 @@ export async function issueReviewCoupon(reviewId: string, baseUrl: string): Prom
       if (ok.length) code = ok[0].code;
     }
     if (!code) throw new Error("Não foi possível gerar o cupom.");
-    await db.update(reviews).set({ couponCode: code }).where(eq(reviews.id, r.id));
     status = "criado";
   }
+  // toda avaliação aprovada do pedido fica ligada ao cupom dele: a loja marca "ganhou cupom" em todas
+  await db.update(reviews).set({ couponCode: code }).where(eq(reviews.id, r.id));
 
   if (status !== "igual" && code) {
     const settings = await getSettingsFresh();
@@ -142,9 +153,9 @@ export async function sendReviewInvites(baseUrl: string, limit = 30) {
     // marca antes de enviar: dois crons ao mesmo tempo não mandam duas vezes
     const marcado = await db.update(orders).set({ reviewInviteAt: new Date() }).where(and(eq(orders.id, o.id), isNull(orders.reviewInviteAt))).returning({ id: orders.id });
     if (!marcado.length) continue;
-    if (await reviewForOrder(o.id)) continue; // já avaliou pela página do pedido
-    const prod = await reviewProductFor(o.id);
-    const r = await sendEmail({ to: o.email, ...tpl.orderDeliveredEmail(settings, baseUrl, o, prod) });
+    if ((await reviewsForOrder(o.id)).length) continue; // já avaliou pela página do pedido
+    const pecas = await reviewProductsFor(o.id);
+    const r = await sendEmail({ to: o.email, ...tpl.orderDeliveredEmail(settings, baseUrl, o, pecas) });
     await addEvent(o.id, "email", r.ok ? "E-mail \"Chegou\" com convite de avaliação enviado." : `Falha no e-mail "Chegou": ${r.error}`);
     if (r.ok) convites++;
   }
@@ -157,9 +168,9 @@ export async function sendReviewInvites(baseUrl: string, limit = 30) {
   for (const o of lembrar) {
     const marcado = await db.update(orders).set({ reviewReminderAt: new Date() }).where(and(eq(orders.id, o.id), isNull(orders.reviewReminderAt))).returning({ id: orders.id });
     if (!marcado.length) continue;
-    if (await reviewForOrder(o.id)) continue;
-    const prod = await reviewProductFor(o.id);
-    const r = await sendEmail({ to: o.email, ...tpl.reviewReminderEmail(settings, baseUrl, o, prod) });
+    if ((await reviewsForOrder(o.id)).length) continue;
+    const pecas = await reviewProductsFor(o.id);
+    const r = await sendEmail({ to: o.email, ...tpl.reviewReminderEmail(settings, baseUrl, o, pecas) });
     await addEvent(o.id, "email", r.ok ? "Lembrete de avaliação enviado (único)." : `Falha no lembrete de avaliação: ${r.error}`);
     if (r.ok) lembretes++;
   }

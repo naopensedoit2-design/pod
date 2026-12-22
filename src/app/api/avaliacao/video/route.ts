@@ -5,7 +5,7 @@ import { adminNotifyEmail, sendEmail } from "@/lib/email";
 import { adminAlertEmail } from "@/lib/email-templates";
 import { addEvent } from "@/lib/fulfillment";
 import { MAX_VIDEO_BYTES, deleteStoredMedia, storeVideo } from "@/lib/media";
-import { canReviewOrder, reviewForOrder } from "@/lib/review-reward";
+import { canReviewOrder, reviewsForOrder } from "@/lib/review-reward";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 
@@ -13,7 +13,7 @@ const fail = (error: string, status: number) => Response.json({ error }, { statu
 
 /**
  * Vídeo vestindo da avaliação (até 15 s, já comprimido no navegador), depois que o texto foi enviado. Vai fora da server
- * action para não somar com a foto no limite de corpo da Vercel. Um por pedido; só aparece na loja se o dono aprovar.
+ * action para não somar com a foto no limite de corpo da Vercel. Um por peça do pedido; só aparece na loja se o dono aprovar.
  */
 export async function POST(req: Request) {
   const token = req.headers.get("x-pedido") ?? "";
@@ -22,7 +22,8 @@ export async function POST(req: Request) {
 
   const order = await db.query.orders.findFirst({ where: eq(orders.token, token) });
   if (!order || !canReviewOrder(order)) return fail("Pedido não encontrado.", 404);
-  const review = await reviewForOrder(order.id);
+  const productId = Number(req.headers.get("x-peca"));
+  const review = (await reviewsForOrder(order.id)).find((r) => r.productId === productId);
   if (!review || review.status === "rejected") return fail("Envie a avaliação antes do vídeo.", 409);
   if (review.videoUrl || review.hasVideo) return fail("Já recebemos o seu vídeo.", 409);
 

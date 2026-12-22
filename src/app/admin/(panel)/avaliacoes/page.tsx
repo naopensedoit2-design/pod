@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { and, asc, desc, eq, isNotNull, or } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, like, or } from "drizzle-orm";
 import { db } from "@/db";
-import { orders, products, reviews } from "@/db/schema";
+import { coupons, orders, products, reviews } from "@/db/schema";
 import { ActionButton } from "@/components/admin/action-button";
 import { ActionForm } from "@/components/admin/form-state";
 import { Card, EmptyState, Field, PageHeader, Pill, inputClass } from "@/components/admin/ui";
@@ -25,7 +25,7 @@ const STATUS_TONE = { pending: "yellow", approved: "green", rejected: "red" } as
 export default async function ReviewsPage({ searchParams }: PageProps<"/admin/avaliacoes">) {
   const sp = await searchParams;
   const status = FILTERS.some((f) => f.key === sp.status) ? (sp.status as string) : "pending";
-  const [rows, prods] = await Promise.all([
+  const [rows, prods, cupons] = await Promise.all([
     db
       .select({ r: reviews, productTitle: products.title, productSlug: products.slug, orderNumber: orders.number })
       .from(reviews)
@@ -42,7 +42,16 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
       .orderBy(desc(reviews.createdAt))
       .limit(200),
     db.select({ id: products.id, title: products.title }).from(products).orderBy(asc(products.title)),
+    db.select({ code: coupons.code, value: coupons.value, used: coupons.usedCount, description: coupons.description }).from(coupons).where(like(coupons.code, "CLUBE-%")),
   ]);
+  /** O que o cliente recebe ao aprovar: o cupom é um por pedido, então a segunda peça só pode subir o que já existe. */
+  const efeitoNoCupom = (r: (typeof rows)[number]["r"], orderNumber: number | null) => {
+    const pct = rewardPercent({ ...r, hasVideo: r.hasVideo || Boolean(r.videoUrl) });
+    const c = cupons.find((x) => x.description?.startsWith(`Avaliação do pedido #${orderNumber} (`));
+    if (!c) return `Ao aprovar, o cliente recebe por e-mail um cupom de ${pct}% (compras acima de R$ 100, 60 dias, uso único).`;
+    const sobe = pct > c.value && !c.used;
+    return `Este pedido já tem o cupom ${c.code} (${c.value}%${c.used ? ", já usado" : ""}). ${sobe ? `Ao aprovar, ele sobe para ${pct}% e o cliente é avisado.` : "Aprovar não gera outro."}`;
+  };
 
   return (
     <>
@@ -109,9 +118,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
             {r.videoUrl && <video src={r.videoUrl} controls muted playsInline preload="metadata" className="mt-3 h-64 w-auto max-w-full rounded border bg-neutral-100" />}
             {r.orderId && (
               <p className="mt-3 text-xs text-neutral-600">
-                {r.couponCode
-                  ? `Cupom ${r.couponCode} gerado.`
-                  : `Ao aprovar, o cliente recebe por e-mail um cupom de ${rewardPercent({ ...r, hasVideo: r.hasVideo || Boolean(r.videoUrl) })}% (compras acima de R$ 100, 60 dias, uso único).`}
+                {r.status === "approved" && !(r.videoUrl && !r.hasVideo) ? (r.couponCode ? `Cupom do pedido: ${r.couponCode}.` : "Sem cupom.") : efeitoNoCupom(r, orderNumber)}
               </p>
             )}
             <div className="mt-4 flex flex-wrap gap-2">
@@ -119,7 +126,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
                 <ActionButton
                   action={setReviewStatusAction.bind(null, r.id, "approved")}
                   variant="primary"
-                  confirm={r.orderId && !r.couponCode ? `Aprovar? O cliente recebe na hora, por e-mail, um cupom de ${rewardPercent({ ...r, hasVideo: r.hasVideo || Boolean(r.videoUrl) })}%.` : undefined}
+                  confirm={r.orderId ? `Aprovar? ${efeitoNoCupom(r, orderNumber)}` : undefined}
                 >
                   Aprovar
                 </ActionButton>

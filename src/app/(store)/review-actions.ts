@@ -1,14 +1,14 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
 import { orders, products, reviews } from "@/db/schema";
 import { adminNotifyEmail, sendEmail } from "@/lib/email";
 import { adminAlertEmail } from "@/lib/email-templates";
 import { addEvent } from "@/lib/fulfillment";
-import { storeImage } from "@/lib/media";
-import { canReviewOrder, reviewForOrder, reviewProductFor } from "@/lib/review-reward";
+import { deleteStoredMedia, storeImage } from "@/lib/media";
+import { canReviewOrder, reviewProductsFor, reviewsForOrder } from "@/lib/review-reward";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 
@@ -59,24 +59,27 @@ export async function submitReviewAction(_prev: ReviewFormState, fd: FormData): 
 
 const orderSchema = z.object({
   token: z.string().min(10).max(100),
+  productId: z.coerce.number().int().positive("Escolha a peça."),
   rating: z.coerce.number().int().min(1, "Escolha de 1 a 5 estrelas.").max(5, "Escolha de 1 a 5 estrelas."),
   body: z.string().trim().min(10, "Conte um pouco mais (mínimo 10 caracteres).").max(1000, "Comentário muito longo (máximo 1000 caracteres)."),
 });
 
 /**
- * Avaliação pela página do pedido entregue (compra verificada, src/lib/review-reward.ts): uma por pedido, entra pendente,
- * com foto opcional. O cupom (10% texto, 15% foto) nasce quando o dono aprova no painel.
+ * Avaliação pela página do pedido entregue (compra verificada, src/lib/review-reward.ts): uma por peça do pedido, entra
+ * pendente, com foto opcional. O cupom é um por pedido (10% texto, 15% foto, 20% vídeo) e nasce quando o dono aprova no painel.
  */
 export async function submitOrderReviewAction(_prev: ReviewFormState, fd: FormData): Promise<ReviewFormState> {
-  const parsed = orderSchema.safeParse({ token: String(fd.get("token") ?? ""), rating: fd.get("rating"), body: String(fd.get("body") ?? "") });
+  const parsed = orderSchema.safeParse({ token: String(fd.get("token") ?? ""), productId: fd.get("productId"), rating: fd.get("rating"), body: String(fd.get("body") ?? "") });
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Confira os campos." };
   const v = parsed.data;
   if (/https?:\/\/|www\./i.test(v.body)) return { ok: false, message: "Não use links no comentário." };
 
   const order = await db.query.orders.findFirst({ where: eq(orders.token, v.token) });
   if (!order || !canReviewOrder(order)) return { ok: false, message: "A avaliação abre quando o pedido é entregue." };
-  if (await reviewForOrder(order.id)) return { ok: true, message: "Você já avaliou este pedido. Valeu!" };
-  const prod = await reviewProductFor(order.id);
+  const prod = (await reviewProductsFor(order.id)).find((x) => x.id === v.productId);
+  if (!prod) return { ok: false, message: "Essa peça não é deste pedido." };
+  const feitas = await reviewsForOrder(order.id);
+  if (feitas.some((r) => r.productId === prod.id)) return { ok: true, message: "Você já avaliou esta peça. Valeu!" };
 
   let photoUrl: string | null = null;
   const file = fd.get("photo");
@@ -88,30 +91,41 @@ export async function submitOrderReviewAction(_prev: ReviewFormState, fd: FormDa
     }
   }
 
-  await db.insert(reviews).values({
-    productId: prod?.id ?? null,
-    orderId: order.id,
-    name: order.name,
-    city: order.city ? `${order.city}/${order.state}` : null,
-    rating: v.rating,
-    body: v.body,
-    photoUrl,
-    mediaConsent: fd.get("consent") === "on",
-    source: "pedido",
-    status: "pending",
+  // pedido travado durante a checagem: dois toques no botão não gravam a mesma peça duas vezes
+  const gravou = await db.transaction(async (tx) => {
+    await tx.select({ id: orders.id }).from(orders).where(eq(orders.id, order.id)).for("update");
+    const [ja] = await tx.select({ id: reviews.id }).from(reviews).where(and(eq(reviews.orderId, order.id), eq(reviews.productId, prod.id))).limit(1);
+    if (ja) return false;
+    await tx.insert(reviews).values({
+      productId: prod.id,
+      orderId: order.id,
+      name: order.name,
+      city: order.city ? `${order.city}/${order.state}` : null,
+      rating: v.rating,
+      body: v.body,
+      photoUrl,
+      mediaConsent: fd.get("consent") === "on",
+      source: "pedido",
+      status: "pending",
+    });
+    return true;
   });
-  await addEvent(order.id, "review", `Cliente avaliou: ${v.rating} estrela${v.rating > 1 ? "s" : ""}${photoUrl ? ", com foto" : ""}. Aguardando aprovação no painel.`);
+  if (!gravou) {
+    await deleteStoredMedia(photoUrl);
+    return { ok: true, message: "Você já avaliou esta peça. Valeu!" };
+  }
+  await addEvent(order.id, "review", `Cliente avaliou ${prod.title}: ${v.rating} estrela${v.rating > 1 ? "s" : ""}${photoUrl ? ", com foto" : ""}. Aguardando aprovação no painel.`);
   try {
     const settings = await getSettingsFresh();
     const admin = adminNotifyEmail(settings);
     if (admin) {
       await sendEmail({
         to: admin,
-        ...adminAlertEmail(settings, await getBaseUrl(), order, "Nova avaliação para aprovar", `${v.rating} estrela(s)${photoUrl ? " com foto" : ""}: "${v.body.slice(0, 200)}". Aprove em Avaliações para gerar o cupom do cliente.`),
+        ...adminAlertEmail(settings, await getBaseUrl(), order, "Nova avaliação para aprovar", `${prod.title}, ${v.rating} estrela(s)${photoUrl ? " com foto" : ""}: "${v.body.slice(0, 200)}". Aprove em Avaliações. O cupom é um por pedido.`),
       });
     }
   } catch {
     // o aviso ao dono nunca derruba a avaliação
   }
-  return { ok: true, message: "Valeu! Sua avaliação foi enviada. O cupom chega no seu e-mail assim que a gente aprovar." };
+  return { ok: true, message: feitas.length ? "Sua avaliação foi enviada e aparece na loja assim que a gente aprovar." : "Sua avaliação foi enviada. O cupom chega no seu e-mail assim que a gente aprovar." };
 }

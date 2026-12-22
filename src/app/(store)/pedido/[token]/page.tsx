@@ -19,8 +19,7 @@ import { simulatePaymentAction } from "../../actions";
 import { OrderClientEffects } from "./order-effects";
 import { OrderReview } from "./order-review";
 import { FinalizarPagamento } from "./pay-button";
-import { canReviewOrder, reviewForOrder, reviewProductFor } from "@/lib/review-reward";
-import { coupons } from "@/db/schema";
+import { canReviewOrder, reviewCouponForOrder, reviewProductsFor, reviewsForOrder } from "@/lib/review-reward";
 
 export const metadata: Metadata = { title: "Seu pedido", robots: { index: false } };
 
@@ -79,8 +78,9 @@ async function OrderContent({
 
   // Avaliação com cupom (src/lib/review-reward.ts): depois da entrega, o bloco "Chegou!" no topo.
   const avaliar = canReviewOrder(order);
-  const [reviewProd, review] = avaliar ? await Promise.all([reviewProductFor(order.id), reviewForOrder(order.id)]) : [null, null];
-  const reviewCoupon = review?.couponCode ? await db.query.coupons.findFirst({ where: eq(coupons.code, review.couponCode) }) : null;
+  const [pecas, avaliacoes, cupomPedido] = avaliar
+    ? await Promise.all([reviewProductsFor(order.id), reviewsForOrder(order.id), reviewCouponForOrder(order.number)])
+    : [[], [], null];
   const nota = Number(query.nota) || 0;
   const waVideo = whatsappHref(settings.company.whatsapp, `Oi! Sou cliente, pedido #${order.number}. Quero mandar meu vídeo vestindo pra avaliação.`);
 
@@ -143,23 +143,25 @@ async function OrderContent({
         </div>
       )}
 
-      {avaliar && (
+      {pecas.length > 0 && (
         <OrderReview
           token={order.token}
           nota={nota}
           waVideo={waVideo}
-          product={reviewProd ? { title: reviewProd.title, variant: reviewProd.variant, imageUrl: reviewProd.imageUrl } : null}
-          existing={
-            review
-              ? {
-                  status: review.status,
-                  video: review.hasVideo ? "aprovado" : review.videoUrl ? "enviado" : null,
-                  couponCode: review.status === "approved" ? review.couponCode : null,
-                  pct: reviewCoupon?.value ?? 0,
-                  endsAt: reviewCoupon?.endsAt ? reviewCoupon.endsAt.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : null,
-                }
+          coupon={
+            cupomPedido
+              ? { code: cupomPedido.code, pct: cupomPedido.value, endsAt: cupomPedido.endsAt?.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) ?? null, used: cupomPedido.usedCount > 0 }
               : null
           }
+          pieces={pecas.map((x) => {
+            const r = avaliacoes.find((a) => a.productId === x.id);
+            return {
+              id: x.id,
+              title: x.title,
+              imageUrl: x.imageUrl,
+              review: r ? { status: r.status, video: r.hasVideo ? ("aprovado" as const) : r.videoUrl ? ("enviado" as const) : null } : null,
+            };
+          })}
         />
       )}
 
