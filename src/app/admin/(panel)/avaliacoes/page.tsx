@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { products, reviews } from "@/db/schema";
+import { orders, products, reviews } from "@/db/schema";
 import { ActionButton } from "@/components/admin/action-button";
 import { ActionForm } from "@/components/admin/form-state";
 import { Card, EmptyState, Field, PageHeader, Pill, inputClass } from "@/components/admin/ui";
 import { cn, formatDate } from "@/lib/format";
-import { addWhatsappReviewAction, deleteReviewAction, setReviewStatusAction } from "./actions";
+import { addWhatsappReviewAction, deleteReviewAction, markReviewVideoAction, setReviewStatusAction } from "./actions";
+import { rewardPercent } from "@/lib/review-reward";
 
 export const metadata: Metadata = { title: "Avaliações" };
 
@@ -26,9 +27,10 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
   const status = FILTERS.some((f) => f.key === sp.status) ? (sp.status as string) : "pending";
   const [rows, prods] = await Promise.all([
     db
-      .select({ r: reviews, productTitle: products.title, productSlug: products.slug })
+      .select({ r: reviews, productTitle: products.title, productSlug: products.slug, orderNumber: orders.number })
       .from(reviews)
       .leftJoin(products, eq(reviews.productId, products.id))
+      .leftJoin(orders, eq(reviews.orderId, orders.id))
       .where(status === "all" ? undefined : eq(reviews.status, status))
       .orderBy(desc(reviews.createdAt))
       .limit(200),
@@ -58,7 +60,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
 
       <div className="space-y-4">
         {rows.length === 0 && <EmptyState title="Nenhuma avaliação aqui." />}
-        {rows.map(({ r, productTitle, productSlug }) => (
+        {rows.map(({ r, productTitle, productSlug, orderNumber }) => (
           <Card
             key={r.id}
             title={
@@ -68,6 +70,9 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
                 <Pill tone={STATUS_TONE[r.status as keyof typeof STATUS_TONE] ?? "gray"}>{STATUS_LABEL[r.status] ?? r.status}</Pill>
                 {r.source === "whatsapp" && <Pill tone="blue">WhatsApp</Pill>}
                 {r.source === "legado" && <Pill tone="gray">Antes do site</Pill>}
+                {r.orderId && <Pill tone="blue">Compra verificada · pedido #{orderNumber}</Pill>}
+                {r.photoUrl && <Pill tone="green">Com foto</Pill>}
+                {r.hasVideo && <Pill tone="green">Com vídeo</Pill>}
               </span>
             }
           >
@@ -86,15 +91,37 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/av
               )}
             </p>
             <p className="mt-3 text-sm whitespace-pre-line text-neutral-800">{r.body}</p>
+            {r.photoUrl && (
+              <a href={r.photoUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={r.photoUrl} alt="Foto enviada pelo cliente" className="h-40 w-auto rounded border object-cover" />
+              </a>
+            )}
+            {r.orderId && (
+              <p className="mt-3 text-xs text-neutral-600">
+                {r.couponCode
+                  ? `Cupom ${r.couponCode} gerado.`
+                  : `Ao aprovar, o cliente recebe por e-mail um cupom de ${rewardPercent(r)}% (compras acima de R$ 100, 60 dias, uso único).`}
+              </p>
+            )}
             <div className="mt-4 flex flex-wrap gap-2">
               {r.status !== "approved" && (
-                <ActionButton action={setReviewStatusAction.bind(null, r.id, "approved")} variant="primary">
+                <ActionButton
+                  action={setReviewStatusAction.bind(null, r.id, "approved")}
+                  variant="primary"
+                  confirm={r.orderId && !r.couponCode ? `Aprovar? O cliente recebe na hora, por e-mail, um cupom de ${rewardPercent(r)}%.` : undefined}
+                >
                   Aprovar
                 </ActionButton>
               )}
               {r.status !== "rejected" && (
                 <ActionButton action={setReviewStatusAction.bind(null, r.id, "rejected")} variant="secondary">
                   Rejeitar
+                </ActionButton>
+              )}
+              {r.orderId && !r.hasVideo && (
+                <ActionButton action={markReviewVideoAction.bind(null, r.id)} variant="secondary" confirm="Confirmar que o vídeo vestindo chegou pelo WhatsApp? O cupom sobe para 20%.">
+                  Vídeo recebido (20%)
                 </ActionButton>
               )}
               <ActionButton action={deleteReviewAction.bind(null, r.id)} variant="danger" confirm="Excluir esta avaliação?">

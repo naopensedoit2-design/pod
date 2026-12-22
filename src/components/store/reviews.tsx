@@ -100,7 +100,14 @@ export function ReviewsSection({ productId, data }: { productId: number; data: P
                 {r.city && <span className="font-normal text-neutral-500"> · {r.city}</span>}
               </p>
               {r.source === "whatsapp" && <p className="mt-1 text-[12px] text-emerald-700">Compra verificada · WhatsApp</p>}
+              {r.source === "pedido" && (
+                <p className="mt-1 text-[12px] text-emerald-700">Compra verificada{r.rewarded ? " · ganhou cupom de agradecimento" : ""}</p>
+              )}
               <p className="mt-2 text-[14px] leading-relaxed whitespace-pre-line text-neutral-800">{r.body}</p>
+              {r.photoUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={r.photoUrl} alt={`Foto de ${r.name} vestindo a peça`} loading="lazy" className="mt-3 h-40 w-auto max-w-full rounded object-cover" />
+              )}
             </li>
           ))}
         </ul>

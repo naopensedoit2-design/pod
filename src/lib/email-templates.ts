@@ -340,37 +340,100 @@ ${bilhete(settings, baseUrl, order, cfg)}
   return { subject: `A caminho, ${nome}! E tem uma surpresa pra você 🎁`, html: layout(settings, baseUrl, "Pedido a caminho", body, `Oi! Sou cliente, pedido #${order.number}, tenho uma dúvida sobre a entrega.`) };
 }
 
-/**
- * "Chegou!": agradece, pede avaliação da peça (prova social: a loja não tinha nenhuma) e uma foto vestindo (resposta ao
- * e-mail cai no contato@), e entrega o cupom de recompra. `reviewUrl` = página do produto comprado, na seção de avaliações.
- */
-export function orderDeliveredEmail(settings: StoreSettings, baseUrl: string, order: Order, reviewUrl?: string | null) {
-  const coupon = settings.sales.thankYouCouponCode;
-  const avaliar = reviewUrl || `${baseUrl}/produtos`;
-  const body = `<h1 style="font-size:22px;margin:8px 0 12px">Chegou! Bem-vindo ao clube.</h1>
-<p>O pedido <strong>#${order.number}</strong> foi entregue. Esperamos que você curta muito.</p>
-<p style="margin-top:20px"><strong>Um favor que ajuda muito uma marca pequena:</strong> conta em uma frase o que achou da peça. Leva 30 segundos e ajuda quem ainda está em dúvida.</p>
-${button(avaliar, "Avaliar minha peça", settings.theme.button)}
-<p><strong>Tirou uma foto vestindo?</strong> Responda este e-mail com ela. Se você topar, a gente mostra no nosso Instagram.</p>
-${coupon ? `<p style="margin-top:20px">Como agradecimento, sua próxima compra tem desconto com o cupom:</p><p style="font-size:22px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:12px 18px;display:inline-block"><strong>${esc(coupon)}</strong></p>` : ""}
-${button(`${baseUrl}/produtos?novidades=1`, "Ver lançamentos", "#111")}
-<p style="color:#777;font-size:13px">Algum problema com o pedido? Responda este e-mail que a gente resolve.</p>`;
-  return { subject: `Chegou! Conta pra gente o que achou ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido entregue", body, `Oi! Recebi o pedido #${order.number} e queria falar sobre ele.`) };
+type ReviewProduct = { title: string; variant: string; imageUrl: string | null } | null;
+
+/** Página do pedido, no bloco de avaliação (compra verificada). `nota` pré-marca as estrelas. */
+export function orderReviewUrl(baseUrl: string, order: Pick<Order, "token">, nota?: number) {
+  return `${baseUrl}/pedido/${order.token}${nota ? `?nota=${nota}` : ""}#avaliar`;
+}
+
+/** Estrelas clicáveis (cada uma leva à página do pedido com a nota marcada) e a escada 10/15/20%. */
+function reviewLadder(settings: StoreSettings, baseUrl: string, order: Order) {
+  const red = settings.theme.primary;
+  const stars = [1, 2, 3, 4, 5]
+    .map((n) => `<a href="${orderReviewUrl(baseUrl, order, n)}" style="color:#f2a900;text-decoration:none;font-size:34px;line-height:1;padding:0 3px">&#9733;</a>`)
+    .join("");
+  const tier = (t: string, d: string, pct: number, top = false) =>
+    `<tr><td style="border:${top ? `2px solid ${red}` : "1px solid #e4e0d8"};border-radius:10px;padding:12px 14px;background:#f7f5f0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="font-size:15px;line-height:1.25"><strong>${t}</strong><br><span style="color:#666;font-size:13px">${d}</span></td><td align="right" style="font-size:24px;font-weight:bold;color:${red};white-space:nowrap">${pct}%</td></tr></table></td></tr><tr><td style="height:8px"></td></tr>`;
+  return `<p style="margin:18px 0 4px;font-weight:bold">Como ficou a sua peça?</p>
+<p style="margin:0 0 14px">${stars}</p>
+<p>Conta pra gente e sua próxima peça sai com até <strong style="color:${red}">20% off</strong>:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${tier("Escrever", "2 ou 3 frases sobre a peça", 10)}${tier("Foto vestindo", "uma foto no espelho já vale", 15)}${tier("Vídeo vestindo", "só 6 segundos, pelo WhatsApp", 20, true)}</table>`;
+}
+
+const REVIEW_RULES =
+  "Cupom em compras acima de R$ 100, com qualquer nota. Ele sai quando a gente aprovar a avaliação. Um cupom por pedido, de uso único, válido por 60 dias, sem somar com outras promoções.";
+
+function reviewProductRow(prod: ReviewProduct) {
+  if (!prod) return "";
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 4px"><tr>${prod.imageUrl ? `<td style="padding-right:12px"><img src="${esc(prod.imageUrl)}" alt="" width="64" style="display:block;width:64px;border-radius:8px;background:#f4f2ee"></td>` : ""}<td style="font-size:14px;line-height:1.35"><strong>${esc(prod.title)}</strong><br><span style="color:#777">${esc(prod.variant)}</span></td></tr></table>`;
 }
 
 /**
- * Pedido de avaliação enviado à mão pelo painel (botão "Pedir avaliação" no pedido): curto, um botão para a página da peça
- * comprada, na seção de avaliações ("Avaliar este produto"). `reviewUrl` = mesmo link do e-mail "Chegou!".
+ * "Chegou!" (4 dias depois da entrega, cron diário; src/lib/review-reward.ts): convida para avaliar pela página do pedido
+ * (compra verificada) com a escada de cupom 10/15/20%. Sem VOLTA10 (regra do dono, 22/12).
  */
-export function reviewRequestEmail(settings: StoreSettings, baseUrl: string, order: Order, reviewUrl?: string | null) {
+export function orderDeliveredEmail(settings: StoreSettings, baseUrl: string, order: Order, prod: ReviewProduct = null) {
   const nome = (order.name ?? "").trim().split(/\s+/)[0] || "Oi";
-  const avaliar = reviewUrl || `${baseUrl}/produtos`;
+  const body = `<h1 style="font-size:24px;margin:8px 0 12px">Chegou! Agora você é da LENTO.</h1>
+<p>Oi, ${esc(nome)}. Seu pedido <strong>#${order.number}</strong> chegou, e agora você é oficialmente do clube.</p>
+${reviewProductRow(prod)}
+${reviewLadder(settings, baseUrl, order)}
+${button(orderReviewUrl(baseUrl, order), "Avaliar minha peça", settings.theme.primary)}
+<p>Fotos aprovadas podem aparecer na página da peça, só com a sua autorização.</p>
+<p style="color:#777;font-size:13px">Algum problema com o pedido? Responda este e-mail ou chame no WhatsApp aqui embaixo.</p>
+<p style="color:#777;font-size:12px">${REVIEW_RULES}</p>`;
+  return {
+    subject: `Chegou! Sua avaliação vale até 20% na próxima ✦ ${settings.brand.name}`,
+    html: layout(settings, baseUrl, "Pedido entregue", body, `Oi! Recebi o pedido #${order.number} e queria falar sobre ele.`),
+  };
+}
+
+/** Lembrete único (10 dias depois do "Chegou", sem avaliação). */
+export function reviewReminderEmail(settings: StoreSettings, baseUrl: string, order: Order, prod: ReviewProduct = null) {
+  const nome = (order.name ?? "").trim().split(/\s+/)[0] || "Oi";
+  const body = `<h1 style="font-size:22px;margin:8px 0 12px">${esc(nome)}, seu cupom ainda está separado.</h1>
+<p>Conta em 2 ou 3 frases como ficou a peça do pedido <strong>#${order.number}</strong> e a próxima sai com desconto. Com foto ou vídeo vestindo, o desconto sobe.</p>
+${reviewProductRow(prod)}
+${reviewLadder(settings, baseUrl, order)}
+${button(orderReviewUrl(baseUrl, order), "Avaliar minha peça", settings.theme.primary)}
+<p style="color:#777;font-size:12px">Este é o único lembrete. ${REVIEW_RULES}</p>`;
+  return {
+    subject: `${nome}, sua avaliação ainda vale até 20% ✦ ${settings.brand.name}`,
+    html: layout(settings, baseUrl, "Sua avaliação", body, `Oi! Recebi o pedido #${order.number} e queria falar sobre ele.`),
+  };
+}
+
+/** Cupom de agradecimento, quando o dono aprova a avaliação (ou sobe o percentual depois de foto ou vídeo). */
+export function reviewCouponEmail(settings: StoreSettings, baseUrl: string, order: Order, code: string, pct: number, endsAt: Date | null, upgraded: boolean) {
+  const nome = (order.name ?? "").trim().split(/\s+/)[0] || "Oi";
+  const red = settings.theme.primary;
+  const ate = endsAt ? endsAt.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : null;
+  const body = `<h1 style="font-size:22px;margin:8px 0 12px">${upgraded ? `Seu cupom subiu pra ${pct}%!` : `Valeu por avaliar, ${esc(nome)}!`}</h1>
+<p>${upgraded ? "Recebemos e aprovamos seu conteúdo. O mesmo cupom agora vale mais:" : "Sua avaliação já está na loja. Aqui está o seu cupom de agradecimento:"}</p>
+<p style="font-size:24px;letter-spacing:.12em;border:2px dashed ${red};color:${red};padding:12px 18px;display:inline-block;margin:6px 0"><strong>${esc(code)}</strong></p>
+<p><strong>${pct}% off</strong> na próxima compra acima de R$ 100${ate ? `, até ${ate}` : ""}.</p>
+${!upgraded && pct < 20 ? `<p>Quer mais? ${pct < 15 ? "Uma foto vestindo sobe o cupom pra 15%, e um vídeo de 6 segundos, pra 20%." : "Um vídeo de 6 segundos vestindo sobe o cupom pra 20%."} É só mandar pelo WhatsApp aqui embaixo.</p>` : ""}
+${button(`${baseUrl}/produtos`, "Escolher a próxima", settings.theme.button)}
+<p style="color:#777;font-size:12px">Uso único, sem somar com outras promoções.</p>`;
+  return {
+    subject: upgraded ? `Seu cupom subiu pra ${pct}% ✦ ${settings.brand.name}` : `Seu cupom de ${pct}% chegou ✦ ${settings.brand.name}`,
+    html: layout(settings, baseUrl, "Seu cupom", body, `Oi! Avaliei o pedido #${order.number} e quero mandar meu vídeo vestindo.`),
+  };
+}
+
+/**
+ * Pedido de avaliação enviado à mão pelo painel (botão "Pedir avaliação" no pedido): a mesma escada do "Chegou", com o
+ * link para o bloco de avaliação da página do pedido (compra verificada).
+ */
+export function reviewRequestEmail(settings: StoreSettings, baseUrl: string, order: Order, prod: ReviewProduct = null) {
+  const nome = (order.name ?? "").trim().split(/\s+/)[0] || "Oi";
   const body = `<h1 style="font-size:22px;margin:8px 0 12px">${esc(nome)}, o que achou da sua peça?</h1>
-<p>Esperamos que você esteja curtindo o pedido <strong>#${order.number}</strong>.</p>
-<p>A LENTO é uma marca pequena, e a opinião de quem já comprou ajuda muito quem ainda está em dúvida. Leva 30 segundos: é só tocar no botão, ir em <strong>Avaliar este produto</strong> e contar em uma frase.</p>
-${button(avaliar, "Avaliar minha peça", settings.theme.button)}
-<p><strong>Tirou uma foto vestindo?</strong> Responda este e-mail com ela. Se você topar, a gente mostra no nosso Instagram.</p>
-<p>Obrigado!<br><span style="color:#777">LENTO Social Club</span></p>`;
+<p>Esperamos que você esteja curtindo o pedido <strong>#${order.number}</strong>. A LENTO é uma marca pequena, e a opinião de quem já comprou ajuda muito quem ainda está em dúvida.</p>
+${reviewProductRow(prod)}
+${reviewLadder(settings, baseUrl, order)}
+${button(orderReviewUrl(baseUrl, order), "Avaliar minha peça", settings.theme.primary)}
+<p style="color:#777;font-size:12px">${REVIEW_RULES}</p>`;
   return { subject: `${nome}, conta pra gente o que achou? ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Sua avaliação", body, `Oi! Recebi o pedido #${order.number} e queria falar sobre ele.`) };
 }
 

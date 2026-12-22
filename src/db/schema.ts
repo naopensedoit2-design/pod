@@ -229,6 +229,9 @@ export const orders = pgTable(
     paidAt: timestamp("paid_at", { withTimezone: true }),
     /** Quando o lembrete "seu pedido está te esperando" foi enviado (pedido criado e não pago). Um por pedido. */
     paymentReminderAt: timestamp("payment_reminder_at", { withTimezone: true }),
+    /** E-mail "Chegou" com o convite de avaliação (4 dias depois da entrega) e o lembrete único (10 dias depois dele). */
+    reviewInviteAt: timestamp("review_invite_at", { withTimezone: true }),
+    reviewReminderAt: timestamp("review_reminder_at", { withTimezone: true }),
 
     ydOrderId: text("yd_order_id"),
     ydPublicCode: text("yd_public_code"),
@@ -336,9 +339,17 @@ export const reviews = pgTable(
     source: text("source").notNull().default("site"),
     /** "pending" | "approved" | "rejected" */
     status: text("status").notNull().default("pending"),
+    /** Avaliação feita pela página do pedido (compra verificada): o pedido de origem. */
+    orderId: integer("order_id").references(() => orders.id, { onDelete: "set null" }),
+    /** Foto vestindo (URL em /media) enviada com a avaliação. */
+    photoUrl: text("photo_url"),
+    /** Vídeo vestindo recebido pelo WhatsApp (o dono marca no painel). */
+    hasVideo: boolean("has_video").notNull().default(false),
+    /** Cupom de agradecimento gerado na aprovação (10% texto, 15% foto, 20% vídeo). */
+    couponCode: text("coupon_code"),
     createdAt: createdAt(),
   },
-  (t) => [index("reviews_product_idx").on(t.productId), index("reviews_status_idx").on(t.status)],
+  (t) => [index("reviews_product_idx").on(t.productId), index("reviews_status_idx").on(t.status), index("reviews_order_idx").on(t.orderId)],
 );
 
 export type Review = typeof reviews.$inferSelect;

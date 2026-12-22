@@ -11,7 +11,6 @@ import {
   createProductionPix,
   markOrderPaid,
   processPaidOrder,
-  reviewUrlFor,
   sendOnTheWayEmail,
   setOrderShipped,
   setOrderStatus,
@@ -21,6 +20,7 @@ import {
 } from "@/lib/fulfillment";
 import { sendEmail } from "@/lib/email";
 import { orderPaidEmail, reviewRequestEmail } from "@/lib/email-templates";
+import { reviewProductFor } from "@/lib/review-reward";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 
@@ -113,7 +113,7 @@ export async function requestReviewAction(orderId: number): Promise<ActionResult
   if (order.paymentStatus !== "paid") return { ok: false, message: "Só para pedido pago." };
   const baseUrl = await getBaseUrl();
   const settings = await getSettingsFresh();
-  const r = await sendEmail({ to: order.email, ...reviewRequestEmail(settings, baseUrl, order, await reviewUrlFor(order.id, baseUrl)), replyTo: settings.company.email || undefined });
+  const r = await sendEmail({ to: order.email, ...reviewRequestEmail(settings, baseUrl, order, await reviewProductFor(order.id)), replyTo: settings.company.email || undefined });
   const dia = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
   await addEvent(orderId, "email", r.ok ? `Pedido de avaliação enviado em ${dia}.` : `Falha no pedido de avaliação: ${r.error}`);
   refresh();

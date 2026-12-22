@@ -17,7 +17,10 @@ import { EVENTO_PESQUISA, recompensaDoEvento, recompensaVigente } from "@/lib/po
 import { orderDiscountLabel } from "@/lib/promo";
 import { simulatePaymentAction } from "../../actions";
 import { OrderClientEffects } from "./order-effects";
+import { OrderReview } from "./order-review";
 import { FinalizarPagamento } from "./pay-button";
+import { canReviewOrder, reviewForOrder, reviewProductFor } from "@/lib/review-reward";
+import { coupons } from "@/db/schema";
 
 export const metadata: Metadata = { title: "Seu pedido", robots: { index: false } };
 
@@ -73,6 +76,13 @@ async function OrderContent({
     paid && paidProductIds.length
       ? (await db.select({ slug: products.slug }).from(products).where(inArray(products.id, paidProductIds))).map((p) => p.slug)
       : [];
+
+  // Avaliação com cupom (src/lib/review-reward.ts): depois da entrega, o bloco "Chegou!" no topo.
+  const avaliar = canReviewOrder(order);
+  const [reviewProd, review] = avaliar ? await Promise.all([reviewProductFor(order.id), reviewForOrder(order.id)]) : [null, null];
+  const reviewCoupon = review?.couponCode ? await db.query.coupons.findFirst({ where: eq(coupons.code, review.couponCode) }) : null;
+  const nota = Number(query.nota) || 0;
+  const waVideo = whatsappHref(settings.company.whatsapp, `Oi! Sou cliente, pedido #${order.number}. Quero mandar meu vídeo vestindo pra avaliação.`);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 lg:py-14">
@@ -131,6 +141,25 @@ async function OrderContent({
             </div>
           )}
         </div>
+      )}
+
+      {avaliar && (
+        <OrderReview
+          token={order.token}
+          nota={nota}
+          waVideo={waVideo}
+          product={reviewProd ? { title: reviewProd.title, variant: reviewProd.variant, imageUrl: reviewProd.imageUrl } : null}
+          existing={
+            review
+              ? {
+                  status: review.status,
+                  couponCode: review.status === "approved" ? review.couponCode : null,
+                  pct: reviewCoupon?.value ?? 0,
+                  endsAt: reviewCoupon?.endsAt ? reviewCoupon.endsAt.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : null,
+                }
+              : null
+          }
+        />
       )}
 
       {!canceled && (

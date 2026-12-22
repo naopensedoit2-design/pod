@@ -439,8 +439,8 @@ export async function applyYouDrawOrder(order: Order, yd: YdOrder, baseUrl: stri
     await addEvent(order.id, "email", r.ok ? "E-mail de envio (rastreio) enviado ao cliente." : `Falha no e-mail de envio: ${r.error}`);
   }
   if (becameDelivered) {
-    const r = await sendEmail({ to: fresh.email, ...tpl.orderDeliveredEmail(settings, baseUrl, fresh, await reviewUrlFor(fresh.id, baseUrl)) });
-    await addEvent(order.id, "email", r.ok ? "E-mail de entrega (com cupom de recompra) enviado." : `Falha no e-mail de entrega: ${r.error}`);
+    // O "Chegou" com o convite de avaliação sai 4 dias depois da entrega (cron diário, src/lib/review-reward.ts).
+    await addEvent(order.id, "email", "Entregue: o e-mail \"Chegou\" com convite de avaliação sai em 4 dias.");
   }
   if ((yd.status === "canceled" || yd.status === "returned") && yd.status !== order.ydStatus) {
     await notifyAdmin(order.id, baseUrl, `Pedido ${yd.status === "canceled" ? "cancelado" : "devolvido"} na YouDraw`, `O pedido ${yd.public_code} está como "${YD_STATUS_LABEL[yd.status]}" na YouDraw. Verifique o que aconteceu.`);
@@ -513,10 +513,8 @@ export async function setOrderStatus(orderId: number, status: string, baseUrl: s
   await db.update(orders).set(patch).where(eq(orders.id, orderId));
   await addEvent(orderId, "status", `Status alterado para "${ORDER_STATUS_LABEL[status] ?? status}".`);
   if (notify && status === "delivered") {
-    const settings = await getSettingsFresh();
-    const order = (await db.query.orders.findFirst({ where: eq(orders.id, orderId) }))!;
-    const r = await sendEmail({ to: order.email, ...tpl.orderDeliveredEmail(settings, baseUrl, order, await reviewUrlFor(order.id, baseUrl)) });
-    await addEvent(orderId, "email", r.ok ? "E-mail de entrega enviado." : `Falha no e-mail: ${r.error}`);
+    // O "Chegou" com o convite de avaliação sai 4 dias depois da entrega (cron diário, src/lib/review-reward.ts).
+    await addEvent(orderId, "email", "Entregue: o e-mail \"Chegou\" com convite de avaliação sai em 4 dias.");
   }
 }
 

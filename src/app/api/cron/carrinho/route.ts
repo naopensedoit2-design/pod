@@ -1,4 +1,5 @@
 import { sendCheckoutLeadReminders } from "@/lib/checkout-leads";
+import { sendReviewInvites } from "@/lib/review-reward";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 
 /**
@@ -12,8 +13,11 @@ export async function GET(req: Request) {
     return Response.json({ error: "não autorizado" }, { status: 401 });
   }
   try {
-    const reminders = await sendCheckoutLeadReminders(getBaseUrlFromRequest(req), 30);
-    return Response.json({ ok: true, ...reminders });
+    const base = getBaseUrlFromRequest(req);
+    const reminders = await sendCheckoutLeadReminders(base, 30);
+    // "Chegou" 4 dias depois da entrega e o lembrete único de avaliação (src/lib/review-reward.ts)
+    const avaliacao = await sendReviewInvites(base, 30);
+    return Response.json({ ok: true, ...reminders, avaliacao });
   } catch (err) {
     // só o código: a mensagem do Drizzle repete a consulta com os parâmetros
     const e = err as { name?: string; cause?: { code?: string } };
