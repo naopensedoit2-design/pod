@@ -40,7 +40,7 @@ export default async function DashboardPage() {
         <Stat label="Leads cadastrados" value={String(stats.leads)} hint={`${stats.pendingPayments} pedidos sem pagamento (7d)`} />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card title="Vendas dos últimos 14 dias">
           <div className="flex h-40 items-end gap-1.5" role="img" aria-label="Gráfico de vendas por dia">
             {daily.map((d) => (
@@ -76,7 +76,7 @@ export default async function DashboardPage() {
         </Card>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card title="Pedidos recentes" actions={<Link href="/admin/pedidos" className="text-xs text-neutral-500 hover:underline">Ver todos</Link>}>
           {recent.length === 0 ? (
             <p className="text-sm text-neutral-500">Nenhum pedido ainda.</p>

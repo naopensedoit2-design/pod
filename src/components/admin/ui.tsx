@@ -16,7 +16,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
 
 export function Card({ title, actions, children, className }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("rounded-lg border border-neutral-200 bg-white", className)}>
+    <section className={cn("min-w-0 rounded-lg border border-neutral-200 bg-white", className)}>
       {(title || actions) && (
         <div className="flex items-center justify-between gap-3 border-b border-neutral-100 px-5 py-3.5">
           {title && <h2 className="text-sm font-semibold text-neutral-900">{title}</h2>}
