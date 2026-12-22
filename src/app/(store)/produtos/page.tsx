@@ -38,8 +38,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/produtos">[
   const sp = await searchParams;
   const get = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   const q = get("q")?.slice(0, 80);
-  // Aba SALE (src/lib/sale.ts). "ofertas=1" (links antigos, faixa do painel) cai na mesma lista: sem preço "de/por" na loja,
-  // a lista antiga de ofertas ficaria vazia.
+  // Aba SALE (src/lib/sale.ts). "ofertas=1" (links antigos, faixa do painel) cai na mesma lista.
   const sale = get("sale") === "1" || get("ofertas") === "1";
   const novidades = get("novidades") === "1";
   const categoria = get("categoria");

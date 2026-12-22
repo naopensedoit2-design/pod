@@ -5,7 +5,7 @@ import { ProductGrid } from "@/components/store/product-card";
 import type { PricingConfig } from "@/components/store/pricing";
 import { getBanners, listProducts, type ProductCard } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
-import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
+import { isSaleSlug, SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
 import { getPricing } from "@/lib/pricing-server";
 import { getStoreReviews } from "@/lib/reviews";
 import { StoreReviews } from "@/components/store/store-reviews";
@@ -43,10 +43,10 @@ export default async function HomePage() {
     listProducts({ limit: 12 }),
     listProducts({ slugs: [...SALE_SLUGS] }),
   ]);
-  // Lançamentos: os marcados como novidade primeiro, completando com os mais recentes.
+  // Lançamentos: os marcados como novidade primeiro, completando com os mais recentes (peça em SALE não completa).
   // O produto fixo (Configurações → Página inicial) entra em 1º lugar na primeira seção, sem repetir.
   const fixo = pinned[0];
-  const base = [...flaggedNew, ...newest.filter((p) => !flaggedNew.some((f) => f.id === p.id))];
+  const base = [...flaggedNew, ...newest.filter((p) => !isSaleSlug(p.slug) && !flaggedNew.some((f) => f.id === p.id))];
   const novidades = (fixo ? [fixo, ...base.filter((p) => p.id !== fixo.id)] : base).slice(0, flaggedNew.length > 4 ? 8 : 4);
   const pricing = getPricing(settings);
   const { home, brand } = settings;
@@ -85,7 +85,7 @@ export default async function HomePage() {
       )}
 
       <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} />
-      {/* Aba SALE (src/lib/sale.ts): só as peças com preço reduzido, sem "de/por" */}
+      {/* Aba SALE (src/lib/sale.ts): só as peças com preço reduzido */}
       <Section title={SALE_LABEL} href="/produtos?sale=1" products={sale} pricing={pricing} />
       <Section title="Todas as camisetas" href="/produtos" products={todas} pricing={pricing} />
       <StoreReviews data={storeReviews} />

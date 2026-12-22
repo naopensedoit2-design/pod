@@ -951,6 +951,32 @@ async function applySaleMoletons(sql) {
   console.log(`[migrate] SALE: ${feitos.join(" · ") || "nada mudou (preços já diferentes dos antigos)"}.`);
 }
 
+/**
+ * SALE com preço "de" (22/12, aprovado pelo dono): os 2 moletons mostram riscado o preço que a loja cobrou de 18 a 22/12,
+ * antes da SALE (E07 R$ 229,90 e E02 R$ 349,90, ver applyLancamentosC16), e saem de Lançamentos. O riscado só entra se o
+ * preço de venda ainda for o da SALE. Exceção à regra "sem de/por", só para estes dois. Uma vez.
+ */
+async function applySaleMoletonsDe(sql) {
+  const id = "sale:moletons-de-por:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const precos = [
+    ["moletom-e07-chess-dept-careca", 22990, 19990],
+    ["moletom-e02-run-club-capuz-boxy", 34990, 30490],
+  ];
+  const feitos = [];
+  await sql.begin(async (tx) => {
+    for (const [slug, de, por] of precos) {
+      const novo = await tx`update products set is_new = false, updated_at = now() where slug = ${slug} returning id`;
+      const riscado = await tx`update products set compare_at_cents = ${de}, updated_at = now()
+                               where slug = ${slug} and price_cents = ${por} returning id`;
+      feitos.push(`${slug}: fora de Lançamentos ${novo.length}, "de" ${riscado.length}`);
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+  console.log(`[migrate] SALE de/por: ${feitos.join(" · ")}.`);
+}
+
 /** Camiseta Plano de Sábado (19/12, aprovado pelo dono): sai o "de R$ 179,90" riscado; fica só R$ 119,90. Uma vez. */
 async function applyPlanoDeSabadoSemDe(sql) {
   const id = "pricing:plano-de-sabado-sem-de:v1";
@@ -1934,6 +1960,7 @@ try {
   await safeStep("e01-texture-sem-de", () => applyE01TextureSemDe(sql));
   await safeStep("plano-de-sabado-sem-de", () => applyPlanoDeSabadoSemDe(sql));
   await safeStep("sale-moletons", () => applySaleMoletons(sql));
+  await safeStep("sale-moletons-de", () => applySaleMoletonsDe(sql));
   await safeStep("c15-sem-de", () => applyC15SemDe(sql));
   await safeStep("c15-novos", () => applyC15Novos(sql));
   await safeStep("e02-mais-vendida", () => applyE02MaisVendida(sql));
