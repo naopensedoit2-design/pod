@@ -13,6 +13,7 @@ import { CardPhoto } from "./card-photo";
 import { GiftNote } from "./gift-note";
 import { ProductImage } from "./product-image";
 import { PixHighlight, TrustSeals } from "./trust-seals";
+import { RecessNote } from "@/components/store/recess-note";
 
 /** Produto sugerido no carrinho (só o que a gaveta mostra: foto de capa = costas, nome e preço). */
 export type CartSuggestion = {
@@ -250,6 +251,7 @@ export function CartDrawer({
             {(deliveryDaysMax ?? 0) > 0 && (
               <p className="mt-1.5 text-center text-xs text-neutral-700">Chega em até {daysText(deliveryDaysMax ?? 0)}</p>
             )}
+            <RecessNote className="mt-1 text-center text-xs leading-snug text-balance" />
             <PromoLine compact bundle={false} className="mt-2 justify-center" />
             <button type="button" onClick={() => setOpen(false)} className="mt-1 h-11 w-full text-center text-xs tracking-wide text-neutral-600 underline">
               Continuar comprando

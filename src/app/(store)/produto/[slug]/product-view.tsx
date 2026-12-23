@@ -16,6 +16,7 @@ import { WhatsAppHelp } from "@/components/store/whatsapp-help";
 import { cn, daysText, formatBRL, formatCep, pixPrice, variantLabel, whatsappHref } from "@/lib/format";
 import { GIFT, isShirt } from "@/lib/promo";
 import { isSaleSlug, SALE_NOTE } from "@/lib/sale";
+import { RecessNote } from "@/components/store/recess-note";
 
 const SIZE_ERROR = "Selecione um tamanho.";
 
@@ -312,6 +313,7 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
                 <span>{`Chega em ${delivery}`}</span>
               </p>
             )}
+            {!soldOut && <RecessNote className="mt-1.5 pl-6 text-[12px] leading-snug" />}
             {waHref && <WhatsAppHelp href={waHref} className="mt-3" />}
           </div>
 

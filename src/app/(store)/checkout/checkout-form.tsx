@@ -18,6 +18,7 @@ import { safeLocal } from "@/lib/safe-storage";
 import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
 import { isSaleSlug, SALE_NOTE } from "@/lib/sale";
 import { checkCouponAction, createOrderAction, ensurePaymentLinkAction, type CheckoutResult } from "../actions";
+import { RecessNote } from "@/components/store/recess-note";
 
 type Form = {
   email: string;
@@ -1101,6 +1102,7 @@ export function CheckoutForm({
                   <strong>Frete grátis para todo o Brasil.</strong> Digite o CEP para ver o endereço{delivery ? ` e o prazo (${delivery})` : ""}.
                 </p>
               )}
+              <RecessNote className="text-[15px] leading-snug" />
               {/* Pagamento junto com a entrega: sem mais uma tela antes da InfinitePay, só o preço e o que tocar lá. */}
               <div className="border-t border-neutral-200 pt-4">
                 {p.hasPix ? (
