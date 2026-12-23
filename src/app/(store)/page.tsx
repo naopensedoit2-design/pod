@@ -6,7 +6,7 @@ import type { PricingConfig } from "@/components/store/pricing";
 import { getBanners, listProducts, type ProductCard } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
-import { bestSellersRow, HOME_TOP_SLUGS, newArrivalsRow } from "@/lib/home-sections";
+import { allTeesRow, bestSellersRow, HOME_TOP_SLUGS, newArrivalsRow } from "@/lib/home-sections";
 import { getPricing } from "@/lib/pricing-server";
 import { getStoreReviews } from "@/lib/reviews";
 import { StoreReviews } from "@/components/store/store-reviews";
@@ -34,7 +34,7 @@ function Section({ title, href, products, pricing, priority = 0 }: { title: stri
 export default async function HomePage() {
   const settings = await getSettings();
   const pinSlug = settings.home.pinnedProductSlug.trim();
-  const [banners, flaggedNew, newest, topo, porVendas, storeReviews, pinned, todas, sale] = await Promise.all([
+  const [banners, flaggedNew, newest, topo, porVendas, storeReviews, pinned, emOrdem, sale] = await Promise.all([
     getBanners(),
     listProducts({ novidades: true }),
     listProducts({ sort: "novidades", limit: 24 }),
@@ -42,13 +42,14 @@ export default async function HomePage() {
     listProducts({ sort: "mais-vendidos" }),
     getStoreReviews(),
     pinSlug ? listProducts({ slugs: [pinSlug], limit: 1 }) : Promise.resolve([]),
-    listProducts({ limit: 12 }),
+    listProducts(),
     listProducts({ slugs: [...SALE_SLUGS] }),
   ]);
   // Mais vendidos abre a página; o produto fixo (Configurações → Página inicial) continua em 1º lugar na primeira seção.
   // Lançamentos vem embaixo, sem repetir o que já apareceu e com no máximo 2 ecobags. Regras em src/lib/home-sections.ts.
   const maisVendidos = bestSellersRow(pinned[0], topo, porVendas);
   const novidades = newArrivalsRow(flaggedNew, newest, maisVendidos);
+  const todas = allTeesRow(emOrdem);
   const pricing = getPricing(settings);
   const { home, brand } = settings;
 

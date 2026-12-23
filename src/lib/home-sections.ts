@@ -2,8 +2,8 @@ import type { ProductCard } from "./catalog";
 import { isSaleSlug } from "./sale";
 
 /**
- * Ordem das duas primeiras seções da página inicial (aprovada pelo dono em 23/12/2026): Mais vendidos em cima,
- * Lançamentos embaixo.
+ * Regras das seções de produtos da página inicial (aprovadas pelo dono em 23/12/2026): Mais vendidos em cima,
+ * Lançamentos embaixo e só camisetas em "Todas as camisetas".
  */
 
 /**
@@ -46,4 +46,9 @@ export function newArrivalsRow(flagged: ProductCard[], newest: ProductCard[], sh
   const all = unique([...flagged, ...newest]).filter((p) => !shownIds.has(p.id) && !isSaleSlug(p.slug));
   const ecobags = all.filter(isEcobag).slice(0, MAX_ECOBAGS);
   return [...all.filter((p) => !isEcobag(p)).slice(0, limit - ecobags.length), ...ecobags];
+}
+
+/** "Todas as camisetas": só camiseta à venda, na ordem da loja (sem ecobag, moletom ou baby look, que têm lugar próprio). */
+export function allTeesRow(products: ProductCard[]): ProductCard[] {
+  return products.filter((p) => isTee(p) && !p.soldOut).slice(0, 12);
 }
