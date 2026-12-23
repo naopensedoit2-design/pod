@@ -9,6 +9,7 @@ import { cn, formatBRL, formatDateTime, ORDER_STATUS_LABEL, YD_STATUS_LABEL } fr
 import { canArchiveOrder } from "@/lib/order-archive";
 import { orderDiscountLabel } from "@/lib/promo";
 import { OrderSelection } from "./order-selection";
+import { NewOrderMark, OrderAlertsToolbar } from "@/components/admin/order-alerts";
 
 export const metadata: Metadata = { title: "Pedidos" };
 
@@ -80,6 +81,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
             : `${total} pedido(s)`
         }
       />
+      <OrderAlertsToolbar />
       <div className="mb-4 flex flex-wrap items-center gap-2">
         {TABS.map((t) => (
           <Link
@@ -147,6 +149,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
                     <Link href={`/admin/pedidos/${o.id}`} className="font-semibold hover:underline">
                       #{o.number}
                     </Link>
+                    <NewOrderMark id={o.id} />
                     <p className="text-xs text-neutral-500">{formatDateTime(o.createdAt)}</p>
                   </td>
                   <td className="px-3 py-3">

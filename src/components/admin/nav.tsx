@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { logoutAction } from "@/app/admin/login/actions";
 import { cn } from "@/lib/format";
+import { OrdersNavBadge } from "./order-alerts";
 
 const ITEMS = [
   { href: "/admin", label: "Painel", icon: BarChart3, exact: true },
@@ -64,6 +65,7 @@ export function AdminNav({ logoUrl, storeName, adminEmail }: { logoUrl: string; 
           >
             <Icon size={17} strokeWidth={1.8} />
             {it.label}
+            {it.href === "/admin/pedidos" && <OrdersNavBadge />}
           </Link>
         );
       })}
@@ -84,8 +86,10 @@ export function AdminNav({ logoUrl, storeName, adminEmail }: { logoUrl: string; 
   return (
     <>
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-neutral-200 bg-white px-4 lg:hidden">
-        <button type="button" onClick={() => setOpen(true)} aria-label="Abrir menu" className="p-1">
+        <button type="button" onClick={() => setOpen(true)} aria-label="Abrir menu" className="relative flex items-center gap-1.5 p-1">
           <Menu size={22} />
+          {/* no celular o menu fica fechado: o balão de pedidos novos aparece junto do botão */}
+          <OrdersNavBadge />
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoUrl} alt={storeName} className="h-8 w-auto" />

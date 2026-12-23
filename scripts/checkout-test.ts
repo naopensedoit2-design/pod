@@ -6,6 +6,7 @@ import type { Order, OrderItem } from "../src/db/schema";
 import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminder2Email, paymentReminderEmail } from "../src/lib/email-templates";
 import { isReminder2Due, REMINDER2 } from "../src/lib/payment-reminder";
 import { calcularResultado, pedidosParaEmpatar, IMPOSTO_E_TAXA_PCT, MARGEM_POR_PEDIDO_CENTS } from "../src/lib/breakeven";
+import { arrivals, initialState, isTestOrder, markAllSeen, markSeen, nextDelayMs, parseState, pendingAlerts, type RecentOrder } from "../src/lib/order-alerts";
 import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
 import { createCheckoutLink } from "../src/lib/infinitepay";
@@ -283,6 +284,37 @@ const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof payme
   check("resultado: já empatou → 0 pedidos e 100%", [pedidosParaEmpatar(0, 3000), calcularResultado(pedidos, 10000).progressoPct, calcularResultado(pedidos, 10000).faltaCents], [0, 100, 0]);
   const semCusto = calcularResultado([...pedidos, { id: 20, numero: 1020, pagoEm: null, receitaCents: 20382, fabricaCents: null }], 37364);
   check("resultado: pedido pago sem custo da fábrica é listado (não some zero calado)", semCusto.semCustoFabrica, [1020]);
+}
+
+// --- Aviso de pedido novo no painel (23/12): o que é teste, o que é novo, o que já foi visto
+{
+  const T = (h: number) => new Date(Date.parse("2026-12-23T12:00:00Z") + h * 3600_000).toISOString();
+  const ped = (id: number, criado: number, pago: number | null): RecentOrder => ({ id, numero: 1000 + id, criadoEm: T(criado), pagoEm: pago == null ? null : T(pago), pago: pago != null, valorCents: 11990 });
+  check("aviso: pedido de teste (pagamento simulado ou origem teste) não avisa", [
+    isTestOrder({ paymentProvider: "teste", utmSource: null }),
+    isTestOrder({ paymentProvider: "infinitepay", utmSource: "Teste" }),
+    isTestOrder({ paymentProvider: "infinitepay", utmSource: "meta" }),
+    isTestOrder({ paymentProvider: "infinitepay", utmSource: undefined }),
+  ], [true, true, false, false]);
+  const s0 = initialState(T(0));
+  const antigos = [ped(1, -5, -4), ped(2, -3, null)];
+  check("aviso: primeira vez no navegador → nada antigo avisa", pendingAlerts(antigos, s0), { pagos: [], criados: [] });
+  const lista = [...antigos, ped(3, 1, 2), ped(4, 1, null)];
+  const a1 = pendingAlerts(lista, s0);
+  check("aviso: pago depois de abrir → verde; criado depois → amarelo", [a1.pagos.map((o) => o.id), a1.criados.map((o) => o.id)], [[3], [4]]);
+  check("aviso: pedido antigo pago agora também avisa (o pagamento é novo)", pendingAlerts([ped(5, -30, 1)], s0).pagos.map((o) => o.id), [5]);
+  const s1 = markSeen(s0, ped(4, 1, null));
+  check("aviso: visto como aguardando → some", pendingAlerts(lista, s1).criados.length, 0);
+  check("aviso: visto como aguardando e depois pago → volta a avisar, agora verde", pendingAlerts([ped(4, 1, 3)], s1).pagos.map((o) => o.id), [4]);
+  const s2 = markSeen(s1, ped(3, 1, 2));
+  check("aviso: pago visto não volta", pendingAlerts(lista, s2).pagos.length, 0);
+  check("aviso: marcar como vistos zera tudo até agora", pendingAlerts(lista, markAllSeen(T(5))), { pagos: [], criados: [] });
+  check("aviso: estado guardado ida e volta; lixo vira null (sem alarme)", [parseState(JSON.stringify(s2)), parseState("{x"), parseState(JSON.stringify({ desde: "ontem" })), parseState(null)], [s2, null, null, null]);
+  const c0 = arrivals(null, a1);
+  check("aviso: 1ª resposta depois de abrir não conta como chegada (sem som)", [c0.pagos, c0.criados], [0, 0]);
+  const c1 = arrivals(c0.keys, pendingAlerts([...lista, ped(6, 4, 4.5)], s0));
+  check("aviso: pedido pago que chega com o painel aberto → chegada", [c1.pagos, c1.criados], [1, 0]);
+  check("aviso: espera 60 s; com erro dobra até 10 min", [0, 1, 2, 5, 9].map(nextDelayMs), [60000, 120000, 240000, 600000, 600000]);
 }
 
 // --- CPF primeiro (18/12): ordem da etapa 1, máscara, validação e quando e-mail, nome e celular aparecem
