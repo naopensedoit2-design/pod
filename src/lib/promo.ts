@@ -465,3 +465,21 @@ export function giftUnits(lines: readonly { title: string; quantity: number; slu
 export function giftMissing(units: number): number {
   return GIFT ? Math.max(0, GIFT.minUnits - units) : 0;
 }
+
+/** Ecobag que pode ir de brinde (src/lib/catalog.ts, getGiftOptions): ativa, fora da SALE, com SKU da YouDraw e estoque. */
+export type GiftOption = { variantId: number; productId: number; slug: string; title: string; image: string | null; ydSku: string };
+
+/**
+ * Brinde do carrinho (24/12, o dono quer que a pessoa escolha a ecobag): null sem direito (menos de GIFT.minUnits camisetas
+ * que contam) ou sem ecobag disponível; com direito, a escolhida se ela está entre as opções, senão a padrão (a do GIFT, se
+ * disponível, ou a primeira). Mesma regra no navegador e no servidor (createOrderAction).
+ */
+export function resolveGift(
+  lines: readonly { title: string; quantity: number; slug?: string | null }[],
+  options: readonly GiftOption[],
+  chosenVariantId: number | null | undefined,
+): GiftOption | null {
+  if (!GIFT || !options.length || giftUnits(lines) < GIFT.minUnits) return null;
+  const escolhida = chosenVariantId ? options.find((o) => o.variantId === chosenVariantId) : undefined;
+  return escolhida ?? options.find((o) => o.ydSku === GIFT.ydSku) ?? options[0];
+}

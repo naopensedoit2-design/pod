@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { QuickAddOption } from "@/lib/catalog";
+import { track } from "./tracking";
 import { cn, daysText, formatBRL } from "@/lib/format";
-import { quoteCart } from "@/lib/promo";
+import { quoteCart, type GiftOption } from "@/lib/promo";
 import { isSaleSlug, SALE_NOTE } from "@/lib/sale";
 import { cartCount, cartSubtotal, promoLines, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
@@ -25,6 +27,8 @@ export type CartSuggestion = {
   image: string;
   /** Foto com modelo (costas, mesma cor): troca no hover ou alterna sozinha no toque. */
   modelImage: string | null;
+  /** Compra rápida pelo "+": tamanhos com estoque da primeira cor (um só = adiciona direto, ex.: ecobag). */
+  options?: QuickAddOption[];
 };
 
 const SUGGESTIONS_SHOWN = 2;
@@ -33,9 +37,12 @@ export function CartDrawer({
   pricing: basePricing,
   suggestions = [],
   deliveryDaysMax,
+  giftOptions = [],
 }: {
   pricing: PricingConfig;
   suggestions?: CartSuggestion[];
+  /** Ecobags que podem ir de brinde (escolha no cartão "Seu brinde"). */
+  giftOptions?: GiftOption[];
   /** Teto do prazo em dias úteis: "Chega em até 12 dias úteis" embaixo do botão. */
   deliveryDaysMax?: number;
 }) {
@@ -146,7 +153,7 @@ export function CartDrawer({
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto px-5">
-            <GiftNote lines={lines} className="border-b py-3" />
+            <GiftNote lines={lines} options={giftOptions} className="border-b py-3" />
             <ul className="divide-y">
               {lines.map((l) => {
                 const off = bundleOn ? q.bundle.byLine[l.variantId] : undefined;
@@ -263,7 +270,10 @@ export function CartDrawer({
   );
 }
 
-/** "Complete o pedido": produtos da loja que ainda não estão no carrinho. Fotos só carregam com a gaveta aberta. */
+/**
+ * "Complete o pedido": produtos da loja que ainda não estão no carrinho. Fotos só carregam com a gaveta aberta.
+ * "+" adiciona direto quando há uma opção só (ecobag); com tamanhos, abre os tamanhos no próprio cartão. "Ver" continua.
+ */
 function Suggestions({
   title,
   picks,
@@ -282,20 +292,60 @@ function Suggestions({
   onNavigate: () => void;
   className?: string;
 }) {
+  const add = useCart((st) => st.add);
+  const [aberto, setAberto] = useState<number | null>(null);
+  const [adicionado, setAdicionado] = useState("");
+  useEffect(() => {
+    if (!adicionado) return;
+    const t = window.setTimeout(() => setAdicionado(""), 3000);
+    return () => window.clearTimeout(t);
+  }, [adicionado]);
+
+  const adicionar = (s: CartSuggestion, o: QuickAddOption) => {
+    // mesmo caminho do botão Comprar da página do produto (linha do carrinho + AddToCart)
+    add({
+      variantId: o.variantId,
+      productId: s.id,
+      slug: s.slug,
+      title: s.title,
+      variantLabel: o.label,
+      image: s.image,
+      unitPriceCents: o.priceCents,
+      quantity: 1,
+      maxQuantity: o.stock,
+    });
+    track("AddToCart", {
+      value: o.priceCents,
+      contentIds: [s.slug],
+      contentType: "product_group",
+      contentName: s.title,
+      items: [{ productId: s.id, variantId: o.variantId }],
+    });
+    setAberto(null);
+    setAdicionado(`${s.title.split(" — ")[0]}${o.size && o.size !== "Único" ? ` (${o.size})` : ""}`);
+  };
+
   return (
     <section className={className} aria-label={title}>
       <h3 className="font-wide mb-3 text-[12px] font-bold tracking-[0.16em] uppercase">{title}</h3>
+      {adicionado && (
+        <p role="status" className="mb-3 flex items-center gap-2 border border-emerald-300 bg-emerald-50 px-3 py-2 text-[13px] font-semibold text-emerald-900">
+          <span aria-hidden>✓</span> Adicionado: {adicionado}
+        </p>
+      )}
       <ul className="space-y-3">
         {picks.map((s) => {
           const sp = priceLines(s.priceCents, pricing);
           const completesShipping = missing > 0 && s.priceCents >= missing;
+          const opcoes = s.options ?? [];
+          const escolhendo = aberto === s.id;
           return (
-            <li key={s.id}>
-              <Link href={`/produto/${s.slug}`} onClick={onNavigate} className="group flex items-center gap-3 border p-2 transition hover:border-black">
-                <span className="relative block aspect-[3/4] w-[64px] shrink-0 bg-white">
+            <li key={s.id} className="border transition hover:border-black">
+              <div className="flex items-center gap-3 p-2">
+                <Link href={`/produto/${s.slug}`} onClick={onNavigate} className="relative block aspect-[3/4] w-[64px] shrink-0 bg-white" tabIndex={-1} aria-hidden>
                   {open && <CardPhoto src={s.image} alt="" modelSrc={s.modelImage} sizes="64px" />}
-                </span>
-                <span className="min-w-0 flex-1">
+                </Link>
+                <Link href={`/produto/${s.slug}`} onClick={onNavigate} className="min-w-0 flex-1">
                   <span className="block text-[13px] leading-snug font-medium">{s.title}</span>
                   <span className="mt-0.5 block text-[13px]">
                     {s.compareAtCents && s.compareAtCents > s.priceCents && <s className="mr-1.5 text-neutral-500">{formatBRL(s.compareAtCents)}</s>}
@@ -305,9 +355,48 @@ function Suggestions({
                     </strong>
                   </span>
                   {completesShipping && <span className="mt-0.5 block text-[12px] font-semibold text-emerald-800">Com este, frete grátis</span>}
-                </span>
-                <span className="font-wide shrink-0 pr-1 text-[11px] font-bold tracking-[0.14em] uppercase underline underline-offset-4">Ver</span>
-              </Link>
+                </Link>
+                <div className="flex shrink-0 flex-col items-center gap-1">
+                  {opcoes.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => (opcoes.length === 1 ? adicionar(s, opcoes[0]) : setAberto(escolhendo ? null : s.id))}
+                      aria-expanded={opcoes.length > 1 ? escolhendo : undefined}
+                      aria-label={opcoes.length === 1 ? `Adicionar ${s.title} ao carrinho` : `Escolher o tamanho de ${s.title}`}
+                      className={cn(
+                        "flex h-10 w-10 items-center justify-center border text-xl leading-none font-bold transition",
+                        escolhendo ? "border-black bg-black text-white" : "border-black bg-white hover:bg-black hover:text-white",
+                      )}
+                    >
+                      {escolhendo ? "×" : "+"}
+                    </button>
+                  )}
+                  <Link
+                    href={`/produto/${s.slug}`}
+                    onClick={onNavigate}
+                    className="font-wide px-1 text-[11px] font-bold tracking-[0.14em] uppercase underline underline-offset-4"
+                  >
+                    Ver
+                  </Link>
+                </div>
+              </div>
+              {escolhendo && (
+                <div className="border-t px-2 pt-2 pb-2.5">
+                  <p className="mb-1.5 text-[12px] text-neutral-600">Escolha o tamanho ({opcoes[0]?.color}):</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {opcoes.map((o) => (
+                      <button
+                        key={o.variantId}
+                        type="button"
+                        onClick={() => adicionar(s, o)}
+                        className="h-10 min-w-11 border border-neutral-300 px-2.5 text-sm font-medium hover:border-black"
+                      >
+                        {o.size || "Único"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </li>
           );
         })}

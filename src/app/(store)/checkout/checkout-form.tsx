@@ -13,7 +13,7 @@ import { readUtm, track, trackInterest } from "@/components/store/tracking";
 import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
 import { stepOfField, stepsFromForm, type CheckoutStepKey } from "@/lib/checkout-steps.mjs";
 import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf, onlyDigits, whatsappHref } from "@/lib/format";
-import { bundleMissing, quoteCart, type QuoteCoupon } from "@/lib/promo";
+import { bundleMissing, quoteCart, type GiftOption, type QuoteCoupon } from "@/lib/promo";
 import { safeLocal } from "@/lib/safe-storage";
 import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
 import { isSaleSlug, SALE_NOTE } from "@/lib/sale";
@@ -301,6 +301,7 @@ export function CheckoutForm({
   testMode,
   whatsapp,
   delivery,
+  giftOptions = [],
 }: {
   pricing: PricingConfig;
   testMode: boolean;
@@ -310,6 +311,8 @@ export function CheckoutForm({
   delivery: string | null;
   /** Teto do prazo em dias úteis (Configurações): sem uso aqui desde 19/12 (o checkout mostra "chega em até N dias úteis"). */
   deliveryDaysMax?: number;
+  /** Ecobags que podem ir de brinde (cartão "Seu brinde"); a escolha vai no pedido. */
+  giftOptions?: GiftOption[];
 }) {
   const router = useRouter();
   const promo = usePromo();
@@ -720,6 +723,7 @@ export function CheckoutForm({
       res = await createOrderAction({
         ...form,
         couponCode: coupon?.code ?? "",
+        giftVariantId: useCart.getState().giftVariantId,
         items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
         utm: readUtm(),
         // o que está na tela: o servidor confere antes de criar o pedido e o link
@@ -933,7 +937,7 @@ export function CheckoutForm({
                 <BundleProgress label={promo.label} rule={promo.bundle} bundle={q.bundle} />
               </div>
             )}
-            <GiftNote lines={lines} className="border-t px-4 py-2" />
+            <GiftNote lines={lines} options={giftOptions} className="border-t px-4 py-2" />
           </details>
         )}
 
@@ -1283,7 +1287,7 @@ export function CheckoutForm({
               </li>
             ))}
           </ul>
-          <GiftNote lines={lines} className="border-t py-3" />
+          <GiftNote lines={lines} options={giftOptions} className="border-t py-3" />
           <dl className="mt-2 space-y-1.5 border-t pt-4 text-sm">
             <div className="flex justify-between">
               <dt className="text-neutral-600">Subtotal</dt>

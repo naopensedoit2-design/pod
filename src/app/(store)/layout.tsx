@@ -7,7 +7,7 @@ import { HelpButton } from "@/components/store/help-button";
 import { PromoProvider } from "@/components/store/promo-client";
 import { TrackingScripts } from "@/components/store/tracking";
 import { MetaPixelInline } from "@/components/store/meta-pixel-inline";
-import { getCategories, getFooterPages, listProducts } from "@/lib/catalog";
+import { getCategories, getFooterPages, getGiftOptions, getQuickAddOptions, listProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
 import { getServerPromoId, promoSimulatedNow } from "@/lib/promo-server";
@@ -23,17 +23,26 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
     getServerPromoId(),
   ]);
   const pricing = getPricing(settings);
-  const suggestions: CartSuggestion[] = topSellers
-    .filter((p) => p.image && !p.soldOut)
-    .slice(0, 6)
-    .map((p) => ({ id: p.id, slug: p.slug, title: p.title, priceCents: p.priceCents, compareAtCents: p.compareAtCents, image: p.image!, modelImage: p.modelImage }));
+  const picks = topSellers.filter((p) => p.image && !p.soldOut).slice(0, 6);
+  // "+" das sugestões: tamanhos da primeira cor de cada produto (mesma consulta em cache, tag "products")
+  const [quick, giftOptions] = await Promise.all([getQuickAddOptions(picks.map((p) => p.id)), getGiftOptions()]);
+  const suggestions: CartSuggestion[] = picks.map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    title: p.title,
+    priceCents: p.priceCents,
+    compareAtCents: p.compareAtCents,
+    image: p.image!,
+    modelImage: p.modelImage,
+    options: (quick[p.id] ?? []).filter((o) => o.stock === null || o.stock > 0),
+  }));
   return (
     <PromoProvider initial={promoId} simulatedNow={promoSimulatedNow()}>
       <MetaPixelInline pixelId={settings.tracking.metaPixelId} />
       <StoreHeader settings={settings} />
       <main className="min-h-[50vh]">{children}</main>
       <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
-      <CartDrawer pricing={pricing} suggestions={suggestions} deliveryDaysMax={settings.sales.deliveryDaysMax} />
+      <CartDrawer pricing={pricing} suggestions={suggestions} deliveryDaysMax={settings.sales.deliveryDaysMax} giftOptions={giftOptions} />
       {/* usePathname no popup: no Suspense para não travar a pré-renderização (Cache Components) */}
       {settings.club.popupEnabled && (
         <Suspense fallback={null}>

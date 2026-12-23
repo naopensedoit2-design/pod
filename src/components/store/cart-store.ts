@@ -27,6 +27,9 @@ type CartState = {
   setOpen: (open: boolean) => void;
   /** Atualiza o preço unitário das linhas com o preço atual do servidor (variantId → centavos). */
   reprice: (prices: Record<number, number>) => void;
+  /** Ecobag escolhida como brinde (variação); null = a padrão. O servidor confere (resolveGift). */
+  giftVariantId: number | null;
+  setGift: (variantId: number | null) => void;
 };
 
 const MAX_PER_LINE = 20;
@@ -37,6 +40,8 @@ export const useCart = create<CartState>()(
       lines: [],
       open: false,
       hydrated: false,
+      giftVariantId: null,
+      setGift: (giftVariantId) => set({ giftVariantId }),
       add: (line) =>
         set((s) => {
           const existing = s.lines.find((l) => l.variantId === line.variantId);
@@ -75,7 +80,7 @@ export const useCart = create<CartState>()(
       // valendo na memória da aba em vez de derrubar a loja (sem isso o persist some e `persist.rehydrate` quebra).
       storage: createJSONStorage(() => safeLocal),
       skipHydration: true,
-      partialize: (s) => ({ lines: s.lines }),
+      partialize: (s) => ({ lines: s.lines, giftVariantId: s.giftVariantId }),
       onRehydrateStorage: () => () => {
         useCart.setState({ hydrated: true });
       },

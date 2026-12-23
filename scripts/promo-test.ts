@@ -10,6 +10,8 @@ import {
   bundleMissing,
   bundleRuleText,
   giftUnits,
+  resolveGift,
+  type GiftOption,
   nextPromoChange,
   promoAt,
   promoFirstDay,
@@ -211,6 +213,22 @@ check("SALE: regra que conta toda peça (Leve 2) também deixa o SALE de fora", 
 const sM = q([sale(1), line(2, CLASSIC)], M);
 check("SALE: CLUBE10 que soma não dá desconto no moletom SALE (só na camiseta)", [sM.couponCents, sM.stackLimit], [1199, false]);
 check("SALE: só moletom SALE com CLUBE10 → cupom não vale", [q([sale(1)], M).coupon, q([sale(1)], M).stackLimit], [null, true]);
+
+// --- Brinde escolhido (24/12): o cliente escolhe a ecobag; o servidor confere com a mesma regra
+const ECOS: GiftOption[] = [
+  { variantId: 501, productId: 51, slug: "ecobag-sabadin-lento-run-club", title: "Ecobag Sabadin", image: null, ydSku: "r9GciK7y" },
+  { variantId: 502, productId: 52, slug: "ecobag-espresso-yourself", title: "Ecobag Espresso Yourself", image: null, ydSku: "ESP1" },
+  { variantId: 503, productId: 53, slug: "ecobag-claramente", title: "Ecobag Claramente", image: null, ydSku: "CLA1" },
+];
+const tresCam = [{ title: CAM, quantity: 3 }];
+check("brinde: 3 camisetas e escolha válida → a escolhida", resolveGift(tresCam, ECOS, 503)?.variantId, 503);
+check("brinde: escolha inválida (não é ecobag disponível) → a padrão (Sabadin)", resolveGift(tresCam, ECOS, 999)?.variantId, 501);
+check("brinde: sem escolha → a padrão, mesmo fora da 1ª posição", resolveGift(tresCam, [ECOS[1], ECOS[0]], null)?.variantId, 501);
+check("brinde: padrão indisponível → a primeira da lista", resolveGift(tresCam, [ECOS[2], ECOS[1]], null)?.variantId, 503);
+check("brinde: 2 camisetas → sem direito, mesmo escolhendo", resolveGift([{ title: CAM, quantity: 2 }], ECOS, 502), null);
+check("brinde: moletom SALE não conta para o direito", resolveGift([{ title: CAM, quantity: 2 }, { title: "Moletom E07 Chess Dept. — Careca", quantity: 1, slug: "moletom-e07-chess-dept-careca" }], ECOS, 502), null);
+check("brinde: ecobags no carrinho não contam", resolveGift([{ title: CAM, quantity: 2 }, { title: "Ecobag Sabadin", quantity: 3 }], ECOS, 502), null);
+check("brinde: sem ecobag disponível → sem brinde", resolveGift(tresCam, [], 502), null);
 
 // Parcelas sem juros: 3x até R$ 199,99; 6x a partir de R$ 200 (decisão do dono, 15/12: o 6x só cabe na margem em pedido maior)
 check("parcelas: R$ 119,90 → 3x sem juros", installmentsFor(11990, painel), 3);

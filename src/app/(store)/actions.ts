@@ -22,7 +22,8 @@ import {
   isPaymentTestMode,
   pixPercentFor,
 } from "@/lib/infinitepay";
-import { GIFT, giftUnits, promoAt, quoteCart, type QuoteCoupon } from "@/lib/promo";
+import { GIFT, giftUnits, promoAt, quoteCart, resolveGift, type QuoteCoupon } from "@/lib/promo";
+import { queryGiftOptions } from "@/lib/catalog";
 import { sendOrderPendingEmail } from "@/lib/order-created-email";
 import { ensurePaymentLink, paymentLinkInput } from "@/lib/payment-link";
 import { promoNowServer } from "@/lib/promo-server";
@@ -90,6 +91,8 @@ const checkoutSchema = z.object({
     .min(1, "Seu carrinho está vazio.")
     .max(30),
   utm: z.record(z.string(), z.string().max(200)).optional(),
+  /** Ecobag escolhida como brinde (variação); o servidor confere com resolveGift. */
+  giftVariantId: z.number().int().positive().nullable().optional(),
   /** O que o cliente viu no resumo: se não bater com o cálculo do servidor, o pedido não é criado (a tela atualiza). */
   expected: z
     .object({
@@ -215,22 +218,25 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
 
   // Brinde (src/lib/promo.ts): a partir de N camisetas, a ecobag vai junto, de graça, no mesmo pacote da YouDraw.
   // Fica fora das contas: não entra na regra da fase (Leve 2, progressivo), no cupom, no Pix nem no link de pagamento.
+  // 24/12: a pessoa escolhe qual ecobag (resolveGift): só ecobag ativa, fora da SALE, com SKU da YouDraw; só com direito;
+  // uma só; escolha inválida ou sem escolha → a padrão.
   const giftLines: (typeof orderItems.$inferInsert)[] = [];
-  if (GIFT && giftUnits(lines.map((l) => ({ title: l.title, quantity: l.quantity, slug: slugOf.get(l.variantId ?? 0) }))) >= GIFT.minUnits) {
-    const g = await db.query.variants.findFirst({
-      where: and(eq(variants.ydSku, GIFT.ydSku), eq(variants.isActive, true)),
-      with: { product: { columns: { title: true, status: true }, with: { images: { columns: { url: true }, orderBy: (i, { asc }) => [asc(i.sortOrder), asc(i.id)], limit: 1 } } } },
-    });
-    if (g && (g.product.status === "active" || g.product.status === "unlisted")) {
+  let giftNote = "";
+  const linhasBrinde = lines.map((l) => ({ title: l.title, quantity: l.quantity, slug: slugOf.get(l.variantId ?? 0) }));
+  if (GIFT && giftUnits(linhasBrinde) >= GIFT.minUnits) {
+    const brinde = resolveGift(linhasBrinde, await queryGiftOptions(), data.giftVariantId ?? null);
+    const g = brinde ? await db.query.variants.findFirst({ where: and(eq(variants.id, brinde.variantId), eq(variants.isActive, true)) }) : null;
+    if (brinde && g?.ydSku) {
+      if (data.giftVariantId && data.giftVariantId !== brinde.variantId) giftNote = "brinde escolhido indisponível, foi a ecobag padrão";
       giftLines.push({
         orderId: 0,
         productId: g.productId,
         variantId: g.id,
-        title: `${g.product.title} (brinde)`,
+        title: `${brinde.title} (brinde)`,
         variantLabel: "Brinde",
         sku: g.sku,
         ydSku: g.ydSku,
-        imageUrl: g.product.images[0]?.url ?? GIFT.image,
+        imageUrl: brinde.image ?? GIFT.image,
         unitPriceCents: 0,
         quantity: 1,
         totalCents: 0,
@@ -272,6 +278,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     q.couponDropped ? "cupom não acumula com a promoção (valeu o maior desconto)" : "",
     pixPercent > 0 ? `Pix ${pixPercent}%: ${formatBRL(q.pixItemsCents + shipping)}` : "",
     giftLines.length ? `brinde: ${giftLines[0].title}` : "",
+    giftNote,
   ].filter(Boolean);
   await addEvent(
     order.id,

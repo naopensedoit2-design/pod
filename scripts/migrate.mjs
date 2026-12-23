@@ -742,6 +742,12 @@ async function reportResultado(sql) {
   console.log(
     `[resultado] pedidos ${pedidos.map((p) => `#${p.numero} ${brl(p.receitaCents)}/${p.fabricaCents == null ? "sem custo" : brl(p.fabricaCents)}`).join(" · ")}`,
   );
+  // Ecobags que podem ir de brinde (src/lib/catalog.ts, queryGiftOptions): ativas, com SKU da YouDraw e estoque
+  const ecos = await sql`
+    select p.slug, (select v.yd_sku from variants v where v.product_id = p.id and v.is_active and v.yd_sku is not null
+                     and (v.stock is null or v.stock > 0) order by v.sort_order, v.id limit 1) as sku
+    from products p where p.status = 'active' and p.title ilike 'ecobag%' order by p.sort_order, p.id`;
+  console.log(`[brinde] ecobags: ${ecos.map((e) => `${e.slug} ${e.sku ? `sku ${e.sku}` : "SEM SKU (fora do brinde)"}`).join(" · ") || "nenhuma"}`);
   // Anúncios: lotes manuais ainda no banco e dias reais da Meta por conta (src/lib/meta-spend.ts)
   const meta = await sql`
     select case when external_ref like 'lote:%' then 'lote' else split_part(external_ref, ':', 2) end as conta,

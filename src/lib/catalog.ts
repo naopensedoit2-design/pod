@@ -3,6 +3,9 @@ import { cacheLife, cacheTag } from "next/cache";
 import { and, asc, desc, eq, gt, ilike, isNotNull, ne, or, sql, type SQL, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { banners, categories, pages, productImages, products, variants } from "@/db/schema";
+import { variantLabel } from "./format";
+import { GIFT, type GiftOption } from "./promo";
+import { isSaleSlug } from "./sale";
 
 export type ProductCard = {
   id: number;
@@ -33,6 +36,7 @@ export type ListOptions = {
 };
 
 export { sortSizes } from "./sizes";
+import { sortSizes as sortSizesLocal } from "./sizes";
 
 type CardRow = typeof products.$inferSelect & {
   images: { url: string; alt: string; color: string }[];
@@ -248,4 +252,67 @@ export async function getCategorySlugs(): Promise<string[]> {
   cacheLife("max");
   const rows = await db.select({ slug: categories.slug }).from(categories).where(eq(categories.isActive, true));
   return rows.map((r) => r.slug);
+}
+
+/** Opção de compra rápida (sacola → "Complete o pedido"): uma variação por tamanho da primeira cor do produto. */
+export type QuickAddOption = { variantId: number; color: string; size: string; label: string; priceCents: number; stock: number | null };
+
+/** Variações ativas, por produto, para o "+" das sugestões da sacola: a primeira cor e os tamanhos dela, em ordem. */
+export async function getQuickAddOptions(productIds: number[]): Promise<Record<number, QuickAddOption[]>> {
+  "use cache";
+  cacheTag("products");
+  cacheLife("max");
+  if (!productIds.length) return {};
+  const rows = await db.query.products.findMany({
+    where: inArray(products.id, productIds),
+    columns: { id: true, priceCents: true },
+    with: { variants: { where: eq(variants.isActive, true), orderBy: [asc(variants.sortOrder), asc(variants.id)] } },
+  });
+  const out: Record<number, QuickAddOption[]> = {};
+  for (const p of rows) {
+    const cor = p.variants[0]?.option1 ?? "";
+    const daCor = p.variants.filter((v) => v.option1 === cor);
+    const ordem = sortSizesLocal(daCor.map((v) => v.option2));
+    out[p.id] = daCor
+      .sort((a, b) => ordem.indexOf(a.option2) - ordem.indexOf(b.option2))
+      .map((v) => ({
+        variantId: v.id,
+        color: v.option1,
+        size: v.option2,
+        label: variantLabel(v.option1, v.option2),
+        priceCents: v.priceCents ?? p.priceCents,
+        stock: v.stock,
+      }));
+  }
+  return out;
+}
+
+/** Ecobags que podem ir de brinde, sem cache (o servidor confere na hora do pedido). Uma opção por produto (a 1ª variação). */
+export async function queryGiftOptions(): Promise<GiftOption[]> {
+  const rows = await db.query.products.findMany({
+    where: and(eq(products.status, "active"), ilike(products.title, "ecobag%")),
+    orderBy: [asc(products.sortOrder), asc(products.id)],
+    columns: { id: true, slug: true, title: true },
+    with: {
+      images: { columns: { url: true }, orderBy: [asc(productImages.sortOrder), asc(productImages.id)], limit: 1 },
+      variants: { where: and(eq(variants.isActive, true), isNotNull(variants.ydSku)), orderBy: [asc(variants.sortOrder), asc(variants.id)] },
+    },
+  });
+  const out: GiftOption[] = [];
+  for (const p of rows) {
+    if (isSaleSlug(p.slug)) continue;
+    const v = p.variants.find((x) => x.ydSku && (x.stock === null || x.stock > 0));
+    if (!v?.ydSku) continue;
+    out.push({ variantId: v.id, productId: p.id, slug: p.slug, title: p.title.split(" — ")[0].trim(), image: p.images[0]?.url ?? null, ydSku: v.ydSku });
+  }
+  // a padrão (GIFT.ydSku) primeiro
+  return out.sort((a, b) => Number(b.ydSku === GIFT?.ydSku) - Number(a.ydSku === GIFT?.ydSku));
+}
+
+/** O mesmo, em cache (tag "products"), para a sacola e o checkout. */
+export async function getGiftOptions(): Promise<GiftOption[]> {
+  "use cache";
+  cacheTag("products");
+  cacheLife("max");
+  return queryGiftOptions();
 }
