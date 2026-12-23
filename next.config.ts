@@ -35,6 +35,10 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // 24/12: a conta Hobby estourou o limite grátis de Image Optimization (transformação nova volta 402 e a foto quebra).
+    // Nada é transformado: os originais de /public/products já são WebP de ~1500 px e 70 a 160 KB. As opções abaixo
+    // ficam para quando voltar a otimizar (tirar esta linha).
+    unoptimized: true,
     // Fotos de produto: 75 nas grades, miniaturas e fotos secundárias; 90 só na foto principal da página do produto.
     qualities: [75, 90],
     // Poucas larguras (23/12, a conta Hobby chegou a 96% das transformações): cada largura a mais é uma transformação a
