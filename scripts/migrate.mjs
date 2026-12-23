@@ -1795,6 +1795,43 @@ async function applyHeroV2(sql) {
 }
 
 /**
+ * Seis ecobags novas (dono, 23/12/2026: "Publica na loja as seis ecobags novas por R$ 69,90 cada"). Dados em
+ * src/data/ecobags-verao.json, fotos de frente e verso em product-photos.json. Acessórios, sem "de", em Lançamentos. Uma vez.
+ */
+async function applyEcobagsVerao(sql) {
+  const id = "product:ecobags-verao:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const prods = JSON.parse(readFileSync(new URL("../src/data/ecobags-verao.json", import.meta.url), "utf8"));
+  const photos = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"));
+  await sql.begin(async (tx) => {
+    const [cat] = await tx`select id from categories where slug = 'acessorios' order by id limit 1`;
+    if (!cat) throw new Error("categoria Acessórios não encontrada");
+    for (const p of prods) {
+      const [ja] = await tx`select slug from products where yd_product_id = ${p.yd} limit 1`;
+      if (ja) {
+        console.log(`[migrate] ecobag já existia, não mexi: /produto/${ja.slug}.`);
+        continue;
+      }
+      const slug = await uniqueSlug(tx, p.title);
+      const [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                              values (${p.title}, ${slug}, ${p.desc}, ${cat.id}, 'active', ${p.price}, null, true, ${p.yd}, now(), 'Cor', 'Tamanho') returning id`;
+      for (const [i, [color, hex, size, sku, cost]] of p.rows.entries()) {
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      }
+      const ph = photos[p.yd];
+      for (const [i, img] of ph.images.entries()) {
+        await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt}, ${img.color}, ${i})`;
+      }
+      await tx`insert into data_patches (id) values (${`product-photos:${p.yd}:${ph.version}`}), (${"price:10990:" + prod.id}) on conflict do nothing`;
+      console.log(`[migrate] ecobag nova: /produto/${slug} (R$ ${(p.price / 100).toFixed(2)}, ${ph.images.length} fotos).`);
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
+/**
  * Slide da ecobag de brinde (Gestor, 16/12/2026: "um banner no lugar do Plano de Sábado"). Desativa o slide do Plano de
  * Sábado (sem apagar) e põe a ecobag no 2º lugar. Arte em design/banners/modelos-v1/ecobag.js; o título vira o alt. Uma vez.
  */
@@ -2018,6 +2055,7 @@ try {
   await safeStep("dopamine-off-white-v2", () => applyDopamineOffWhiteV2(sql));
   await safeStep("clubs-c12", () => applyClubsC12(sql));
   await safeStep("lancamentos-c16", () => applyLancamentosC16(sql));
+  await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
   await applyProductPhotos(sql);
   await applyProductFixes(sql);

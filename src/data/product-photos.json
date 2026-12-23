@@ -2674,5 +2674,95 @@
     "alt": "Ecobag Espresso Yourself, zoom do logo do verso no tecido"
    }
   ]
+ },
+ "d64a4c99-9e9e-41c7-b130-3d4df5cf6325": {
+  "version": "eco-v1",
+  "images": [
+   {
+    "url": "/products/eco/v3/ecobag-beach-club-1-frente.webp",
+    "color": "",
+    "alt": "Ecobag Beach Club — LENTO, bege, frente com o selo Lento Beach Club em vermelho e azul"
+   },
+   {
+    "url": "/products/eco/v3/ecobag-beach-club-2-verso.webp",
+    "color": "",
+    "alt": "Ecobag Beach Club — LENTO, bege, verso com o logo Lento Social Club em azul"
+   }
+  ]
+ },
+ "b74fe8c8-754a-4d44-87d5-003064b87315": {
+  "version": "eco-v1",
+  "images": [
+   {
+    "url": "/products/eco/v3/ecobag-caipirinha-1-frente.webp",
+    "color": "",
+    "alt": "Ecobag Caipirinha Social Club — LENTO, bege, frente com o copo de caipirinha ilustrado"
+   },
+   {
+    "url": "/products/eco/v3/ecobag-caipirinha-2-verso.webp",
+    "color": "",
+    "alt": "Ecobag Caipirinha Social Club — LENTO, bege, verso com o logo Lento em verde"
+   }
+  ]
+ },
+ "23b0f3d5-4acb-40e9-8d4d-b27eefe91dd2": {
+  "version": "eco-v1",
+  "images": [
+   {
+    "url": "/products/eco/v3/ecobag-manga-rosa-1-frente.webp",
+    "color": "",
+    "alt": "Ecobag Manga Rosa — LENTO, bege, frente com três mangas em ilustração botânica"
+   },
+   {
+    "url": "/products/eco/v3/ecobag-manga-rosa-2-verso.webp",
+    "color": "",
+    "alt": "Ecobag Manga Rosa — LENTO, bege, verso com o logo Lento Social Club em vinho"
+   }
+  ]
+ },
+ "0c27006e-2c00-4c7b-b6f9-fe587cfa6ee7": {
+  "version": "eco-v1",
+  "images": [
+   {
+    "url": "/products/eco/v3/ecobag-go-slow-1-frente.webp",
+    "color": "",
+    "alt": "Ecobag Go Slow — LENTO, bege, frente com GO SLOW em vermelho e azul"
+   },
+   {
+    "url": "/products/eco/v3/ecobag-go-slow-2-verso.webp",
+    "color": "",
+    "alt": "Ecobag Go Slow — LENTO, bege, verso com o logo Lento Crew"
+   }
+  ]
+ },
+ "b2790c17-c087-46ba-8e79-c6a8a14a5719": {
+  "version": "eco-v1",
+  "images": [
+   {
+    "url": "/products/eco/v3/ecobag-long-coffee-1-frente.webp",
+    "color": "",
+    "alt": "Ecobag Long Coffee Zero Hurry — LENTO, bege, frente com LONG COFFEE ZERO HURRY e a rede entre coqueiros"
+   },
+   {
+    "url": "/products/eco/v3/ecobag-long-coffee-2-verso.webp",
+    "color": "",
+    "alt": "Ecobag Long Coffee Zero Hurry — LENTO, bege, verso com o logo Lento Social Club em vermelho e azul"
+   }
+  ]
+ },
+ "5b7825e6-a079-455a-a8d5-57ecc6effddf": {
+  "version": "eco-v1",
+  "images": [
+   {
+    "url": "/products/eco/v3/ecobag-nap-club-1-frente.webp",
+    "color": "",
+    "alt": "Ecobag Nap Club — LENTO, bege, frente com a rede do Lento Nap Club"
+   },
+   {
+    "url": "/products/eco/v3/ecobag-nap-club-2-verso.webp",
+    "color": "",
+    "alt": "Ecobag Nap Club — LENTO, bege, verso com a etiqueta Lento Dept. em vermelho"
+   }
+  ]
  }
 }
