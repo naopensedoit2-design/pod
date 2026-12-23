@@ -937,9 +937,10 @@ export function CheckoutForm({
                 <BundleProgress label={promo.label} rule={promo.bundle} bundle={q.bundle} />
               </div>
             )}
-            <GiftNote lines={lines} options={giftOptions} className="border-t px-4 py-2" />
           </details>
         )}
+        {/* Celular: o brinde fica à vista (fora do resumo recolhido), com a escolha da ecobag */}
+        <GiftNote lines={lines} options={giftOptions} className="lg:hidden" />
 
         {/* ── Etapa 1: seus dados ─────────────────────────────────────────────── */}
         <section id="etapa-1" aria-label="1. Seus dados" className="scroll-mt-4 border-t border-neutral-200 pt-4">
