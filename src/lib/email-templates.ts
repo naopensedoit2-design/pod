@@ -4,6 +4,7 @@ import type { CheckoutLeadItem, Order, OrderItem } from "@/db/schema";
 import { deliveryPromiseText, formatBRL, whatsappHref } from "./format";
 import { linkPesquisa, PESQUISA_OPCOES, type PosVendaConfig } from "./pos-venda";
 import { orderDiscountLabel } from "./promo";
+import { RECESS_END, RECESS_TEXT_ORDER, recessAppliesToOrder } from "./recess";
 import type { StoreSettings } from "./settings-schema";
 
 const esc = (s: string | null | undefined) =>
@@ -75,12 +76,19 @@ function address(order: Order) {
   return `<p style="color:#555;font-size:14px;margin:0"><strong style="color:#111">Entrega</strong><br>${esc(order.name)}<br>${esc(order.street)}, ${esc(order.streetNumber)}${order.complement ? ` — ${esc(order.complement)}` : ""}<br>${esc(order.neighborhood)} · ${esc(order.city)}/${esc(order.state)} · CEP ${esc(order.cep)}</p>`;
 }
 
+/** Aviso da pausa de fim de ano nos e-mails de antes do envio; vazio fora da pausa ou quando não vale para o pedido. */
+function recessLine(order: Order, margin: string) {
+  if (Date.now() >= RECESS_END || !recessAppliesToOrder(order)) return "";
+  return `<p style="color:#555;font-size:14px;margin:${margin}">${RECESS_TEXT_ORDER}</p>`;
+}
+
 export function orderPaidEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[]) {
   const first = order.name.split(" ")[0];
   const body = `<h1 style="font-size:22px;margin:8px 0 12px">Pagamento aprovado, ${esc(first)}!</h1>
 <p>Seu pedido <strong>#${order.number}</strong> foi confirmado. Sua peça já está sendo preparada com cuidado e você recebe o código de rastreio assim que for enviada.</p>
 ${itemsTable(items, order)}
 ${address(order)}
+${recessLine(order, "12px 0 0")}
 ${button(`${baseUrl}/pedido/${order.token}`, "Acompanhar pedido", settings.theme.button)}
 <p style="color:#777;font-size:13px">Dúvidas? Responda este e-mail${settings.company.whatsapp ? " ou chame no WhatsApp" : ""}.</p>`;
   return { subject: `Pedido #${order.number} confirmado ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido confirmado", body, `Oi! Sou cliente, pedido #${order.number}, tenho uma dúvida sobre a entrega.`) };
@@ -141,6 +149,7 @@ ${pixLinha}
 ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
 <p style="font-size:14px">No Pix, a InfinitePay manda um código no WhatsApp do celular cadastrado para confirmar. Deixe o celular por perto.</p>
 ${prazo ? `<p style="font-size:14px">Chega em ${esc(prazo)}, contados a partir da confirmação do pagamento.</p>` : ""}
+${recessLine(order, "0 0 14px")}
 <p style="font-size:14px">Ficou com alguma dúvida? É só responder este e-mail${wa ? ` ou <a href="${esc(wa)}" style="color:#111">chamar no WhatsApp</a>` : ""}.</p>
 <p style="color:#777;font-size:13px">Se você já pagou, pode ignorar este e-mail.</p>`;
   return {
@@ -202,6 +211,7 @@ ${order.shippingCents ? summaryLine("Frete", formatBRL(order.shippingCents)) : s
 ${totais}
 ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
 ${lista}
+${recessLine(order, "4px 0 0")}
 <p style="color:#555;font-size:14px;margin:14px 0 0">Compra segura pela InfinitePay.</p>
 <p style="color:#555;font-size:14px;margin:8px 0 0">Já pagou? Pode ignorar este e-mail: a confirmação chega em instantes.</p>
 <p style="color:#555;font-size:14px;margin:8px 0 0">Dúvidas? Responda este e-mail${wa ? ` ou <a href="${wa}" style="color:#111">chame no WhatsApp</a>` : ""}.</p>`;

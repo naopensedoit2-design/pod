@@ -1,5 +1,7 @@
 import { canonicalTrackingUrl, isJtTracking } from "@/lib/tracking-url";
 import { CopyCode } from "@/components/store/copy-code";
+import { RecessNote } from "@/components/store/recess-note";
+import { recessAppliesToOrder } from "@/lib/recess";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -266,6 +268,7 @@ async function OrderContent({
             CEP {formatCep(order.cep)}
           </p>
           {prazo && <p className="mt-2 text-neutral-500">Prazo estimado: {prazo} após a aprovação.</p>}
+          {recessAppliesToOrder(order) && <RecessNote order className="mt-1" />}
         </div>
         <div>
           <h2 className="font-wide mb-2 text-xs font-bold tracking-[0.16em] uppercase">Pagamento</h2>
