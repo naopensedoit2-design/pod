@@ -8,7 +8,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { seedFreshDatabase } from "./seed-data.mjs";
 import { buildImport, importBlocker, productPhotosFor, slugify } from "./catalog-sync.mjs";
-import { marcarInicioDosPassos, paradaNoCheckout } from "../src/lib/growth-queries.mjs";
+import { despesasPorCategoria, marcarInicioDosPassos, paradaNoCheckout, pedidosPagosResultado } from "../src/lib/growth-queries.mjs";
 
 /**
  * Aplica as fotos (e cores das bolinhas) de src/data/product-photos.json aos produtos importados
@@ -720,6 +720,29 @@ async function reportPedidos(sql) {
   for (const [dia, t] of Object.entries(porDia)) console.log(`[funil-dia] ${dia}: ${linhaEtapas(t)}`);
 }
 
+/**
+ * Resultado desde o início no log do build (o mesmo do topo de /admin/despesas, src/lib/breakeven.ts), sem dado pessoal:
+ * número do pedido, valor pago e custo da fábrica. Imposto + taxa do Pix ESTIMADO em 7% (mesma constante de breakeven.ts).
+ */
+async function reportResultado(sql) {
+  const pedidos = await pedidosPagosResultado(sql);
+  const cats = await despesasPorCategoria(sql);
+  const brl = (c) => `${c < 0 ? "-" : ""}${(Math.abs(c) / 100).toFixed(2).replace(".", ",")}`;
+  const receita = pedidos.reduce((s, p) => s + p.receitaCents, 0);
+  const fabrica = pedidos.reduce((s, p) => s + (p.fabricaCents ?? 0), 0);
+  const imposto = Math.round((receita * 7) / 100);
+  const sobrou = receita - fabrica - imposto;
+  const despesas = cats.reduce((s, c) => s + c.cents, 0);
+  const pct = despesas > 0 ? Math.max(0, Math.min(100, Math.floor((Math.max(0, sobrou) / despesas) * 100))) : 100;
+  console.log(
+    `[resultado] pedidos ${pedidos.map((p) => `#${p.numero} ${brl(p.receitaCents)}/${p.fabricaCents == null ? "sem custo" : brl(p.fabricaCents)}`).join(" · ")}`,
+  );
+  console.log(
+    `[resultado] receita ${brl(receita)} · fábrica ${brl(fabrica)} · imposto e taxa (7%, estimado) ${brl(imposto)} · sobrou ${brl(sobrou)}` +
+      ` · despesas ${brl(despesas)} (${cats.map((c) => `${c.categoria} ${brl(c.cents)}`).join(", ")}) · resultado ${brl(sobrou - despesas)} · ${pct}% do caminho`,
+  );
+}
+
 /** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).
  *  Conferido na Meta em 08/12/2026: 02/12 40,39 · 03/12 44,52 · 04/12 31,33 · 05/12 1,80 = R$ 118,04.
  *  Recibos de pagamento e Pix de saldo da Meta não são custo da LENTO (misturam a ECL; Pix é crédito). */
@@ -975,6 +998,37 @@ async function applySaleMoletonsDe(sql) {
     await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
   });
   console.log(`[migrate] SALE de/por: ${feitos.join(" · ")}.`);
+}
+
+/**
+ * Despesas atualizadas (23/12, pedido do dono): a importação diária da Meta está parada (falta META_ADS_ACCESS_TOKEN na
+ * Vercel), então os anúncios da LENTO de 06/12 a 23/12 entram em 2 lotes. Só campanhas da LENTO (nunca ECL nem Luminar).
+ * - 06 a 18/12: R$ 107,74 (total conferido da LENTO até 18/12 = R$ 225,78, menos os R$ 118,04 de 02 a 05/12 já lançados).
+ * - 19 a 23/12: R$ 37,86 (por diferença; conferir na Meta).
+ * Total de anúncios da LENTO: R$ 263,64. Quando a importação diária voltar, troque os lotes pelos dias. Uma vez.
+ */
+async function applyDespesasAtualizacao2312(sql) {
+  const id = "despesas:atualizacao-23-12:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const lotes = [
+    ["2026-12-18", 10774, "Anúncios Meta (LENTO), 06 a 18/12, soma por campanha", "lote:lento:2026-12-06_18"],
+    ["2026-12-23", 3786, "Anúncios Meta (LENTO), 19 a 23/12, soma por diferença; conferir na Meta", "lote:lento:2026-12-19_23"],
+  ];
+  let n = 0;
+  await sql.begin(async (tx) => {
+    for (const [day, cents, description, ref] of lotes) {
+      const r = await tx`insert into expenses (date, category, description, amount_cents, recurrence, source, external_ref)
+                         values (${`${day}T12:00:00-03:00`}, 'anuncios', ${description}, ${cents}, 'unica', 'manual', ${ref})
+                         on conflict (external_ref) do nothing returning id`;
+      n += r.length;
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+  const [t] = await sql`select coalesce(sum(amount_cents), 0)::int as total,
+                               coalesce(sum(amount_cents) filter (where category = 'anuncios'), 0)::int as anuncios from expenses`;
+  const brl = (c) => (c / 100).toFixed(2).replace(".", ",");
+  console.log(`[migrate] despesas 23/12: ${n} lote(s) de anúncios lançado(s); anúncios R$ ${brl(t.anuncios)}, total R$ ${brl(t.total)}.`);
 }
 
 /** Camiseta Plano de Sábado (19/12, aprovado pelo dono): sai o "de R$ 179,90" riscado; fica só R$ 119,90. Uma vez. */
@@ -1973,6 +2027,7 @@ try {
   await safeStep("e01-texture-sem-de", () => applyE01TextureSemDe(sql));
   await safeStep("plano-de-sabado-sem-de", () => applyPlanoDeSabadoSemDe(sql));
   await safeStep("sale-moletons", () => applySaleMoletons(sql));
+  await safeStep("despesas-23-12", () => applyDespesasAtualizacao2312(sql));
   await safeStep("sale-moletons-de", () => applySaleMoletonsDe(sql));
   await safeStep("c15-sem-de", () => applyC15SemDe(sql));
   await safeStep("c15-novos", () => applyC15Novos(sql));
@@ -1999,6 +2054,7 @@ try {
   await safeStep("checkout-passos", () => marcarInicioDosPassos(sql));
   await safeStep("funil", () => reportFunil(sql));
   await safeStep("pedidos", () => reportPedidos(sql));
+  await safeStep("resultado", () => reportResultado(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

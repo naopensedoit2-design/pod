@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { and, desc, eq, gte, lt, sql } from "drizzle-orm";
-import { db } from "@/db";
+import { db, sqlClient } from "@/db";
 import { expenses, orders, type Expense } from "@/db/schema";
 import { ActionButton } from "@/components/admin/action-button";
 import { ActionForm } from "@/components/admin/form-state";
 import { Card, Field, PageHeader, Pill, inputClass } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
+import { calcularResultado } from "@/lib/breakeven";
 import { centsToInput, formatBRL } from "@/lib/format";
+import { despesasPorCategoria, pedidosPagosResultado } from "@/lib/growth-queries.mjs";
 import { deleteExpenseAction, saveExpenseAction } from "./actions";
+import { ResultadoEquilibrio } from "./resultado";
 
 export const metadata: Metadata = { title: "Despesas" };
 
@@ -55,7 +59,11 @@ function ExpenseFields({ e }: { e?: Expense }) {
 }
 
 export default async function ExpensesPage({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {
+  await requireAdmin();
   const { mes } = await searchParams;
+  // Resultado desde o início (bloco do topo): pedidos pagos (mesmo critério de /admin/crescimento) e todas as despesas
+  const [pagos, categorias] = await Promise.all([pedidosPagosResultado(sqlClient), despesasPorCategoria(sqlClient)]);
+  const resultado = calcularResultado(pagos, categorias.reduce((s, c) => s + c.cents, 0));
   const now = new Date();
   const [y, m] = /^\d{4}-\d{2}$/.test(mes ?? "") ? mes!.split("-").map(Number) : [Number(ymd(now).slice(0, 4)), Number(ymd(now).slice(5, 7))];
   const start = new Date(`${y}-${String(m).padStart(2, "0")}-01T00:00:00-03:00`);
@@ -70,12 +78,20 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
   });
   const [sales] = await db
     .select({
-      revenue: sql<number>`coalesce(sum(${orders.totalCents}), 0)::int`,
+      revenue: sql<number>`coalesce(sum(coalesce(${orders.paidAmountCents}, ${orders.totalCents})), 0)::int`,
       production: sql<number>`coalesce(sum(${orders.ydCostCents}), 0)::int`,
       count: sql<number>`count(*)::int`,
     })
     .from(orders)
-    .where(and(eq(orders.paymentStatus, "paid"), gte(orders.createdAt, start), lt(orders.createdAt, end)));
+    .where(
+      and(
+        eq(orders.paymentStatus, "paid"),
+        gte(orders.createdAt, start),
+        lt(orders.createdAt, end),
+        // mesmo critério do resultado do topo e de /admin/crescimento: fora os pedidos de teste
+        sql`${orders.paymentProvider} <> 'teste' and coalesce(nullif(lower(${orders.utm}->>'utm_source'), ''), 'sem-utm') <> 'teste'`,
+      ),
+    );
 
   const total = rows.reduce((a, r) => a + r.amountCents, 0);
   const byCat = Object.entries(
@@ -87,8 +103,10 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
     <>
       <PageHeader
         title="Despesas e resultado"
-        description="Gastos do negócio e o resultado do mês: vendas pagas − custo de produção na YouDraw − despesas. O gasto com anúncios da Meta entra sozinho todo dia."
+        description="Quanto já foi gasto, quanto as vendas já devolveram e quanto falta para empatar. Embaixo, as despesas mês a mês."
       />
+      <ResultadoEquilibrio r={resultado} pedidos={pagos} categorias={categorias} nomeCategoria={CATS} />
+      <h2 className="mb-3 text-lg font-semibold text-neutral-900">Mês a mês</h2>
       <div className="mb-4 flex items-center gap-3 text-sm">
         <a href={`?mes=${prev}`} className="rounded border px-3 py-1">←</a>
         <span className="font-semibold capitalize">{label}</span>
@@ -120,6 +138,12 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
           </ul>
         </Card>
       )}
+      <div className="mt-4 space-y-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+        <p>
+          <strong>Anúncios lançados em lotes (06/12 a 23/12).</strong> Quando a importação diária da Meta voltar (precisa do token), troque os lotes pelos dias.
+        </p>
+        <p>O valor do plano Higgsfield está a confirmar.</p>
+      </div>
       <div className="mt-4 space-y-4">
         <Card title="Nova despesa">
           <ActionForm action={saveExpenseAction} submitLabel="Registrar" resetOnSuccess>

@@ -198,3 +198,35 @@ export async function ultimosPedidos(sql, { limite = 10 } = {}) {
     teste: Boolean(l.teste),
   }));
 }
+
+/**
+ * Todos os pedidos PAGOS desde o início, para o "Resultado e ponto de equilíbrio" (painel Despesas). Mesmo critério de
+ * /admin/crescimento (pagamento confirmado, fora os pedidos de teste e a origem "teste"). Sem dado pessoal: id, número, data
+ * do pagamento, o que o cliente pagou (valor pago, senão o total) e o custo da fábrica (null quando ainda não há).
+ * @param {import("postgres").Sql} sql
+ * @returns {Promise<{ id: number, numero: number, pagoEm: Date | null, receitaCents: number, fabricaCents: number | null }[]>}
+ */
+export async function pedidosPagosResultado(sql) {
+  const linhas = await sql`
+    select o.id, o.number, o.paid_at, coalesce(o.paid_amount_cents, o.total_cents)::int as receita, o.yd_cost_cents
+    from orders o
+    where o.payment_status = 'paid' and ${contaPedido(sql)}
+    order by coalesce(o.paid_at, o.created_at), o.id`;
+  return linhas.map((l) => ({
+    id: l.id,
+    numero: l.number,
+    pagoEm: comoData(l.paid_at),
+    receitaCents: Number(l.receita),
+    fabricaCents: l.yd_cost_cents == null ? null : Number(l.yd_cost_cents),
+  }));
+}
+
+/**
+ * Despesas desde o início, por categoria (centavos), da maior para a menor.
+ * @param {import("postgres").Sql} sql
+ * @returns {Promise<{ categoria: string, cents: number }[]>}
+ */
+export async function despesasPorCategoria(sql) {
+  const linhas = await sql`select category, coalesce(sum(amount_cents), 0)::bigint as cents from expenses group by 1 order by 2 desc, 1`;
+  return linhas.map((l) => ({ categoria: l.category, cents: Number(l.cents) }));
+}

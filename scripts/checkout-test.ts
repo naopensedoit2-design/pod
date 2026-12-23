@@ -5,6 +5,7 @@ import { strict as assert } from "node:assert";
 import type { Order, OrderItem } from "../src/db/schema";
 import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminder2Email, paymentReminderEmail } from "../src/lib/email-templates";
 import { isReminder2Due, REMINDER2 } from "../src/lib/payment-reminder";
+import { calcularResultado, pedidosParaEmpatar, IMPOSTO_E_TAXA_PCT, MARGEM_POR_PEDIDO_CENTS } from "../src/lib/breakeven";
 import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
 import { createCheckoutLink } from "../src/lib/infinitepay";
@@ -263,6 +264,25 @@ const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof payme
   check("lembrete 2: prazo igual ao da loja", t.includes("Chega em até 12 dias úteis"), true);
   check("lembrete 2: dúvida → responder ou WhatsApp", [t.includes("É só responder este e-mail ou chamar no WhatsApp"), m.html.includes("wa.me/5511900000000")], [true, true]);
   check("lembrete 2: sem cupom, sem urgência, sem palavra proibida", [/cupom/i.test(t), URGENCY.test(t), FORBIDDEN.test(t)], [false, false, false]);
+}
+
+// --- Resultado e ponto de equilíbrio (painel Despesas, 23/12): números de referência do dono
+{
+  // receitas reais dos 3 pedidos pagos; a fábrica por pedido é fictícia, só a soma (R$ 311,37) é a de referência
+  const pedidos = [
+    { id: 3, numero: 1003, pagoEm: null, receitaCents: 12644, fabricaCents: 8400 },
+    { id: 4, numero: 1004, pagoEm: null, receitaCents: 9592, fabricaCents: 6037 },
+    { id: 19, numero: 1019, pagoEm: null, receitaCents: 25899, fabricaCents: 16700 },
+  ];
+  const r = calcularResultado(pedidos, 37364);
+  check("resultado: imposto + taxa estimados = 7%, margem por pedido R$ 70", [IMPOSTO_E_TAXA_PCT, MARGEM_POR_PEDIDO_CENTS], [7, 7000]);
+  check("resultado: receita, fábrica, imposto, sobrou", [r.receitaCents, r.fabricaCents, r.impostoCents, r.sobrouCents], [48135, 31137, 3369, 13629]);
+  check("resultado: despesas, resultado, falta, % do caminho", [r.despesasCents, r.resultadoCents, r.faltaCents, r.progressoPct], [37364, -23735, 23735, 36]);
+  check("resultado: pedidos que faltam (sem anúncio, R$ 30, R$ 60)", [0, 3000, 6000].map((a) => pedidosParaEmpatar(r.faltaCents, a)), [4, 6, 24]);
+  check("resultado: anúncio maior que a margem → nunca empata", [pedidosParaEmpatar(r.faltaCents, 7000), pedidosParaEmpatar(r.faltaCents, 9000)], [null, null]);
+  check("resultado: já empatou → 0 pedidos e 100%", [pedidosParaEmpatar(0, 3000), calcularResultado(pedidos, 10000).progressoPct, calcularResultado(pedidos, 10000).faltaCents], [0, 100, 0]);
+  const semCusto = calcularResultado([...pedidos, { id: 20, numero: 1020, pagoEm: null, receitaCents: 20382, fabricaCents: null }], 37364);
+  check("resultado: pedido pago sem custo da fábrica é listado (não some zero calado)", semCusto.semCustoFabrica, [1020]);
 }
 
 // --- CPF primeiro (18/12): ordem da etapa 1, máscara, validação e quando e-mail, nome e celular aparecem
