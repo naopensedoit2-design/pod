@@ -737,6 +737,13 @@ async function reportResultado(sql) {
   console.log(
     `[resultado] pedidos ${pedidos.map((p) => `#${p.numero} ${brl(p.receitaCents)}/${p.fabricaCents == null ? "sem custo" : brl(p.fabricaCents)}`).join(" · ")}`,
   );
+  // Anúncios: lotes manuais ainda no banco e dias reais da Meta por conta (src/lib/meta-spend.ts)
+  const meta = await sql`
+    select case when external_ref like 'lote:%' then 'lote' else split_part(external_ref, ':', 2) end as conta,
+           count(*)::int as n, coalesce(sum(amount_cents), 0)::int as cents,
+           to_char(min(date) at time zone 'America/Sao_Paulo', 'DD/MM') as de, to_char(max(date) at time zone 'America/Sao_Paulo', 'DD/MM') as ate
+    from expenses where category = 'anuncios' and (external_ref like 'lote:%' or external_ref like 'meta:%') group by 1 order by 1`;
+  console.log(`[meta-gastos] no banco: ${meta.map((m) => `${m.conta === "lote" ? "lotes" : `conta ${m.conta}`} ${m.n} linha(s) ${brl(m.cents)} (${m.de} a ${m.ate})`).join(" · ") || "nada"}`);
   console.log(
     `[resultado] receita ${brl(receita)} · fábrica ${brl(fabrica)} · imposto e taxa (7%, estimado) ${brl(imposto)} · sobrou ${brl(sobrou)}` +
       ` · despesas ${brl(despesas)} (${cats.map((c) => `${c.categoria} ${brl(c.cents)}`).join(", ")}) · resultado ${brl(sobrou - despesas)} · ${pct}% do caminho`,

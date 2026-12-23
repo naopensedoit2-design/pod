@@ -10,6 +10,7 @@ import { arrivals, initialState, isTestOrder, markAllSeen, markSeen, nextDelayMs
 import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
 import { createCheckoutLink } from "../src/lib/infinitepay";
+import { isLentoCampaign, metaAccountIds, parseLote, planMetaSwap, readAccountSpend } from "../src/lib/meta-spend";
 import { posVendaConfig } from "../src/lib/pos-venda";
 import { CHECKOUT_STEPS, CHECKOUT_STEP_TYPES, STEP_PAGAR, stepOfField, stepsFromForm } from "../src/lib/checkout-steps.mjs";
 import { comoData } from "../src/lib/growth-queries.mjs";
@@ -369,6 +370,63 @@ void (async () => {
   } finally {
     globalThis.fetch = realFetch;
   }
+
+  // --- gasto da Meta (23/12): duas contas, paginação, só LENTO, troca segura dos lotes (respostas simuladas, sem rede)
+  check("meta: contas fixas + env, sem repetir", [
+    metaAccountIds({}),
+    metaAccountIds({ META_AD_ACCOUNT_ID: "act_2217387879164974" }),
+    metaAccountIds({ META_AD_ACCOUNT_IDS: "999888777, 3765004703782009 ,abc" }),
+  ], [
+    ["3765004703782009", "2217387879164974"],
+    ["3765004703782009", "2217387879164974"],
+    ["3765004703782009", "2217387879164974", "999888777"],
+  ]);
+  check("meta: só campanhas LENTO (qualquer caixa), nunca ECL nem Luminar", [
+    "LENTO | Frio | Carrinho", "Lento Vendas Claude Duet 20DEZ26", "lento remarketing", "ECL | Casamentos", "ECL + LENTO teste", "Luminar | Leads", "Eu Casei de Lafer | Noivas", "", null,
+  ].map((n) => isLentoCampaign(n)), [true, true, true, false, false, false, false, false, false]);
+
+  const range = { since: "2026-12-02", until: "2026-12-23" };
+  const resp = (data: unknown[], next?: string) => new Response(JSON.stringify({ data, ...(next ? { paging: { next } } : {}) }), { status: 200 });
+  const linha = (campaign_name: string, date_start: string, spend: string) => ({ campaign_name, date_start, spend, account_currency: "BRL" });
+  const pedidas: string[] = [];
+  const fakeFetch = (respostas: Record<string, () => Response>) => (async (url: string, init: { headers: Record<string, string> }) => {
+    pedidas.push(url);
+    if (init.headers.Authorization !== "Bearer TOKEN-FALSO") return new Response("{}", { status: 400 });
+    const conta = /act_(\d+)/.exec(url)?.[1] ?? "";
+    const pagina = new URL(url).searchParams.get("after") ?? "1";
+    return (respostas[`${conta}:${pagina}`] ?? (() => new Response(JSON.stringify({ error: { message: "sem acesso" } }), { status: 403 })))();
+  });
+  const antiga = "3765004703782009";
+  const nova = "2217387879164974";
+  const ok = fakeFetch({
+    [`${antiga}:1`]: () => resp([linha("LENTO | Frio", "2026-12-02", "40.39"), linha("ECL | Casamentos", "2026-12-02", "99.00"), linha("Luminar | Leads", "2026-12-07", "50.00")], `https://graph.facebook.com/act_${antiga}/insights?after=2`),
+    [`${antiga}:2`]: () => resp([linha("LENTO | Frio", "2026-12-10", "60.00"), linha("lento quente", "2026-12-10", "15.75")]),
+    [`${nova}:1`]: () => resp([linha("LENTO Vendas Claude Duet 20DEZ26", "2026-12-20", "7.37"), linha("LENTO | Remarketing", "2026-12-22", "20.00")]),
+  });
+  const rA = await readAccountSpend(antiga, range, "TOKEN-FALSO", ok);
+  const rN = await readAccountSpend(nova, range, "TOKEN-FALSO", ok);
+  check("meta: conta antiga com 2 páginas, sem ECL nem Luminar", [rA.ok, [...rA.days]], [true, [["2026-12-02", 4039], ["2026-12-10", 7575]]]);
+  check("meta: conta nova lida", [rN.ok, rN.currency, [...rN.days]], [true, "BRL", [["2026-12-20", 737], ["2026-12-22", 2000]]]);
+  check("meta: janela por time_range (não last_7d) e o token só no cabeçalho", [pedidas[0].includes("time_range"), pedidas.some((u) => u.includes("last_7d")), pedidas.some((u) => u.includes("TOKEN-FALSO"))], [true, false, false]);
+
+  const lotes = [parseLote("lote:lento:2026-12-06_18", 10774)!, parseLote("lote:lento:2026-12-19_23", 3786)!];
+  check("meta: lote lido do external_ref", lotes[0], { ref: "lote:lento:2026-12-06_18", cents: 10774, from: "2026-12-06", to: "2026-12-18" });
+  // dias reais desde 06/12 = 75,75 + 7,37 + 20,00 = 103,12 ≥ metade de 145,60 → troca
+  const troca = planMetaSwap([rA, rN], lotes, range);
+  check("meta: tudo lido e soma plausível → lotes saem e todos os dias entram", [troca.removeLotes, troca.rows.length, troca.totalDiarioCents, troca.totalLotesCents], [true, 4, 14351, 14560]);
+
+  const falhaNova = await readAccountSpend(nova, range, "TOKEN-FALSO", fakeFetch({}));
+  check("meta: token sem acesso a uma conta → erro sem token no texto", [falhaNova.ok, /403/.test(falhaNova.error ?? ""), /TOKEN-FALSO/.test(falhaNova.error ?? "")], [false, true, false]);
+  const parcial = planMetaSwap([rA, falhaNova], lotes, range);
+  check("meta: falha parcial → lotes ficam e só os dias fora dos lotes entram (sem contar em dobro)", [parcial.removeLotes, parcial.rows.map((r) => r.day), /leitura incompleta/.test(parcial.motivo)], [false, ["2026-12-02"], true]);
+
+  const pouco = planMetaSwap([{ ...rA, days: new Map([["2026-12-02", 4039], ["2026-12-10", 1000]]) }, { ...rN, days: new Map() }], lotes, range);
+  check("meta: soma diária menor que metade dos lotes → lotes ficam (guarda)", [pouco.removeLotes, /metade/.test(pouco.motivo), pouco.rows.map((r) => r.day)], [false, true, ["2026-12-02"]]);
+  check("meta: janela que não cobre os lotes → lotes ficam", planMetaSwap([rA, rN], lotes, { since: "2026-12-17", until: "2026-12-23" }).removeLotes, false);
+  check("meta: sem lotes → grava tudo", planMetaSwap([rA, rN], [], range).rows.length, 4);
+
+  const usd = await readAccountSpend(nova, range, "TOKEN-FALSO", fakeFetch({ [`${nova}:1`]: () => resp([{ ...linha("LENTO | X", "2026-12-20", "5.00"), account_currency: "USD" }]) }));
+  check("meta: conta em outra moeda não é somada (e segura os lotes)", [usd.ok, usd.days.size, /USD/.test(usd.error ?? "")], [false, 0, true]);
 })().then(
   () => console.log(`\n${n} conferências ok.`),
   (err) => {

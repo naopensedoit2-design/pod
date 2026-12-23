@@ -18,7 +18,11 @@ export async function GET(req: Request) {
     return Response.json({ error: "não autorizado" }, { status: 401 });
   }
   // gasto de anúncio da Meta vira despesa (painel → Despesas); falha aqui não impede o resto
-  const metaSpend = await syncMetaAdSpend().catch((e: Error) => ({ days: 0, skipped: e.message }));
+  const metaSpend = await syncMetaAdSpend().catch((e: Error) => {
+    // sem token no texto: o erro vem do banco ou da montagem (a leitura da Meta não lança, ver src/lib/meta-spend.ts)
+    console.error(`[meta-gastos] falhou, lotes mantidos: ${String(e?.message ?? e).slice(0, 200)}`);
+    return { days: 0, skipped: String(e?.message ?? e).slice(0, 200) };
+  });
   const baseUrl = getBaseUrlFromRequest(req);
   // lembrete de pedido não pago (também roda "de carona" nas visitas, ver /api/interesse)
   const reminders = await sendPaymentReminders(baseUrl, 20).catch((e: Error) => ({ sent: 0, failed: 0, error: e.message }));

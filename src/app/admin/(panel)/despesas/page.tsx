@@ -62,7 +62,11 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
   await requireAdmin();
   const { mes } = await searchParams;
   // Resultado desde o início (bloco do topo): pedidos pagos (mesmo critério de /admin/crescimento) e todas as despesas
-  const [pagos, categorias] = await Promise.all([pedidosPagosResultado(sqlClient), despesasPorCategoria(sqlClient)]);
+  const [pagos, categorias, [{ lotes }]] = await Promise.all([
+    pedidosPagosResultado(sqlClient),
+    despesasPorCategoria(sqlClient),
+    db.select({ lotes: sql<number>`count(*)::int` }).from(expenses).where(sql`${expenses.externalRef} like 'lote:%'`),
+  ]);
   const resultado = calcularResultado(pagos, categorias.reduce((s, c) => s + c.cents, 0));
   const now = new Date();
   const [y, m] = /^\d{4}-\d{2}$/.test(mes ?? "") ? mes!.split("-").map(Number) : [Number(ymd(now).slice(0, 4)), Number(ymd(now).slice(5, 7))];
@@ -139,9 +143,12 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
         </Card>
       )}
       <div className="mt-4 space-y-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
-        <p>
-          <strong>Anúncios lançados em lotes (06/12 a 23/12).</strong> Quando a importação diária da Meta voltar (precisa do token), troque os lotes pelos dias.
-        </p>
+        {lotes > 0 && (
+          <p>
+            <strong>Anúncios lançados em lotes (06/12 a 23/12).</strong> A importação diária da Meta troca os lotes pelos dias reais sozinha, quando ler as
+            duas contas inteiras.
+          </p>
+        )}
         <p>O valor do plano Higgsfield está a confirmar.</p>
       </div>
       <div className="mt-4 space-y-4">
