@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
+/** Fotos da loja já em WebP no tamanho final (public/products). */
+const ORIGINAL_WEBP = /^\/products\/[^?]+\.webp$/;
+
 type Img = { id: number; url: string; alt: string };
 
 /**
@@ -68,7 +71,19 @@ export function ZoomGallery({ images, start, onClose }: { images: Img[]; start: 
           className="absolute inset-0 transition-transform duration-200"
           style={zoom ? { transform: "scale(2.5)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
         >
-          <Image key={img.id} src={img.url} alt={img.alt} fill sizes="100vw" quality={90} className="object-contain" priority />
+          {/* Foto da loja (/products, WebP de 1500 px e 70 a 160 KB): o zoom mostra o original, sem transformação, com o
+              máximo de detalhe para ampliar. Outras origens: a mesma qualidade da galeria (90 na principal), reaproveitando a URL. */}
+          <Image
+            key={img.id}
+            src={img.url}
+            alt={img.alt}
+            fill
+            sizes="100vw"
+            quality={i === 0 ? 90 : 75}
+            unoptimized={ORIGINAL_WEBP.test(img.url)}
+            className="object-contain"
+            priority
+          />
         </div>
       </div>
       {images.length > 1 && (

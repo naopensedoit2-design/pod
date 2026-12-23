@@ -35,8 +35,14 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    // Fotos de produto: 75 nas grades, 90 na página do produto.
+    // Fotos de produto: 75 nas grades, miniaturas e fotos secundárias; 90 só na foto principal da página do produto.
     qualities: [75, 90],
+    // Poucas larguras (23/12, a conta Hobby chegou a 96% das transformações): cada largura a mais é uma transformação a
+    // mais por foto. Os originais têm 1500 px, então nada acima de 1200 faz sentido. 640 cobre o card no celular (1x a 3x)
+    // e no desktop 1x; 828, o card no desktop 2x e a foto do produto em celular 2x; 1200, a foto do produto em celular 3x.
+    deviceSizes: [640, 828, 1200],
+    // Sem larguras pequenas: a miniatura da sacola usa a mesma de 640 do card (já transformada), não uma nova.
+    imageSizes: [],
     // As fotos não mudam de conteúdo no mesmo endereço (versão no caminho ou id novo).
     minimumCacheTTL: 2678400,
     localPatterns: [
