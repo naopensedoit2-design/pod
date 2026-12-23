@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { IMPOSTO_E_TAXA_MAX_PCT, IMPOSTO_E_TAXA_PCT_PADRAO, MARGEM_MAX_CENTS, MARGEM_POR_PEDIDO_CENTS } from "./breakeven";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{3,8}$/, "Cor inválida");
 
@@ -151,6 +152,13 @@ export const settingsSchema = z.object({
         .string()
         .default("Streetwear do LENTO Social Club. Members only. Est. 2026, Brasil."),
       ogImageUrl: z.string().default(""),
+    })
+    .prefault({}),
+  /** Premissas do "Resultado e ponto de equilíbrio" (painel Despesas), editáveis pelo dono. Padrões em src/lib/breakeven.ts. */
+  finance: z
+    .object({
+      impostoPct: z.number().min(0).max(IMPOSTO_E_TAXA_MAX_PCT).default(IMPOSTO_E_TAXA_PCT_PADRAO),
+      margemCents: z.number().int().min(0).max(MARGEM_MAX_CENTS).default(MARGEM_POR_PEDIDO_CENTS),
     })
     .prefault({}),
   tracking: z

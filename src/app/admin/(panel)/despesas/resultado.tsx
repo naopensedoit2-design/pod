@@ -1,14 +1,20 @@
-import { Card } from "@/components/admin/ui";
+import { ActionButton } from "@/components/admin/action-button";
+import { ActionForm } from "@/components/admin/form-state";
+import { Card, Field, inputClass } from "@/components/admin/ui";
 import {
   CENARIOS_ANUNCIO_CENTS,
   IMPOSTO_E_TAXA_NOTA,
-  IMPOSTO_E_TAXA_PCT,
-  MARGEM_POR_PEDIDO_CENTS,
   pedidosParaEmpatar,
+  rotuloImposto,
   type PedidoPago,
+  type Premissas,
   type Resultado,
 } from "@/lib/breakeven";
-import { cn, formatBRL } from "@/lib/format";
+import { centsToInput, cn, formatBRL } from "@/lib/format";
+import { resetPremissasAction, savePremissasAction } from "./actions";
+
+/** "1" ou "1,5" (sem zeros sobrando). */
+const pctTexto = (p: number) => String(p).replace(".", ",");
 
 /*
  * "Resultado e ponto de equilíbrio" no topo de Despesas (pedido do dono, 23/12): quanto já gastou, quanto as vendas já
@@ -33,18 +39,21 @@ export function ResultadoEquilibrio({
   pedidos,
   categorias,
   nomeCategoria,
+  premissas,
 }: {
   r: Resultado;
   pedidos: PedidoPago[];
   categorias: { categoria: string; cents: number }[];
   nomeCategoria: Record<string, string>;
+  /** Imposto e taxa (%) e sobra por pedido (R$), salvos pelo dono (Configurações → finance). */
+  premissas: Premissas;
 }) {
   const empatou = r.faltaCents === 0 && r.despesasCents > 0;
   const escala = Math.max(1, r.receitaCents, r.despesasCents, Math.abs(r.resultadoCents));
   const cascata: { rotulo: string; cents: number; tom: Tom; total?: boolean; nota?: string }[] = [
     { rotulo: "Clientes pagaram", cents: r.receitaCents, tom: "bom" },
     { rotulo: "Fábrica (YouDraw)", cents: -r.fabricaCents, tom: "falta" },
-    { rotulo: `Imposto e taxa do Pix (${IMPOSTO_E_TAXA_PCT}%)`, cents: -r.impostoCents, tom: "estimado", nota: "estimado" },
+    { rotulo: `${rotuloImposto(r.impostoPct)} (${pctTexto(r.impostoPct)}%)`, cents: -r.impostoCents, tom: "estimado", nota: "estimado" },
     { rotulo: "Sobrou das vendas", cents: r.sobrouCents, tom: r.sobrouCents >= 0 ? "bom" : "falta", total: true },
     { rotulo: "Despesas", cents: -r.despesasCents, tom: "falta" },
     { rotulo: "Resultado", cents: r.resultadoCents, tom: r.resultadoCents >= 0 ? "bom" : "falta", total: true },
@@ -124,7 +133,29 @@ export function ResultadoEquilibrio({
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-xs leading-relaxed text-neutral-500">{IMPOSTO_E_TAXA_NOTA}</p>
+        <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+          {rotuloImposto(r.impostoPct)} estimado em {pctTexto(r.impostoPct)}% do que os clientes pagaram. Ajuste em “Premissas da conta”, logo abaixo.
+        </p>
+      </Card>
+
+      {/* Premissas editáveis */}
+      <Card title="Premissas da conta">
+        <ActionForm action={savePremissasAction} submitLabel="Salvar">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Imposto e taxa estimados (%)">
+              <input name="impostoPct" required inputMode="decimal" defaultValue={pctTexto(premissas.impostoPct)} className={inputClass} />
+            </Field>
+            <Field label="Sobra média por pedido antes do anúncio (R$)">
+              <input name="margem" required inputMode="decimal" defaultValue={centsToInput(premissas.margemCents)} className={inputClass} />
+            </Field>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-neutral-600">{IMPOSTO_E_TAXA_NOTA}</p>
+        </ActionForm>
+        <div className="mt-3 border-t border-neutral-100 pt-3">
+          <ActionButton action={resetPremissasAction} confirm="Voltar para 1% e R$ 70?">
+            Restaurar padrão
+          </ActionButton>
+        </div>
       </Card>
 
       {/* Quantos pedidos faltam */}
@@ -135,7 +166,7 @@ export function ResultadoEquilibrio({
           <>
             <div className="grid gap-3 sm:grid-cols-3">
               {CENARIOS_ANUNCIO_CENTS.map((ads) => {
-                const n = pedidosParaEmpatar(r.faltaCents, ads);
+                const n = pedidosParaEmpatar(r.faltaCents, ads, premissas.margemCents);
                 return (
                   <div key={ads} className="rounded-lg border border-neutral-200 p-4">
                     <p className="text-xs font-medium text-neutral-500">{ads === 0 ? "Sem anúncio" : `Anúncio a ${formatBRL(ads)} por pedido`}</p>
@@ -148,8 +179,8 @@ export function ResultadoEquilibrio({
               })}
             </div>
             <p className="mt-3 text-xs leading-relaxed text-neutral-500">
-              Conta: o que falta ÷ (o que sobra de cada pedido − o anúncio por pedido). Supõe que sobram {formatBRL(MARGEM_POR_PEDIDO_CENTS)} por pedido:
-              média entre 1 e 2 camisetas no Pix, com frete médio de R$ 18 e os preços de hoje.
+              Conta: o que falta ÷ (o que sobra de cada pedido − o anúncio por pedido). Supõe que sobram {formatBRL(premissas.margemCents)} por pedido
+              (ajuste em “Premissas da conta”).
             </p>
           </>
         )}

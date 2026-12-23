@@ -730,10 +730,15 @@ async function reportResultado(sql) {
   const brl = (c) => `${c < 0 ? "-" : ""}${(Math.abs(c) / 100).toFixed(2).replace(".", ",")}`;
   const receita = pedidos.reduce((s, p) => s + p.receitaCents, 0);
   const fabrica = pedidos.reduce((s, p) => s + (p.fabricaCents ?? 0), 0);
-  const imposto = Math.round((receita * 7) / 100);
+  // Premissa do painel (Configurações → finance; padrão 1%: sem CNPJ, só a taxa do Pix), a mesma de src/lib/breakeven.ts
+  const [cfg] = await sql`select (data->'finance'->>'impostoPct')::numeric as pct from settings where id = 'store'`;
+  const pctImposto = cfg?.pct == null ? 1 : Number(cfg.pct);
+  const imposto = Math.round((receita * pctImposto) / 100);
   const sobrou = receita - fabrica - imposto;
   const despesas = cats.reduce((s, c) => s + c.cents, 0);
-  const pct = despesas > 0 ? Math.max(0, Math.min(100, Math.floor((Math.max(0, sobrou) / despesas) * 100))) : 100;
+  const falta = Math.max(0, despesas - sobrou);
+  const bruto = despesas > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0, sobrou) / despesas) * 100))) : 100;
+  const pct = falta > 0 ? Math.min(99, bruto) : 100;
   console.log(
     `[resultado] pedidos ${pedidos.map((p) => `#${p.numero} ${brl(p.receitaCents)}/${p.fabricaCents == null ? "sem custo" : brl(p.fabricaCents)}`).join(" · ")}`,
   );
@@ -745,7 +750,7 @@ async function reportResultado(sql) {
     from expenses where category = 'anuncios' and (external_ref like 'lote:%' or external_ref like 'meta:%') group by 1 order by 1`;
   console.log(`[meta-gastos] no banco: ${meta.map((m) => `${m.conta === "lote" ? "lotes" : `conta ${m.conta}`} ${m.n} linha(s) ${brl(m.cents)} (${m.de} a ${m.ate})`).join(" · ") || "nada"}`);
   console.log(
-    `[resultado] receita ${brl(receita)} · fábrica ${brl(fabrica)} · imposto e taxa (7%, estimado) ${brl(imposto)} · sobrou ${brl(sobrou)}` +
+    `[resultado] receita ${brl(receita)} · fábrica ${brl(fabrica)} · imposto e taxa (${String(pctImposto).replace(".", ",")}%, estimado) ${brl(imposto)} · sobrou ${brl(sobrou)}` +
       ` · despesas ${brl(despesas)} (${cats.map((c) => `${c.categoria} ${brl(c.cents)}`).join(", ")}) · resultado ${brl(sobrou - despesas)} · ${pct}% do caminho`,
   );
 }

@@ -5,7 +5,7 @@ import { strict as assert } from "node:assert";
 import type { Order, OrderItem } from "../src/db/schema";
 import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminder2Email, paymentReminderEmail } from "../src/lib/email-templates";
 import { isReminder2Due, REMINDER2 } from "../src/lib/payment-reminder";
-import { calcularResultado, pedidosParaEmpatar, IMPOSTO_E_TAXA_PCT, MARGEM_POR_PEDIDO_CENTS } from "../src/lib/breakeven";
+import { calcularResultado, lerPremissas, pedidosParaEmpatar, rotuloImposto, IMPOSTO_E_TAXA_PCT_PADRAO, MARGEM_POR_PEDIDO_CENTS } from "../src/lib/breakeven";
 import { arrivals, initialState, isTestOrder, markAllSeen, markSeen, nextDelayMs, parseState, pendingAlerts, type RecentOrder } from "../src/lib/order-alerts";
 import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
@@ -276,16 +276,28 @@ const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof payme
     { id: 4, numero: 1004, pagoEm: null, receitaCents: 9592, fabricaCents: 6037 },
     { id: 19, numero: 1019, pagoEm: null, receitaCents: 25899, fabricaCents: 16700 },
   ];
-  const r = calcularResultado(pedidos, 37364);
-  check("resultado: imposto + taxa estimados = 7%, margem por pedido R$ 70", [IMPOSTO_E_TAXA_PCT, MARGEM_POR_PEDIDO_CENTS], [7, 7000]);
-  check("resultado: receita, fábrica, imposto, sobrou", [r.receitaCents, r.fabricaCents, r.impostoCents, r.sobrouCents], [48135, 31137, 3369, 13629]);
-  check("resultado: despesas, resultado, falta, % do caminho", [r.despesasCents, r.resultadoCents, r.faltaCents, r.progressoPct], [37364, -23735, 23735, 36]);
-  check("resultado: pedidos que faltam (sem anúncio, R$ 30, R$ 60)", [0, 3000, 6000].map((a) => pedidosParaEmpatar(r.faltaCents, a)), [4, 6, 24]);
+  check("resultado: padrões 1% (sem CNPJ, só a taxa do Pix) e R$ 70 por pedido", [IMPOSTO_E_TAXA_PCT_PADRAO, MARGEM_POR_PEDIDO_CENTS], [1, 7000]);
+  // como era até 23/12 (7%, a premissa vem de configuração): os números de referência daquele dia
+  const r = calcularResultado(pedidos, 37364, 7);
+  check("resultado a 7%: receita, fábrica, imposto, sobrou", [r.receitaCents, r.fabricaCents, r.impostoCents, r.sobrouCents], [48135, 31137, 3369, 13629]);
+  check("resultado a 7%: despesas, resultado, falta, % do caminho", [r.despesasCents, r.resultadoCents, r.faltaCents, r.progressoPct], [37364, -23735, 23735, 36]);
+  check("resultado a 7%: pedidos que faltam (sem anúncio, R$ 30, R$ 60)", [0, 3000, 6000].map((a) => pedidosParaEmpatar(r.faltaCents, a)), [4, 6, 24]);
   check("resultado: anúncio maior que a margem → nunca empata", [pedidosParaEmpatar(r.faltaCents, 7000), pedidosParaEmpatar(r.faltaCents, 9000)], [null, null]);
   check("resultado: já empatou → 0 pedidos e 100%", [pedidosParaEmpatar(0, 3000), calcularResultado(pedidos, 10000).progressoPct, calcularResultado(pedidos, 10000).faltaCents], [0, 100, 0]);
-  // Higgsfield com o valor real (R$ 71,89 no lugar de R$ 70,00): despesas R$ 375,53
+  // 24/12: padrão 1% e o Higgsfield real (despesas R$ 375,53)
   const h = calcularResultado(pedidos, 37553);
-  check("resultado com o Higgsfield real: resultado, %, cenários", [h.resultadoCents, h.progressoPct, [0, 3000, 6000].map((a) => pedidosParaEmpatar(h.faltaCents, a))], [-23924, 36, [4, 6, 24]]);
+  check("resultado a 1%: taxa, sobrou, falta, % (43,98% → 44)", [h.impostoCents, h.sobrouCents, h.faltaCents, h.progressoPct], [481, 16517, 21036, 44]);
+  check("resultado a 1%: pedidos que faltam (sem anúncio, R$ 30, R$ 60)", [0, 3000, 6000].map((a) => pedidosParaEmpatar(h.faltaCents, a, 7000)), [4, 6, 22]);
+  check("resultado: margem de configuração muda os cenários (R$ 50 → 5, 11, nunca)", [0, 3000, 6000].map((a) => pedidosParaEmpatar(h.faltaCents, a, 5000)), [5, 11, null]);
+  check("resultado: falta pouco → nunca mostra 100%", calcularResultado(pedidos, 16518).progressoPct, 99);
+  check("premissas: rótulo da cascata", [rotuloImposto(0), rotuloImposto(1), rotuloImposto(1.5), rotuloImposto(6)], ["Taxa do Pix", "Taxa do Pix", "Imposto e taxa", "Imposto e taxa"]);
+  check("premissas: vírgula ou ponto, R$ opcional", [lerPremissas("1,5", "70"), lerPremissas("0", "R$ 70,50"), lerPremissas("30", "500.00")], [
+    { ok: true, premissas: { impostoPct: 1.5, margemCents: 7000 } },
+    { ok: true, premissas: { impostoPct: 0, margemCents: 7050 } },
+    { ok: true, premissas: { impostoPct: 30, margemCents: 50000 } },
+  ]);
+  check("premissas: inválidas são recusadas", [lerPremissas("31", "70").ok, lerPremissas("-1", "70").ok, lerPremissas("abc", "70").ok, lerPremissas("1", "500,01").ok, lerPremissas("1", "").ok, lerPremissas("", "70").ok, lerPremissas("1e3", "70").ok], [false, false, false, false, false, false, false]);
+  check("premissas: configuração sem o campo usa o padrão; valor salvo manda", [parseSettings({}).finance, parseSettings({ finance: { impostoPct: 6, margemCents: 9000 } }).finance], [{ impostoPct: 1, margemCents: 7000 }, { impostoPct: 6, margemCents: 9000 }]);
   const semCusto = calcularResultado([...pedidos, { id: 20, numero: 1020, pagoEm: null, receitaCents: 20382, fabricaCents: null }], 37364);
   check("resultado: pedido pago sem custo da fábrica é listado (não some zero calado)", semCusto.semCustoFabrica, [1020]);
 }
