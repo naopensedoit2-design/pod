@@ -45,7 +45,16 @@ O agendamento manual (Business Suite) vira só contingência. Tudo nativo e grá
 - **Categoria:** Loja de roupas (conta Profissional, ligada à Página do Facebook).
 - **Destaques (capas com a logo, creme):** Como comprar · Prazo e frete · Avaliações · Clube · Promoção.
 
-## Linha editorial "Domingo, 15h" (APROVADA pelo dono em 15/12/2026, "Ok"; vale para tudo o que o Instagram publicar daqui em diante)
+## Linha editorial em vigor desde 23/12/2026 (aprovada pelo dono; substitui a "Domingo, 15h" abaixo)
+**TRAVA para a rotina de domingo (`trig_01Et8fSY9Qe3wXquc83fimhr`):** não agende nem publique nada da linha "Domingo, 15h", do banco de peças ou do gerador antigo. O dono deu nota 4 a essa linha e, em 23/12, pediu pra pausar a rotina e os stories agendados ("Pode pausar os quatro"). Se a rotina rodar, só meça e registre no Diário.
+**Cada post só sai com o ok do dono naquele post.** A autorização geral de 14/12 não vale mais pra publicar.
+- **Moldes:** Colagem (recorte em pontos de impressão), Esticado, Papel (só formas), Palavra (telas de dentro), Peça (foto do produto da loja, sem modelo de IA), Foto (só foto de verdade). A última palavra do título chega atrasada. Se não fica perfeito, não tenta parecer real.
+- **Esqueletos:** nota, sinais, leitura (10 telas, curiosidade com fonte, pergunta fácil no fim), peça, uma imagem. Nunca dois seguidos iguais, nem com a mesma cor de capa. 3 posts por semana.
+- **Referência:** @nowdays, só a estrutura. Nunca o assunto, a arte, o texto ou a marca.
+- **Legenda:** até 220 letras, uma pergunta ou uma informação. Imagem feita com IA leva `is_ai_generated=true` no contêiner do carrossel (nunca nos filhos).
+- **Fila sugerida (só o 1º tem ok):** 1 Guia do fiapo sáb 26/12 11h · 2 Domingo deu certo dom 27/12 18h · 3 Cão cansado ter 29/12 12h · 4 Brigadeiro sex 01/01 16h · 5 Guia da rede dom 03/01 11h · 6 Long Coffee qua 06/01 12h · 7 Praia sáb 09/01 9h · 8 Visita ter 12/01 18h · 9 Cobogó sex 15/01 12h · 10 Coador dom 17/01 8h.
+
+## Linha editorial "Domingo, 15h" (ENCERRADA em 23/12; era APROVADA pelo dono em 15/12/2026, "Ok"; vale para tudo o que o Instagram publicar daqui em diante)
 **Por quê:** o dono viu que o feed de abertura "não tem cara de editorial", só joga banners, criativos de anúncio e capas do site dentro do Instagram. A regra nova: **o Instagram não repete o que já está no site** (nada de banner, preço, desconto ou botão dentro da imagem; a loja entra pela bio e por uma linha na legenda quando fizer sentido).
 **Conceito:** uma revista de um domingo devagar, tirada da bio ("Fundado num domingo às 15h, depois do almoço. De lá pra cá, só aumentou a mesa.") e das próprias estampas (E02 "domingão, 7h, pão de queijo depois", Caramelo dormindo, Chess Dept., Torra Lenta, "Nothing to prove. Nowhere to be.").
 **Visual (gerador em `design/social/editorial/`, branch `claude/youthful-hopper-59yaal`; README lá):** papel creme #F1E9D8, vermelho #C4252F, azul #1F3D9C, tinta #141210; título em Playfair Display 900, frases em itálico serifado, legendas em Archivo largo caixa-alta; cabeçalho fixo "DOMINGO 15H" + código da peça; moldura fina; grão leve; conteúdo na faixa central 3:4 (a grade do perfil corta as bordas). 1080x1350, JPEG.
