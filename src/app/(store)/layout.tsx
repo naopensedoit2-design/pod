@@ -17,7 +17,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
     getSettings(),
     getFooterPages(),
     getCategories(),
-    // Mesma consulta (em cache) da seção "Mais vendidos" da home: alimenta o "Complete o pedido" do carrinho.
+    // Alimenta o "Complete o pedido" do carrinho (a seção "Mais vendidos" da home tem regra própria: src/lib/home-sections.ts).
     listProducts({ sort: "mais-vendidos", limit: 8 }),
     // Promoção do HTML gerado no servidor; o navegador confere pela hora atual e troca sozinho na virada.
     getServerPromoId(),

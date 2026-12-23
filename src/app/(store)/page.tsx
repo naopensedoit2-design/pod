@@ -5,7 +5,8 @@ import { ProductGrid } from "@/components/store/product-card";
 import type { PricingConfig } from "@/components/store/pricing";
 import { getBanners, listProducts, type ProductCard } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
-import { isSaleSlug, SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
+import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
+import { bestSellersRow, HOME_TOP_SLUGS, newArrivalsRow } from "@/lib/home-sections";
 import { getPricing } from "@/lib/pricing-server";
 import { getStoreReviews } from "@/lib/reviews";
 import { StoreReviews } from "@/components/store/store-reviews";
@@ -33,21 +34,21 @@ function Section({ title, href, products, pricing, priority = 0 }: { title: stri
 export default async function HomePage() {
   const settings = await getSettings();
   const pinSlug = settings.home.pinnedProductSlug.trim();
-  const [banners, flaggedNew, newest, maisVendidos, storeReviews, pinned, todas, sale] = await Promise.all([
+  const [banners, flaggedNew, newest, topo, porVendas, storeReviews, pinned, todas, sale] = await Promise.all([
     getBanners(),
-    listProducts({ novidades: true, limit: 8 }),
-    listProducts({ sort: "novidades", limit: 8 }),
-    listProducts({ sort: "mais-vendidos", limit: 8 }),
+    listProducts({ novidades: true }),
+    listProducts({ sort: "novidades", limit: 24 }),
+    listProducts({ slugs: [...HOME_TOP_SLUGS] }),
+    listProducts({ sort: "mais-vendidos" }),
     getStoreReviews(),
     pinSlug ? listProducts({ slugs: [pinSlug], limit: 1 }) : Promise.resolve([]),
     listProducts({ limit: 12 }),
     listProducts({ slugs: [...SALE_SLUGS] }),
   ]);
-  // Lançamentos: os marcados como novidade primeiro, completando com os mais recentes (peça em SALE não completa).
-  // O produto fixo (Configurações → Página inicial) entra em 1º lugar na primeira seção, sem repetir.
-  const fixo = pinned[0];
-  const base = [...flaggedNew, ...newest.filter((p) => !isSaleSlug(p.slug) && !flaggedNew.some((f) => f.id === p.id))];
-  const novidades = (fixo ? [fixo, ...base.filter((p) => p.id !== fixo.id)] : base).slice(0, flaggedNew.length > 4 ? 8 : 4);
+  // Mais vendidos abre a página; o produto fixo (Configurações → Página inicial) continua em 1º lugar na primeira seção.
+  // Lançamentos vem embaixo, sem repetir o que já apareceu e com no máximo 2 ecobags. Regras em src/lib/home-sections.ts.
+  const maisVendidos = bestSellersRow(pinned[0], topo, porVendas);
+  const novidades = newArrivalsRow(flaggedNew, newest, maisVendidos);
   const pricing = getPricing(settings);
   const { home, brand } = settings;
 
@@ -56,7 +57,8 @@ export default async function HomePage() {
       <HeroCarousel slides={banners.filter((b) => !OLD_BLACK_BANNERS.has(b.imageDesktop ?? ""))} />
       <BenefitsBar benefits={settings.bars.benefits} />
 
-      <Section title={home.newArrivalsTitle} href="/produtos?novidades=1" products={novidades} pricing={pricing} priority={2} />
+      <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} priority={2} />
+      <Section title={home.newArrivalsTitle} href="/produtos?novidades=1" products={novidades} pricing={pricing} />
 
       {home.showClubRules && (
         <section className="mt-16 bg-cream">
@@ -84,7 +86,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} />
       {/* Aba SALE (src/lib/sale.ts): só as peças com preço reduzido */}
       <Section title={SALE_LABEL} href="/produtos?sale=1" products={sale} pricing={pricing} />
       <Section title="Todas as camisetas" href="/produtos" products={todas} pricing={pricing} />
