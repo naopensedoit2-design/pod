@@ -1,0 +1,58 @@
+{
+ "iphone13": {
+  "distintas": 61,
+  "porEtapa": {
+   "home": 22,
+   "lista": 29,
+   "produto": 5,
+   "zoom": 2,
+   "sacola": 3
+  },
+  "larguras": {
+   "640@q75": 51,
+   "1200@q90": 7,
+   "256@q75": 3
+  },
+  "kb": 2175,
+  "erros": []
+ },
+ "pixel7": {
+  "distintas": 62,
+  "porEtapa": {
+   "home": 22,
+   "lista": 29,
+   "produto": 5,
+   "zoom": 2,
+   "sacola": 4
+  },
+  "larguras": {
+   "640@q75": 51,
+   "1200@q90": 7,
+   "256@q75": 4
+  },
+  "kb": 2183,
+  "erros": []
+ },
+ "desktop1440": {
+  "distintas": 64,
+  "porEtapa": {
+   "home": 22,
+   "lista": 29,
+   "produto": 8,
+   "zoom": 1,
+   "sacola": 4
+  },
+  "larguras": {
+   "384@q75": 51,
+   "640@q90": 7,
+   "1920@q90": 2,
+   "96@q75": 1,
+   "64@q75": 3
+  },
+  "kb": 1287,
+  "erros": [
+   "captura: locator.screenshot: Timeout 29990.555999999997ms exceeded.\nCall log:\n\u001b[2m  - taking element screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying scroll into view action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+  ]
+ },
+ "somaDosTresVisitantes": 126
+}

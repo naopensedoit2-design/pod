@@ -1,0 +1,50 @@
+{
+ "iphone13": {
+  "distintas": 58,
+  "porEtapa": {
+   "home": 22,
+   "lista": 29,
+   "produto": 5,
+   "zoom": 2
+  },
+  "larguras": {
+   "640@q75": 51,
+   "1200@q90": 1,
+   "1200@q75": 6
+  },
+  "kb": 1994,
+  "erros": []
+ },
+ "pixel7": {
+  "distintas": 58,
+  "porEtapa": {
+   "home": 22,
+   "lista": 29,
+   "produto": 5,
+   "zoom": 2
+  },
+  "larguras": {
+   "640@q75": 51,
+   "1200@q90": 1,
+   "1200@q75": 6
+  },
+  "kb": 1985,
+  "erros": []
+ },
+ "desktop1440": {
+  "distintas": 58,
+  "porEtapa": {
+   "home": 22,
+   "lista": 29,
+   "produto": 7
+  },
+  "larguras": {
+   "640@q75": 56,
+   "640@q90": 1,
+   "1200@q90": 1
+  },
+  "kb": 1924,
+  "erros": []
+ },
+ "somaDosTresVisitantes": 64
+}

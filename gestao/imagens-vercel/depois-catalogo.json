@@ -1,0 +1,19 @@
+{
+ "produtos": 39,
+ "fotos": 160,
+ "larguras": [
+  640,
+  828,
+  1200
+ ],
+ "qualidades": [
+  "75",
+  "90"
+ ],
+ "porContexto": {
+  "home": 57,
+  "lista": 117,
+  "produto": 525
+ },
+ "total": 597
+}
