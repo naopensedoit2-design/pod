@@ -3,7 +3,8 @@
 // Uso: npm run test:checkout   (sai com erro se alguma conta não bater)
 import { strict as assert } from "node:assert";
 import type { Order, OrderItem } from "../src/db/schema";
-import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminderEmail } from "../src/lib/email-templates";
+import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminder2Email, paymentReminderEmail } from "../src/lib/email-templates";
+import { isReminder2Due, REMINDER2 } from "../src/lib/payment-reminder";
 import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
 import { createCheckoutLink } from "../src/lib/infinitepay";
@@ -234,6 +235,34 @@ const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof payme
   // o que sai do navegador é só o tipo: nenhum valor digitado entra na lista de passos
   check("passos devolvidos são só nomes de passo (nunca o valor digitado)", stepsFromForm({ ...vazio, email: "maria@example.com" }, isValidCpf), ["email"]);
   check("comoData aceita Date e texto do banco, e recusa lixo", [comoData(new Date("2026-12-14T05:46:53.980Z"))?.toISOString(), comoData("2026-12-14T05:46:53.980Z")?.toISOString(), comoData("2026-12-14 05:46:53.98+00")?.toISOString(), comoData(null), comoData("lixo")], ["2026-12-14T05:46:53.980Z", "2026-12-14T05:46:53.980Z", "2026-12-14T05:46:53.980Z", null, null]);
+}
+
+// --- 2º lembrete de pedido não pago (22/12): janela, uma vez por pedido e o texto
+{
+  const H = 3600_000;
+  const agora = Date.parse("2026-12-23T12:00:00-03:00");
+  const base = { status: "pending_payment", paymentStatus: "pending", createdAt: new Date(agora - 24 * H), paymentReminderAt: new Date(agora - 23 * H), paymentReminder2At: null } as const;
+  check("lembrete 2: janela de 22 h a 48 h, 12 h depois do 1º", [REMINDER2.minAgeMs / H, REMINDER2.maxAgeMs / H, REMINDER2.minAfterFirstMs / H], [22, 48, 12]);
+  check("lembrete 2: pedido de 24 h, 1º há 23 h → sai", isReminder2Due(base, agora), true);
+  check("lembrete 2: pedido de 21 h → ainda não", isReminder2Due({ ...base, createdAt: new Date(agora - 21 * H) }, agora), false);
+  check("lembrete 2: pedido de 49 h → não sai mais", isReminder2Due({ ...base, createdAt: new Date(agora - 49 * H) }, agora), false);
+  check("lembrete 2: já enviado → não repete", isReminder2Due({ ...base, paymentReminder2At: new Date(agora - H) }, agora), false);
+  check("lembrete 2: sem o 1º → espera o 1º", isReminder2Due({ ...base, paymentReminderAt: null }, agora), false);
+  check("lembrete 2: 1º saiu há 3 h → espera (mínimo 12 h)", isReminder2Due({ ...base, paymentReminderAt: new Date(agora - 3 * H) }, agora), false);
+  check("lembrete 2: pedido pago ou cancelado → não sai", [isReminder2Due({ ...base, paymentStatus: "paid" }, agora), isReminder2Due({ ...base, status: "canceled" }, agora)], [false, false]);
+
+  const m = paymentReminder2Email(settings, BASE, order, items, pix);
+  const t = text(m.html);
+  check("lembrete 2: assunto diferente do 1º", [m.subject, m.subject === paymentReminderEmail(settings, BASE, order, items, null).subject], ["Seu pedido #1008 continua guardado ✦ LENTO", false]);
+  check("lembrete 2: título e pedido guardado", [t.includes("Maria, seu pedido continua guardado."), t.includes("O pedido #1008 está aqui")], [true, true]);
+  check("lembrete 2: peças do pedido", t.includes("Camiseta E02 Run Club Off-White"), true);
+  check("lembrete 2: botão Finalizar pagamento leva a /pedido/<token>/pagar", [t.includes("Finalizar pagamento"), m.html.includes(`${BASE}/pedido/tok123/pagar`)], [true, true]);
+  check("lembrete 2: aviso do código do Pix no WhatsApp", t.includes("No Pix, a InfinitePay manda um código no WhatsApp do celular cadastrado para confirmar. Deixe o celular por perto."), true);
+  check("lembrete 2: Pix do pedido com a %", t.includes("No Pix: R$ 107,91 (10% de desconto). No cartão: R$ 119,90."), true);
+  check("lembrete 2: sem desconto no Pix, sem a linha", text(paymentReminder2Email(settings, BASE, order, items, null).html).includes("No Pix: "), false);
+  check("lembrete 2: prazo igual ao da loja", t.includes("Chega em até 12 dias úteis"), true);
+  check("lembrete 2: dúvida → responder ou WhatsApp", [t.includes("É só responder este e-mail ou chamar no WhatsApp"), m.html.includes("wa.me/5511900000000")], [true, true]);
+  check("lembrete 2: sem cupom, sem urgência, sem palavra proibida", [/cupom/i.test(t), URGENCY.test(t), FORBIDDEN.test(t)], [false, false, false]);
 }
 
 // --- CPF primeiro (18/12): ordem da etapa 1, máscara, validação e quando e-mail, nome e celular aparecem

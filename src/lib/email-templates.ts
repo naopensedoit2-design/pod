@@ -113,6 +113,42 @@ ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
   };
 }
 
+/**
+ * 2º lembrete de pedido não pago (~24 h depois, src/lib/payment-reminder.ts; aprovado pelo dono em 22/12). Curto e
+ * diferente do 1º: o pedido continua guardado, as peças, o botão e o aviso do código do Pix no WhatsApp (a InfinitePay
+ * só mostra o QR depois do código). Sem urgência, sem cupom e sem desconto extra: o Pix é o mesmo do pedido.
+ * `pix`: % e total no Pix do pedido (null sem desconto no Pix).
+ */
+export function paymentReminder2Email(
+  settings: StoreSettings,
+  baseUrl: string,
+  order: Order,
+  items: OrderItem[],
+  pix: { percent: number; totalCents: number } | null,
+) {
+  const nome = primeiroNome(order.name);
+  const payUrl = `${baseUrl}/pedido/${order.token}/pagar`;
+  const prazo = deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax);
+  const wa = whatsappHref(settings.company.whatsapp, `Oi! Fiz o pedido #${order.number} na LENTO e tenho uma dúvida antes de pagar.`);
+  const pixLinha = pix
+    ? `<p style="margin:16px 0 0;padding:12px 14px;background:#ecfdf3;border:1px solid #a7f3d0;font-size:14px;color:#064e3b"><strong>No Pix: ${formatBRL(pix.totalCents)}</strong> (${pix.percent}% de desconto). No cartão: ${formatBRL(order.totalCents)}.</p>`
+    : "";
+  const body = `${preheader("Seu pedido continua guardado. Falta só o pagamento.")}
+<h1 style="font-size:22px;margin:8px 0 12px">${nome ? `${esc(nome)}, seu` : "Seu"} pedido continua guardado.</h1>
+<p>O pedido <strong>#${order.number}</strong> está aqui, do jeito que você montou. Quando quiser, é só finalizar o pagamento.</p>
+${itemsTable(items, order)}
+${pixLinha}
+${button(payUrl, "Finalizar pagamento", settings.theme.button)}
+<p style="font-size:14px">No Pix, a InfinitePay manda um código no WhatsApp do celular cadastrado para confirmar. Deixe o celular por perto.</p>
+${prazo ? `<p style="font-size:14px">Chega em ${esc(prazo)}, contados a partir da confirmação do pagamento.</p>` : ""}
+<p style="font-size:14px">Ficou com alguma dúvida? É só responder este e-mail${wa ? ` ou <a href="${esc(wa)}" style="color:#111">chamar no WhatsApp</a>` : ""}.</p>
+<p style="color:#777;font-size:13px">Se você já pagou, pode ignorar este e-mail.</p>`;
+  return {
+    subject: `Seu pedido #${order.number} continua guardado ✦ ${settings.brand.name}`,
+    html: layout(settings, baseUrl, "Pedido aguardando pagamento", body, `Oi! Vim pelo e-mail da LENTO, tenho uma dúvida sobre o pedido #${order.number}.`),
+  };
+}
+
 /** O que o e-mail "falta só o pagamento" mostra de preço: as mesmas contas que o checkout mostrou na hora de pagar. */
 export type PendingPaymentOffer = {
   /** Pix: % e total (já com o desconto sobre os produtos e o frete); null quando o Pix não tem desconto. */

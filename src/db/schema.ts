@@ -229,6 +229,8 @@ export const orders = pgTable(
     paidAt: timestamp("paid_at", { withTimezone: true }),
     /** Quando o lembrete "seu pedido está te esperando" foi enviado (pedido criado e não pago). Um por pedido. */
     paymentReminderAt: timestamp("payment_reminder_at", { withTimezone: true }),
+    /** 2º lembrete de pagamento (~24 h depois do pedido, src/lib/payment-reminder.ts): marcado antes de enviar, 1 por pedido. */
+    paymentReminder2At: timestamp("payment_reminder2_at", { withTimezone: true }),
     /** E-mail "Chegou" com o convite de avaliação (4 dias depois da entrega) e o lembrete único (10 dias depois dele). */
     reviewInviteAt: timestamp("review_invite_at", { withTimezone: true }),
     reviewReminderAt: timestamp("review_reminder_at", { withTimezone: true }),
