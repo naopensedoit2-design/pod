@@ -142,15 +142,12 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
           </ul>
         </Card>
       )}
-      <div className="mt-4 space-y-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
-        {lotes > 0 && (
-          <p>
-            <strong>Anúncios lançados em lotes (06/12 a 23/12).</strong> A importação diária da Meta troca os lotes pelos dias reais sozinha, quando ler as
-            duas contas inteiras.
-          </p>
-        )}
-        <p>O valor do plano Higgsfield está a confirmar.</p>
-      </div>
+      {lotes > 0 && (
+        <p className="mt-4 rounded-md border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+          <strong>Anúncios lançados em lotes (06/12 a 23/12).</strong> A importação diária da Meta troca os lotes pelos dias reais sozinha, quando ler as
+          duas contas inteiras.
+        </p>
+      )}
       <div className="mt-4 space-y-4">
         <Card title="Nova despesa">
           <ActionForm action={saveExpenseAction} submitLabel="Registrar" resetOnSuccess>

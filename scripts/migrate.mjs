@@ -1038,6 +1038,35 @@ async function applyDespesasAtualizacao2312(sql) {
   console.log(`[migrate] despesas 23/12: ${n} lote(s) de anúncios lançado(s); anúncios R$ ${brl(t.anuncios)}, total R$ ${brl(t.total)}.`);
 }
 
+/**
+ * Higgsfield com o valor real (extrato do cartão do dono, plano anual cobrado em 01/12/2026): R$ 69,51 + IOF R$ 2,43 −
+ * estorno de IOF R$ 0,05 = R$ 71,89. Atualiza a linha lançada em 01/12 como estimativa (R$ 70,00, "confirmar valor");
+ * não cria linha nova. Se a linha não existir mais (apagada ou editada no painel), só registra no log. Uma vez.
+ */
+async function applyHiggsfieldValorReal(sql) {
+  const id = "despesas:higgsfield-valor-real:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const r = await sql.begin(async (tx) => {
+    const linhas = await tx`
+      update expenses
+      set amount_cents = 7189,
+          description = 'Higgsfield: plano anual (US$ 12) no cartão: R$ 69,51 + IOF R$ 2,43 − estorno R$ 0,05'
+      where category = 'ferramentas' and description ilike 'Higgsfield%'
+        and (date at time zone 'America/Sao_Paulo')::date = '2026-12-01'
+      returning id`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    return linhas;
+  });
+  const [t] = await sql`select coalesce(sum(amount_cents) filter (where category = 'ferramentas'), 0)::int as ferramentas,
+                               coalesce(sum(amount_cents), 0)::int as total from expenses`;
+  const brl = (c) => (c / 100).toFixed(2).replace(".", ",");
+  console.log(
+    `[migrate] Higgsfield: ${r.length ? `${r.length} linha(s) com o valor real R$ 71,89` : "linha de 01/12 não encontrada (nada mudou)"}; ` +
+      `ferramentas R$ ${brl(t.ferramentas)}, despesas R$ ${brl(t.total)}.`,
+  );
+}
+
 /** Camiseta Plano de Sábado (19/12, aprovado pelo dono): sai o "de R$ 179,90" riscado; fica só R$ 119,90. Uma vez. */
 async function applyPlanoDeSabadoSemDe(sql) {
   const id = "pricing:plano-de-sabado-sem-de:v1";
@@ -2073,6 +2102,7 @@ try {
   await safeStep("plano-de-sabado-sem-de", () => applyPlanoDeSabadoSemDe(sql));
   await safeStep("sale-moletons", () => applySaleMoletons(sql));
   await safeStep("despesas-23-12", () => applyDespesasAtualizacao2312(sql));
+  await safeStep("higgsfield-valor-real", () => applyHiggsfieldValorReal(sql));
   await safeStep("sale-moletons-de", () => applySaleMoletonsDe(sql));
   await safeStep("c15-sem-de", () => applyC15SemDe(sql));
   await safeStep("c15-novos", () => applyC15Novos(sql));

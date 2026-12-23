@@ -283,6 +283,9 @@ const mk = (o: Partial<typeof baseOrder>, extra: Partial<Parameters<typeof payme
   check("resultado: pedidos que faltam (sem anúncio, R$ 30, R$ 60)", [0, 3000, 6000].map((a) => pedidosParaEmpatar(r.faltaCents, a)), [4, 6, 24]);
   check("resultado: anúncio maior que a margem → nunca empata", [pedidosParaEmpatar(r.faltaCents, 7000), pedidosParaEmpatar(r.faltaCents, 9000)], [null, null]);
   check("resultado: já empatou → 0 pedidos e 100%", [pedidosParaEmpatar(0, 3000), calcularResultado(pedidos, 10000).progressoPct, calcularResultado(pedidos, 10000).faltaCents], [0, 100, 0]);
+  // Higgsfield com o valor real (R$ 71,89 no lugar de R$ 70,00): despesas R$ 375,53
+  const h = calcularResultado(pedidos, 37553);
+  check("resultado com o Higgsfield real: resultado, %, cenários", [h.resultadoCents, h.progressoPct, [0, 3000, 6000].map((a) => pedidosParaEmpatar(h.faltaCents, a))], [-23924, 36, [4, 6, 24]]);
   const semCusto = calcularResultado([...pedidos, { id: 20, numero: 1020, pagoEm: null, receitaCents: 20382, fabricaCents: null }], 37364);
   check("resultado: pedido pago sem custo da fábrica é listado (não some zero calado)", semCusto.semCustoFabrica, [1020]);
 }
