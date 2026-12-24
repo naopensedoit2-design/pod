@@ -106,6 +106,12 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - **Anúncios:** ferramentas Meta (contas 3765004703782009 [antiga, compartilhada com ECL e Luminar] e 2217387879164974 [nova, só LENTO]). Sempre separar as campanhas da LENTO das de outros negócios da conta.
 - **Pedidos, funil, leads e cupons:** só aparecem no log do build da Vercel (`[pedidos]`, `[funil]`, `[funil-dia]`, `[cupons]`, `[funil] leads de checkout`). Dado novo exige um deploy. Sem acesso ao banco de produção. O dono vê os mesmos números no painel `/admin/crescimento` (7 e 30 dias, no celular); o gerente não acessa o painel. O `[funil]` agora também traz a linha "checkout parou em: ...".
 
+## Decisão do dono sobre o teto (24/12/2026)
+- O dono **subiu o teto de anúncios da LENTO de R$ 100 para R$ 190** (somados nas duas contas, desde 11/12) e pediu para **não pausar nada por causa do teto antigo de R$ 100**. Motivo dito por ele: investe 100% do lucro da LENTO e quer volume para otimizar o pixel. É decisão dele, acima dos 3 portões.
+- O valor R$ 190 veio de mensagem encaminhada de outro chat (as palavras do dono não trazem o número): **a confirmar com ele**.
+- Gasto lido na Meta em 23/12 à noite: R$ 159,01 (R$ 124,46 na conta antiga e R$ 34,55 na nova). Saldo disponível informado pelo dono em 24/12: R$ 22,09 (a API não mostra saldo).
+- Rotina das 08:40 atualizada: duas contas, campanhas ativas, teto R$ 190, aviso acima de R$ 170 e plano B se a ferramenta da Meta falhar.
+
 ## Portão do internacional (decisão do dono, 24/12/2026)
 - **Regra:** o internacional só abre quando o Brasil fechar **um mês com R$ 10 mil de faturamento e sobra positiva** (depois de produção, frete, taxas e anúncio). Detalhes e roteiro em `INTERNACIONAL.md`.
 - **Acompanhamento:** no ciclo diário e no domingo, uma linha: faturamento do mês corrente, sobra do mês (quando der para calcular) e quanto falta para R$ 10 mil. Fonte: soma dos e-mails "💰 Pedido #N pago — R$" do mês (Resend), sem pedidos de teste; a sobra e o histórico estão no bloco "Resultado e ponto de equilíbrio" do painel (Despesas). Se não conseguir ler, dizer "sem leitura" e não inventar.
