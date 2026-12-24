@@ -261,6 +261,11 @@ export const orders = pgTable(
     customerNote: text("customer_note").notNull().default(""),
     adminNote: text("admin_note").notNull().default(""),
     utm: jsonb("utm").$type<Record<string, string>>(),
+    /** Para a compra enviada à Meta pelo servidor (src/lib/meta-capi.ts). IP e navegador são apagados depois do envio. */
+    clientUserAgent: text("client_user_agent"),
+    clientIp: text("client_ip"),
+    fbp: text("fbp"),
+    fbc: text("fbc"),
 
     createdAt: createdAt(),
     updatedAt: updatedAt(),

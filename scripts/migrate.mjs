@@ -697,6 +697,15 @@ async function reportPedidos(sql) {
     const msg = String(f.message ?? "").replace(/[^\s@"']+@[^\s@"']+/g, "<e-mail>").replace(/\d{5,}/g, "<n>").slice(0, 400);
     console.log(`[pedidos] falha no link #${f.number} @${f.t}: ${msg}`);
   }
+  // Compra enviada à Meta pelo servidor: enviado, falhou ou pulado, com o motivo (e-mails, números longos e chaves mascarados)
+  const capi = await sql`
+    select o.number, e.message, to_char(e.created_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as t
+    from order_events e join orders o on o.id = e.order_id
+    where e.type = 'meta' and e.created_at >= ${desde} order by e.created_at`;
+  for (const c of capi) {
+    const msg = String(c.message ?? "").replace(/[^\s@"']+@[^\s@"']+/g, "<e-mail>").replace(/\bEAA\w+/g, "<chave>").replace(/\d{5,}/g, "<n>").slice(0, 300);
+    console.log(`[pedidos] Meta #${c.number} @${c.t}: ${msg}`);
+  }
   // Formato (nunca o valor) dos campos que vão para a InfinitePay nos pedidos com falha: o que ela pode ter recusado
   const formas = await sql`
     select o.number,
@@ -828,6 +837,27 @@ Acompanhe seu pedido a qualquer momento na página Rastreie seu pedido.`;
   await sql`update pages set body = ${prazos} where slug = 'prazos-e-entregas' and body like ${"%sob demanda%"}`;
   await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
   console.log("[migrate] páginas sem 'sob demanda'.");
+}
+
+/**
+ * Política de privacidade: conta o que vai para a Meta (medição de anúncios) e corrige o "somente", que valia só para
+ * pagamento, preparo e transporte. Uma vez só; se o dono já mudou a frase no painel, ela fica como está e só a seção entra.
+ */
+async function applyPrivacidadeMeta(sql) {
+  const id = "paginas:privacidade-meta:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  // Pega a frase do ar ("a empresa que prepara o pedido") e a do seed ("a empresa de produção")
+  const antes = "Seus dados são compartilhados somente com os parceiros[^\\n]*transportadora\\.";
+  const depois =
+    "Para concluir a compra, compartilhamos seus dados com o meio de pagamento, a empresa que prepara o pedido e a transportadora. Para medir nossos anúncios, alguns dados também vão para a Meta, como explicamos abaixo.";
+  const secao = `Medição de anúncios (Meta)
+Usamos ferramentas da Meta, dona do Instagram e do Facebook, para saber quais anúncios trazem visitas e vendas. Quando você compra, enviamos à Meta os itens e o valor do pedido e, em código (hash), seu e-mail, celular, cidade, estado e CEP.
+Também enviamos, sem código, seu endereço de IP, o navegador usado e os identificadores dos cookies da Meta. Seu CPF nunca é enviado à Meta.`;
+  await sql`update pages set body = regexp_replace(body, ${antes}, ${depois}) where slug = 'politica-de-privacidade'`;
+  await sql`update pages set body = body || ${"\n\n" + secao} where slug = 'politica-de-privacidade' and body not like ${"%Medição de anúncios (Meta)%"}`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] política de privacidade: medição de anúncios (Meta).");
 }
 
 async function applyPrivacidadeLembretes(sql) {
@@ -2137,6 +2167,7 @@ try {
   await safeStep("hero-ecobag-v2", () => applyHeroEcobagV2(sql));
   await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
   await safeStep("privacidade-lembretes", () => applyPrivacidadeLembretes(sql));
+  await safeStep("privacidade-meta", () => applyPrivacidadeMeta(sql));
   await safeStep("checkout-passos", () => marcarInicioDosPassos(sql));
   await safeStep("funil", () => reportFunil(sql));
   await safeStep("pedidos", () => reportPedidos(sql));

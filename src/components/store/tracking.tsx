@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import type { CheckoutStepKey } from "@/lib/checkout-steps.mjs";
+import { FBCLID_MAX, UTM_MAX } from "@/lib/click-id";
 import { safeLocal } from "@/lib/safe-storage";
 
 type Win = Window & {
@@ -195,7 +196,7 @@ function UtmCapture() {
       const data: Record<string, string> = {};
       for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "ttclid"]) {
         const v = params.get(key);
-        if (v) data[key] = v.slice(0, 200);
+        if (v) data[key] = v.slice(0, key === "fbclid" ? FBCLID_MAX : UTM_MAX);
       }
       if (!Object.keys(data).length) return;
       // Só o fbclid (anúncio sem UTM ou link do Instagram/Facebook): a origem é a Meta. O pedido já tratava assim

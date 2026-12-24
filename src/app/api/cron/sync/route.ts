@@ -1,4 +1,4 @@
-import { and, desc, eq, gt, isNotNull, isNull, notInArray } from "drizzle-orm";
+import { and, desc, eq, gt, isNotNull, isNull, lt, notInArray, or } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { submitOrderToYouDraw, syncOrderFromYouDraw } from "@/lib/fulfillment";
@@ -26,6 +26,12 @@ export async function GET(req: Request) {
   const baseUrl = getBaseUrlFromRequest(req);
   // lembrete de pedido não pago (também roda "de carona" nas visitas, ver /api/interesse)
   const reminders = await sendPaymentReminders(baseUrl, 20).catch((e: Error) => ({ sent: 0, failed: 0, error: e.message }));
+  // Pedido que nunca foi pago não chega ao envio para a Meta, que é quem apaga IP e navegador: apaga aqui, com 30 dias.
+  await db
+    .update(orders)
+    .set({ clientIp: null, clientUserAgent: null })
+    .where(and(lt(orders.createdAt, new Date(Date.now() - 30 * 24 * 3600_000)), or(isNotNull(orders.clientIp), isNotNull(orders.clientUserAgent))))
+    .catch((e: Error) => console.error("[sync] não deu para apagar IP e navegador antigos:", String(e?.message ?? e).slice(0, 200)));
   if (!isYouDrawConfigured()) return Response.json({ ok: true, metaSpend, reminders, skipped: "YouDraw não configurada" });
 
   const since = new Date(Date.now() - 45 * 24 * 3600_000);

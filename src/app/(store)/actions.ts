@@ -2,11 +2,13 @@
 
 import { randomBytes } from "node:crypto";
 import { after } from "next/server";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
 import { orderItems, orders, subscribers, variants } from "@/db/schema";
+import { cleanFbCookie, FBCLID_MAX } from "@/lib/click-id";
 import { validateCoupon } from "@/lib/coupons";
 import { isFirstOrderCode, isMemberCode, validateFirstOrderCoupon, validateMemberCoupon } from "@/lib/first-order";
 import { sendEmail } from "@/lib/email";
@@ -90,7 +92,8 @@ const checkoutSchema = z.object({
     .array(z.object({ variantId: z.number().int().positive(), quantity: z.number().int().min(1).max(20) }))
     .min(1, "Seu carrinho está vazio.")
     .max(30),
-  utm: z.record(z.string(), z.string().max(200)).optional(),
+  // Corta em vez de recusar: a origem da visita nunca pode impedir uma compra (o navegador já limita cada campo).
+  utm: z.record(z.string(), z.string().transform((v) => v.slice(0, FBCLID_MAX))).optional(),
   /** Ecobag escolhida como brinde (variação); o servidor confere com resolveGift. */
   giftVariantId: z.number().int().positive().nullable().optional(),
   /** O que o cliente viu no resumo: se não bater com o cálculo do servidor, o pedido não é criado (a tela atualiza). */
@@ -244,6 +247,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     }
   }
   const token = randomBytes(18).toString("base64url");
+  const [h, c] = await Promise.all([headers(), cookies()]);
   const [order] = await db
     .insert(orders)
     .values({
@@ -269,6 +273,11 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
       shippingDays: ship.quote.days,
       paymentProvider: testMode ? "teste" : "infinitepay",
       utm: data.utm && Object.keys(data.utm).length ? data.utm : null,
+      // Só para a compra enviada à Meta pelo servidor; IP e navegador são apagados depois do envio (fulfillment.ts)
+      clientUserAgent: h.get("user-agent")?.slice(0, 512) || null,
+      clientIp: (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "").trim().slice(0, 64) || null,
+      fbp: cleanFbCookie(c.get("_fbp")?.value),
+      fbc: cleanFbCookie(c.get("_fbc")?.value),
     })
     .returning();
   await db.insert(orderItems).values([...lines, ...giftLines].map((l) => ({ ...l, orderId: order.id })));
