@@ -9,6 +9,7 @@ import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { seedFreshDatabase } from "./seed-data.mjs";
 import { buildImport, importBlocker, productPhotosFor, slugify } from "./catalog-sync.mjs";
 import { despesasPorCategoria, marcarInicioDosPassos, paradaNoCheckout, pedidosPagosResultado } from "../src/lib/growth-queries.mjs";
+import { conferirToken, META_ACCOUNTS_FIXED, metaAccountIds, relatorioAnuncios, relatorioParaLog } from "../src/lib/meta-ads-live.mjs";
 
 /**
  * Aplica as fotos (e cores das bolinhas) de src/data/product-photos.json aos produtos importados
@@ -768,6 +769,26 @@ async function reportResultado(sql) {
     `[resultado] receita ${brl(receita)} · fábrica ${brl(fabrica)} · imposto e taxa (${String(pctImposto).replace(".", ",")}%, estimado) ${brl(imposto)} · sobrou ${brl(sobrou)}` +
       ` · despesas ${brl(despesas)} (${cats.map((c) => `${c.categoria} ${brl(c.cents)}`).join(", ")}) · resultado ${brl(sobrou - despesas)} · ${pct}% do caminho`,
   );
+}
+
+/**
+ * Saldo e gasto da Meta agora (o mesmo do cartão "Anúncios agora" e de /api/relatorio/anuncios), mais o que o token pode fazer e
+ * quais contas da LENTO ele enxerga: dá para conferir o acesso pelo log, sem abrir o painel. Só lê, com limite de tempo, e uma
+ * falha da Meta nunca derruba o build.
+ */
+async function reportAnuncios(sql) {
+  const token = process.env.META_ADS_ACCESS_TOKEN?.trim();
+  if (token) {
+    const t = await conferirToken({ token });
+    const podeEditar = t.permissoes?.some((p) => p === "ads_management" || p === "business_management");
+    const permissoes = t.permissoes ? `${t.permissoes.join(", ") || "nenhuma"} (${podeEditar ? "ATENÇÃO: também pode editar" : "só leitura"})` : `não lidas (${t.motivo})`;
+    const contas = t.contas
+      ? `${META_ACCOUNTS_FIXED.map((id) => `${id} ${t.contas.includes(id) ? "sim" : "NÃO"}`).join(", ")}, outras ${t.contas.filter((id) => !META_ACCOUNTS_FIXED.includes(id)).length}`
+      : `não lidas (${t.motivo})`;
+    console.log(`[meta-anuncios] token: permissões ${permissoes} · enxerga as contas: ${contas}`);
+  }
+  const r = await relatorioAnuncios({ token, contas: metaAccountIds(process.env), pedidos: await pedidosPagosResultado(sql), msPorChamada: 8_000, msTotal: 12_000 });
+  for (const linha of relatorioParaLog(r)) console.log(`[meta-anuncios] ${linha}`);
 }
 
 /** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).
@@ -2188,6 +2209,7 @@ try {
   await safeStep("funil", () => reportFunil(sql));
   await safeStep("pedidos", () => reportPedidos(sql));
   await safeStep("resultado", () => reportResultado(sql));
+  await safeStep("anuncios-agora", () => reportAnuncios(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

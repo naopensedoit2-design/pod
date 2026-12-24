@@ -2,6 +2,7 @@ import "server-only";
 import { inArray, like, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { expenses } from "@/db/schema";
+import { brDay, GRAPH, isLentoCampaign, META_ACCOUNTS_FIXED, metaAccountIds, semToken, somaDias } from "./meta-ads-live.mjs";
 
 /**
  * Gasto diário da Meta nas campanhas da LENTO vira despesa (categoria "anuncios", fonte "meta"), uma linha por conta e dia
@@ -9,8 +10,9 @@ import { expenses } from "@/db/schema";
  *
  * - Contas: SEMPRE a antiga (3765004703782009: ECL + LENTO + Luminar) e a nova (2217387879164974: só LENTO), mais qualquer id
  *   de META_AD_ACCOUNT_ID / META_AD_ACCOUNT_IDS (lista por vírgula), sem repetir.
- * - Só campanhas com "lento" no nome, em qualquer caixa, e nunca com ECL ou Luminar no nome. O filtro é feito AQUI (não no
- *   `filtering` da Graph API, para não depender de o CONTAIN diferenciar maiúsculas). O nome da conta não entra na conta.
+ * - Na conta antiga, só campanhas com "lento" no nome, em qualquer caixa. Na nova, que é só da LENTO, todas (24/12: a campanha
+ *   "Frio carrinho | antes do recesso" não tem LENTO no nome e ficava de fora). Nunca ECL nem Luminar. O filtro é feito no
+ *   código (isLentoCampaign, em meta-ads-live.mjs), não no `filtering` da Graph API, que poderia diferenciar maiúsculas.
  * - Janela: de 02/12/2026 até hoje enquanto houver lotes manuais ou na 1ª leitura completa; depois, os últimos 7 dias.
  * - Lotes manuais (`lote:lento:2026-12-06_18` e `lote:lento:2026-12-19_23`, de quando a importação estava parada): saem só
  *   quando as contas foram lidas inteiras (todas, em reais), cobrindo todo o período dos lotes, e a soma diária de 06/12 até
@@ -19,40 +21,15 @@ import { expenses } from "@/db/schema";
  * O token nunca vai para o log.
  */
 
-export const META_ACCOUNTS_FIXED = ["3765004703782009", "2217387879164974"] as const;
+// Contas, filtro de campanha, dia de Brasília e limpeza de token são os mesmos do relatório ao vivo (cartão "Anúncios agora").
+export { brDay, isLentoCampaign, META_ACCOUNTS_FIXED, metaAccountIds };
+
 /** Início dos dados reais (primeiro dia com anúncio da LENTO). */
 export const META_SINCE = "2026-12-02";
 const MARK_FULL = "meta-gastos:leitura-completa:v1";
-const GRAPH = process.env.META_GRAPH_VERSION ? `https://graph.facebook.com/${process.env.META_GRAPH_VERSION.replace(/^\/|\/$/g, "")}` : "https://graph.facebook.com";
-
-/** Contas a ler: as duas fixas + as do env, só dígitos, sem repetir. */
-export function metaAccountIds(env: { META_AD_ACCOUNT_ID?: string; META_AD_ACCOUNT_IDS?: string }): string[] {
-  const extra = [env.META_AD_ACCOUNT_ID, env.META_AD_ACCOUNT_IDS]
-    .filter(Boolean)
-    .join(",")
-    .split(/[,;\s]+/)
-    .map((s) => s.trim().replace(/^act_/i, ""))
-    .filter((s) => /^\d{5,}$/.test(s));
-  return [...new Set([...META_ACCOUNTS_FIXED, ...extra])];
-}
-
-/** Campanha da LENTO: "lento" no nome (qualquer caixa) e nada de ECL ou Luminar. */
-export function isLentoCampaign(name: string | null | undefined): boolean {
-  const n = (name ?? "").toLowerCase();
-  return n.includes("lento") && !/\becl\b/.test(n) && !n.includes("luminar");
-}
-
-/** Dia em Brasília (AAAA-MM-DD). */
-export function brDay(ms: number): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
-}
-const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 export type AccountRead = { id: string; ok: boolean; currency: string | null; error?: string; days: Map<string, number> };
 type FetchLike = (url: string, init: { headers: Record<string, string>; signal?: AbortSignal; cache?: RequestCache }) => Promise<Response>;
-
-/** Tira do texto de erro qualquer coisa parecida com token (nunca vai para o log). */
-const semToken = (s: string) => s.replace(/EAA[A-Za-z0-9]+/g, "[token]").replace(/access_token=[^&\s"]+/g, "access_token=[token]").slice(0, 200);
 
 /**
  * Lê o gasto diário por campanha de uma conta, com paginação, e soma por dia só as campanhas da LENTO (em centavos).
@@ -81,7 +58,7 @@ export async function readAccountSpend(account: string, range: { since: string; 
       if (json.error) throw new Error(semToken(json.error.message ?? "erro da Graph API"));
       for (const r of json.data ?? []) {
         if (r.account_currency) currency = r.account_currency;
-        if (!r.date_start || !isLentoCampaign(r.campaign_name)) continue;
+        if (!r.date_start || !isLentoCampaign(r.campaign_name, account)) continue;
         days.set(r.date_start, (days.get(r.date_start) ?? 0) + Math.round(Number(r.spend ?? 0) * 100));
       }
       next = json.paging?.next ?? null;
@@ -152,7 +129,7 @@ export async function syncMetaAdSpend(now = Date.now()): Promise<{ days: number;
   const loteRows = await db.select({ ref: expenses.externalRef, cents: expenses.amountCents }).from(expenses).where(like(expenses.externalRef, "lote:lento:%"));
   const lotes = loteRows.map((l) => parseLote(l.ref ?? "", l.cents)).filter((l): l is Lote => Boolean(l));
   const [full] = await db.execute<{ ok: number }>(sql`select 1 as ok from data_patches where id = ${MARK_FULL}`);
-  const range = { since: lotes.length || !full ? META_SINCE : addDays(hoje, -6), until: hoje };
+  const range = { since: lotes.length || !full ? META_SINCE : somaDias(hoje, -6), until: hoje };
 
   const reads = await Promise.all(accounts.map((a) => readAccountSpend(a, range, token)));
   const plan = planMetaSwap(reads, lotes, range);

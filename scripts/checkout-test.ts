@@ -11,6 +11,8 @@ import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
 import { createCheckoutLink } from "../src/lib/infinitepay";
 import { isLentoCampaign, metaAccountIds, parseLote, planMetaSwap, readAccountSpend } from "../src/lib/meta-spend";
+import { calcularTeto, conferirToken, diasDeSaldo, lerCampanha, relatorioAnuncios, relatorioParaLog, semanaDoTeto, valorEmReais } from "../src/lib/meta-ads-live.mjs";
+import { keyMatches, newReportKey } from "../src/lib/report-key";
 import { posVendaConfig } from "../src/lib/pos-venda";
 import { CHECKOUT_STEPS, CHECKOUT_STEP_TYPES, STEP_PAGAR, stepOfField, stepsFromForm } from "../src/lib/checkout-steps.mjs";
 import { comoData } from "../src/lib/growth-queries.mjs";
@@ -399,6 +401,13 @@ void (async () => {
   check("meta: só campanhas LENTO (qualquer caixa), nunca ECL nem Luminar", [
     "LENTO | Frio | Carrinho", "Lento Vendas Claude Duet 20DEZ26", "lento remarketing", "ECL | Casamentos", "ECL + LENTO teste", "Luminar | Leads", "Eu Casei de Lafer | Noivas", "", null,
   ].map((n) => isLentoCampaign(n)), [true, true, true, false, false, false, false, false, false]);
+  check("meta: na conta nova (só LENTO) toda campanha conta, menos ECL e Luminar; na antiga, só com LENTO no nome", [
+    isLentoCampaign("Frio carrinho | antes do recesso (até 23/12)", "2217387879164974"),
+    isLentoCampaign("Frio carrinho | antes do recesso (até 23/12)", "3765004703782009"),
+    isLentoCampaign("ECL | Casamentos", "2217387879164974"),
+    isLentoCampaign("Eu Casei de Lafer | LENTO", "3765004703782009"),
+    isLentoCampaign("Luminar | Leads", "2217387879164974"),
+  ], [true, false, false, false, false]);
 
   const range = { since: "2026-12-02", until: "2026-12-23" };
   const resp = (data: unknown[], next?: string) => new Response(JSON.stringify({ data, ...(next ? { paging: { next } } : {}) }), { status: 200 });
@@ -442,6 +451,152 @@ void (async () => {
 
   const usd = await readAccountSpend(nova, range, "TOKEN-FALSO", fakeFetch({ [`${nova}:1`]: () => resp([{ ...linha("LENTO | X", "2026-12-20", "5.00"), account_currency: "USD" }]) }));
   check("meta: conta em outra moeda não é somada (e segura os lotes)", [usd.ok, usd.days.size, /USD/.test(usd.error ?? "")], [false, 0, true]);
+  const semNome = await readAccountSpend(nova, range, "TOKEN-FALSO", fakeFetch({ [`${nova}:1`]: () => resp([linha("Frio carrinho | antes do recesso (até 23/12)", "2026-12-22", "20.89"), linha("Frio carrinho | antes do recesso (até 23/12)", "2026-12-23", "13.88")]) }));
+  check("meta: importação conta a campanha da conta nova sem LENTO no nome", [...semNome.days], [["2026-12-22", 2089], ["2026-12-23", 1388]]);
+
+  // --- "Anúncios agora" (24/12): saldo, gasto e teto ao vivo (respostas simuladas, sem rede)
+  check("teto: blocos de 7 dias desde 24/12, com a virada de 30/12 para 31/12", ["2026-12-24", "2026-12-30", "2026-12-31", "2027-01-06", "2027-01-07"].map((d) => Object.values(semanaDoTeto(d)).join(" a ")), [
+    "2026-12-24 a 2026-12-30", "2026-12-24 a 2026-12-30", "2026-12-31 a 2027-01-06", "2026-12-31 a 2027-01-06", "2027-01-07 a 2027-01-13",
+  ]);
+  const pagoEm = (iso: string, receitaCents = 12644) => ({ pagoEm: new Date(iso), receitaCents });
+  // 30/12 23h30 e 31/12 00h30 em Brasília: uma compra em cada semana
+  const naVirada = [pagoEm("2026-12-31T02:30:00Z"), pagoEm("2026-12-31T03:30:00Z"), { pagoEm: null, receitaCents: 0 }];
+  check("teto: R$ 180 + R$ 70 por pedido pago na semana (hora de Brasília)", [
+    calcularTeto(semanaDoTeto("2026-12-30"), naVirada, 2240, true),
+    calcularTeto(semanaDoTeto("2026-12-31"), naVirada, 25_000, true),
+    calcularTeto(semanaDoTeto("2026-12-24"), [], 17_999, true).bateu,
+    calcularTeto(semanaDoTeto("2026-12-24"), [], 18_000, true).bateu,
+  ], [
+    { inicio: "2026-12-24", fim: "2026-12-30", gastoCents: 2240, gastoLidoCents: 2240, tetoCents: 25_000, restaCents: 22_760, pedidosPagos: 1, bateu: false },
+    { inicio: "2026-12-31", fim: "2027-01-06", gastoCents: 25_000, gastoLidoCents: 25_000, tetoCents: 25_000, restaCents: 0, pedidosPagos: 1, bateu: true },
+    false,
+    true,
+  ]);
+  check("teto: se faltou ler uma conta, não diz quanto sobra; só diz que bateu quando o lido já passa", [
+    [30, 18_100].map((v) => calcularTeto(semanaDoTeto("2026-12-24"), [], v, false)).map((t) => [t.gastoCents, t.gastoLidoCents, t.restaCents, t.bateu]),
+  ], [[[null, 30, null, null], [null, 18_100, null, true]]]);
+
+  check("saldo: valores que dá para ler com certeza", [
+    "Saldo disponível (R$ 1.234,56 BRL)", "Available Balance (R$1,234.56 BRL)", "Saldo disponível (R$\u00a022,09)", "22.09 BRL", "R$ 1.234", "R$ 0,00", "Saldo (-R$3,50)", "R$ 22,09 (R$ 22,09)",
+  ].map(valorEmReais), [123_456, 123_456, 2209, 2209, 123_400, 0, -350, 2209]);
+  check("saldo: na dúvida, null (nunca um número errado)", [
+    "Visa *1234", "", null, "R$ 1 234,56", "R$ 22,09 de R$ 100,00", "R$ 1,234,56", "R$ 22,9", "USD 22.09", "R$ 12.34.56",
+  ].map(valorEmReais), [null, null, null, null, null, null, null, null, null]);
+
+  type Resposta = { status?: number; body: unknown };
+  const erroMeta = (code: number, message: string): Resposta => ({ status: 400, body: { error: { code, message, type: "OAuthException" } } });
+  const semAcesso = erroMeta(200, "(#200) Ad account owner has NOT grant ads_management or ads_read permission");
+  const lista = (data: unknown[]): Resposta => ({ body: { data } });
+  const saldoPix = (texto: string): Resposta => ({ body: { funding_source_details: { id: "1", display_string: texto, type: 20 }, is_prepay_account: true, id: "act_1" } });
+  const gasto = (id: string, nome: string, dia: string, spend: string) => ({ campaign_id: id, campaign_name: nome, date_start: dia, spend, account_currency: "BRL" });
+  const conjunto = (extra: object = {}) => ({ data: [{ effective_status: "ACTIVE", daily_budget: "1500", ...extra }] });
+  // números de 24/12 às 20h, os mesmos do conector da Meta: R$ 22,10 na antiga e R$ 0,30 na nova
+  const certo: Record<string, Resposta> = {
+    [`${antiga}:conta`]: { body: { account_status: 1, currency: "BRL" } },
+    [`${antiga}:saldo`]: saldoPix("Saldo disponível (R$ 19,41 BRL)"),
+    [`${antiga}:insights`]: lista([
+      gasto("1", "LENTO Vendas Claude Duet 20DEZ26", "2026-12-24", "13.67"),
+      gasto("2", "LENTO | Frio | carrinho (25-54) | teste 7 dias", "2026-12-24", "8.43"),
+      gasto("9", "ECL | Casamentos", "2026-12-24", "4.00"),
+      gasto("1", "LENTO Vendas Claude Duet 20DEZ26", "2026-12-23", "15.00"),
+      gasto("8", "Luminar | Leads", "2026-12-22", "9.90"),
+    ]),
+    [`${antiga}:campaigns`]: lista([
+      { id: "2", name: "LENTO | Frio | carrinho (25-54) | teste 7 dias", effective_status: "ACTIVE", daily_budget: "1100", adsets: conjunto({ daily_budget: undefined }) },
+      { id: "1", name: "LENTO Vendas Claude Duet 20DEZ26", effective_status: "ACTIVE", adsets: conjunto() },
+      { id: "9", name: "ECL | Casamentos", effective_status: "ACTIVE", adsets: conjunto() },
+    ]),
+    [`${nova}:conta`]: { body: { account_status: 1, currency: "BRL" } },
+    [`${nova}:saldo`]: saldoPix("Available Balance (R$50.00 BRL)"),
+    [`${nova}:insights`]: lista([gasto("7", "Frio carrinho | antes do recesso (até 23/12)", "2026-12-23", "13.88"), gasto("7", "Frio carrinho | antes do recesso (até 23/12)", "2026-12-24", "0.30")]),
+    [`${nova}:campaigns`]: lista([{ id: "7", name: "Frio carrinho | antes do recesso (até 23/12)", effective_status: "ACTIVE", adsets: conjunto({ end_time: "2026-12-24T12:59:00-0300" }) }]),
+  };
+  const urls: string[] = [];
+  const graph = (respostas: Record<string, Resposta | Error>) => async (url: string, init: { headers: Record<string, string> }) => {
+    urls.push(url);
+    if (init.headers.Authorization !== "Bearer TOKEN-FALSO") return new Response("{}", { status: 400 });
+    const u = new URL(url);
+    const conta = /act_(\d+)/.exec(u.pathname)?.[1] ?? "me";
+    const fim = u.pathname.split("/").pop() ?? "";
+    const tipo = ["insights", "campaigns", "permissions", "adaccounts"].includes(fim) ? fim : u.searchParams.get("fields")?.includes("funding_source") ? "saldo" : "conta";
+    const r = respostas[`${conta}:${tipo}`] ?? semAcesso;
+    if (r instanceof Error) throw r;
+    return new Response(JSON.stringify(r.body), { status: r.status ?? 200 });
+  };
+  const agora = Date.parse("2026-12-24T23:00:00Z");
+  const ler = (respostas: Record<string, Resposta | Error>, extra: object = {}) => relatorioAnuncios({ token: "TOKEN-FALSO", pedidos: [], agora, fetchImpl: graph(respostas), ...extra });
+
+  const r1 = await ler(certo, { pedidos: [pagoEm("2026-12-09T15:00:00Z", 9592), pagoEm("2026-11-30T15:00:00Z", 5000)] });
+  check("anúncios agora: tudo lido, hoje e semana iguais aos da Meta (sem ECL nem Luminar)", [r1.completo, r1.gastoHojeCents, r1.contas.map((c) => c.hojeCents), r1.semana.gastoCents, r1.semana.tetoCents, r1.semana.restaCents, r1.contas.flatMap((c) => c.falhas)], [true, 2240, [2210, 30], 2240, 18_000, 15_760, []]);
+  check("anúncios agora: saldo sem imposto e o da tela da Meta (22,09 com imposto = 19,41 de anúncio)", r1.contas.map((c) => [c.saldo.estado, c.saldo.anuncioCents, c.saldo.telaCents]), [["ok", 1941, 2209], ["ok", 5000, 5692]]);
+  check("anúncios agora: dias de saldo pela conta inteira; conta sem nada rodando não gasta", r1.contas.map((c) => c.diasDeSaldo), [0.7, null]);
+  check("anúncios agora: campanhas da LENTO, a encerrada aparece como encerrada e as de outros negócios só contam", r1.contas.map((c) => [c.campanhas.map((x) => [x.nome.slice(0, 13), x.situacao, x.orcamentoDiaCents, x.hojeCents]), c.outrasRodando]), [
+    [[["LENTO Vendas ", "rodando", 1500, 1367], ["LENTO | Frio ", "rodando", 1100, 843]], 1],
+    [[["Frio carrinho", "encerrada", null, 30]], 0],
+  ]);
+  check("anúncios agora: mês do portão só com pedidos do mês", r1.mes, { mes: "2026-12", receitaCents: 9592, pedidos: 1, metaCents: 1_000_000 });
+  check("anúncios agora: avisa saldo para menos de 2 dias", r1.avisos, ["O saldo da Conta antiga (ECL + LENTO) dá para menos de 2 dias (R$ 19,41 de anúncio)."]);
+  check("anúncios agora: token só no cabeçalho e fora do relatório", [urls.length, urls.some((u) => u.includes("TOKEN-FALSO")), JSON.stringify(r1).includes("TOKEN-FALSO")], [8, false, false]);
+  check("dias de saldo: média dos dias com gasto; sem gasto ou sem saldo lido, null", [
+    diasDeSaldo({ anuncioCents: 6000, contaInteiraPorDia: { "2026-12-23": 2000, "2026-12-22": 1000 }, hoje: "2026-12-24", rodando: true }),
+    diasDeSaldo({ anuncioCents: 6000, contaInteiraPorDia: { "2026-12-23": 2000, "2026-12-24": 3000 }, hoje: "2026-12-24", rodando: true }),
+    diasDeSaldo({ anuncioCents: 6000, contaInteiraPorDia: {}, hoje: "2026-12-24", rodando: true }),
+    diasDeSaldo({ anuncioCents: null, contaInteiraPorDia: { "2026-12-23": 2000 }, hoje: "2026-12-24", rodando: true }),
+  ], [4, 2, null, null]);
+
+  const situacao = (c: object) => lerCampanha({ effective_status: "ACTIVE", ...c }, agora).situacao;
+  check("campanha: a data manda mais que o 'ACTIVE' da Meta, e 1969 é o mesmo que sem data de fim", [
+    situacao({ adsets: conjunto() }),
+    situacao({ stop_time: "1969-12-31T15:59:59-0800", adsets: conjunto({ end_time: "1969-12-31T16:00:00-0800" }) }),
+    situacao({ stop_time: "2026-12-24T19:59:00-0300", adsets: conjunto() }),
+    situacao({ adsets: conjunto({ end_time: "2026-12-24T20:01:00-0300" }) }),
+    situacao({ adsets: { data: [{ effective_status: "PAUSED" }] } }),
+    situacao({ effective_status: "WITH_ISSUES", adsets: conjunto() }),
+    situacao({ effective_status: "IN_PROCESS", adsets: conjunto() }),
+  ], ["rodando", "rodando", "encerrada", "rodando", "sem conjunto rodando", "com problema", "em análise"]);
+
+  // saldo sem permissão: de dois jeitos (campo não vem ou erro só nele); o gasto continua
+  const r2 = await ler({ ...certo, [`${antiga}:saldo`]: { body: { id: "act_1" } }, [`${nova}:saldo`]: semAcesso });
+  check("anúncios agora: sem permissão para o saldo, o gasto continua certo", [r2.completo, r2.semana.gastoCents, r2.contas.map((c) => [c.saldo.estado, c.saldo.telaCents, c.problema]), r2.avisos], [true, 2240, [["sem-permissao", null, null], ["sem-permissao", null, null]], []]);
+
+  // token sem acesso a uma conta: incompleto e avisado, nunca zero
+  const soNova = Object.fromEntries(Object.entries(certo).filter(([k]) => k.startsWith(nova)));
+  const r3 = await ler(soNova);
+  check("anúncios agora: conta sem acesso vira 'não lido' e o total da semana fica em aberto (nunca menor do que é)", [r3.completo, r3.contas[0].hojeCents, r3.contas[0].problema, r3.gastoHojeCents, r3.semana.gastoCents, r3.semana.gastoLidoCents, r3.semana.restaCents, r3.semana.bateu, r3.avisos], [
+    false, null, { tipo: "permissao", motivo: "o token não tem acesso a esta conta de anúncios" }, null, null, 30, null, null,
+    ["Falta ler o gasto da Conta antiga (ECL + LENTO). Sem isso, o total da semana não fecha."],
+  ]);
+
+  const vencido = erroMeta(190, "Error validating access token: EAABsbCS1234 Session has expired");
+  const r4 = await ler(Object.fromEntries(Object.keys(certo).map((k) => [k, vencido])));
+  check("anúncios agora: token vencido, com o motivo e sem o token no texto", [r4.completo, r4.contas.map((c) => c.problema), r4.avisos.length, JSON.stringify(r4).includes("EAAB")], [false, Array(2).fill({ tipo: "token", motivo: "o token da Meta venceu ou foi cancelado (precisa gerar outro)" }), 1, false]);
+
+  const r5 = await ler({ ...certo, [`${antiga}:saldo`]: { body: { funding_source_details: { id: "1", display_string: "Visa *4321", type: 1 }, is_prepay_account: false } }, [`${nova}:saldo`]: saldoPix("Saldo: consulte a tela 123") });
+  check("anúncios agora: cartão nunca vira valor (nem o final dele aparece) e texto estranho não vira número", [r5.contas.map((c) => [c.saldo.estado, c.saldo.telaCents, c.saldo.formato]), JSON.stringify(r5).includes("4321")], [[["nao-prepago", null, "tipo 1"], ["nao-lido", null, "Saldo: consulte a tela 999"]], false]);
+
+  const r5b = await ler({ ...certo, [`${antiga}:saldo`]: { body: { funding_source_details: { id: "1", display_string: "Conta 987", type: 12 }, is_prepay_account: true } } });
+  check("anúncios agora: conta pré-paga com tipo de saldo diferente não vira 'paga no cartão' nem número", [r5b.contas[0].saldo.estado, r5b.contas[0].saldo.anuncioCents, r5b.contas[0].saldo.formato, JSON.stringify(r5b).includes("987")], ["nao-lido", null, "tipo 12", false]);
+
+  const r6 = await ler({ ...certo, [`${nova}:insights`]: Object.assign(new Error("demorou"), { name: "TimeoutError" }), [`${antiga}:campaigns`]: { status: 500, body: "<html>erro</html>" } });
+  check("anúncios agora: demora ou erro da Meta em uma leitura não derruba as outras", [r6.completo, r6.contas[0].hojeCents, r6.contas[0].campanhas.length, r6.contas[1].hojeCents, r6.contas[1].saldo.telaCents, r6.contas.flatMap((c) => c.falhas.map((f) => f.leitura))], [false, 2210, 0, null, 5692, ["campanhas", "gasto"]]);
+
+  const r7 = await relatorioAnuncios({ token: "  ", pedidos: [], agora });
+  check("anúncios agora: sem token, avisa e não inventa número", [r7.semToken, r7.completo, r7.contas, r7.gastoHojeCents, r7.semana.gastoCents, r7.semana.restaCents, r7.avisos.length], [true, false, [], null, null, null, 1]);
+  const r8 = await ler({ ...certo, [`${antiga}:insights`]: lista([gasto("1", "LENTO Duet", "2026-12-24", "181.00")]), [`${antiga}:saldo`]: saldoPix("R$ 0,00") });
+  const parado = await ler({ ...certo, [`${nova}:saldo`]: saldoPix("R$ 0,00") });
+  check("anúncios agora: saldo zerado em conta sem nada rodando não vira aviso", parado.avisos.some((a) => a.includes("Conta nova")), false);
+  check("anúncios agora: teto batido e saldo zerado viram aviso", [r8.semana.bateu, r8.semana.restaCents, r8.avisos], [true, 0, ["O saldo da Conta antiga (ECL + LENTO) acabou: os anúncios dela param até recarregar.", "Teto da semana batido: R$ 181,30 de R$ 180,00."]]);
+
+  const t1 = await conferirToken({ token: "TOKEN-FALSO", fetchImpl: graph({ "me:permissions": lista([{ permission: "ads_read", status: "granted" }, { permission: "email", status: "declined" }]), "me:adaccounts": lista([{ account_id: nova }]) }) });
+  check("token: permissões dadas e contas que ele enxerga", t1, { permissoes: ["ads_read"], contas: [nova], motivo: null });
+  check("log do build: uma linha por conta e uma da semana, sem token", [relatorioParaLog(r1).length, relatorioParaLog(r3)[0].includes("NÃO LIDA"), relatorioParaLog(r3)[2].includes("INCOMPLETA"), relatorioParaLog(r6)[0].includes("campanhas: não lidas"), relatorioParaLog(r7).length], [3, true, true, true, 1]);
+
+  // --- chave do gerente (cabeçalho X-Lento-Key): só a certa passa
+  const k = newReportKey();
+  check("chave: a certa entra (com espaço sobrando também); errada, vazia, curta ou sem hash, não", [
+    keyMatches(k.key, k.hash), keyMatches(` ${k.key}\n`, k.hash), keyMatches(newReportKey().key, k.hash), keyMatches("", k.hash), keyMatches(null, k.hash), keyMatches("curta", k.hash), keyMatches(k.key, null), keyMatches(k.key, "abc"), keyMatches(k.hash, k.hash),
+  ], [true, true, false, false, false, false, false, false, false]);
+  check("chave: 32 bytes aleatórios, e o hash guardado não é a chave", [k.key.length, /^[\w-]+$/.test(k.key), k.hash.length, k.hash.includes(k.key)], [43, true, 64, false]);
 })().then(
   () => console.log(`\n${n} conferências ok.`),
   (err) => {

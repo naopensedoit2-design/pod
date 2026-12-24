@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { desc, isNull } from "drizzle-orm";
 import { db } from "@/db";
@@ -6,6 +7,7 @@ import { Card, PageHeader, Pill, STATUS_TONE } from "@/components/admin/ui";
 import { getDailySales, getDashboardStats, getSetupStatus, getTopProducts } from "@/lib/admin-data";
 import { formatBRL, formatDateTime, ORDER_STATUS_LABEL } from "@/lib/format";
 import { getSettingsFresh } from "@/lib/settings";
+import { AnunciosAgora, AnunciosCarregando } from "./anuncios-agora";
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
@@ -38,6 +40,13 @@ export default async function DashboardPage() {
         <Stat label="Últimos 30 dias" value={formatBRL(stats.revenue30)} hint={`${stats.orders30} ${stats.orders30 === 1 ? "pedido pago" : "pedidos pagos"}`} />
         <Stat label="Ticket médio (30d)" value={formatBRL(stats.avgTicket)} />
         <Stat label="Leads cadastrados" value={String(stats.leads)} hint={`${stats.pendingPayments} pedidos sem pagamento (7d)`} />
+      </div>
+
+      {/* Saldo e gasto da Meta: entra depois, para a demora da Meta não segurar o painel */}
+      <div className="mt-6">
+        <Suspense fallback={<AnunciosCarregando />}>
+          <AnunciosAgora />
+        </Suspense>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
