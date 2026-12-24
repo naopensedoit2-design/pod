@@ -111,7 +111,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - **Substitui** o teto de R$ 100 acumulado desde 11/12 e o de R$ 190 (que tinha vindo de mensagem de outro chat e deixou de valer no mesmo dia). Ninguém pausa campanha por causa desses tetos antigos.
 - **Motivo dito pelo dono:** investe 100% do lucro da LENTO e quer volume para otimizar o pixel. É decisão dele, acima dos 3 portões acima.
 - Gasto lido na Meta em 23/12 à noite: R$ 159,01 desde 11/12 (R$ 124,46 na conta antiga e R$ 34,55 na nova). Saldo disponível informado pelo dono em 24/12: R$ 22,09 (a API não mostra saldo).
-- **Aplicação na rotina das 08:40 (`trig_01VNS7vzFa68P69qAKjMnV4G`): pendente.** O modo automático bloqueou a troca do texto da rotina; ela segue com a versão de R$ 190 acumulado até o dono aprovar a troca.
+- **Aplicada na rotina das 08:40 (`trig_01VNS7vzFa68P69qAKjMnV4G`) em 24/12, depois do "Sim" do dono:** teto semanal, duas contas, saldo, plano B se a Meta falhar e linha do portão do internacional. Ao bater o teto da semana a rotina pausa as campanhas ativas da LENTO e, na semana seguinte, pede o "pode" antes de reativar.
 
 ## Portão do internacional (decisão do dono, 24/12/2026)
 - **Regra:** o internacional só abre quando o Brasil fechar **um mês com R$ 10 mil de faturamento e sobra positiva** (depois de produção, frete, taxas e anúncio). Detalhes e roteiro em `INTERNACIONAL.md`.
