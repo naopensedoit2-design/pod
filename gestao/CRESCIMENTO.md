@@ -51,7 +51,7 @@ A pergunta que decide tudo: **o que podemos fazer agora, com os recursos dispon�
 
 ## Portões: quando aumentar a aquisição
 
-Só se aumenta verba de aquisição quando os três passam. Antes disso, a verba fica no teto aprovado (R$ 100 desde 11/12; **o dono subiu para R$ 190 em 24/12**, ver "Decisão do dono sobre o teto" abaixo), só em público quente.
+Só se aumenta verba de aquisição quando os três passam. Antes disso, a verba fica no teto aprovado (R$ 100 desde 11/12; **em 24/12 o dono trocou por um teto semanal**, ver "Decisão do dono sobre o teto" abaixo), só em público quente.
 
 1. **Medição confiável:** eventos do pixel e eventos do banco diferem no máximo 25% em 7 dias (na mesma unidade), a origem (UTM) acompanha a pessoa até o pedido, e as compras do pixel batem com os pedidos pagos.
 2. **Jornada fechando:** em 14 dias, pelo menos 30 pessoas com carrinho, com 15% ou mais virando pedido pago (no mínimo 5 pedidos) e 35% ou mais dos checkouts abertos pagos.
@@ -93,7 +93,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 
 ## Pendências que dependem de terceiros ou do dono
 
-- **Nova verba de anúncio na semana de 21/12** (valor a definir pelo dono): só entra se os critérios do checkout de `PLANO-CHECKOUT.md` passarem. Até lá, o teto aprovado (R$ 190 desde 24/12) e só público quente.
+- **Nova verba de anúncio na semana de 21/12** (valor a definir pelo dono): só entra se os critérios do checkout de `PLANO-CHECKOUT.md` passarem. Até lá, o teto semanal aprovado em 24/12 (R$ 180 por semana mais R$ 70 por pedido pago).
 
 - ~~YouDraw: CPF depois do pagamento~~: descartado. O dono confirmou em 14/12 que o CPF fica no checkout.
 - **InfinitePay:** abrir o link já em Pix ou mostrar o preço do Pix antes de escolher, e tirar o código de verificação.
@@ -101,16 +101,17 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 
 ## Ritmo e fontes de dados
 
-- **Diário, 08:40** (rotina): trava de verba (teto R$ 190 somando as duas contas da LENTO desde 11/12), números do dia das campanhas ativas e UMA ação da fila. Relatório de até 5 linhas.
+- **Diário, 08:40** (rotina): trava de verba (teto semanal: R$ 180 mais R$ 70 por pedido pago da semana, somando as duas contas da LENTO), números do dia das campanhas ativas e UMA ação da fila. Relatório de até 5 linhas.
 - **Semanal, domingo:** relatório de 10 linhas com receita, pedidos, ticket, MC, CAC, gasto, ROI, funil por etapa, experimento da semana e decisão sobre os portões.
 - **Anúncios:** ferramentas Meta (contas 3765004703782009 [antiga, compartilhada com ECL e Luminar] e 2217387879164974 [nova, só LENTO]). Sempre separar as campanhas da LENTO das de outros negócios da conta.
 - **Pedidos, funil, leads e cupons:** só aparecem no log do build da Vercel (`[pedidos]`, `[funil]`, `[funil-dia]`, `[cupons]`, `[funil] leads de checkout`). Dado novo exige um deploy. Sem acesso ao banco de produção. O dono vê os mesmos números no painel `/admin/crescimento` (7 e 30 dias, no celular); o gerente não acessa o painel. O `[funil]` agora também traz a linha "checkout parou em: ...".
 
 ## Decisão do dono sobre o teto (24/12/2026)
-- O dono **subiu o teto de anúncios da LENTO de R$ 100 para R$ 190** (somados nas duas contas, desde 11/12) e pediu para **não pausar nada por causa do teto antigo de R$ 100**. Motivo dito por ele: investe 100% do lucro da LENTO e quer volume para otimizar o pixel. É decisão dele, acima dos 3 portões.
-- O valor R$ 190 veio de mensagem encaminhada de outro chat (as palavras do dono não trazem o número): **a confirmar com ele**.
-- Gasto lido na Meta em 23/12 à noite: R$ 159,01 (R$ 124,46 na conta antiga e R$ 34,55 na nova). Saldo disponível informado pelo dono em 24/12: R$ 22,09 (a API não mostra saldo).
-- Rotina das 08:40 atualizada: duas contas, campanhas ativas, teto R$ 190, aviso acima de R$ 170 e plano B se a ferramenta da Meta falhar.
+- **Regra atual (decidida pelo dono em 24/12):** teto de anúncios da LENTO de **R$ 180 por semana, somando as campanhas das duas contas, mais R$ 70 para cada pedido pago da loja naquela semana**. A semana conta a partir de 24/12/2026, em blocos de 7 dias (24/12 a 30/12; 31/12 a 06/01; e assim por diante). Semana sem venda: o teto não aumenta (fica em R$ 180) e o relatório aponta o que travou no funil. O orçamento diário das campanhas não muda (R$ 26 por dia na conta antiga). Sem criar campanha e sem adicionar saldo.
+- **Substitui** o teto de R$ 100 acumulado desde 11/12 e o de R$ 190 (que tinha vindo de mensagem de outro chat e deixou de valer no mesmo dia). Ninguém pausa campanha por causa desses tetos antigos.
+- **Motivo dito pelo dono:** investe 100% do lucro da LENTO e quer volume para otimizar o pixel. É decisão dele, acima dos 3 portões acima.
+- Gasto lido na Meta em 23/12 à noite: R$ 159,01 desde 11/12 (R$ 124,46 na conta antiga e R$ 34,55 na nova). Saldo disponível informado pelo dono em 24/12: R$ 22,09 (a API não mostra saldo).
+- **Aplicação na rotina das 08:40 (`trig_01VNS7vzFa68P69qAKjMnV4G`): pendente.** O modo automático bloqueou a troca do texto da rotina; ela segue com a versão de R$ 190 acumulado até o dono aprovar a troca.
 
 ## Portão do internacional (decisão do dono, 24/12/2026)
 - **Regra:** o internacional só abre quando o Brasil fechar **um mês com R$ 10 mil de faturamento e sobra positiva** (depois de produção, frete, taxas e anúncio). Detalhes e roteiro em `INTERNACIONAL.md`.
