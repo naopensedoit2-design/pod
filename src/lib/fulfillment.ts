@@ -215,8 +215,17 @@ export async function processPaidOrder(orderId: number, baseUrl: string) {
 
   // Compra na Meta pelo servidor (API de Conversões): conta mesmo se a pessoa não voltar à página do pedido.
   const capi = await sendPurchaseToMeta(order, settings, baseUrl).catch(() => ({ ok: false, error: "falha inesperada" }) as const);
-  if (capi.ok) await addEvent(orderId, "meta", "Compra enviada à Meta (API de Conversões).");
-  else if ("error" in capi && capi.error) await addEvent(orderId, "meta", `Falha ao enviar a compra à Meta: ${capi.error}`);
+  await addEvent(
+    orderId,
+    "meta",
+    capi.ok
+      ? `Compra enviada à Meta (API de Conversões)${capi.note ? `: ${capi.note}` : ""}.`
+      : "skipped" in capi
+        ? `Compra não enviada à Meta: ${capi.skipped}.`
+        : `Falha ao enviar a compra à Meta: ${capi.error}`,
+  );
+  // IP e navegador só serviam para esse envio (política de privacidade)
+  await db.update(orders).set({ clientIp: null, clientUserAgent: null }).where(eq(orders.id, orderId));
 
   const admin = adminNotifyEmail(settings);
   if (admin) {
