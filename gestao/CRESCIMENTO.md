@@ -51,7 +51,7 @@ A pergunta que decide tudo: **o que podemos fazer agora, com os recursos dispon�
 
 ## Portões: quando aumentar a aquisição
 
-Só se aumenta verba de aquisição quando os três passam. Antes disso, a verba fica no teto aprovado (R$ 100 desde 11/12), só em público quente.
+Só se aumenta verba de aquisição quando os três passam. Antes disso, a verba fica no teto aprovado (R$ 100 desde 11/12; **o dono subiu para R$ 190 em 24/12**, ver "Decisão do dono sobre o teto" abaixo), só em público quente.
 
 1. **Medição confiável:** eventos do pixel e eventos do banco diferem no máximo 25% em 7 dias (na mesma unidade), a origem (UTM) acompanha a pessoa até o pedido, e as compras do pixel batem com os pedidos pagos.
 2. **Jornada fechando:** em 14 dias, pelo menos 30 pessoas com carrinho, com 15% ou mais virando pedido pago (no mínimo 5 pedidos) e 35% ou mais dos checkouts abertos pagos.
@@ -93,7 +93,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 
 ## Pendências que dependem de terceiros ou do dono
 
-- **Nova verba de anúncio na semana de 21/12** (valor a definir pelo dono): só entra se os critérios do checkout de `PLANO-CHECKOUT.md` passarem. Até lá, o teto de R$ 100 e só público quente.
+- **Nova verba de anúncio na semana de 21/12** (valor a definir pelo dono): só entra se os critérios do checkout de `PLANO-CHECKOUT.md` passarem. Até lá, o teto aprovado (R$ 190 desde 24/12) e só público quente.
 
 - ~~YouDraw: CPF depois do pagamento~~: descartado. O dono confirmou em 14/12 que o CPF fica no checkout.
 - **InfinitePay:** abrir o link já em Pix ou mostrar o preço do Pix antes de escolher, e tirar o código de verificação.
@@ -101,9 +101,9 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 
 ## Ritmo e fontes de dados
 
-- **Diário, 08:40** (rotina): trava de verba (teto R$ 100), números do dia da campanha ativa e UMA ação da fila. Relatório de até 5 linhas.
+- **Diário, 08:40** (rotina): trava de verba (teto R$ 190 somando as duas contas da LENTO desde 11/12), números do dia das campanhas ativas e UMA ação da fila. Relatório de até 5 linhas.
 - **Semanal, domingo:** relatório de 10 linhas com receita, pedidos, ticket, MC, CAC, gasto, ROI, funil por etapa, experimento da semana e decisão sobre os portões.
-- **Anúncios:** ferramentas Meta (conta 3765004703782009). Sempre separar as campanhas da LENTO das de outros negócios da conta.
+- **Anúncios:** ferramentas Meta (contas 3765004703782009 [antiga, compartilhada com ECL e Luminar] e 2217387879164974 [nova, só LENTO]). Sempre separar as campanhas da LENTO das de outros negócios da conta.
 - **Pedidos, funil, leads e cupons:** só aparecem no log do build da Vercel (`[pedidos]`, `[funil]`, `[funil-dia]`, `[cupons]`, `[funil] leads de checkout`). Dado novo exige um deploy. Sem acesso ao banco de produção. O dono vê os mesmos números no painel `/admin/crescimento` (7 e 30 dias, no celular); o gerente não acessa o painel. O `[funil]` agora também traz a linha "checkout parou em: ...".
 
 ## Portão do internacional (decisão do dono, 24/12/2026)
