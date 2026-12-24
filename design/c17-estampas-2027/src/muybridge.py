@@ -17,13 +17,19 @@ A = np.asarray(crop).astype(np.float32)
 xs = [(42, 399), (410, 780), (791, 1158), (1169, 1536), (1547, 1918)]
 rows = [(35, 418), (497, 874)]  # topo, corte no chão
 PXMM = 300 / 25.4
-cw_mm, ch_mm, gx_mm, gy_mm = 62, 70, 8, 12
+# Oito dos dez quadros: nos quadros 4 e 5 a perna de apoio some atrás da sombra da prancha original e a segmentação quebra.
+# Grade final 4 x 2 (quadros 1, 2, 3, 6 / 7, 8, 9, 10 da prancha).
+SEL = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4)]
+cw_mm, ch_mm, gx_mm, gy_mm = 78, 88, 10, 14
 cw, ch = round(cw_mm * PXMM), round(ch_mm * PXMM)
-W = round((5 * cw_mm + 4 * gx_mm) * PXMM); H = round((2 * ch_mm + gy_mm) * PXMM)
+W = round((4 * cw_mm + 3 * gx_mm) * PXMM); H = round((2 * ch_mm + gy_mm) * PXMM)
 out = Image.new('L', (W, H), 0)
 frames = {}
 for r, (y0, yg) in enumerate(rows):
     for c, (x0, x1) in enumerate(xs):
+        if (r, c) not in SEL:
+            continue
+        gi = SEL.index((r, c))
         box = A[y0:yg, x0:x1]
         box = ndi.median_filter(box, size=(5, 1))
         bg = float(np.percentile(box, 45))
@@ -54,8 +60,8 @@ for r, (y0, yg) in enumerate(rows):
         h0, w0 = tone.shape
         scale = (ch * 0.96) / h0
         im = Image.fromarray((tone * 255).astype(np.uint8)).resize((round(w0 * scale), round(h0 * scale)), Image.LANCZOS)
-        ox = c * (cw + round(gx_mm * PXMM)) + (cw - im.width) // 2
-        oy = r * (ch + round(gy_mm * PXMM)) + (ch - im.height)
+        ox = (gi % 4) * (cw + round(gx_mm * PXMM)) + (cw - im.width) // 2
+        oy = (gi // 4) * (ch + round(gy_mm * PXMM)) + (ch - im.height)
         out.paste(im, (ox, oy))
         frames[(r, c)] = (im, ox, oy)
 out.save(os.path.join(here, '..', 'fontes', 'muy-grade.png'), dpi=(300, 300))
@@ -76,7 +82,12 @@ def tinta(path_in, path_out, ink=(241, 230, 204), cut=0.36, blur=1.6):
     lab, n = ndi.label(b)
     if n:
         sizes = np.array(ndi.sum(b, lab, range(1, n + 1)))
-        b = np.isin(lab, [i + 1 for i, z in enumerate(sizes) if z >= 60])
+        objs = ndi.find_objects(lab)
+        # cisco da prancha (pontos, traços finos de régua, pedaços de número) sai; mão e pé soltos, que são maiores, ficam
+        def ok(i, z):
+            sl = objs[i]; hh = sl[0].stop - sl[0].start; ww = sl[1].stop - sl[1].start
+            return z >= 400 and not (hh <= 14 and ww >= 3 * hh)
+        b = np.isin(lab, [i + 1 for i, z in enumerate(sizes) if ok(i, z)])
     rgba = np.zeros(b.shape + (4,), np.uint8)
     rgba[..., 0], rgba[..., 1], rgba[..., 2] = ink
     rgba[..., 3] = b * 255

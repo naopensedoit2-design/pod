@@ -33,9 +33,9 @@ async function fit(file, w, h) {
     const bm = await sharp(back).metadata(), cm = await sharp(chest).metadata();
     const bcm = (bm.width / 300) * 2.54, bhc = (bm.height / 300) * 2.54;
     const ccm = (cm.width / 300) * 2.54, chc = (cm.height / 300) * 2.54;
-    // costas: caixa 960 x 790
-    const B = await fit(back, 960, 790);
-    const bx = Math.round((1080 - B.w) / 2), by = 170 + Math.round((790 - B.h) / 2);
+    // costas: caixa 960 x 765, começando abaixo do rótulo
+    const B = await fit(back, 960, 765);
+    const bx = Math.round((1080 - B.w) / 2), by = 196 + Math.round((765 - B.h) / 2);
     // peito: caixa 440 x 220, ampliado em relação ao real (indicado no rótulo)
     const C = await fit(chest, 440, 230);
     const cx = 60 + Math.round((440 - C.w) / 2), cy = 1030 + Math.round((230 - C.h) / 2);

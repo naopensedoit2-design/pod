@@ -74,10 +74,10 @@ const c12 = {
     let s = "";
     s += tx("LENTO ATHLETIC CLUB APRESENTA", { font: "space-grotesk", w: 600, x: 200, y: 18, size: 6.6, track: 170, fill: wh, anchor: "middle" });
     let y = 26;
-    for (const t of ["MARATONA DO", "QUARTEIRÃO"]) {
+    for (const [i, t] of ["MARATONA DO", "QUARTEIRÃO"].entries()) {
       const sz = fit(t, 340, { font: "anton" });
       s += tx(t, { font: "anton", x: 200, y: y + cap("anton", sz), size: sz, fill: wh, anchor: "middle" });
-      y += cap("anton", sz) + 12;
+      y += cap("anton", sz) + (i === 0 ? 22 : 12); // o til do Ã sobe até a linha de cima: precisa de ar
     }
     // faixa amarela com a distância
     const by = y + 6, bh = 70;
@@ -122,9 +122,11 @@ const c13 = {
     const months = ["JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"];
     let s = "";
     s += tx("TEMPORADA", { font: "space-grotesk", w: 600, x: 20, y: 22, size: 7, track: 200, fill: yel });
-    s += tx("2027", { font: "anton", x: 20, y: 104, size: 92, fill: cream });
-    s += tx("52 jogos.", { font: "instrument-serif", x: 380, y: 74, size: 34, fill: cream, anchor: "end" });
-    s += tx("Todos em casa.", { font: "instrument-serif", st: "italic", x: 380, y: 106, size: 34, fill: yel, anchor: "end" });
+    // Anton: maiúscula/algarismo = 0,86 do corpo. 2027 de corpo 86 ocupa 74 mm de altura; a coluna da direita parte da largura real dele
+    s += tx("2027", { font: "anton", x: 20, y: 110, size: 86, fill: cream });
+    const rx = 20 + tw("2027", { font: "anton", size: 86 }) + 26, rw = 380 - rx;
+    s += tx("52 jogos.", { font: "instrument-serif", x: rx, y: 80, size: 34, fill: cream, maxw: rw });
+    s += tx("Todos em casa.", { font: "instrument-serif", st: "italic", x: rx, y: 114, size: 34, fill: yel, maxw: rw });
     const sp = 13.2, mw = sp * 7, gapx = (360 - 3 * mw) / 2;
     const top = 150;
     for (let m = 0; m < 12; m++) {
@@ -148,16 +150,18 @@ const c13 = {
   chest() {
     const cream = "#EFE7D1", yel = "#F2C21E";
     let s = "";
-    const sp = 6.4;
+    const sp = 6.2;
     const m = 0;
     const first = new Date(2027, m, 1), days = 31, off = (first.getDay() + 6) % 7;
     for (let d = 1; d <= days; d++) {
       const k = off + d - 1, c = k % 7, r = Math.floor(k / 7);
-      const x = c * sp + 2, y = r * 5.4 + 4;
-      s += c === 6 ? circ(x, y, 1.9, yel) : circ(x, y, 0.6, cream);
+      const x = c * sp + 2, y = r * sp + 4;
+      s += c === 6 ? circ(x, y, 1.9, yel) : circ(x, y, 0.8, cream);
     }
-    s += tx("52 JOGOS · TODOS EM CASA", { font: "space-grotesk", w: 700, x: 52, y: 12, size: 3.6, track: 150, fill: cream });
-    s += tx("2027", { font: "anton", x: 52, y: 25, size: 14, fill: yel });
+    // texto em duas linhas (numa só ficava com 2 mm de altura de letra, no limite do DTF)
+    s += tx("52 JOGOS", { font: "space-grotesk", w: 700, x: 47, y: 8, size: 5.2, track: 140, fill: cream });
+    s += tx("TODOS EM CASA", { font: "space-grotesk", w: 700, x: 47, y: 14.5, size: 5.2, track: 140, fill: cream, maxw: 43 });
+    s += tx("2027", { font: "anton", x: 47, y: 31, size: 15, fill: yel });
     return K.doc(W, H, s);
   },
 };

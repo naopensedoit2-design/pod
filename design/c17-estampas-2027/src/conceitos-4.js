@@ -9,10 +9,9 @@ function rrd(x, y, w, h, r) {
   return `M${x + r},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + h - r}A${r},${r} 0 0 1 ${x + w - r},${y + h}H${x + r}A${r},${r} 0 0 1 ${x},${y + h - r}V${y + r}A${r},${r} 0 0 1 ${x + r},${y}Z`;
 }
 function tile(x, y, w, h, ch, fill, font = "ibm-plex-mono", fw = 700) {
-  // peça cheia com a letra vazada e uma fresta no meio (as duas metades do painel); sem máscara: regra par-ímpar
+  // peça cheia com a letra vazada (sem fresta: a fresta lateral lia como hífen entre as letras); sem máscara: regra par-ímpar
   let d = rrd(x, y, w, h, 1.8);
   if (ch.trim()) d += K.T.text(K.F(font, fw), ch, { x: x + w / 2, y: y + h * 0.5 + h * 0.2, size: h * 0.62, anchor: "middle" }).d;
-  d += `M${x},${y + h / 2 - 0.5}h${w * 0.14}v1h${-w * 0.14}z` + `M${x + w * 0.86},${y + h / 2 - 0.5}h${w * 0.14}v1h${-w * 0.14}z`;
   return `<path d="${d}" fill="${fill}" fill-rule="evenodd"/>`;
 }
 function row(x0, y, text, cw, ch, gap, fill) {
@@ -67,7 +66,16 @@ function flag(i, x, y, s, C) {
     case 2: f = R(0.5, 0, 0.5, 1, ink); break; // meia sombra
     case 3: f = R(0.38, 0, 0.24, 1, blue) + R(0, 0.38, 1, 0.24, blue); break; // cruz
     case 4: f = R(0, 0, 0.5, 0.5, red) + R(0.5, 0.5, 0.5, 0.5, red); break; // xadrez
-    case 5: f = circ(x + s / 2, y + s / 2, s * 0.3, red); break; // círculo
+    case 5: { // xícara de café com vapor (no lugar do círculo, que lembrava outra bandeira)
+      const X = (a) => (x + a * s).toFixed(2), Y = (b) => (y + b * s).toFixed(2), L = (v) => (v * s).toFixed(2);
+      const body = `M${X(0.26)},${Y(0.42)}H${X(0.68)}V${Y(0.58)}C${X(0.68)},${Y(0.72)} ${X(0.59)},${Y(0.79)} ${X(0.47)},${Y(0.79)}C${X(0.35)},${Y(0.79)} ${X(0.26)},${Y(0.72)} ${X(0.26)},${Y(0.58)}Z`;
+      const sw = L(0.05);
+      f = `<path d="${body}" fill="${red}"/>`
+        + `<path d="M${X(0.68)},${Y(0.48)}H${X(0.73)}A${L(0.085)},${L(0.085)} 0 0 1 ${X(0.73)},${Y(0.65)}H${X(0.66)}" fill="none" stroke="${red}" stroke-width="${sw}" stroke-linecap="round"/>`
+        + `<path d="M${X(0.17)},${Y(0.855)}H${X(0.77)}" fill="none" stroke="${red}" stroke-width="${sw}" stroke-linecap="round"/>`
+        + `<path d="M${X(0.37)},${Y(0.35)}C${X(0.31)},${Y(0.29)} ${X(0.43)},${Y(0.24)} ${X(0.37)},${Y(0.17)}M${X(0.55)},${Y(0.35)}C${X(0.49)},${Y(0.29)} ${X(0.61)},${Y(0.24)} ${X(0.55)},${Y(0.17)}" fill="none" stroke="${red}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      break;
+    }
     case 6: f = `<path d="M${x},${y + s}L${x + s / 2},${y}L${x + s},${y + s}Z" fill="${yel}"/>`; break; // triângulo
     case 7: f = R(0, 0, 0.34, 1, red) + R(0.34, 0, 0.32, 1, yel) + R(0.66, 0, 0.34, 1, blue); break; // tricolor
   }
@@ -86,10 +94,10 @@ const c17 = {
       const c = i % 4, r = Math.floor(i / 4);
       const x = x0 + c * (sz + gx), y = y0 + r * (sz + 62);
       s += flag(i, x, y, sz, C);
-      s += tx(String(i + 1).padStart(2, "0"), { font: "ibm-plex-mono", w: 500, x, y: y + sz + 13, size: 5.6, fill: C.red });
+      s += tx(String(i + 1).padStart(2, "0"), { font: "ibm-plex-mono", w: 500, x, y: y + sz + 9, size: 5.6, fill: C.red });
       s += tx(lb, { font: "instrument-serif", x, y: y + sz + 29, size: 17, fill: C.ink, maxw: sz });
     });
-    s += tx("Em caso de dúvida, hastear a nº 6.", { font: "instrument-serif", st: "italic", x: 20, y: 394, size: 26, fill: C.red });
+    s += tx("Em caso de dúvida, hastear a nº 6.", { font: "instrument-serif", st: "italic", x: 20, y: 402, size: 26, fill: C.red });
     return K.doc(W, H, s);
   },
   chest() {
@@ -115,11 +123,10 @@ const c18 = {
     let s = "";
     s += tx("PASSAPORTE", { font: "bodoni-moda", w: 700, x: 200, y: 44, size: 38, track: 140, fill: ink, anchor: "middle" });
     s += tx("DO LENTO ATHLETIC CLUB · VISTOS VÁLIDOS ATÉ O PRÓXIMO DOMINGO", { font: "space-grotesk", w: 600, x: 200, y: 62, size: 5.6, track: 120, fill: ink, anchor: "middle", maxw: 350 });
-    const grain = (seed, x, y, w, h) => speckle(seed, x, y, w, h, 120, 0.45, 1.1);
-    const stamp = (inner, rot, cx, cy, seed, w, h, col) => {
-      const g = `<g transform="rotate(${rot} ${cx} ${cy})">${knock(inner, grain(seed, cx - w / 2, cy - h / 2, w, h), W, H + 60)}</g>`;
-      return g;
-    };
+    // desgaste do carimbo: densidade proporcional à área; o texto miúdo (`plain`) fica sem desgaste para continuar legível
+    const grain = (seed, x, y, w, h) => speckle(seed, x, y, w, h, Math.round(w * h * 0.0055), 0.4, 0.95);
+    const stamp = (inner, rot, cx, cy, seed, w, h, plain = "") =>
+      `<g transform="rotate(${rot} ${cx} ${cy})">${knock(inner, grain(seed, cx - w / 2, cy - h / 2, w, h), W, H + 60, [cx - w / 2 - 12, cy - h / 2 - 12, w + 24, h + 24])}${plain}</g>`;
     // 1. círculo grande
     const c1 = (cx, cy) => {
       let q = ring(cx, cy, 62, 3, ink) + ring(cx, cy, 56, 1, ink) + ring(cx, cy, 36, 1.4, ink);
@@ -134,45 +141,44 @@ const c18 = {
     const r2 = (cx, cy) => {
       let q = rect(cx - 74, cy - 32, 148, 64, "none", `stroke="${red}" stroke-width="2.6"`) + rect(cx - 69, cy - 27, 138, 54, "none", `stroke="${red}" stroke-width="0.9"`);
       q += tx("BANCO DA PRAÇA", { font: "anton", x: cx, y: cy - 2, size: 17, track: 50, fill: red, anchor: "middle" });
-      q += tx("SENTOU · 10:15 · SEM PRESSA", { font: "space-grotesk", w: 700, x: cx, y: cy + 16, size: 5.8, track: 110, fill: red, anchor: "middle" });
-      return q;
+      const small = tx("SENTOU · 10:15 · SEM PRESSA", { font: "space-grotesk", w: 700, x: cx, y: cy + 16, size: 5.8, track: 110, fill: red, anchor: "middle" });
+      return [q, small];
     };
-    s += stamp(r2(272, 118), 7, 272, 118, 8, 150, 66);
+    { const [a, b] = r2(272, 118); s += stamp(a, 7, 272, 118, 8, 150, 66, b); }
     // 3. círculo médio
     const c3 = (cx, cy) => {
       let q = ring(cx, cy, 50, 2.6, ink) + ring(cx, cy, 45, 0.9, ink);
       q += arc("CAFÉ COADO", { font: "archivo", w: 800, cx, cy, r: 28, size: 9.4, track: 160, fill: ink, center: 0 });
-      q += arc("2º CAFÉ DO DIA", { font: "archivo", w: 700, cx, cy, r: 36, size: 6.6, track: 160, fill: ink, center: 180, flip: true });
+      const small = arc("2º CAFÉ DO DIA", { font: "archivo", w: 700, cx, cy, r: 36, size: 6.6, track: 160, fill: ink, center: 180, flip: true });
       q += tx("2×", { font: "anton", x: cx, y: cy + 10, size: 28, fill: ink, anchor: "middle" });
-      return q;
+      return [q, small];
     };
-    s += stamp(c3(286, 258), 12, 286, 258, 5, 104, 104);
+    { const [a, b] = c3(286, 258); s += stamp(a, 12, 286, 258, 5, 104, 104, b); }
     // 4. oval / pílula
     const p4 = (cx, cy) => {
       let q = rrect(cx - 88, cy - 25, 176, 50, 25, "none", `stroke="${ink}" stroke-width="2.6"`);
       q += tx("APROVADO", { font: "anton", x: cx, y: cy + 4, size: 25, track: 80, fill: ink, anchor: "middle" });
-      q += tx("EM TUDO O QUE IMPORTA", { font: "space-grotesk", w: 700, x: cx, y: cy + 17, size: 5.2, track: 150, fill: ink, anchor: "middle" });
-      return q;
+      const small = tx("EM TUDO O QUE IMPORTA", { font: "space-grotesk", w: 700, x: cx, y: cy + 17, size: 5.2, track: 150, fill: ink, anchor: "middle" });
+      return [q, small];
     };
-    s += stamp(p4(104, 292), 4, 104, 292, 12, 180, 54);
+    { const [a, b] = p4(104, 292); s += stamp(a, 4, 104, 292, 12, 180, 54, b); }
     // 5. losango/octógono com data
     const o5 = (cx, cy) => {
       let q = `<path d="${octa(cx, cy, 44)}" fill="none" stroke="${red}" stroke-width="2.6"/>`;
       q += tx("CHEGADA", { font: "archivo", w: 800, x: cx, y: cy - 7, size: 11, track: 100, fill: red, anchor: "middle" });
       q += tx("11:50", { font: "anton", x: cx, y: cy + 17, size: 24, fill: red, anchor: "middle" });
-      q += tx("(ATRASADO)", { font: "space-grotesk", w: 700, x: cx, y: cy + 29, size: 5, track: 140, fill: red, anchor: "middle" });
-      return q;
+      const small = tx("(ATRASADO)", { font: "space-grotesk", w: 700, x: cx, y: cy + 29, size: 5, track: 140, fill: red, anchor: "middle" });
+      return [q, small];
     };
-    s += stamp(o5(150, 398), -6, 150, 398, 21, 100, 100);
+    { const [a, b] = o5(150, 398); s += stamp(a, -6, 150, 398, 21, 100, 100, b); }
     // 6. círculo pequeno
     const c6 = (cx, cy) => {
       let q = ring(cx, cy, 38, 2.4, ink) + ring(cx, cy, 33.5, 0.8, ink);
-      q += arc("DOMINGO", { font: "archivo", w: 800, cx, cy, r: 21, size: 8, track: 200, fill: ink, center: 0 });
+      const small = arc("DOMINGO", { font: "archivo", w: 800, cx, cy, r: 21, size: 8, track: 200, fill: ink, center: 0 }) + arc("SEMPRE", { font: "archivo", w: 700, cx, cy, r: 25.5, size: 5.6, track: 240, fill: ink, center: 180, flip: true });
       q += tx("27", { font: "anton", x: cx, y: cy + 9, size: 26, fill: ink, anchor: "middle" });
-      q += arc("SEMPRE", { font: "archivo", w: 700, cx, cy, r: 29, size: 5.6, track: 240, fill: ink, center: 180, flip: true });
-      return q;
+      return [q, small];
     };
-    s += stamp(c6(288, 398), -14, 288, 398, 31, 80, 80);
+    { const [a, b] = c6(288, 398); s += stamp(a, -14, 288, 398, 31, 80, 80, b); }
     return K.doc(W, H, s);
   },
   chest() {
@@ -181,8 +187,8 @@ const c18 = {
     let q = ring(cx, cy, 26, 1.6, ink) + ring(cx, cy, 23, 0.6, ink);
     q += arc("VISTO · LENTO ·", { font: "archivo", w: 800, cx, cy, r: 14, size: 5.2, track: 160, fill: ink, center: 0 });
     q += tx("OK", { font: "anton", x: cx, y: cy + 7, size: 19, fill: ink, anchor: "middle" });
-    q += arc("DOMINGO", { font: "archivo", w: 700, cx, cy, r: 19, size: 3.8, track: 240, fill: ink, center: 180, flip: true });
-    return K.doc(W, H, knock(q, speckle(4, 2, 2, 56, 56, 40, 0.3, 0.7), W, H));
+    const small = arc("DOMINGO", { font: "archivo", w: 700, cx, cy, r: 18, size: 3.8, track: 240, fill: ink, center: 180, flip: true });
+    return K.doc(W, H, knock(q, speckle(4, 2, 2, 56, 56, 18, 0.3, 0.6), W, H, [0, 0, 62, 62]) + small);
   },
 };
 function octa(cx, cy, r) {
@@ -219,7 +225,7 @@ const c19 = {
     s += tx("RAIA 8", { font: "anton", x: cx, y: cy + 18, size: 52, track: 40, fill: cream, anchor: "middle", maxw: 160 });
     s += tx("Sempre pela raia de fora.", { font: "instrument-serif", x: 200, y: 340, size: 46, fill: cream, anchor: "middle" });
     s += tx("É a mais longa. É a mais bonita.", { font: "instrument-serif", st: "italic", x: 200, y: 376, size: 33, fill: yel, anchor: "middle" });
-    s += tx("PERCURSO 7,3% MAIS LONGO · 100% MAIS BONITO", { font: "space-grotesk", w: 600, x: 200, y: 404, size: 5.8, track: 170, fill: brown, anchor: "middle" });
+    s += tx("PERCURSO 13% MAIS LONGO · 100% MAIS BONITO", { font: "space-grotesk", w: 600, x: 200, y: 404, size: 5.8, track: 170, fill: brown, anchor: "middle" });
     return K.doc(W, H, s);
   },
   chest() {

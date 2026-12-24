@@ -9,7 +9,7 @@ const c21 = {
     const ink = "#1C1233", red = "#E4421F";
     let s = "";
     s += tx("Se você está lendo isto,", { font: "instrument-serif", st: "italic", x: 20, y: 46, size: 40, fill: ink });
-    let y = 80;
+    let y = 102; // o acento do Á sobe até a linha de cima: precisa de ar
     for (const t of ["RÁPIDO", "DEMAIS."]) {
       const sz = fit(t, 350, { font: "anton" });
       const ch = cap("anton", sz);
@@ -24,7 +24,8 @@ const c21 = {
   chest() {
     const ink = "#1C1233", red = "#E4421F";
     let s = tx("devagar", { font: "instrument-serif", st: "italic", x: 0, y: 14, size: 17, fill: ink });
-    s += stroke("M44,5 V15 M40,11.4 L44,15.6 L48,11.4", 1.4, red, 'stroke-linecap="round" stroke-linejoin="round"');
+    const ax = tw("devagar", { font: "instrument-serif", st: "italic", size: 17 }) + 7; // seta depois da palavra, sem encostar no "r"
+    s += stroke(`M${ax},3.4 V15 M${ax - 4},11.2 L${ax},15.4 L${ax + 4},11.2`, 1.4, red, 'stroke-linecap="round" stroke-linejoin="round"');
     return K.doc(W, H, s);
   },
 };

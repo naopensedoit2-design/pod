@@ -66,8 +66,9 @@ const c02 = {
   chest() {
     const ink = "#17130F", red = "#D8321B";
     let s = knock(rrect(0, 0, 84, 58, 5, ink), rrect(2.4, 2.4, 79.2, 53.2, 3.2, "#000"), 140, 100);
-    s += tx("001", { font: "anton", x: 42, y: 40, size: 34, fill: red, anchor: "middle" });
-    s += tx("DOMINGO", { font: "archivo", w: 800, x: 42, y: 12, size: 5, track: 120, fill: ink, anchor: "middle" });
+    // Anton tem altura de maiúscula de 0,86 do corpo: 001 de corpo 32 ocupa 27,5 mm; o rótulo fica acima, com ar
+    s += tx("001", { font: "anton", x: 42, y: 47, size: 32, fill: red, anchor: "middle" });
+    s += tx("DOMINGO", { font: "archivo", w: 800, x: 42, y: 12.5, size: 5, track: 120, fill: ink, anchor: "middle" });
     return K.doc(140, 100, s);
   },
 };
@@ -109,7 +110,7 @@ const c03 = {
   },
   chest() {
     const ink = "#14452F", acc = "#E2531B";
-    let s = knock(rrect(0, 0, 54, 30, 2.4, ink), tx("DNF", { font: "anton", x: 27, y: 25, size: 31, fill: "#000", anchor: "middle" }), 140, 100);
+    let s = knock(rrect(0, 0, 54, 30, 2.4, ink), tx("DNF", { font: "anton", x: 27, y: 26.3, size: 26, fill: "#000", anchor: "middle" }), 140, 100);
     s += tx("E ADOROU", { font: "space-grotesk", w: 700, x: 27, y: 38.5, size: 5.4, track: 160, fill: acc, anchor: "middle" });
     return K.doc(140, 100, s);
   },

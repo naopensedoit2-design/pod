@@ -66,7 +66,7 @@ function crest(cx, top, w, h, cream, gold, withText = true) {
 }
 // 06 — ESCUDO: o brasão do clube, com divisa em latim "Festina lente" (apressa-te devagar).
 const c06 = {
-  id: "S27-06", nome: "Escudo", bg: "#5A1424",
+  id: "S27-06", nome: "Escudo", bg: "#5A1424", peitoCm: 7.5,
   back() {
     const cream = "#F1E3C3", gold = "#E3B040";
     let s = "";
@@ -173,65 +173,36 @@ function mulberry(seed) { let a = seed; return () => { a |= 0; a = (a + 0x6D2B79
 const c09 = {
   id: "S27-09", nome: "Percurso oficial", bg: "#EEE7D6",
   back() {
-    const ink = "#17130F", org = "#F2531D", blue = "#1F3FBF", green = "#4E9360", cream = "#EEE7D6";
+    // Linha de metrô em vez de mapa de ruas: o mapa travava em nome de rua cortado por linha. Aqui cada parada é uma estação.
+    const ink = "#17130F", org = "#F2531D", blue = "#1F3FBF";
     let s = "";
     s += tx("PERCURSO OFICIAL", { font: "anton", x: 20, y: 62, size: 54, track: 20, fill: ink });
     s += tx("5 KM · 3 CAFÉS · ZERO PRESSA", { font: "space-grotesk", w: 600, x: 20, y: 82, size: 7.2, track: 170, fill: blue });
-    const mx = 20, my = 98, mw = 360, mh = 318;
-    const rnd = mulberry(11);
-    const cx0 = mx + mw / 2, cy0 = my + mh / 2;
-    // ruas: posições com espaçamento irregular
-    const vx = [], hy = [];
-    let x = -120; while (x < mw + 120) { vx.push(x); x += 34 + rnd() * 34; }
-    let y = -120; while (y < mh + 120) { hy.push(y); y += 30 + rnd() * 30; }
-    const clipId = "mapclip";
-    s += `<clipPath id="${clipId}"><rect x="${mx}" y="${my}" width="${mw}" height="${mh}"/></clipPath>`;
-    let m = "";
-    const px = (i) => mx + vx[i], py = (j) => my + hy[j];
-    const blockFill = (i, j, col, extra = "") => `<rect x="${px(i) + 2.4}" y="${py(j) + 2.4}" width="${vx[i + 1] - vx[i] - 4.8}" height="${hy[j + 1] - hy[j] - 4.8}" fill="${col}" ${extra}/>`;
-    const X = vx.map((v, i) => [v, i]).filter(([v]) => v > 24 && v < mw - 24).map(([, i]) => i);
-    const Y = hy.map((v, i) => [v, i]).filter(([v]) => v > 24 && v < mh - 24).map(([, i]) => i);
-    const gx = (k) => X[Math.min(k, X.length - 1)], gy = (k) => Y[Math.min(k, Y.length - 1)];
-    const yl = Y.length - 1;
-    // parque e quarteirão azul
-    m += blockFill(gx(3), gy(yl - 1) , green) + blockFill(gx(4), gy(yl - 1), green);
-    for (let k = 0; k < 16; k++) m += circ(px(gx(3)) + 6 + rnd() * (vx[gx(4) + 1] - vx[gx(3)] - 12), py(gy(yl - 1)) + 6 + rnd() * (hy[gy(yl - 1) + 1] - hy[gy(yl - 1)] - 12), 1.5, cream);
-    m += blockFill(gx(1), gy(1), blue);
-    for (let i = 0; i < vx.length; i++) m += line(mx + vx[i], my - 80, mx + vx[i], my + mh + 80, i % 3 === 0 ? 4.2 : 1.4, ink);
-    for (let j = 0; j < hy.length; j++) m += line(mx - 80, my + hy[j], mx + mw + 80, my + hy[j], j % 3 === 0 ? 4.2 : 1.4, ink);
-    for (let i = 0; i < vx.length; i += 3) m += line(mx + vx[i], my - 80, mx + vx[i], my + mh + 80, 1.1, cream);
-    for (let j = 0; j < hy.length; j += 3) m += line(mx - 80, my + hy[j], mx + mw + 80, my + hy[j], 1.1, cream);
-    // rio
-    let riv = `M${mx - 60},${my + 280} C${mx + 60},${my + 330} ${mx + 140},${my + 236} ${mx + 230},${my + 270} S${mx + 330},${my + 330} ${mx + mw + 60},${my + 286}`;
-    m += stroke(riv, 15, blue, 'stroke-linecap="round"');
-    m += stroke(riv, 3.2, cream, 'stroke-linecap="round" stroke-dasharray="1 8"');
-    // rota
-    const P = (i, j) => [mx + vx[i], my + hy[j]];
-    const pts = [[gx(1), gy(yl)], [gx(1), gy(yl - 2)], [gx(3), gy(yl - 2)], [gx(3), gy(yl - 4)], [gx(5), gy(yl - 4)], [gx(5), gy(1)]];
-    const rp = pts.map(([i, j]) => P(i, j).map((v) => v.toFixed(1)).join(",")).join(" L");
-    m += `<path d="M${rp}" fill="none" stroke="${cream}" stroke-width="10.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-    m += `<path d="M${rp}" fill="none" stroke="${org}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const stopsIdx = [0, 2, 3, 4, 5];
-    const stops = stopsIdx.map((k, n) => [pts[k][0], pts[k][1], String(n + 1)]);
-    m += tx("Rua do Sossego", { font: "instrument-serif", st: "italic", x: mx + 24, y: my + hy[gy(0)] - 5, size: 11, fill: ink });
-    m += tx("Av. Devagar", { font: "instrument-serif", st: "italic", x: mx + 150, y: my + hy[gy(2)] - 5.5, size: 12, fill: ink });
-    m += tx("Rio Calmo", { font: "instrument-serif", st: "italic", x: mx + 60, y: my + 308, size: 10, fill: cream });
-    m += tx("Parque da Soneca", { font: "instrument-serif", st: "italic", x: px(gx(3)) + 6, y: py(gy(yl - 1)) + 12, size: 9.5, fill: cream });
-    s += `<g clip-path="url(#${clipId})">${m}</g>`;
-    s += rect(mx - 2.5, my - 2.5, mw + 5, 2.5, ink) + rect(mx - 2.5, my + mh, mw + 5, 2.5, ink) + rect(mx - 2.5, my - 2.5, 2.5, mh + 5, ink) + rect(mx + mw, my - 2.5, 2.5, mh + 5, ink);
-    // pinos
-    for (const [i, j, n] of stops) {
-      const [qx, qy] = P(i, j);
-      s += knock(circ(qx, qy, 11, ink), tx(n, { font: "anton", x: qx, y: qy + 5.4, size: 15.5, fill: "#000", anchor: "middle" }), W, H);
-    }
-    const leg = [["1", "Largada, atrasada"], ["2", "Café"], ["3", "Café de novo"], ["4", "Banco da praça"], ["5", "Padaria (chegada)"]];
-    const ly = my + mh + 34;
-    leg.forEach(([n, t], i) => {
-      const col = i % 2, row = Math.floor(i / 2);
-      const lx = 20 + col * 190, yy = ly + row * 27;
-      s += knock(circ(lx + 8, yy - 5, 8.6, ink), tx(n, { font: "anton", x: lx + 8, y: yy - 0.4, size: 12, fill: "#000", anchor: "middle" }), W, H);
-      s += tx(t, { font: "instrument-serif", x: lx + 24, y: yy, size: 18, fill: ink });
+    const lx = 64, ry = 124;                 // eixo da linha e selo da linha
+    const ys = [182, 240, 298, 356, 414];    // estações
+    const st = [
+      ["LARGADA", "(atrasada)", "KM 0"],
+      ["CAFÉ", "só um", "KM 1"],
+      ["CAFÉ DE NOVO", "agora com pão", "KM 2"],
+      ["BANCO DA PRAÇA", "sentou", "KM 3"],
+      ["PADARIA", "(chegada)", "KM 5"],
+    ];
+    // trechos da linha (antes das estações, para o anel ficar por cima)
+    s += rect(lx - 4, ry + 12, 8, ys[0] - 12 - (ry + 12), org);
+    for (let i = 0; i < ys.length - 1; i++) s += rect(lx - 4, ys[i] + 11, 8, ys[i + 1] - 11 - (ys[i] + 11), org);
+    // selo da linha
+    s += knock(circ(lx, ry, 14, ink), tx("5", { font: "anton", x: lx, y: ry + 6.2, size: 20, fill: "#000", anchor: "middle" }), W, H, [lx - 20, ry - 20, 40, 40]);
+    s += tx("LINHA 5 · LENTA", { font: "archivo", w: 800, x: lx + 28, y: ry + 4.6, size: 13, track: 130, fill: ink });
+    st.forEach(([name, sub, km], i) => {
+      const cy = ys[i], last = i === st.length - 1;
+      if (last) s += ring(lx, cy, 11.5, 3.6, ink) + circ(lx, cy, 5.4, org);
+      else s += ring(lx, cy, 10, 3.6, ink);
+      s += tx(name, { font: "anton", x: lx + 32, y: cy + 4.4, size: 30, track: 20, fill: last ? org : ink, maxw: 250 });
+      s += tx(sub, { font: "instrument-serif", st: "italic", x: lx + 32, y: cy + 21.6, size: 15.5, fill: ink });
+      s += tx(km, { font: "space-grotesk", w: 700, x: 380, y: cy + 3.6, size: 8.4, track: 160, fill: ink, anchor: "end" });
     });
+    s += rect(20, 450, 360, 1.6, ink);
+    s += tx("Esta linha não tem expresso.", { font: "instrument-serif", st: "italic", x: 20, y: 488, size: 31, fill: ink });
     return K.doc(W, H, s);
   },
   chest() {
