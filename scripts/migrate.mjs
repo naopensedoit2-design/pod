@@ -860,6 +860,21 @@ Também enviamos, sem código, seu endereço de IP, o navegador usado e os ident
   console.log("[migrate] política de privacidade: medição de anúncios (Meta).");
 }
 
+/** Complemento da seção da Meta (dono, 24/12): e-mail e celular também vão em hash de quem preenche e não compra. Uma vez. */
+async function applyPrivacidadeMetaPreenchimento(sql) {
+  const id = "paginas:privacidade-meta:v2";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const frase =
+    "Quando você preenche seu e-mail ou celular na loja, no checkout por exemplo, esses dados também podem ir para a Meta em código (hash), mesmo que você não conclua a compra.";
+  const ancora = "Também enviamos, sem código, seu endereço de IP";
+  await sql`update pages set body = replace(body, ${ancora}, ${frase + "\n" + ancora}) where slug = 'politica-de-privacidade' and body not like ${"%" + frase + "%"}`;
+  const [ok] = await sql`select 1 from pages where slug = 'politica-de-privacidade' and body like ${"%" + frase + "%"}`;
+  if (!ok) return console.warn("[migrate] política de privacidade: trecho não encontrado, frase da Meta não entrou.");
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] política de privacidade: Meta também recebe dados de quem preenche e não compra.");
+}
+
 async function applyPrivacidadeLembretes(sql) {
   const id = "paginas:privacidade-lembretes:v1";
   const [done] = await sql`select 1 from data_patches where id = ${id}`;
@@ -2168,6 +2183,7 @@ try {
   await safeStep("anuncios-lento", () => applyAnunciosLento(sql));
   await safeStep("privacidade-lembretes", () => applyPrivacidadeLembretes(sql));
   await safeStep("privacidade-meta", () => applyPrivacidadeMeta(sql));
+  await safeStep("privacidade-meta-2", () => applyPrivacidadeMetaPreenchimento(sql));
   await safeStep("checkout-passos", () => marcarInicioDosPassos(sql));
   await safeStep("funil", () => reportFunil(sql));
   await safeStep("pedidos", () => reportPedidos(sql));
