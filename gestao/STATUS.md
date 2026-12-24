@@ -13,7 +13,18 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 - **Instagram, 10 posts da virada (24/12, ok do dono: "Agendar os 10 / Insta e Tiktok"):** 27/12 a 15/01, datas e horas em `gestao/SOCIAL.md`. Mídia nova em `public/social/editorial/` (52 JPEG, pastas 2026-12-27 a 2027-01-15); as tarefas prontas, com texto e horário, em `gestao/social/agendar-10-posts-virada.json` (uma tarefa única por post, sessão nova, ambiente pod). Os 10 passaram na conferência.
   - O que mudou: capas com gente em foto real e retrô de arquivo público dos EUA, sem IA nas fotos das capas novas e sem crédito do Higgsfield. Dois posts novos a pedido dele: "As metas de 2026 ainda tão na embalagem" (31/12) e "O ano só começa em março" (01/01).
   - O que ele decidiu: gostou das capas novas; no Guia do fiapo, "Deixar a antiga" (segue 26/12, 11h, sem mudança).
-  - Falta: criar as 10 tarefas depois de conferir as imagens no ar (200, image/jpeg) e anotar aqui os ids. O TikTok tem tarefa própria no canal do gerente. Continuam ligados a rotina de domingo e os stories de 26/12 (12h) e 27/12 (15h).
+  - **Agendados em 24/12, os 10 (nenhuma falha).** Imagens no ar conferidas (52 de 52: 200, image/jpeg, mesmos bytes do commit). Cada tarefa foi relida depois de criada: nome, horário e texto iguais ao json, ativa. Horários de Brasília e ids:
+    - dom 27/12 18h, Sinais de que o seu domingo deu certo: `trig_01FBfB4Fp6TywWRUoM9jkNjo`
+    - ter 29/12 12h, Fica pronto quando ficar: `trig_011fNVSmi1WVoK2hX43tcSDJ`
+    - qui 31/12 11h, As metas de 2026 ainda tão na embalagem: `trig_012EshH3TK7kQBX2kyVTHx6L`
+    - sex 01/01 11h, O ano só começa em março: `trig_01WTmdK4kzhZQygZu5XRPnRu`
+    - dom 03/01 18h, Só mais cinco minutos: `trig_01K4KLGZ2KPLTTTgsE9WXawi`
+    - qua 06/01 12h, Long Coffee Zero Hurry: `trig_018zavfsGDjqsL5F6VudEVXi`
+    - sex 08/01 12h, Tô lendo, deixa recado: `trig_011LYj8yTUdbmf6FWny9dBTL`
+    - dom 10/01 9h, O que levar pra praia: `trig_01SjVVvyq8e1CEVkKCSWYtFA`
+    - ter 12/01 18h, Sinais de que a visita não vai embora: `trig_01L1UDTsStDPFp8SnMJQUJBM`
+    - sex 15/01 16h, Quem inventou o brigadeiro: `trig_01Etij9GA696gz3PrfmzWpz1`
+  - O TikTok tem tarefa própria no canal do gerente. Continuam ligados a rotina de domingo e os stories de 26/12 (12h) e 27/12 (15h).
 - **Pixel da Meta, compra pelo servidor corrigida (24/12, pedido do dono; commits 47071ae e b363f2f):** a venda de 21/12 (#1019) foi recusada pela Meta. No histórico: "Falha ao enviar a compra à Meta: HTTP 400: Invalid parameter". A chave está cadastrada e não foi envio pulado. Causa mais provável: faltava o navegador (`client_user_agent`), que a Meta exige em evento de site. **Só a próxima venda paga confirma.** Não foi reenviada.
   - O pedido agora guarda navegador, IP, `_fbp` e `_fbc` e manda os quatro sem hash. IP e navegador são apagados depois do envio; em pedido nunca pago, com 30 dias (cron diário). Sem `_fbc`, vale a hora do clique (`utm.at`). O `fbclid` guarda até 500 caracteres (era 200). API v27.0 (`GRAPH_VERSION` em `src/lib/meta-capi.ts`).
   - Todo pedido pago ganha uma linha "Meta" no histórico: enviada (e o que faltou), não enviada (motivo) ou falha (motivo detalhado). O log do deploy mostra `[pedidos] Meta #…`. Testes: `npm run test:meta`.
