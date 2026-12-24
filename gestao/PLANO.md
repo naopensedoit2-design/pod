@@ -27,6 +27,13 @@ Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da or
 8. [ ] (dono, de manhã) Configurações → Vendas e frete: prazo de 0 até 12; Termos de uso e Privacidade sem "produção"; ok para trocar o texto do anúncio ("troca grátis").
 Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC não passarem (regras em `CRESCIMENTO.md`).
 
+## Internacional (2027): parado até o portão de R$ 10 mil (decisão do dono, 24/12/2026)
+Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful pela API, loja internacional como segunda implantação). **Portão:** R$ 10 mil de faturamento em um único mês, e o mês fecha com sobra positiva depois de produção, frete, taxas e anúncio. Antes do portão: nenhum gasto, amostra ou anúncio fora.
+1. [ ] (dono) CNPJ e estrutura de empresa com o contador (hoje sem CNPJ; o CPF aparece no rodapé do site).
+2. [ ] (dono + contador) As 6 perguntas da seção 5 de `INTERNACIONAL.md` (empresa que vende, tributação de venda que não passa pelo Brasil, como receber, IVA da UE/UK/EUA, lei de consumo, marca).
+3. [ ] (dono) Busca e registro de marca "LENTO" no INPI; busca direta no TMview (UE) e USPTO.
+4. [ ] (gerente) Acompanhar o portão no ciclo diário (08:40) e no relatório de domingo. Ao bater: abrir a Fase 0 de Portugal (teto R$ 900, só com o "pode" do dono).
+
 ## Agora (P0) — atualizado em 09/12
 - [x] Anúncios com caixa curto (11/12): prospecção pausada; remarketing R$ 8/dia + catálogo R$ 8/dia, teto de R$ 100 vigiado pela rotina.
 - [x] Público quente (12/12): campanha de visitas à página 120257228488620321, só 25 a 54 anos, R$ 8/dia, com o vídeo Chama Eterna; remarketing antigo e catálogo pausados. Dados e regras da Meta no `STATUS.md`.

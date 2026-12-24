@@ -106,6 +106,11 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - **Anúncios:** ferramentas Meta (conta 3765004703782009). Sempre separar as campanhas da LENTO das de outros negócios da conta.
 - **Pedidos, funil, leads e cupons:** só aparecem no log do build da Vercel (`[pedidos]`, `[funil]`, `[funil-dia]`, `[cupons]`, `[funil] leads de checkout`). Dado novo exige um deploy. Sem acesso ao banco de produção. O dono vê os mesmos números no painel `/admin/crescimento` (7 e 30 dias, no celular); o gerente não acessa o painel. O `[funil]` agora também traz a linha "checkout parou em: ...".
 
+## Portão do internacional (decisão do dono, 24/12/2026)
+- **Regra:** o internacional só abre quando o Brasil fechar **um mês com R$ 10 mil de faturamento e sobra positiva** (depois de produção, frete, taxas e anúncio). Detalhes e roteiro em `INTERNACIONAL.md`.
+- **Acompanhamento:** no ciclo diário e no domingo, uma linha: faturamento do mês corrente, sobra do mês (quando der para calcular) e quanto falta para R$ 10 mil. Fonte: soma dos e-mails "💰 Pedido #N pago — R$" do mês (Resend), sem pedidos de teste; a sobra e o histórico estão no bloco "Resultado e ponto de equilíbrio" do painel (Despesas). Se não conseguir ler, dizer "sem leitura" e não inventar.
+- **Antes do portão:** nada de gasto, amostra ou anúncio fora do Brasil. Preparação sem custo: CNPJ, contador, marca (INPI).
+
 ## Experimentos
 
 | # | Hipótese | Medida de sucesso | Início | Resultado |
