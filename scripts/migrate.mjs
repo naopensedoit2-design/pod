@@ -639,6 +639,12 @@ async function reportFunil(sql) {
     `[funil] pesquisa: ${["indicacao", "instagram", "anuncio", "google", "outro"].map((k) => `${k} ${porResposta[k] ?? 0}`).join(" · ")}` +
       ` (pedidos com "a caminho": ${enviados})`,
   );
+  // Avaliações por situação (só contagens): as que esperam o dono aprovar no painel não aparecem na loja
+  const [av] = await sql`
+    select count(*) filter (where status = 'approved')::int as aprovadas, count(*) filter (where status = 'approved' and order_id is not null)::int as aprovadas_pedido,
+           count(*) filter (where status = 'pending')::int as aguardando, count(*) filter (where status = 'pending' and order_id is not null)::int as aguardando_pedido
+    from reviews`;
+  console.log(`[avaliacoes] aprovadas ${av.aprovadas} (feitas pelo pedido: ${av.aprovadas_pedido}) · aguardando aprovação ${av.aguardando} (feitas pelo pedido: ${av.aguardando_pedido})`);
   // Cupons da recompensa da pesquisa e do clube: só o código e se está valendo
   const [cfg] = await sql`select data->'sales'->>'thankYouCouponCode' as volta from settings where id = 'store'`;
   const codigos = [...new Set(["VOLTA10", "MEMBRO10", (cfg?.volta ?? "").trim().toUpperCase()].filter(Boolean))];
@@ -654,6 +660,48 @@ async function reportFunil(sql) {
   console.log(`[cupons] ${codigos.map((k) => `${k} ${estado(cupons.find((c) => c.code === k))}`).join(" · ")}`);
 }
 
+/**
+ * Funil por anúncio da Meta, em PESSOAS (sessões): quantas abriram um produto, puseram no carrinho e chegaram ao checkout, no
+ * total e por dia, e quais peças abriram e escolheram. Mostra qual anúncio traz gente que compra e se a página que ele abre
+ * põe na frente o que o vídeo mostrou ("abriu produto" ÷ visitas da Meta = quem não saiu direto da lista). Só contagens.
+ */
+async function reportFunilAnuncios(sql) {
+  const desde = "2026-12-15T00:00:00-03:00"; // estreia dos anúncios do desconto progressivo
+  const linhas = await sql`
+    select coalesce(nullif(e.utm_campaign, ''), '-') || '/' || coalesce(nullif(e.utm_content, ''), '-') as anuncio, e.type, p.slug,
+           to_char(e.created_at at time zone 'America/Sao_Paulo', 'MM/DD') as dia, e.session_id::text as pessoa
+    from product_events e join products p on p.id = e.product_id
+    where e.utm_source = 'meta' and e.created_at >= ${desde}
+    group by 1, 2, 3, 4, 5`;
+  const pessoas = (lista) => new Set(lista.map((l) => l.pessoa)).size;
+  const etapas = (lista) =>
+    [["abriu produto", "view"], ["carrinho", "add_to_cart"], ["abriu checkout", "checkout_view"], ["enviou", "checkout"]]
+      .map(([rotulo, tipo]) => `${rotulo} ${pessoas(lista.filter((l) => l.type === tipo))}`)
+      .join(" · ");
+  const agrupa = (lista, chave) => {
+    const g = new Map();
+    for (const l of lista) g.set(l[chave], [...(g.get(l[chave]) ?? []), l]);
+    return [...g];
+  };
+  const pecas = (lista) =>
+    agrupa(lista, "slug")
+      .map(([slug, l]) => [slug, pessoas(l)])
+      .sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))
+      .slice(0, 14)
+      .map(([slug, n]) => `${slug} ${n}`)
+      .join(", ") || "nenhuma";
+  const anuncios = agrupa(linhas, "anuncio").sort((x, y) => pessoas(y[1]) - pessoas(x[1]));
+  if (!anuncios.length) console.log("[funil-anuncio] sem visitas da Meta no período");
+  for (const [anuncio, lista] of anuncios) {
+    console.log(`[funil-anuncio] ${anuncio}: ${etapas(lista)}`);
+    if (pessoas(lista) < 5) continue;
+    const dias = agrupa(lista, "dia").sort((x, y) => x[0].localeCompare(y[0]));
+    console.log(`[funil-anuncio] ${anuncio} por dia (mês/dia): ${dias.map(([dia, l]) => `${dia} ${etapas(l)}`).join(" | ")}`);
+    console.log(`[funil-anuncio] ${anuncio} peças abertas: ${pecas(lista.filter((l) => l.type === "view"))}`);
+    console.log(`[funil-anuncio] ${anuncio} peças no carrinho: ${pecas(lista.filter((l) => l.type === "add_to_cart"))}`);
+  }
+}
+
 /** Pedidos um a um no log do build, SEM dados pessoais (nada de nome, e-mail, telefone, documento ou endereço; só a UF):
  * data, status, origem (UTM), itens, valores, promoção, forma de pagamento, lembrete e se a pessoa já era cliente/assinante.
  * Também o funil por dia nos últimos 10 dias. Serve para entender o que faz alguém pagar. */
@@ -663,7 +711,8 @@ async function reportPedidos(sql) {
   const pedidos = await sql`
     select o.id, o.number, o.status, o.payment_status, o.state as uf, o.subtotal_cents, o.discount_cents, o.shipping_cents,
            o.total_cents, o.promo, o.coupon_code, o.capture_method, o.installments, o.shipping_service, o.shipping_days,
-           o.utm, o.payment_reminder_at is not null as lembrete,
+           o.utm, to_char(o.payment_reminder_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as lembrete1,
+           to_char(o.payment_reminder2_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as lembrete2,
            to_char(o.created_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as criado,
            to_char(o.paid_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as pago,
            round(extract(epoch from (o.paid_at - o.created_at)) / 60)::int as min_ate_pagar,
@@ -684,7 +733,7 @@ async function reportPedidos(sql) {
         ` · itens: ${itens.map((i) => `${i.title} (${i.variant_label}) x${i.quantity}`).join("; ")}` +
         ` · subtotal ${fmt(o.subtotal_cents)} desconto ${fmt(o.discount_cents)} frete ${fmt(o.shipping_cents)} total ${fmt(o.total_cents)}` +
         ` · promo ${o.promo || "-"} · cupom ${o.coupon_code || "-"} · pagamento ${o.capture_method || "-"}${o.installments ? ` ${o.installments}x` : ""}` +
-        ` · frete ${o.shipping_service || "-"} ${o.shipping_days ?? "-"}d · UF ${o.uf} · lembrete ${o.lembrete ? "sim" : "não"}` +
+        ` · frete ${o.shipping_service || "-"} ${o.shipping_days ?? "-"}d · UF ${o.uf} · lembretes ${[o.lembrete1, o.lembrete2].filter(Boolean).join(" e ") || "nenhum"}` +
         ` · já comprou antes: ${o.pedidos_antes} · no clube: ${o.no_clube ? "sim" : "não"} · parece cliente de antes do site: ${o.avaliou_antes ? "sim" : "não"}` +
         ` · eventos: ${ev.map((e) => `${e.type}@${e.t}`).join(", ")}`,
     );
@@ -2210,6 +2259,7 @@ try {
   await safeStep("privacidade-meta-2", () => applyPrivacidadeMetaPreenchimento(sql));
   await safeStep("checkout-passos", () => marcarInicioDosPassos(sql));
   await safeStep("funil", () => reportFunil(sql));
+  await safeStep("funil-anuncio", () => reportFunilAnuncios(sql));
   await safeStep("pedidos", () => reportPedidos(sql));
   await safeStep("resultado", () => reportResultado(sql));
   await safeStep("anuncios-agora", () => reportAnuncios(sql));
