@@ -13,6 +13,7 @@ import { createCheckoutLink } from "../src/lib/infinitepay";
 import { isLentoCampaign, metaAccountIds, parseLote, planMetaSwap, precisaImportar, readAccountSpend } from "../src/lib/meta-spend";
 import { calcularTeto, conferirToken, diasDeSaldo, interpretarSaldo, IMPOSTO_META, lerCampanha, relatorioAnuncios, relatorioParaLog, semanaDoTeto, valorEmReais } from "../src/lib/meta-ads-live.mjs";
 import { keyMatches, newReportKey } from "../src/lib/report-key";
+import { colorFromSlug, colorSlug, productPath } from "../src/lib/color-path";
 import { AD_SLUGS, listingOrder } from "../src/lib/listing-order";
 import { posVendaConfig } from "../src/lib/pos-venda";
 import { CHECKOUT_STEPS, CHECKOUT_STEP_TYPES, STEP_PAGAR, stepOfField, stepsFromForm } from "../src/lib/checkout-steps.mjs";
@@ -41,6 +42,16 @@ function check(name: string, got: unknown, want: unknown) {
   const semAnuncio = ["camiseta-nova", "moletom-x", ...[...v6].reverse(), "camiseta-antiga", "ecobag-praia", "ecobag-nap", "ecobag-cafe"];
   check("ver tudo: sem anúncio (ou anúncio desconhecido), só as ecobags vão para o fim", [undefined, "", "outro", "constructor"].map((u) => slugs(listingOrder(loja, u))), Array(4).fill(semAnuncio));
   check("ver tudo: peça do anúncio esgotada ou fora do ar não abre a página", slugs(listingOrder([card("camiseta-nova"), card(v6[1], true), card(v6[2])], "v6-curto-prog")), [v6[2], "camiseta-nova", v6[1]]);
+}
+
+// --- cartão do catálogo: a página abre na cor do cartão
+{
+  const cores = ["Azul Mediterrâneo", "Off-White Rosa", "Preto"];
+  check("cor no endereço: sem acento nem espaço", cores.map(colorSlug), ["azul-mediterraneo", "off-white-rosa", "preto"]);
+  check("cor no endereço: volta para a cor certa", cores.map((c) => colorFromSlug(cores, colorSlug(c))), cores);
+  check("cor no endereço: desconhecida ou vazia abre na capa", [undefined, "", "verde", "constructor"].map((s) => colorFromSlug(cores, s)), [null, null, null, null]);
+  check("link do catálogo: leva a cor quando há mais de uma", productPath("camiseta-x", "Preto", cores), "/produto/camiseta-x/preto");
+  check("link do catálogo: cor única ou sem cor fica no endereço da peça", [productPath("camiseta-x", "Preto", ["Preto", "Preto"]), productPath("ecobag", "", ["", ""])], ["/produto/camiseta-x", "/produto/ecobag"]);
 }
 
 // --- prazo prometido: "chega em {texto}"

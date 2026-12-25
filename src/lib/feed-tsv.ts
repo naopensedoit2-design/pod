@@ -1,4 +1,5 @@
 import "server-only";
+import { productPath } from "@/lib/color-path";
 import { getFeedProducts } from "@/lib/meta-feed";
 import { getSettings } from "@/lib/settings";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
@@ -23,6 +24,7 @@ export async function feedTsv(req: Request, canal: "google" | "pinterest"): Prom
     "identifier_exists", "shipping"];
   const lines = [head.join("\t")];
   for (const p of await getFeedProducts()) {
+    const colors = p.variants.map((v) => v.color);
     for (const v of p.variants) {
       if (freeFrom > 0 && v.priceCents < freeFrom) continue; // frete por CEP: fora do catálogo gratuito
       const own = p.images.filter((i) => !i.color || i.color === v.color);
@@ -36,7 +38,7 @@ export async function feedTsv(req: Request, canal: "google" | "pinterest"): Prom
         canal === "google" ? (v.inStock ? "in_stock" : "out_of_stock") : v.inStock ? "in stock" : "out of stock",
         "new",
         brl(v.priceCents),
-        `${base}/produto/${p.slug}?utm_source=${canal}&utm_medium=${canal === "google" ? "shopping" : "catalog"}`,
+        `${base}${productPath(p.slug, v.color, colors)}?utm_source=${canal}&utm_medium=${canal === "google" ? "shopping" : "catalog"}`,
         pics[0],
         pics.slice(1, 10).join(","),
         "LENTO Social Club",

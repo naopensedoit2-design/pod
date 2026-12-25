@@ -23,6 +23,8 @@ const SIZE_ERROR = "Selecione um tamanho.";
 type Props = {
   product: ProductDetail;
   colors: { name: string; hex: string | null }[];
+  /** Cor pedida pelo endereço (/produto/<peça>/<cor>); null = a da foto de capa. */
+  initialColor?: string | null;
   sizes: string[];
   pricing: PricingConfig;
   sizeChart: string;
@@ -36,7 +38,7 @@ type Props = {
   deliveryDaysMax?: number;
 };
 
-export function ProductView({ product, colors, sizes, pricing: basePricing, sizeChart, rating, storeRating, whatsapp = "", delivery = null }: Props) {
+export function ProductView({ product, colors, initialColor = null, sizes, pricing: basePricing, sizeChart, rating, storeRating, whatsapp = "", delivery = null }: Props) {
   // Pix da promoção em vigor (src/lib/promo.ts); troca sozinho na virada da fase.
   const pricing = usePricing(basePricing);
   const hasColor = colors.length > 0;
@@ -45,12 +47,11 @@ export function ProductView({ product, colors, sizes, pricing: basePricing, size
   const find = (c: string, s: string) =>
     product.variants.find((v) => (!hasColor || v.option1 === c) && (!hasSize || v.option2 === s));
 
-  // abre na cor da foto de capa (a mesma do card da vitrine), se ela estiver disponível
-  const coverColor = product.images[0]?.color ?? "";
+  // abre na cor pedida pelo endereço (cartão do catálogo) ou na da foto de capa (a mesma do card da vitrine), se disponível
   const firstColor =
-    (coverColor && colors.some((c) => c.name === coverColor) && product.variants.some((v) => v.option1 === coverColor && isAvailable(v))
-      ? coverColor
-      : null) ??
+    [initialColor, product.images[0]?.color].find(
+      (cor) => cor && colors.some((c) => c.name === cor) && product.variants.some((v) => v.option1 === cor && isAvailable(v)),
+    ) ??
     colors.find((c) => product.variants.some((v) => v.option1 === c.name && isAvailable(v)))?.name ??
     colors[0]?.name ??
     "";
