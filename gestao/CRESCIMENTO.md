@@ -63,7 +63,7 @@ Passando os três: subir a verba em degraus de +50% a cada 7 dias. Se o CAC pass
 
 Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. Custo em R$ à parte: o que custa zero vem primeiro.
 
-**Topo da fila em 25/12: a #18**, o cartão do catálogo que abre na cor errada; depois a #20, a etapa de pagamento.
+**Topo da fila em 25/12 (noite): a #20**, o Pix dentro da loja. Nos anúncios, nada muda até a virada do ano: o dono não quer mexer nas campanhas que rodam.
 
 | # | Ação | Quem | Custo | Impacto | Conf. | Esforço | Risco | Prior. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -84,9 +84,9 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | 15 | ~~A página que o anúncio abre mostra primeiro o que o vídeo mostrou~~ | gerente | R$ 0 | - | - | - | - | **no ar em 25/12, 17h10** (`93d89a7`); medir no E-04 |
 | 16 | **Anúncios depois de 31/12:** os textos prometem o desconto "até 31/12"; decidir a oferta de janeiro e trocar, ou pausar na virada | dono + gerente | R$ 0 | 3 | 4 | 2 | 1 | 4,0 |
 | 17 | ~~Remarketing de catálogo sem entrega desde 18/12~~ | gerente | - | - | - | - | - | **pausado pelo dono em 25/12**; volta com uns 1.000 visitantes em 30 dias |
-| 18 | **O cartão do catálogo abre a peça na cor que mostra:** hoje 42 de 87 abrem em outra. Pronto e testado no ramo `claude/cor-do-cartao`; falta o "pode" do dono | gerente (publica) | R$ 0 | 4 | 4 | 1 | 1 | 8,0 |
-| 19 | **Catálogo para público aberto na Duet:** só carrossel, 20 a 50 anos, Facebook e Instagram, preço no texto; o vídeo segue na Frio. Falta o "pode" do dono | gerente | R$ 10/dia, já previstos | 3 | 2 | 1 | 2 | 2,0 |
-| 20 | **Etapa de pagamento:** 2 dos 3 pedidos que vieram do vídeo pararam na InfinitePay (preço cheio até tocar em Pix, cadastro e código). Levantar o que dá para mudar | gerente + `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
+| 18 | ~~O cartão do catálogo abre a peça na cor que mostra~~ | gerente | R$ 0 | - | - | - | - | **no ar em 25/12, 17h46** (`5937a90`); 66 de 66 conferidos |
+| 19 | ~~Catálogo para público aberto na Duet, só carrossel~~ | gerente | - | - | - | - | - | **recusado pelo dono em 25/12**: não mexer nas campanhas que rodam |
+| 20 | **Pix dentro da loja** (QR code e copia e cola na nossa página, confirmação automática), pelo Mercado Pago; InfinitePay para cartão e Apple Pay. 2 dos 3 pedidos de anúncio pararam no pagamento, e a InfinitePay não deixa tirar o código nem abrir direto no Pix. Falta o "pode" do dono e a conta | gerente + `operador-loja` | 0,99% por venda no Pix | 5 | 3 | 3 | 2 | 3,0 |
 
 ## O que não fazer agora
 
@@ -104,7 +104,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 - **Nova verba de anúncio na semana de 21/12** (valor a definir pelo dono): só entra se os critérios do checkout de `PLANO-CHECKOUT.md` passarem. Até lá, o teto semanal aprovado em 24/12 (R$ 180 por semana mais R$ 70 por pedido pago).
 
 - ~~YouDraw: CPF depois do pagamento~~: descartado. O dono confirmou em 14/12 que o CPF fica no checkout.
-- **InfinitePay:** abrir o link já em Pix ou mostrar o preço do Pix antes de escolher, e tirar o código de verificação.
+- ~~InfinitePay: abrir o link já em Pix e tirar o código de verificação~~: a documentação responde que não dá (25/12). Contato e código aparecem sempre, o cartão fica sempre ligado e não há API que devolva o QR code. Caminho: #20 da fila.
 - **Meta:** ligar a "correspondência avançada automática" no Gerenciador de Eventos. É decisão do dono porque envia dados do cliente em formato protegido (hash) à Meta; só vale a pena quando voltarmos a otimizar anúncio por compra.
 
 ## Ritmo e fontes de dados
@@ -123,6 +123,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 ## Decisão do dono sobre o teto (24/12/2026)
 - **Regra atual (decidida pelo dono em 24/12):** teto de anúncios da LENTO de **R$ 180 por semana, somando as campanhas das duas contas, mais R$ 70 para cada pedido pago da loja naquela semana**. A semana conta a partir de 24/12/2026, em blocos de 7 dias (24/12 a 30/12; 31/12 a 06/01; e assim por diante). Semana sem venda: o teto não aumenta (fica em R$ 180) e o relatório aponta o que travou no funil. O orçamento diário das campanhas não muda (R$ 26 por dia na conta antiga). Sem criar campanha e sem adicionar saldo.
 - **Substitui** o teto de R$ 100 acumulado desde 11/12 e o de R$ 190 (que tinha vindo de mensagem de outro chat e deixou de valer no mesmo dia). Ninguém pausa campanha por causa desses tetos antigos.
+- **Campanhas que rodam não se mexe (dono, 25/12):** nada de pausar, trocar anúncio ou público na Frio e na Duet, principalmente no vídeo que vendeu. Exceção: a trava deste teto.
 - **Motivo dito pelo dono:** investe 100% do lucro da LENTO e quer volume para otimizar o pixel. É decisão dele, acima dos 3 portões acima.
 - Gasto lido na Meta em 23/12 à noite: R$ 159,01 desde 11/12 (R$ 124,46 na conta antiga e R$ 34,55 na nova). Saldo: as ferramentas Meta não mostram; o relatório da loja mostra (ver "Saldo e gasto na hora"). Recarga de R$ 135,00 por Pix na conta antiga em 23/12 às 23h15.
 - **Aplicada na rotina das 08:40 (`trig_01VNS7vzFa68P69qAKjMnV4G`) em 24/12, depois do "Sim" do dono:** teto semanal, duas contas, saldo, plano B se a Meta falhar e linha do portão do internacional. Ao bater o teto da semana a rotina pausa as campanhas ativas da LENTO e, na semana seguinte, pede o "pode" antes de reativar.
@@ -140,4 +141,5 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | E-02 | Remarketing de visitas custa pouco por visita e traz de volta quem já viu | custo por visita ≤ R$ 0,25 e 1 ou mais pedido em 14 dias | 12/12 | rodando: R$ 0,05 por visualização, 3 visitas, 0 pedidos até 13/12 |
 | E-03 | Os 11 consertos do Pacote 1 reduzem o atrito do checkout no celular | checkouts abertos que chegam ao botão de pagar ≥ 30% (com 20 ou mais checkouts) e "sem origem" < 15% entre as sessões de dia de anúncio | após o deploy | Pacote 1 no ar em 14/12 (`aacf4d8`). O Pacote 2 muda o layout, então a medida vale para os dois juntos |
 | E-04 | A página que o anúncio abre com as peças do vídeo na frente faz mais gente pôr no carrinho | das pessoas que vêm do V6 e abrem um produto, 15% ou mais põem no carrinho, com 30 ou mais pessoas (13 de 44 até 22/12; 3 de 50 de 23 a 25/12, 17h10). Ler em `[funil-anuncio]` | 25/12, 17h10 | rodando; ler em 01/01 |
-| E-05 | O catálogo para público aberto põe gente no carrinho pelo preço do vídeo ou menos | até R$ 7 por pessoa no carrinho e 1 ou mais no checkout, com R$ 40 ou mais gastos (base: 3 pessoas a R$ 5,54, 0 checkout, com metade dos cartões abrindo em outra cor). Vídeo V6: R$ 6,64. Ler em `[funil-anuncio]` | quando o dono aprovar | esperando o "pode" |
+| E-05 | Com a cor certa, o catálogo que já roda na Duet põe gente no carrinho pelo preço do vídeo ou menos | até R$ 7 por pessoa no carrinho e 1 ou mais no checkout, com R$ 40 ou mais gastos (base até 25/12: 65 abriram produto, 3 no carrinho a R$ 5,54 cada, 0 checkout, com metade dos cartões abrindo em outra cor). Vídeo V6: R$ 6,64. Ler em `[funil-anuncio]` | 25/12, 17h47 | rodando, sem mudar a campanha |
+| E-06 | Com o Pix dentro da loja, mais pedidos enviados viram pagos | 60% ou mais dos pedidos enviados pagos, com 5 ou mais pedidos (base: 1 de 3 vindos de anúncio) | quando o dono aprovar | esperando o "pode" |
