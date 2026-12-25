@@ -24,7 +24,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
     - dom 10/01 9h, O que levar pra praia: `trig_01SjVVvyq8e1CEVkKCSWYtFA`
     - ter 12/01 18h, Sinais de que a visita não vai embora: `trig_01L1UDTsStDPFp8SnMJQUJBM`
     - sex 15/01 16h, Quem inventou o brigadeiro: `trig_01Etij9GA696gz3PrfmzWpz1`
-  - O TikTok tem tarefa própria no canal do gerente. Continuam ligados a rotina de domingo e os stories de 26/12 (12h) e 27/12 (15h).
+  - O TikTok tem tarefa própria no canal do gerente. Continuam ligados a rotina de domingo e o story de 27/12 (15h). O story do Long Coffee de 26/12 (12h, `trig_014D3wB2hvUiRxaMqd4JeznS`) foi **pausado pelo dono** em 24/12: a estampa na foto tem o erro "DRESS CODEI NONE". Não religar com essa foto.
 - **Pixel da Meta, compra pelo servidor corrigida (24/12, pedido do dono; commits 47071ae e b363f2f):** a venda de 21/12 (#1019) foi recusada pela Meta. No histórico: "Falha ao enviar a compra à Meta: HTTP 400: Invalid parameter". A chave está cadastrada e não foi envio pulado. Causa mais provável: faltava o navegador (`client_user_agent`), que a Meta exige em evento de site. **Só a próxima venda paga confirma.** Não foi reenviada.
   - O pedido agora guarda navegador, IP, `_fbp` e `_fbc` e manda os quatro sem hash. IP e navegador são apagados depois do envio; em pedido nunca pago, com 30 dias (cron diário). Sem `_fbc`, vale a hora do clique (`utm.at`). O `fbclid` guarda até 500 caracteres (era 200). API v27.0 (`GRAPH_VERSION` em `src/lib/meta-capi.ts`).
   - Todo pedido pago ganha uma linha "Meta" no histórico: enviada (e o que faltou), não enviada (motivo) ou falha (motivo detalhado). O log do deploy mostra `[pedidos] Meta #…`. Testes: `npm run test:meta`.
