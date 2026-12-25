@@ -40,7 +40,7 @@ export const GRAPH = `${SERVIDOR}/${VERSAO}`;
  * @typedef {(url: string, init: { headers: Record<string, string>, signal?: AbortSignal, cache?: RequestCache }) => Promise<Response>} FetchLike
  * @typedef {{ ok: true, json: any }} RespostaOk
  * @typedef {"permissao" | "token" | "limite" | "tempo" | "outro"} TipoErro
- * @typedef {{ ok: false, tipo: TipoErro, motivo: string }} RespostaErro
+ * @typedef {{ ok: false, tipo: TipoErro, motivo: string, detalhe?: string }} RespostaErro `detalhe`: código e texto da Meta, sem token
  * @typedef {{
  *   estado: "ok" | "sem-permissao" | "nao-prepago" | "nao-lido" | "erro",
  *   anuncioCents: number | null,
@@ -61,7 +61,7 @@ export const GRAPH = `${SERVIDOR}/${VERSAO}`;
  *   hojeCents: number | null, semanaCents: number | null,
  *   porDia: Record<string, number>, contaInteiraPorDia: Record<string, number>,
  *   campanhas: Campanha[], outrasRodando: number | null, rodando: boolean | null,
- *   falhas: { leitura: "conta" | "saldo" | "gasto" | "campanhas", motivo: string }[],
+ *   falhas: { leitura: "conta" | "saldo" | "gasto" | "campanhas", motivo: string, detalhe?: string }[],
  * }} ContaLida
  * @typedef {{ inicio: string, fim: string }} Semana
  * @typedef {Semana & {
@@ -210,10 +210,10 @@ const saldo = (s) => ({ anuncioCents: null, telaCents: null, motivo: null, forma
  * @returns {Saldo}
  */
 export function interpretarSaldo(r) {
-  if (!r.ok) return saldo({ estado: r.tipo === "permissao" ? "sem-permissao" : "erro", motivo: r.motivo });
-  const f = r.json?.funding_source_details;
-  if (!f) {
-    return saldo({ estado: "sem-permissao", motivo: "falta liberar “Gerenciar conta de anúncios” desta conta para o usuário do sistema" });
+  if (!r.ok && r.tipo !== "permissao") return saldo({ estado: "erro", motivo: r.motivo });
+  const f = r.ok ? r.json?.funding_source_details : null;
+  if (!r.ok || !f) {
+    return saldo({ estado: "sem-permissao", motivo: "falta ligar “Gerenciar conta de anúncios” desta conta para o usuário do sistema" });
   }
   if (Number(f.type) !== TIPO_SALDO) {
     const formato = `tipo ${f.type ?? "?"}`;
@@ -281,7 +281,11 @@ async function pedir(url, c) {
       // página de erro em HTML ou resposta cortada: cai no erro abaixo
     }
     if (!res.ok || !json || json.error) {
-      return { ok: false, ...explicarErro(Number(json?.error?.code) || null, String(json?.error?.message ?? texto), res.ok ? null : res.status) };
+      const codigo = Number(json?.error?.code) || null;
+      const mensagem = String(json?.error?.message ?? texto);
+      const sub = json?.error?.error_subcode ? `/${json.error.error_subcode}` : "";
+      const detalhe = `${codigo ?? `HTTP ${res.status}`}${sub}: ${semToken(mensagem).replace(/\s+/g, " ")}`;
+      return { ok: false, ...explicarErro(codigo, mensagem, res.ok ? null : res.status), detalhe };
     }
     return { ok: true, json };
   } catch (e) {
@@ -409,7 +413,7 @@ export async function lerConta(id, o) {
 
   /** @type {ContaLida["falhas"]} */
   const falhas = [];
-  if (!rConta.ok) falhas.push({ leitura: "conta", motivo: rConta.motivo });
+  if (!rConta.ok) falhas.push({ leitura: "conta", motivo: rConta.motivo, detalhe: rConta.detalhe });
 
   // Gasto por dia: só LENTO (para o teto) e a conta inteira (para o saldo, que é dividido)
   /** @type {Record<string, number>} */
@@ -419,7 +423,7 @@ export async function lerConta(id, o) {
   /** @type {Map<string, Record<string, number>>} */
   const porCampanha = new Map();
   let gastoOk = rGasto.ok;
-  if (!rGasto.ok) falhas.push({ leitura: "gasto", motivo: rGasto.motivo });
+  if (!rGasto.ok) falhas.push({ leitura: "gasto", motivo: rGasto.motivo, detalhe: rGasto.detalhe });
   else {
     const outraMoeda = [rConta.ok ? rConta.json.currency : null, ...rGasto.linhas.map((l) => l.account_currency)].find((m) => m && m !== "BRL");
     if (outraMoeda) {
@@ -446,7 +450,7 @@ export async function lerConta(id, o) {
   let campanhas = [];
   /** @type {number | null} */
   let outrasRodando = null;
-  if (!rCampanhas.ok) falhas.push({ leitura: "campanhas", motivo: rCampanhas.motivo });
+  if (!rCampanhas.ok) falhas.push({ leitura: "campanhas", motivo: rCampanhas.motivo, detalhe: rCampanhas.detalhe });
   else {
     const lidas = rCampanhas.linhas.map((l) => ({ l, ...lerCampanha(l, o.agora) }));
     outrasRodando = lidas.filter((x) => x.situacao === "rodando" && !isLentoCampaign(x.l.name, id)).length;
@@ -460,7 +464,7 @@ export async function lerConta(id, o) {
   }
 
   const s = interpretarSaldo(rSaldo);
-  if (s.estado !== "ok" && s.estado !== "nao-prepago") falhas.push({ leitura: "saldo", motivo: s.motivo ?? "" });
+  if (s.estado !== "ok" && s.estado !== "nao-prepago") falhas.push({ leitura: "saldo", motivo: s.motivo ?? "", detalhe: rSaldo.ok ? undefined : rSaldo.detalhe });
   const rodando = rCampanhas.ok ? (outrasRodando ?? 0) > 0 || campanhas.some((x) => x.situacao === "rodando") : null;
 
   return {
@@ -568,7 +572,7 @@ export function relatorioParaLog(r) {
     const saldoTxt = s.estado === "ok" ? `${valor(s.anuncioCents)} de anúncio, ${valor(s.telaCents)} com imposto${dias}` : `${s.estado}${s.formato ? ` [${s.formato}]` : ""}`;
     const camp = c.rodando == null ? "não lidas" : c.campanhas.map((x) => `${x.nome.slice(0, 40)} [${x.situacao}] hoje ${valor(x.hojeCents)}`).join(" · ") || "nenhuma da LENTO ligada";
     const outras = c.outrasRodando ? ` · ${c.outrasRodando} de outros negócios rodando` : "";
-    const falhas = c.falhas.length ? ` · falhou: ${c.falhas.map((f) => `${f.leitura} (${f.motivo})`).join("; ")}` : "";
+    const falhas = c.falhas.length ? ` · falhou: ${c.falhas.map((f) => `${f.leitura} (${f.motivo}${f.detalhe ? ` [${f.detalhe}]` : ""})`).join("; ")}` : "";
     return `conta ${c.id} ${c.situacao ?? "?"} · hoje ${valor(c.hojeCents)} · semana ${valor(c.semanaCents)} · saldo: ${saldoTxt} · campanhas: ${camp}${outras}${falhas}`;
   });
   linhas.push(

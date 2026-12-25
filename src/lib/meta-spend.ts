@@ -1,7 +1,7 @@
 import "server-only";
-import { inArray, like, sql } from "drizzle-orm";
+import { eq, inArray, like, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { expenses } from "@/db/schema";
+import { expenses, settings } from "@/db/schema";
 import { brDay, GRAPH, isLentoCampaign, META_ACCOUNTS_FIXED, metaAccountIds, semToken, somaDias } from "./meta-ads-live.mjs";
 
 /**
@@ -18,6 +18,8 @@ import { brDay, GRAPH, isLentoCampaign, META_ACCOUNTS_FIXED, metaAccountIds, sem
  *   quando as contas foram lidas inteiras (todas, em reais), cobrindo todo o período dos lotes, e a soma diária de 06/12 até
  *   hoje é pelo menos metade do valor dos lotes. Tudo numa transação. Sem isso, os lotes ficam e os dias dentro do período
  *   deles NÃO são gravados (nada conta em dobro); os dias fora do período são gravados normalmente.
+ * - Quem roda: o cron das 06:17 (/api/cron/sync) e, "de carona", cada consulta ao relatório de anúncios (ads-report.ts), no
+ *   máximo uma vez por hora. O resultado da última rodada fica guardado (ultimaImportacao): o log da Vercel some em 1 hora.
  * O token nunca vai para o log.
  */
 
@@ -120,9 +122,8 @@ export function planMetaSwap(reads: readonly AccountRead[], lotes: readonly Lote
 
 const brl = (c: number) => `R$ ${(c / 100).toFixed(2).replace(".", ",")}`;
 
-export async function syncMetaAdSpend(now = Date.now()): Promise<{ days: number; skipped?: string; summary?: string }> {
-  const token = process.env.META_ADS_ACCESS_TOKEN;
-  if (!token) return { days: 0, skipped: "META_ADS_ACCESS_TOKEN não configurado" };
+/** `ok`: as contas foram lidas inteiras e não sobrou lançamento manual, ou seja, o gasto real está todo nas despesas. */
+async function syncMetaAdSpend(token: string, now: number): Promise<{ ok: boolean; summary: string }> {
   const accounts = metaAccountIds({ META_AD_ACCOUNT_ID: process.env.META_AD_ACCOUNT_ID, META_AD_ACCOUNT_IDS: process.env.META_AD_ACCOUNT_IDS });
   const hoje = brDay(now);
 
@@ -161,8 +162,42 @@ export async function syncMetaAdSpend(now = Date.now()): Promise<{ days: number;
   const contas = reads.map((r) => `${r.id} ${r.ok ? `ok${r.currency ? ` (${r.currency})` : ""}` : `ERRO: ${r.error}`}`).join(", ");
   const lotesTxt = !lotes.length ? "nenhum lote" : plan.removeLotes ? `lotes removidos (${lotes.map((l) => l.ref).join(", ")})` : `lotes mantidos (${plan.motivo})`;
   const summary =
-    `[meta-gastos] janela ${range.since} a ${range.until} · contas: ${contas} · diário LENTO desde ${META_SINCE.slice(8)}/${META_SINCE.slice(5, 7)}: ${brl(plan.totalDiarioCents)}` +
+    `janela ${range.since} a ${range.until} · contas: ${contas} · diário LENTO desde ${META_SINCE.slice(8)}/${META_SINCE.slice(5, 7)}: ${brl(plan.totalDiarioCents)}` +
     ` · lotes tinham ${brl(plan.totalLotesCents)} · linhas: ${inserted} inseridas, ${updated} atualizadas · ${lotesTxt}`;
-  console.log(summary);
-  return { days: plan.rows.length, summary };
+  return { ok: reads.every((r) => r.ok) && (!lotes.length || plan.removeLotes), summary };
 }
+
+export type Importacao = { em: string; origem: "cron" | "consulta"; ok: boolean; resumo: string };
+/** Linha própria na tabela `settings` (não é a linha "store" das Configurações). */
+const ROW = "meta-gastos";
+
+/** Importa o gasto e guarda como foi, deu certo ou não. Nunca lança. Sem o token (prévia, máquina local) não guarda nada. */
+export async function importarGastos(origem: Importacao["origem"], now = Date.now()): Promise<Importacao> {
+  const token = process.env.META_ADS_ACCESS_TOKEN?.trim();
+  if (!token) return { em: new Date(now).toISOString(), origem, ok: false, resumo: "sem META_ADS_ACCESS_TOKEN neste ambiente" };
+  let r: { ok: boolean; summary: string };
+  try {
+    r = await syncMetaAdSpend(token, now);
+  } catch (e) {
+    // o erro vem do banco (a leitura da Meta não lança): a transação volta inteira e os lotes ficam
+    const err = e as Error & { cause?: Error };
+    r = { ok: false, summary: `falhou, nada mudou nas despesas: ${semToken(err?.cause?.message ?? err?.message ?? e)}` };
+  }
+  console[r.ok ? "log" : "error"](`[meta-gastos] ${origem}: ${r.summary}`);
+  const data: Importacao = { em: new Date(now).toISOString(), origem, ok: r.ok, resumo: r.summary };
+  const updatedAt = new Date(now);
+  await db
+    .insert(settings)
+    .values({ id: ROW, data, updatedAt })
+    .onConflictDoUpdate({ target: settings.id, set: { data, updatedAt } })
+    .catch((e: Error) => console.error(`[meta-gastos] resultado não guardado: ${semToken(e?.message ?? e)}`));
+  return data;
+}
+
+export async function ultimaImportacao(): Promise<Importacao | null> {
+  const row = await db.query.settings.findFirst({ where: eq(settings.id, ROW) });
+  return row ? (row.data as unknown as Importacao) : null;
+}
+
+/** De carona numa consulta: 1 vez por hora, ou de novo depois de 10 minutos se a última não entrou inteira. */
+export const precisaImportar = (ultima: Importacao | null, now: number) => !ultima || now - Date.parse(ultima.em) >= (ultima.ok ? 60 : 10) * 60_000;

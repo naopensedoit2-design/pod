@@ -765,6 +765,9 @@ async function reportResultado(sql) {
            to_char(min(date) at time zone 'America/Sao_Paulo', 'DD/MM') as de, to_char(max(date) at time zone 'America/Sao_Paulo', 'DD/MM') as ate
     from expenses where category = 'anuncios' and (external_ref like 'lote:%' or external_ref like 'meta:%') group by 1 order by 1`;
   console.log(`[meta-gastos] no banco: ${meta.map((m) => `${m.conta === "lote" ? "lotes" : `conta ${m.conta}`} ${m.n} linha(s) ${brl(m.cents)} (${m.de} a ${m.ate})`).join(" · ") || "nada"}`);
+  const [rodada] = await sql`select data from settings where id = 'meta-gastos'`;
+  const u = rodada?.data;
+  console.log(`[meta-gastos] última importação: ${u ? `${u.em} (${u.origem}) ${u.ok ? "ok" : "INCOMPLETA"}: ${String(u.resumo).slice(0, 700)}` : "nenhuma registrada ainda"}`);
   console.log(
     `[resultado] receita ${brl(receita)} · fábrica ${brl(fabrica)} · imposto e taxa (${String(pctImposto).replace(".", ",")}%, estimado) ${brl(imposto)} · sobrou ${brl(sobrou)}` +
       ` · despesas ${brl(despesas)} (${cats.map((c) => `${c.categoria} ${brl(c.cents)}`).join(", ")}) · resultado ${brl(sobrou - despesas)} · ${pct}% do caminho`,

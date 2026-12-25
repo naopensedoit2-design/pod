@@ -163,6 +163,17 @@ function Campanhas({ r }: { r: AdsReport }) {
   );
 }
 
+/** Só aparece quando o gasto da Meta não entrou inteiro nas despesas, ou parou de entrar: sem isso o resultado do mês engana. */
+function DespesasAtrasadas({ r }: { r: AdsReport }) {
+  const i = r.importacao;
+  if (!i || (i.ok && Date.parse(r.lidoEm) - Date.parse(i.em) < 36 * 3600_000)) return null;
+  return (
+    <Notice>
+      O gasto de anúncio não entrou inteiro nas despesas (última atualização: {formatDateTime(i.em)}). O resultado do painel pode parecer melhor do que é.
+    </Notice>
+  );
+}
+
 export async function AnunciosAgora() {
   await connection();
   const [r, chave] = await Promise.all([
@@ -202,6 +213,7 @@ export async function AnunciosAgora() {
             </div>
             <Semana r={r} />
             <Campanhas r={r} />
+            <DespesasAtrasadas r={r} />
           </>
         )}
         <div className="border-t border-neutral-100 pt-4">
