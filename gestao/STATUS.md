@@ -10,14 +10,14 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 > - **Posição do peito na base Texture/Heavy (base 81), padrão por produto (dono, 22/12):** a referência é a **E01 Social Club Heavy**, que o dono comprou e veio perfeita: peito em `x 0.5512, y 0.314, largura 0.0992` (fração da área frontal da base 81; ver `design/piloto/job-texture-4cores.json`). Todo produto novo nessa base usa a altura `y 0.314`, com o centro em `x ≈ 0.601`. Cada produto guarda a própria instrução, porque a projeção do mockup nem sempre acerta.
 > - **E03 Nothing to Prove Heavy:** hoje o peito está em `y 0.2307` (alto, colado na gola). O certo é `x 0.5589, y 0.314, largura 0.0839, altura 0.0505`: o mesmo tamanho e o mesmo centro, só mais baixo. O dono aprovou a correção em 22/12. A API da YouDraw não move a arte de um produto pronto, então corrigir é **criar o produto de novo na YouDraw**, o que gera SKUs novos (como no `design/peito-13cm`). Está aguardando o dono decidir isso, porque ele pediu para manter os SKUs.
 
-- **25/12, noite: e-mails dentro do painel, prontos e testados. Esperam o "pode" do dono para publicar.**
+- **25/12, noite: e-mails dentro do painel, publicados com o "pode" do dono.**
   - **Pedido dele:** abrir e enviar e-mails de dentro do sistema, com as duas caixas da Resend (Contato e Admin), bonito e organizado.
   - **Como ficou:** menu **E-mails** no `/admin`, com o número de não lidas. Lê, responde, responde a todos, encaminha, escreve, anexa (até 4 MB), busca, arquiva e manda para o spam ou a lixeira (30 dias). O rascunho fica salvo no aparelho. Tudo ao vivo na Resend: nada é copiado para o banco.
   - **O que ajuda a vender:** quem escreveu e tem pedido ou carrinho parado aparece com o cartão do pedido e um botão que põe o link certo na resposta (pagar, rastrear ou voltar ao carrinho).
   - **Proteção:** o e-mail recebido é limpo e aberto num quadro isolado, imagem de fora só carrega com um toque, e remetente que não confere ganha aviso de golpe.
   - **Custo:** zero. O plano grátis da Resend dá 100 e-mails por dia e 3.000 por mês, somando enviados e recebidos.
-  - **Painel:** a sessão passa a ser conferida na porta (`src/proxy.ts`) e em cada página. `npm run test:painel` confere.
-  - **Depois de publicar:** ler a linha `[caixa-email]` do log. Se a chave da loja só envia, o dono troca a permissão dela para "Full access" na Resend (passo em `EMAIL-DA-MARCA.md`). Depois, pôr o nome de remetente (hoje o cliente vê só o endereço) e testar com uma mensagem de verdade.
+  - **Painel:** a sessão é conferida na porta (`src/proxy.ts`) e em cada página. `npm run test:painel` confere.
+  - **Falta:** ler a linha `[caixa-email]` do log. Se a chave da loja só envia, o dono troca a permissão dela para "Full access" na Resend (passo em `EMAIL-DA-MARCA.md`). Depois, pôr o nome de remetente (hoje o cliente vê só o endereço) e testar com uma mensagem de verdade.
 - **25/12, tarde: ordem nova e cor certa no ar, remarketing pausado. O dono não quer mexer nas campanhas que rodam; o próximo passo é o pagamento.**
   - **Publicado às 17h10** (`93d89a7`, conferido no celular): quem vem do V6 vê primeiro as 6 camisetas do vídeo; as ecobags ficam no fim de "Ver tudo" para todos. Medir por 7 dias (E-04 do `CRESCIMENTO.md`).
   - **Remarketing | Catálogo pausado pelo dono às 17h07:** nunca teve exibição. Volta como segunda etapa quando houver uns 1.000 visitantes em 30 dias (hoje, uns 350 abriram produto desde 29/11). Não reativar sem "pode".
