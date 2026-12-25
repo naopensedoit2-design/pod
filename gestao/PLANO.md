@@ -36,7 +36,7 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
 
 ## Agora (P0) — atualizado em 25/12
 - [x] **Saldo e gasto dos anúncios na hora** (24/12): cartão no painel, relatório pelo chat e rotina das 08:40 lendo por ele. Detalhes no `STATUS.md`.
-- [ ] (dono decide) Somar o imposto da Meta (12,15%) nas despesas de anúncio do painel.
+- [-] Somar o imposto da Meta (12,15%) nas despesas de anúncio do painel: "Agora não" (dono, 24/12). Fica sem.
 - [x] Anúncios com caixa curto (11/12): prospecção pausada; remarketing R$ 8/dia + catálogo R$ 8/dia, teto de R$ 100 vigiado pela rotina.
 - [x] Público quente (12/12): campanha de visitas à página 120257228488620321, só 25 a 54 anos, R$ 8/dia, com o vídeo Chama Eterna; remarketing antigo e catálogo pausados. Dados e regras da Meta no `STATUS.md`.
 - [ ] (dono, opcional) Criar no Gerenciador o público "assistiu 50% dos vídeos" (Públicos → Criar → Vídeo); depois eu somo à campanha quente.
