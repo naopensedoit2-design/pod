@@ -10,8 +10,8 @@ import { arrivals, initialState, isTestOrder, markAllSeen, markSeen, nextDelayMs
 import { daysText, deliveryPromiseText } from "../src/lib/format";
 import { linkState, paymentLinkInput, pixPercentOnProductsOnly } from "../src/lib/payment-link";
 import { createCheckoutLink } from "../src/lib/infinitepay";
-import { isLentoCampaign, metaAccountIds, parseLote, planMetaSwap, readAccountSpend } from "../src/lib/meta-spend";
-import { calcularTeto, conferirToken, diasDeSaldo, lerCampanha, relatorioAnuncios, relatorioParaLog, semanaDoTeto, valorEmReais } from "../src/lib/meta-ads-live.mjs";
+import { isLentoCampaign, metaAccountIds, parseLote, planMetaSwap, precisaImportar, readAccountSpend } from "../src/lib/meta-spend";
+import { calcularTeto, conferirToken, diasDeSaldo, interpretarSaldo, IMPOSTO_META, lerCampanha, relatorioAnuncios, relatorioParaLog, semanaDoTeto, valorEmReais } from "../src/lib/meta-ads-live.mjs";
 import { keyMatches, newReportKey } from "../src/lib/report-key";
 import { posVendaConfig } from "../src/lib/pos-venda";
 import { CHECKOUT_STEPS, CHECKOUT_STEP_TYPES, STEP_PAGAR, stepOfField, stepsFromForm } from "../src/lib/checkout-steps.mjs";
@@ -493,7 +493,7 @@ void (async () => {
   // números de 24/12 às 20h, os mesmos do conector da Meta: R$ 22,10 na antiga e R$ 0,30 na nova
   const certo: Record<string, Resposta> = {
     [`${antiga}:conta`]: { body: { account_status: 1, currency: "BRL" } },
-    [`${antiga}:saldo`]: saldoPix("Saldo disponível (R$ 19,41 BRL)"),
+    [`${antiga}:saldo`]: saldoPix("Saldo disponível (R$ 22,09 BRL)"),
     [`${antiga}:insights`]: lista([
       gasto("1", "LENTO Vendas Claude Duet 20DEZ26", "2026-12-24", "13.67"),
       gasto("2", "LENTO | Frio | carrinho (25-54) | teste 7 dias", "2026-12-24", "8.43"),
@@ -507,7 +507,7 @@ void (async () => {
       { id: "9", name: "ECL | Casamentos", effective_status: "ACTIVE", adsets: conjunto() },
     ]),
     [`${nova}:conta`]: { body: { account_status: 1, currency: "BRL" } },
-    [`${nova}:saldo`]: saldoPix("Available Balance (R$50.00 BRL)"),
+    [`${nova}:saldo`]: saldoPix("Available Balance (R$56.92 BRL)"),
     [`${nova}:insights`]: lista([gasto("7", "Frio carrinho | antes do recesso (até 23/12)", "2026-12-23", "13.88"), gasto("7", "Frio carrinho | antes do recesso (até 23/12)", "2026-12-24", "0.30")]),
     [`${nova}:campaigns`]: lista([{ id: "7", name: "Frio carrinho | antes do recesso (até 23/12)", effective_status: "ACTIVE", adsets: conjunto({ end_time: "2026-12-24T12:59:00-0300" }) }]),
   };
@@ -528,7 +528,11 @@ void (async () => {
 
   const r1 = await ler(certo, { pedidos: [pagoEm("2026-12-09T15:00:00Z", 9592), pagoEm("2026-11-30T15:00:00Z", 5000)] });
   check("anúncios agora: tudo lido, hoje e semana iguais aos da Meta (sem ECL nem Luminar)", [r1.completo, r1.gastoHojeCents, r1.contas.map((c) => c.hojeCents), r1.semana.gastoCents, r1.semana.tetoCents, r1.semana.restaCents, r1.contas.flatMap((c) => c.falhas)], [true, 2240, [2210, 30], 2240, 18_000, 15_760, []]);
-  check("anúncios agora: saldo sem imposto e o da tela da Meta (22,09 com imposto = 19,41 de anúncio)", r1.contas.map((c) => [c.saldo.estado, c.saldo.anuncioCents, c.saldo.telaCents]), [["ok", 1941, 2209], ["ok", 5000, 5692]]);
+  const real = interpretarSaldo({ ok: true, json: saldoPix("Saldo disponível (R$ 125,78 BRL)").body });
+  check("saldo: a API manda o da tela da Meta, com imposto (125,78 = 110,50 de anúncio)", [real.telaCents, real.anuncioCents], [12578, 11050]);
+  // 24/12: 22,09 vistos na tela + recarga de 135,00 − (0,70 da noite de 23/12 + 26,77 de 24/12) com imposto; a API mandou 125,78
+  check("saldo: a conta de 24/12 fecha com a leitura real, com folga de 5 centavos", Math.abs(2209 + 13500 - (70 + 2677) / (1 - IMPOSTO_META) - 12578) <= 5, true);
+  check("anúncios agora: saldo da tela da Meta e o que dá de anúncio (22,09 com imposto = 19,41 de anúncio)", r1.contas.map((c) => [c.saldo.estado, c.saldo.anuncioCents, c.saldo.telaCents]), [["ok", 1941, 2209], ["ok", 5000, 5692]]);
   check("anúncios agora: dias de saldo pela conta inteira; conta sem nada rodando não gasta", r1.contas.map((c) => c.diasDeSaldo), [0.7, null]);
   check("anúncios agora: campanhas da LENTO, a encerrada aparece como encerrada e as de outros negócios só contam", r1.contas.map((c) => [c.campanhas.map((x) => [x.nome.slice(0, 13), x.situacao, x.orcamentoDiaCents, x.hojeCents]), c.outrasRodando]), [
     [[["LENTO Vendas ", "rodando", 1500, 1367], ["LENTO | Frio ", "rodando", 1100, 843]], 1],
@@ -558,6 +562,11 @@ void (async () => {
   // saldo sem permissão: de dois jeitos (campo não vem ou erro só nele); o gasto continua
   const r2 = await ler({ ...certo, [`${antiga}:saldo`]: { body: { id: "act_1" } }, [`${nova}:saldo`]: semAcesso });
   check("anúncios agora: sem permissão para o saldo, o gasto continua certo", [r2.completo, r2.semana.gastoCents, r2.contas.map((c) => [c.saldo.estado, c.saldo.telaCents, c.problema]), r2.avisos], [true, 2240, [["sem-permissao", null, null], ["sem-permissao", null, null]], []]);
+
+  check("anúncios agora: saldo negado pela Meta pede o clique certo e guarda o código dela para o log", [r2.contas.map((c) => c.falhas.map((f) => [f.leitura, f.motivo.includes("Gerenciar conta de anúncios"), f.detalhe])), relatorioParaLog(r2)[1].includes("[200: (#200) Ad account owner")], [
+    [[["saldo", true, undefined]], [["saldo", true, "200: (#200) Ad account owner has NOT grant ads_management or ads_read permission"]]],
+    true,
+  ]);
 
   // token sem acesso a uma conta: incompleto e avisado, nunca zero
   const soNova = Object.fromEntries(Object.entries(certo).filter(([k]) => k.startsWith(nova)));
@@ -596,6 +605,10 @@ void (async () => {
   check("chave: a certa entra (com espaço sobrando também); errada, vazia, curta ou sem hash, não", [
     keyMatches(k.key, k.hash), keyMatches(` ${k.key}\n`, k.hash), keyMatches(newReportKey().key, k.hash), keyMatches("", k.hash), keyMatches(null, k.hash), keyMatches("curta", k.hash), keyMatches(k.key, null), keyMatches(k.key, "abc"), keyMatches(k.hash, k.hash),
   ], [true, true, false, false, false, false, false, false, false]);
+  const feita = (min: number, ok: boolean) => ({ em: new Date(agora - min * 60_000).toISOString(), origem: "cron" as const, ok, resumo: "" });
+  check("importação de carona: na 1ª vez, de hora em hora, ou 10 min depois de uma que não entrou inteira", [
+    null, feita(5, true), feita(59, true), feita(60, true), feita(5, false), feita(10, false),
+  ].map((i) => precisaImportar(i, agora)), [true, false, false, true, false, true]);
   check("chave: 32 bytes aleatórios, e o hash guardado não é a chave", [k.key.length, /^[\w-]+$/.test(k.key), k.hash.length, k.hash.includes(k.key)], [43, true, 64, false]);
 })().then(
   () => console.log(`\n${n} conferências ok.`),

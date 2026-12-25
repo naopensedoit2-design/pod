@@ -5,7 +5,7 @@ import { submitOrderToYouDraw, syncOrderFromYouDraw } from "@/lib/fulfillment";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 import { isYouDrawConfigured } from "@/lib/youdraw";
-import { syncMetaAdSpend } from "@/lib/meta-spend";
+import { importarGastos } from "@/lib/meta-spend";
 import { sendPaymentReminders } from "@/lib/payment-reminder";
 
 /**
@@ -17,12 +17,8 @@ export async function GET(req: Request) {
   if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
     return Response.json({ error: "não autorizado" }, { status: 401 });
   }
-  // gasto de anúncio da Meta vira despesa (painel → Despesas); falha aqui não impede o resto
-  const metaSpend = await syncMetaAdSpend().catch((e: Error) => {
-    // sem token no texto: o erro vem do banco ou da montagem (a leitura da Meta não lança, ver src/lib/meta-spend.ts)
-    console.error(`[meta-gastos] falhou, lotes mantidos: ${String(e?.message ?? e).slice(0, 200)}`);
-    return { days: 0, skipped: String(e?.message ?? e).slice(0, 200) };
-  });
+  // gasto de anúncio da Meta vira despesa (painel → Despesas); não lança, então falha aqui não impede o resto
+  const metaSpend = await importarGastos("cron");
   const baseUrl = getBaseUrlFromRequest(req);
   // lembrete de pedido não pago (também roda "de carona" nas visitas, ver /api/interesse)
   const reminders = await sendPaymentReminders(baseUrl, 20).catch((e: Error) => ({ sent: 0, failed: 0, error: e.message }));
