@@ -22,7 +22,7 @@ Leia primeiro `gestao/CRESCIMENTO.md` (indicadores, base, portões, fila) e `ges
 
 ## Ciclo diário (rotina das 08:40)
 
-1. **Trava de verba e saldo:** ler `curl -s https://lentoclub.com.br/api/relatorio/anuncios` (saldo, gasto de hoje, semana contra o teto, campanhas ligadas e avisos; como ler os campos em `gestao/CRESCIMENTO.md`, "Saldo e gasto na hora"). Teto: R$ 180 por semana mais R$ 70 por pedido pago da semana, somando as duas contas. Ao bater, pausar as campanhas ativas da LENTO. Avisar quando o saldo der para menos de 2 dias.
+1. **Trava de verba e saldo:** ler `curl -s https://lentoclub.com.br/api/relatorio/anuncios` (saldo, gasto de hoje, semana contra o teto, campanhas ligadas e avisos; como ler os campos em `gestao/CRESCIMENTO.md`, "Saldo e gasto na hora"). Teto: R$ 180 por semana mais R$ 70 por pedido pago da semana, somando as duas contas. Ao bater, pausar as campanhas ativas da LENTO. Avisar quando o saldo der para menos de 2 dias. Se a rota responder 401, ler o gasto pelas ferramentas Meta e dizer que o saldo não foi lido.
 2. **Números do dia** da campanha ativa: gasto, visitas, carrinhos, checkouts, compras, custo por visita e por carrinho.
 3. **Uma ação** da fila que não precise de aprovação, ou o próximo passo que bloqueia alguém (dizer quem).
 4. **Relatório de até 5 linhas**, em português simples: gasto e quanto falta do teto, carrinhos, vendas, o que mudou. Venda nova: avisar na hora.
