@@ -2,6 +2,17 @@
 
 > **Concluído em 14/12.** O dono ligou o Receiving, adicionou o MX no Registro.br, criou a caixa `contato`, testou e trocou o e-mail da empresa nas Configurações. Conferido ao vivo: o rodapé, o checkout, as 5 páginas institucionais e as páginas de produto mostram `contato@lentoclub.com.br`, e nenhum Gmail pessoal aparece nelas. Falta conferir o "responder para" dos e-mails de pedido (entra na compra de teste) e, se ainda não foi feito, ligar o encaminhamento de cópia para o Gmail.
 
+## Ler e responder pelo painel (25/12)
+
+Painel → **E-mails** (`/admin/emails`). As duas caixas da Resend ficam em abas: **Contato** (respostas dos clientes) e **Admin**. O que se faz ali aparece também no site da Resend, e o contrário vale igual.
+
+- **Cliente com pedido:** o cartão do pedido aparece em cima da conversa. O botão "Mandar link de pagamento" (ou de rastreio, ou do carrinho) já escreve o link na resposta; falta só completar e enviar.
+- **Nome que o cliente vê:** botão de ajustes, ao lado de "Escrever". Sem nome, chega só o endereço. A assinatura de cada caixa também se muda ali.
+- **Aviso de golpe:** faixa vermelha quando o e-mail não veio de verdade do endereço que mostra. Não tocar nos links.
+- **Limites:** anexos até 4 MB somados. O plano grátis da Resend conta 100 e-mails por dia e 3.000 por mês, somando enviados e recebidos, com os da loja junto. O dia da Resend vira às 21h de Brasília.
+
+**Se a tela disser "Falta 1 passo":** a chave da loja só envia e precisa também ler. Abrir https://resend.com/api-keys → chave **loja** → "…" → **Edit API key** → Permission: **Full access** → salvar. Não cria chave nova e não mexe na Vercel.
+
 ## Onde estamos (conferido em 14/12)
 
 - **Enviar já funciona.** Os e-mails da loja saem de `pedidos@lentoclub.com.br` pelo Resend. O e-mail "Chegou!" do pedido #1004 foi entregue em 13/12 (visto na tela do Resend). O domínio está verificado e tem DMARC ligado em modo de observação.
