@@ -843,6 +843,25 @@ async function reportAnuncios(sql) {
   for (const linha of relatorioParaLog(r)) console.log(`[meta-anuncios] ${linha}`);
 }
 
+/**
+ * Caixa de e-mail do painel (/admin/emails): a chave da Resend que está na Vercel consegue ler as caixas, ou só envia? Dá para saber
+ * pelo log, sem abrir o painel. Só lê, com limite de tempo, e não escreve endereço, assunto nem nome de ninguém.
+ */
+async function reportCaixaEmail() {
+  const chave = (process.env.RESEND_INBOX_KEY || process.env.RESEND_API_KEY || "").trim();
+  if (!chave) return console.log("[caixa-email] sem chave da Resend neste ambiente");
+  const de = process.env.RESEND_INBOX_KEY ? "RESEND_INBOX_KEY" : "RESEND_API_KEY";
+  const base = (process.env.VERCEL_ENV !== "production" && process.env.RESEND_API_URL) || "https://api.resend.com";
+  const r = await fetch(`${base.replace(/\/$/, "")}/inboxes?limit=20`, { headers: { Authorization: `Bearer ${chave}`, "User-Agent": "painel-loja/1.0" }, signal: AbortSignal.timeout(8_000) });
+  const j = await r.json().catch(() => null);
+  if (r.ok) {
+    const caixas = (j?.data ?? []).map((c) => `${/^contato@/i.test(c.email_address) ? "Contato" : "Admin"}: ${c.unread ?? 0} não lidas, ${c.from_name ? "com" : "sem"} nome de remetente`);
+    return console.log(`[caixa-email] ${de}: acesso total, lê ${caixas.length} caixas (${caixas.join(" · ") || "nenhuma"})`);
+  }
+  const soEnvio = r.status === 401 && j?.name === "restricted_api_key";
+  console.log(`[caixa-email] ${de}: ${soEnvio ? "só envia. Falta trocar a permissão dela para Full access em resend.com/api-keys" : `a Resend recusou (HTTP ${r.status}${j?.name ? `, ${j.name}` : ""})`}`);
+}
+
 /** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).
  *  Conferido na Meta em 08/12/2026: 02/12 40,39 · 03/12 44,52 · 04/12 31,33 · 05/12 1,80 = R$ 118,04.
  *  Recibos de pagamento e Pix de saldo da Meta não são custo da LENTO (misturam a ECL; Pix é crédito). */
@@ -2263,6 +2282,7 @@ try {
   await safeStep("pedidos", () => reportPedidos(sql));
   await safeStep("resultado", () => reportResultado(sql));
   await safeStep("anuncios-agora", () => reportAnuncios(sql));
+  await safeStep("caixa-email", () => reportCaixaEmail());
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

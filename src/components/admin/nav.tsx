@@ -11,6 +11,7 @@ import {
   FileText,
   Image as ImageIcon,
   LogOut,
+  Mail,
   Menu,
   Package,
   TrendingUp,
@@ -23,6 +24,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { EmailsNavBadge } from "@/app/admin/(panel)/emails/selo-do-menu";
 import { logoutAction } from "@/app/admin/login/actions";
 import { cn } from "@/lib/format";
 import { OrdersNavBadge } from "./order-alerts";
@@ -31,6 +33,7 @@ const ITEMS = [
   { href: "/admin", label: "Painel", icon: BarChart3, exact: true },
   { href: "/admin/crescimento", label: "Crescimento", icon: TrendingUp },
   { href: "/admin/pedidos", label: "Pedidos", icon: ShoppingBag },
+  { href: "/admin/emails", label: "E-mails", icon: Mail },
   { href: "/admin/produtos", label: "Produtos", icon: Package },
   { href: "/admin/interesse", label: "Interesse", icon: Eye },
   { href: "/admin/categorias", label: "Categorias", icon: Tags },
@@ -66,6 +69,7 @@ export function AdminNav({ logoUrl, storeName, adminEmail }: { logoUrl: string; 
             <Icon size={17} strokeWidth={1.8} />
             {it.label}
             {it.href === "/admin/pedidos" && <OrdersNavBadge />}
+            {it.href === "/admin/emails" && <EmailsNavBadge />}
           </Link>
         );
       })}
