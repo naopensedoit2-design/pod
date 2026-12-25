@@ -63,7 +63,7 @@ Passando os três: subir a verba em degraus de +50% a cada 7 dias. Se o CAC pass
 
 Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. Custo em R$ à parte: o que custa zero vem primeiro.
 
-**Topo da fila em 25/12: a #15**, a página que o anúncio abre.
+**Topo da fila em 25/12: a #18**, o cartão do catálogo que abre na cor errada; depois a #20, a etapa de pagamento.
 
 | # | Ação | Quem | Custo | Impacto | Conf. | Esforço | Risco | Prior. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -81,9 +81,12 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | 12 | Conteúdo orgânico como canal: 3 posts por semana com o vídeo V7 e bastidores, sempre com link e UTM. Medir visita, carrinho e pedido, não curtida | dono | R$ 0 | 3 | 2 | 3 | 1 | 1,5 |
 | 13 | Pop-up do clube: não abrir na 1ª visita à página do produto (tapa o botão Comprar). Entra no Pacote 2 (abre na lista de produtos e na saída; o e-mail continua sendo captado) | `operador-loja` | R$ 0 | 2 | 2 | 1 | 2 | 1,3 |
 | 14 | **Robustez:** se o navegador recusar o acesso ao `localStorage` (modo privado, alguns navegadores internos), a loja inteira falha com "página não carregou" (achado do Pacote 1). Proteger o acesso e cair para a memória do navegador | `operador-loja` | R$ 0 | 3 | 2 | 1 | 1 | 3,0 |
-| 15 | **A página que o anúncio abre mostra primeiro o que o vídeo mostrou:** as 6 camisetas do V6 na frente para quem vem dele, ecobags no fim de "Ver tudo" para todos. Pronta e testada no ramo `claude/vitrine-do-anuncio`; falta o "pode" do dono | gerente (publica) | R$ 0 | 4 | 3 | 1 | 1 | 6,0 |
+| 15 | ~~A página que o anúncio abre mostra primeiro o que o vídeo mostrou~~ | gerente | R$ 0 | - | - | - | - | **no ar em 25/12, 17h10** (`93d89a7`); medir no E-04 |
 | 16 | **Anúncios depois de 31/12:** os textos prometem o desconto "até 31/12"; decidir a oferta de janeiro e trocar, ou pausar na virada | dono + gerente | R$ 0 | 3 | 4 | 2 | 1 | 4,0 |
-| 17 | **Remarketing de catálogo sem entrega desde 18/12:** público de visitantes de 30 dias, otimizar por carrinho, texto do frete corrigido; falta o "pode" do dono | gerente | R$ 6/dia, já previstos | 2 | 3 | 2 | 1 | 2,0 |
+| 17 | ~~Remarketing de catálogo sem entrega desde 18/12~~ | gerente | - | - | - | - | - | **pausado pelo dono em 25/12**; volta com uns 1.000 visitantes em 30 dias |
+| 18 | **O cartão do catálogo abre a peça na cor que mostra:** hoje 42 de 87 abrem em outra. Pronto e testado no ramo `claude/cor-do-cartao`; falta o "pode" do dono | gerente (publica) | R$ 0 | 4 | 4 | 1 | 1 | 8,0 |
+| 19 | **Catálogo para público aberto na Duet:** só carrossel, 20 a 50 anos, Facebook e Instagram, preço no texto; o vídeo segue na Frio. Falta o "pode" do dono | gerente | R$ 10/dia, já previstos | 3 | 2 | 1 | 2 | 2,0 |
+| 20 | **Etapa de pagamento:** 2 dos 3 pedidos que vieram do vídeo pararam na InfinitePay (preço cheio até tocar em Pix, cadastro e código). Levantar o que dá para mudar | gerente + `operador-loja` | R$ 0 | 5 | 3 | 2 | 1 | 5,0 |
 
 ## O que não fazer agora
 
@@ -136,4 +139,5 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | E-01 | O WhatsApp com o progressivo vende para quem já conhece a marca | 2 ou mais pedidos em 7 dias entre os 34 contatos (≥ 6%) | 15/12 | descartado pelo dono em 14/12 |
 | E-02 | Remarketing de visitas custa pouco por visita e traz de volta quem já viu | custo por visita ≤ R$ 0,25 e 1 ou mais pedido em 14 dias | 12/12 | rodando: R$ 0,05 por visualização, 3 visitas, 0 pedidos até 13/12 |
 | E-03 | Os 11 consertos do Pacote 1 reduzem o atrito do checkout no celular | checkouts abertos que chegam ao botão de pagar ≥ 30% (com 20 ou mais checkouts) e "sem origem" < 15% entre as sessões de dia de anúncio | após o deploy | Pacote 1 no ar em 14/12 (`aacf4d8`). O Pacote 2 muda o layout, então a medida vale para os dois juntos |
-| E-04 | A página que o anúncio abre com as peças do vídeo na frente faz mais gente pôr no carrinho | das pessoas que vêm do V6 e abrem um produto, 15% ou mais põem no carrinho, com 30 ou mais pessoas (13 de 44 até 22/12; 1 de 40 de 23 a 25/12). Ler em `[funil-anuncio]` | quando o dono aprovar | pronto no ramo `claude/vitrine-do-anuncio` |
+| E-04 | A página que o anúncio abre com as peças do vídeo na frente faz mais gente pôr no carrinho | das pessoas que vêm do V6 e abrem um produto, 15% ou mais põem no carrinho, com 30 ou mais pessoas (13 de 44 até 22/12; 3 de 50 de 23 a 25/12, 17h10). Ler em `[funil-anuncio]` | 25/12, 17h10 | rodando; ler em 01/01 |
+| E-05 | O catálogo para público aberto põe gente no carrinho pelo preço do vídeo ou menos | até R$ 7 por pessoa no carrinho e 1 ou mais no checkout, com R$ 40 ou mais gastos (base: 3 pessoas a R$ 5,54, 0 checkout, com metade dos cartões abrindo em outra cor). Vídeo V6: R$ 6,64. Ler em `[funil-anuncio]` | quando o dono aprovar | esperando o "pode" |

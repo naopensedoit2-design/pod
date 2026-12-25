@@ -35,8 +35,11 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
 4. [ ] (gerente) Acompanhar o portão no ciclo diário (08:40) e no relatório de domingo. Ao bater: abrir a Fase 0 de Portugal (teto R$ 900, só com o "pode" do dono).
 
 ## Agora (P0) — atualizado em 25/12
-- [~] (ok) **Página que o anúncio abre:** as 6 camisetas do vídeo primeiro para quem vem dele, ecobags no fim de "Ver tudo" para todos. Pronta no ramo `claude/vitrine-do-anuncio`; publicar só com o "pode". Medir por 7 dias em `[funil-anuncio]` (E-04 do `CRESCIMENTO.md`).
-- [ ] (ok) **Remarketing de catálogo sem entrega desde 18/12:** trocar para quem visitou a loja nos últimos 30 dias, otimizando por carrinho, com os mesmos R$ 6/dia, e corrigir o texto do frete. → gerente
+- [ ] (ok) **Cartão do catálogo na cor certa:** 42 dos 87 cartões abrem a peça em outra cor. Pronto e testado no ramo `claude/cor-do-cartao`; publicar com o "pode" e pedir à Meta para reler o catálogo. → gerente
+- [ ] (ok) **Catálogo para público aberto, na Duet:** só carrossel, 20 a 50 anos, Facebook e Instagram, os mesmos R$ 10/dia, com o preço no texto. Decidir no fim do saldo (E-05 do `CRESCIMENTO.md`). → gerente
+- [ ] **Etapa de pagamento:** 2 dos 3 pedidos que vieram do vídeo pararam na InfinitePay (#1020 e #1022). Levantar o que dá para mudar sem custo e trazer a proposta. → gerente
+- [x] **Página que o anúncio abre** (publicada em 25/12, 17h10): as 6 camisetas do vídeo primeiro para quem vem dele, ecobags no fim de "Ver tudo" para todos. Medir até 01/01 em `[funil-anuncio]` (E-04 do `CRESCIMENTO.md`).
+- [-] Remarketing de catálogo: pausado pelo dono em 25/12 (nunca teve exibição). Volta como segunda etapa do catálogo, com uns 1.000 visitantes em 30 dias e o "pode" do dono.
 - [ ] (dono + gerente, até 30/12) **Anúncios depois de 31/12:** todos dizem "até 31/12" e o desconto progressivo acaba junto. Decidir a oferta de janeiro e trocar os textos; sem isso, pausar na virada. Levar no resumo de domingo, 27/12.
 - [x] **Saldo e gasto dos anúncios na hora** (24/12): cartão no painel, relatório pelo chat e rotina das 08:40 lendo por ele. Detalhes no `STATUS.md`.
 - [-] Somar o imposto da Meta (12,15%) nas despesas de anúncio do painel: "Agora não" (dono, 25/12). Fica sem.
