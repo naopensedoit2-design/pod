@@ -5,6 +5,7 @@ import { categories, products } from "@/db/schema";
 import { ActionButton } from "@/components/admin/action-button";
 import { ActionForm } from "@/components/admin/form-state";
 import { Card, Field, PageHeader, inputClass } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { deleteCategoryAction, saveCategoryAction } from "../content-actions";
 
 export const metadata: Metadata = { title: "Categorias" };
@@ -33,6 +34,7 @@ function CategoryFields({ c }: { c?: typeof categories.$inferSelect }) {
 }
 
 export default async function CategoriesPage() {
+  await requireAdmin();
   const rows = await db
     .select({ c: categories, total: count(products.id) })
     .from(categories)

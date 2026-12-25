@@ -5,6 +5,7 @@ import { coupons, type Coupon } from "@/db/schema";
 import { ActionButton } from "@/components/admin/action-button";
 import { ActionForm } from "@/components/admin/form-state";
 import { Card, Field, PageHeader, Pill, inputClass } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { centsToInput, formatBRL } from "@/lib/format";
 import { deleteCouponAction, saveCouponAction } from "../content-actions";
 
@@ -53,6 +54,7 @@ function CouponFields({ c }: { c?: Coupon }) {
 }
 
 export default async function CouponsPage() {
+  await requireAdmin();
   const rows = await db.query.coupons.findMany({ orderBy: [desc(coupons.createdAt)] });
   return (
     <>

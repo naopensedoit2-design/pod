@@ -6,6 +6,7 @@ import { coupons, orders, products, reviews } from "@/db/schema";
 import { ActionButton } from "@/components/admin/action-button";
 import { ActionForm } from "@/components/admin/form-state";
 import { Card, EmptyState, Field, PageHeader, Pill, inputClass } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { cn, formatDate } from "@/lib/format";
 import { addWhatsappReviewAction, deleteReviewAction, markReviewVideoAction, rejectReviewVideoAction, setReviewStatusAction } from "./actions";
 import { rewardPercent } from "@/lib/review-reward";
@@ -23,6 +24,7 @@ const STATUS_LABEL: Record<string, string> = { pending: "pendente", approved: "a
 const STATUS_TONE = { pending: "yellow", approved: "green", rejected: "red" } as const;
 
 export default async function ReviewsPage({ searchParams }: PageProps<"/admin/avaliacoes">) {
+  await requireAdmin();
   const sp = await searchParams;
   const status = FILTERS.some((f) => f.key === sp.status) ? (sp.status as string) : "pending";
   const [rows, prods, cupons] = await Promise.all([

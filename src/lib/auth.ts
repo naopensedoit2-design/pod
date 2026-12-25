@@ -1,20 +1,15 @@
 import "server-only";
 import bcrypt from "bcryptjs";
-import { SignJWT, jwtVerify } from "jose";
+import { SignJWT } from "jose";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { count, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { adminUsers } from "@/db/schema";
+import { readSessionToken, secretKey, SESSION_COOKIE } from "./session-token";
 
-export const SESSION_COOKIE = "loja_admin";
+export { SESSION_COOKIE };
 const MAX_AGE = 60 * 60 * 24 * 7;
-
-function secretKey() {
-  const s = process.env.AUTH_SECRET;
-  if (!s || s.length < 16) throw new Error("Defina AUTH_SECRET (mínimo 16 caracteres) nas variáveis de ambiente.");
-  return new TextEncoder().encode(s);
-}
 
 export type AdminSession = { id: number; email: string; name: string };
 
@@ -39,12 +34,9 @@ export async function destroySession() {
 }
 
 export async function getAdmin(): Promise<AdminSession | null> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) return null;
+  const id = await readSessionToken((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!id) return null;
   try {
-    const { payload } = await jwtVerify(token, secretKey());
-    const id = Number(payload.sub);
-    if (!Number.isFinite(id)) return null;
     const admin = await db.query.adminUsers.findFirst({
       where: eq(adminUsers.id, id),
       columns: { id: true, email: true, name: true },
@@ -55,7 +47,7 @@ export async function getAdmin(): Promise<AdminSession | null> {
   }
 }
 
-/** Use no topo de páginas e em TODA server action do painel. */
+/** Use na primeira linha de TODA página e de TODA server action do painel (conferido por `npm run test:painel`). */
 export async function requireAdmin(): Promise<AdminSession> {
   const admin = await getAdmin();
   if (!admin) redirect("/admin/login");

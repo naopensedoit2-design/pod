@@ -4,6 +4,7 @@ import { isNotNull } from "drizzle-orm";
 import { db } from "@/db";
 import { products } from "@/db/schema";
 import { EmptyState, LinkButton, Notice, PageHeader, Pill, inputClass } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { formatBRL } from "@/lib/format";
 import { isYouDrawConfigured, youdraw, YouDrawError, type YdProduct } from "@/lib/youdraw";
 import { ImportAll } from "./import-all";
@@ -12,6 +13,7 @@ import { ImportButton } from "./import-button";
 export const metadata: Metadata = { title: "Importar da YouDraw" };
 
 export default async function ImportPage({ searchParams }: PageProps<"/admin/produtos/importar">) {
+  await requireAdmin();
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q : "";
   const page = Math.max(1, Number(sp.pagina) || 1);

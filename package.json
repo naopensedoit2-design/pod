@@ -11,6 +11,7 @@
     "test:promo": "tsx scripts/promo-test.ts",
     "test:meta": "tsx --conditions react-server scripts/meta-capi-test.ts",
     "test:checkout": "tsx --conditions react-server scripts/checkout-test.ts",
+    "test:painel": "node scripts/painel-trancado-test.mjs",
     "test:emails": "tsx --conditions react-server scripts/caixa-email-test.ts",
     "smoke:checkout": "node scripts/smoke-checkout.mjs",
     "db:generate": "drizzle-kit generate",

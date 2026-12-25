@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import { canonicalTrackingUrl } from "@/lib/tracking-url";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,6 +28,7 @@ import { NoteForm, ShipForm } from "./forms";
 export const metadata: Metadata = { title: "Pedido" };
 
 export default async function OrderDetailPage({ params }: PageProps<"/admin/pedidos/[id]">) {
+  await requireAdmin();
   const { id: rawId } = await params;
   const id = Number(rawId);
   if (!Number.isFinite(id)) notFound();

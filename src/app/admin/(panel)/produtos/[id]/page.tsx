@@ -4,11 +4,13 @@ import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { categories, productImages, products, variants } from "@/db/schema";
 import { LinkButton, Notice, PageHeader } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { ProductEditor } from "../product-editor";
 
 export const metadata: Metadata = { title: "Editar produto" };
 
 export default async function EditProductPage({ params, searchParams }: PageProps<"/admin/produtos/[id]">) {
+  await requireAdmin();
   const { id: raw } = await params;
   const sp = await searchParams;
   const id = Number(raw);

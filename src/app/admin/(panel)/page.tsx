@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { Card, PageHeader, Pill, STATUS_TONE } from "@/components/admin/ui";
 import { getDailySales, getDashboardStats, getSetupStatus, getTopProducts } from "@/lib/admin-data";
+import { requireAdmin } from "@/lib/auth";
 import { formatBRL, formatDateTime, ORDER_STATUS_LABEL } from "@/lib/format";
 import { getSettingsFresh } from "@/lib/settings";
 import { AnunciosAgora, AnunciosCarregando } from "./anuncios-agora";
@@ -20,6 +21,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 }
 
 export default async function DashboardPage() {
+  await requireAdmin();
   const [stats, daily, top, recent, settings] = await Promise.all([
     getDashboardStats(),
     getDailySales(),

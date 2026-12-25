@@ -4,6 +4,7 @@ import { and, count, desc, eq, ilike, isNotNull, isNull, ne, or, sql, type SQL }
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { EmptyState, PageHeader, Pill, STATUS_TONE, inputClass } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { getOrderOrigin } from "@/lib/order-origin";
 import { cn, formatBRL, formatDateTime, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
 import { canArchiveOrder } from "@/lib/order-archive";
@@ -28,6 +29,7 @@ const TABS = [
 const PER_PAGE = 40;
 
 export default async function OrdersPage({ searchParams }: PageProps<"/admin/pedidos">) {
+  await requireAdmin();
   const sp = await searchParams;
   const status = typeof sp.status === "string" ? sp.status : "";
   const q = typeof sp.q === "string" ? sp.q.trim() : "";

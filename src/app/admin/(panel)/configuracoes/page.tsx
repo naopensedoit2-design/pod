@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { isEmailConfigured } from "@/lib/email";
 import { infinitePayHandleFromEnv } from "@/lib/infinitepay";
 import { getSettingsFresh } from "@/lib/settings";
@@ -10,6 +11,7 @@ import { SettingsForm } from "./settings-form";
 export const metadata: Metadata = { title: "Configurações" };
 
 export default async function SettingsPage() {
+  await requireAdmin();
   const [settings, baseUrl] = await Promise.all([getSettingsFresh(), getBaseUrl()]);
   return (
     <>

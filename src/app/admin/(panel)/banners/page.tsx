@@ -3,12 +3,14 @@ import { asc } from "drizzle-orm";
 import { db } from "@/db";
 import { banners } from "@/db/schema";
 import { Card, PageHeader, Pill } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { promoScheduleText } from "@/lib/promo";
 import { BannerEditor } from "./banner-editor";
 
 export const metadata: Metadata = { title: "Banners" };
 
 export default async function BannersPage() {
+  await requireAdmin();
   const rows = await db.query.banners.findMany({ orderBy: [asc(banners.sortOrder), asc(banners.id)] });
   return (
     <>

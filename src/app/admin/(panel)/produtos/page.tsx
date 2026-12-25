@@ -4,6 +4,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { categories, productImages, products, variants } from "@/db/schema";
 import { EmptyState, LinkButton, PageHeader, inputClass } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { cn } from "@/lib/format";
 import { isYouDrawConfigured } from "@/lib/youdraw";
 import { ProductsTable } from "./products-table";
@@ -11,6 +12,7 @@ import { ProductsTable } from "./products-table";
 export const metadata: Metadata = { title: "Produtos" };
 
 export default async function ProductsAdminPage({ searchParams }: PageProps<"/admin/produtos">) {
+  await requireAdmin();
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   const status = typeof sp.status === "string" ? sp.status : "";

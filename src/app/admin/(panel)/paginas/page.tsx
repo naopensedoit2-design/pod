@@ -5,6 +5,7 @@ import { pages, type Page } from "@/db/schema";
 import { ActionButton } from "@/components/admin/action-button";
 import { ActionForm } from "@/components/admin/form-state";
 import { Card, Field, PageHeader, Pill, inputClass } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { deletePageAction, savePageAction } from "../content-actions";
 
 export const metadata: Metadata = { title: "Páginas" };
@@ -42,6 +43,7 @@ function PageFields({ p }: { p?: Page }) {
 }
 
 export default async function PagesAdmin() {
+  await requireAdmin();
   const rows = await db.query.pages.findMany({ orderBy: [asc(pages.sortOrder), asc(pages.title)] });
   return (
     <>

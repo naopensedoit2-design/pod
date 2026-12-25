@@ -4,11 +4,13 @@ import { desc, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { subscribers } from "@/db/schema";
 import { Card, LinkButton, PageHeader } from "@/components/admin/ui";
+import { requireAdmin } from "@/lib/auth";
 import { formatBRL, formatDate } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Clientes e leads" };
 
 export default async function CustomersPage() {
+  await requireAdmin();
   const [customers, leads] = await Promise.all([
     db.execute<{ email: string; name: string; phone: string; orders: number; spent: number; last: string }>(sql`
       select lower(email) as email, max(name) as name, max(phone) as phone,
