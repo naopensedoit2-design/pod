@@ -2076,7 +2076,7 @@
   ]
  },
  "d74b6c31-fd4e-4e0b-bcf3-d0c03b332938": {
-  "version": "gemini-v1",
+  "version": "gemini-v2",
   "images": [
    {
     "url": "/products/c12/long-coffee-zero-hurry-off-white-1-costas.webp",
@@ -2084,7 +2084,7 @@
     "alt": "Camiseta Long Coffee Zero Hurry Off-White — costas"
    },
    {
-    "url": "/products/modelos/v5/long-coffee-zero-hurry-off-white-modelo-praia.webp",
+    "url": "/products/modelos/v5/long-coffee-zero-hurry-off-white-modelo-praia-v2.webp",
     "color": "Off-White",
     "alt": "Camiseta Long Coffee Zero Hurry Off-White — com modelo, sentada na praia"
    },
