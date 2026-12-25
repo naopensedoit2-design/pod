@@ -13,6 +13,7 @@ import { createCheckoutLink } from "../src/lib/infinitepay";
 import { isLentoCampaign, metaAccountIds, parseLote, planMetaSwap, precisaImportar, readAccountSpend } from "../src/lib/meta-spend";
 import { calcularTeto, conferirToken, diasDeSaldo, interpretarSaldo, IMPOSTO_META, lerCampanha, relatorioAnuncios, relatorioParaLog, semanaDoTeto, valorEmReais } from "../src/lib/meta-ads-live.mjs";
 import { keyMatches, newReportKey } from "../src/lib/report-key";
+import { AD_SLUGS, listingOrder } from "../src/lib/listing-order";
 import { posVendaConfig } from "../src/lib/pos-venda";
 import { CHECKOUT_STEPS, CHECKOUT_STEP_TYPES, STEP_PAGAR, stepOfField, stepsFromForm } from "../src/lib/checkout-steps.mjs";
 import { comoData } from "../src/lib/growth-queries.mjs";
@@ -27,6 +28,19 @@ function check(name: string, got: unknown, want: unknown) {
   assert.deepEqual(got, want, `${name}: veio ${JSON.stringify(got)}, esperado ${JSON.stringify(want)}`);
   n++;
   console.log(`ok  ${name}: ${JSON.stringify(got)}`);
+}
+
+// --- "Ver tudo", a página que os anúncios abrem: peças do anúncio primeiro, ecobags no fim, nada perdido nem repetido
+{
+  type Card = Parameters<typeof listingOrder>[0][number];
+  const card = (slug: string, soldOut = false) => ({ slug, title: slug.startsWith("ecobag") ? "Ecobag X" : "Camiseta X", soldOut }) as Card;
+  const v6 = AD_SLUGS["v6-curto-prog"];
+  const loja = ["camiseta-nova", "ecobag-praia", "ecobag-nap", "moletom-x", "ecobag-cafe", ...[...v6].reverse(), "camiseta-antiga"].map((s) => card(s));
+  const slugs = (l: Card[]) => l.map((p) => p.slug);
+  check("ver tudo: quem vem do V6 vê as 6 peças do vídeo, na ordem dele", slugs(listingOrder(loja, "v6-curto-prog")), [...v6, "camiseta-nova", "moletom-x", "camiseta-antiga", "ecobag-praia", "ecobag-nap", "ecobag-cafe"]);
+  const semAnuncio = ["camiseta-nova", "moletom-x", ...[...v6].reverse(), "camiseta-antiga", "ecobag-praia", "ecobag-nap", "ecobag-cafe"];
+  check("ver tudo: sem anúncio (ou anúncio desconhecido), só as ecobags vão para o fim", [undefined, "", "outro", "constructor"].map((u) => slugs(listingOrder(loja, u))), Array(4).fill(semAnuncio));
+  check("ver tudo: peça do anúncio esgotada ou fora do ar não abre a página", slugs(listingOrder([card("camiseta-nova"), card(v6[1], true), card(v6[2])], "v6-curto-prog")), [v6[2], "camiseta-nova", v6[1]]);
 }
 
 // --- prazo prometido: "chega em {texto}"

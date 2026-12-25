@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { BenefitsBar } from "@/components/store/benefits-bar";
 import { Breadcrumb, GridSkeleton, ListingGrid, ListingHeader } from "@/components/store/listing";
 import { getCategories, listProducts } from "@/lib/catalog";
+import { listingOrder } from "@/lib/listing-order";
 import { getSettings } from "@/lib/settings";
 import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
 import { getPricing } from "@/lib/pricing-server";
@@ -57,12 +58,14 @@ async function Results({ searchParams }: { searchParams: PageProps<"/produtos">[
     ...categories.map((c) => ({ label: c.name, href: `/colecao/${c.slug}`, active: categoria === c.slug })),
   ];
   const plain = !q && !sale && !novidades && !categoria;
+  // Página que os anúncios abrem: as peças do anúncio primeiro e as ecobags no fim (src/lib/listing-order.ts)
+  const shown = plain && !sort ? listingOrder(products, get("utm_content")) : products;
   return (
     <>
       {plain && <NightStrip />}
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: title }]} />
-      <ListingHeader title={title} count={products.length} chips={chips} />
-      <ListingGrid products={products} pricing={getPricing(settings)} />
+      <ListingHeader title={title} count={shown.length} chips={chips} />
+      <ListingGrid products={shown} pricing={getPricing(settings)} />
     </>
   );
 }
