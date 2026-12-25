@@ -35,6 +35,9 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
 4. [ ] (gerente) Acompanhar o portão no ciclo diário (08:40) e no relatório de domingo. Ao bater: abrir a Fase 0 de Portugal (teto R$ 900, só com o "pode" do dono).
 
 ## Agora (P0) — atualizado em 25/12
+- [~] (ok) **Página que o anúncio abre:** as 6 camisetas do vídeo primeiro para quem vem dele, ecobags no fim de "Ver tudo" para todos. Pronta no ramo `claude/vitrine-do-anuncio`; publicar só com o "pode". Medir por 7 dias em `[funil-anuncio]` (E-04 do `CRESCIMENTO.md`).
+- [ ] (ok) **Remarketing de catálogo sem entrega desde 18/12:** trocar para quem visitou a loja nos últimos 30 dias, otimizando por carrinho, com os mesmos R$ 6/dia, e corrigir o texto do frete. → gerente
+- [ ] (dono + gerente, até 30/12) **Anúncios depois de 31/12:** todos dizem "até 31/12" e o desconto progressivo acaba junto. Decidir a oferta de janeiro e trocar os textos; sem isso, pausar na virada. Levar no resumo de domingo, 27/12.
 - [x] **Saldo e gasto dos anúncios na hora** (24/12): cartão no painel, relatório pelo chat e rotina das 08:40 lendo por ele. Detalhes no `STATUS.md`.
 - [-] Somar o imposto da Meta (12,15%) nas despesas de anúncio do painel: "Agora não" (dono, 25/12). Fica sem.
 - [x] Anúncios com caixa curto (11/12): prospecção pausada; remarketing R$ 8/dia + catálogo R$ 8/dia, teto de R$ 100 vigiado pela rotina.
