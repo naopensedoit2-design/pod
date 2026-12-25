@@ -1,3 +1,4 @@
+import { productPath } from "@/lib/color-path";
 import { getFeedProducts } from "@/lib/meta-feed";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 
@@ -16,6 +17,7 @@ export async function GET(req: Request) {
     "additional_image_link", "brand", "color", "size", "gender", "age_group", "google_product_category"];
   const lines = [head.join(",")];
   for (const p of await getFeedProducts()) {
+    const colors = p.variants.map((v) => v.color);
     for (const v of p.variants) {
       const own = p.images.filter((i) => !i.color || i.color === v.color);
       const pics = (own.length ? own : p.images).map((i) => img(i.url));
@@ -25,7 +27,7 @@ export async function GET(req: Request) {
         v.sku, p.slug, `${p.title} — ${v.color}`.slice(0, 150), plain(p.description) || p.title,
         v.inStock ? "in stock" : "out of stock", "new",
         brl(onSale ? p.compareAtCents! : v.priceCents), onSale ? brl(v.priceCents) : "",
-        `${base}/produto/${p.slug}?utm_source=meta&utm_medium=catalog`, pics[0], pics.slice(1, 10).join(","),
+        `${base}${productPath(p.slug, v.color, colors)}?utm_source=meta&utm_medium=catalog`, pics[0], pics.slice(1, 10).join(","),
         "LENTO Social Club", v.color, v.size, "unisex", "adult", "Apparel & Accessories > Clothing > Shirts & Tops",
       ].map((x) => esc(String(x))).join(","));
     }
