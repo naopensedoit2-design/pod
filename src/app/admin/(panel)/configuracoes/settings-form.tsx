@@ -209,6 +209,7 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
             </Card>
           </div>
           <Card title="Faixa de benefícios (borda preta)">
+            <p className="mb-3 text-xs text-neutral-500">Item com desconto por quantidade, como &quot;Até 25% OFF levando mais&quot;, some sozinho quando o desconto progressivo acaba.</p>
             <div className="space-y-2">
               {s.bars.benefits.map((b, i) => (
                 <div key={i} className="flex gap-2">

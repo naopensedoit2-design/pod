@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { blueArrives, dueLaunches, E01_300G, E03_300G, FORA_DO_GANCHO, launchDay, LAUNCHES, launchSlide, LINHA_300G_SLUGS, LINHA_300G_START, LUCKY_300G, nextLaunchAt, OUT_OF_CATALOG, PACE_300G } from "../src/lib/lancamentos";
 import { pixPrice } from "../src/lib/format";
-import { PROGRESSIVO_END, promoAt, PROMO_PHASES } from "../src/lib/promo";
+import { PROGRESSIVO_END, promoAt, PROMO_PHASES, textFitsPromo } from "../src/lib/promo";
 import { priceLines, type PricingConfig } from "../src/components/store/pricing";
 
 let ok = 0;
@@ -99,6 +99,16 @@ check("R$ 219,90 com as regras do painel: 197,91 no Pix e 6x de R$ 36,65 sem jur
   const l = priceLines(21990, painel);
   assert.equal(l.installmentLabel, "ou 6x de R$ 36,65 sem juros");
   assert.equal(pixPrice(21990, painel.pixDiscountPercent), 19791);
+});
+
+// ------------------------------------------------------------------ o que a loja promete depois de 31/12
+const FAIXA_NO_AR = ["10% OFF no Pix", "Parcele em até 6x sem juros", "Frete grátis pra todo o Brasil", "Até 25% OFF levando mais", "Entre pro clube: 10% na 1ª compra"];
+const faixaEm = (t: number) => FAIXA_NO_AR.filter((b) => textFitsPromo(b, promoAt(t)));
+check("31/12 às 23h59: a faixa ainda mostra o desconto levando mais", () => assert.deepEqual(faixaEm(br("2026-12-31T23:59:59")), FAIXA_NO_AR));
+check("01/01 à 0h: some só o desconto que acabou", () => assert.deepEqual(faixaEm(br("2027-01-01T00:00:00")), FAIXA_NO_AR.filter((b) => !/25%/.test(b))));
+check("sem desconto por quantidade: saem as faixas e o progressivo, ficam Pix, clube, frete e brinde", () => {
+  for (const s of ["2 peças 15% · 3 peças 20%", "Desconto progressivo", "20% OFF levando 3"]) assert.equal(textFitsPromo(s, null), false, s);
+  for (const s of ["Ecobag de brinde levando 3 camisetas", "10% OFF no Pix", "10% na 1ª compra", "100% algodão", "Troca grátis"]) assert.equal(textFitsPromo(s, null), true, s);
 });
 
 // ------------------------------------------------------------------ produtos novos

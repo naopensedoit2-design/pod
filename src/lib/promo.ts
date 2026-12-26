@@ -327,6 +327,15 @@ export function bundleShowsGift(rule: BundleRule | null | undefined): boolean {
   return rule?.kind === "tiers" && tierSteps(rule).some((s) => s.gift);
 }
 
+/**
+ * Textos do painel que prometem desconto por quantidade ("Até 25% OFF levando mais") só valem enquanto a fase dá esse
+ * desconto. Sem a regra, o item sai da tela sozinho, na mesma virada em que o carrinho para de dar o desconto.
+ */
+export function textFitsPromo(text: string, promo: Pick<PromoPhase, "bundle"> | null | undefined): boolean {
+  if (promo?.bundle) return true;
+  return !(/progressiv/i.test(text) || (/%/.test(text) && /levando|pe[çc]as?\b/i.test(text)));
+}
+
 // ----------------------------------------------------------------------------- resumo do carrinho
 
 /**
