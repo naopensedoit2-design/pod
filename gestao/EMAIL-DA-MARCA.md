@@ -11,7 +11,7 @@ Painel → **E-mails** (`/admin/emails`). As duas caixas da Resend ficam em abas
 - **Aviso de golpe:** faixa vermelha quando o e-mail não veio de verdade do endereço que mostra. Não tocar nos links.
 - **Limites:** anexos até 4 MB somados. O plano grátis da Resend conta 100 e-mails por dia e 3.000 por mês, somando enviados e recebidos, com os da loja junto. O dia da Resend vira às 21h de Brasília.
 
-**Se a tela disser "Falta 1 passo":** a chave da loja só envia e precisa também ler. Abrir https://resend.com/api-keys → chave **loja** → "…" → **Edit API key** → Permission: **Full access** → salvar. Não cria chave nova e não mexe na Vercel.
+**Chave que lê as caixas:** "e-mail painel" (Full access), na Vercel em `RESEND_INBOX_KEY` desde 25/12/2026. É separada da `RESEND_API_KEY`, que manda os e-mails dos pedidos. **Se a tela disser "Falta 1 passo":** criar outra chave com Full access em https://resend.com/api-keys, trocar o valor de `RESEND_INBOX_KEY` na Vercel (Production) e fazer um Redeploy.
 
 ## Onde estamos (conferido em 14/12)
 
