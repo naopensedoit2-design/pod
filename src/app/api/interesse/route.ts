@@ -6,6 +6,7 @@ import { productEvents } from "@/db/schema";
 import { maybeSendCheckoutLeadReminders } from "@/lib/checkout-leads";
 import { CHECKOUT_STEP_TYPES } from "@/lib/checkout-steps.mjs";
 import { maybeSendPaymentReminders } from "@/lib/payment-reminder";
+import { applyDueLaunches } from "@/lib/programacao";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 
 // Interesse por produto (/admin/interesse): recebe view, add_to_cart, checkout_view (abriu o checkout) e checkout (enviou) via sendBeacon.
@@ -85,6 +86,7 @@ export async function POST(req: Request) {
   }
   // lembretes de pedido não pago e de checkout abandonado "de carona" nas visitas (no máximo a cada 10 min por instância)
   after(async () => {
+    await applyDueLaunches(); // o cron do plano Hobby pode atrasar até 1 h: a 1ª visita do dia adianta o lançamento
     const base = getBaseUrlFromRequest(req);
     await maybeSendPaymentReminders(base);
     await maybeSendCheckoutLeadReminders(base);

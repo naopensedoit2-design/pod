@@ -2181,6 +2181,65 @@ async function applyLancamentosC16(sql) {
   });
 }
 
+/**
+ * Linha 300G e lançamentos de janeiro (dono, 26/12/2026: "Aprovei a linha 300G e o lançamento"). Na publicação: a E01 e a
+ * E03 de 300 g trocam "Heavy" por "300G" no nome (endereço, SKU e cadastro na YouDraw, onde a base segue "Texture", ficam
+ * iguais) e os 3 produtos novos (src/data/c17-produtos.json) entram como RASCUNHO, com as fotos c17-v1. Quem põe no ar e muda
+ * preço, cada um na sua data, é src/lib/programacao.ts. Uma vez.
+ */
+async function applyLinha300g(sql) {
+  const id = "product:linha-300g:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const prods = JSON.parse(readFileSync(new URL("../src/data/c17-produtos.json", import.meta.url), "utf8"));
+  const photos = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"));
+  await sql.begin(async (tx) => {
+    for (const slug of ["camiseta-e01-social-club-oversized-texture", "camiseta-e03-nothing-to-prove-oversized-texture"]) {
+      const [p] = await tx`update products set title = replace(title, '— Heavy', '— 300G'), updated_at = now() where slug = ${slug} returning id, title`;
+      if (!p) continue;
+      await tx`update product_images set alt = replace(alt, 'Oversized Texture', '300G') where product_id = ${p.id}`;
+      console.log(`[migrate] linha 300G: /produto/${slug} agora se chama "${p.title}".`);
+    }
+    const cat = await findTshirtCategoryId(tx);
+    for (const p of prods) {
+      const [exists] = await tx`select id from products where yd_product_id = ${p.yd} or slug = ${p.slug} limit 1`;
+      if (exists) {
+        console.warn(`[migrate] linha 300G: ${p.key} já existe na loja; não mexi.`);
+        continue;
+      }
+      const [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                              values (${p.title}, ${p.slug}, ${p.desc}, ${cat}, 'draft', ${p.price}, null, true, ${p.yd}, now(), 'Cor', 'Tamanho') returning id`;
+      for (const [i, [color, hex, size, sku, cost]] of p.rows.entries()) {
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      }
+      const ph = photos[p.yd];
+      for (const [i, img] of ph.images.entries()) {
+        await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt}, ${img.color}, ${i})`;
+      }
+      await tx`insert into data_patches (id) values (${`product-photos:${p.yd}:${ph.version}`}), (${"price:10990:" + prod.id}) on conflict do nothing`;
+      console.log(`[migrate] linha 300G: rascunho /produto/${p.slug} (${p.rows.length} variações, R$ ${(p.price / 100).toFixed(2)}, ${ph.images.length} fotos).`);
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
+/**
+ * Tamanho G3 da linha 300G: a YouDraw está sem estoque em todas as cores (conferido em 26/12/2026) e a loja vendia mesmo
+ * assim. Fica "esgotado" na E01 e na E03 até o fornecedor repor: para voltar, limpar o estoque da variação no painel. Uma vez.
+ */
+async function applyG3Esgotado300g(sql) {
+  const id = "stock:300g-g3-esgotado:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql.begin(async (tx) => {
+    const n = await tx`update variants set stock = 0 where option2 = 'G3' and stock is null and product_id in
+                       (select id from products where slug in ('camiseta-e01-social-club-oversized-texture', 'camiseta-e03-nothing-to-prove-oversized-texture')) returning id`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] linha 300G: ${n.length} variações G3 marcadas como esgotadas (sem estoque na YouDraw).`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -2232,6 +2291,8 @@ try {
   await safeStep("dopamine-off-white-v2", () => applyDopamineOffWhiteV2(sql));
   await safeStep("clubs-c12", () => applyClubsC12(sql));
   await safeStep("lancamentos-c16", () => applyLancamentosC16(sql));
+  await safeStep("linha-300g", () => applyLinha300g(sql));
+  await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
   await applyProductPhotos(sql);

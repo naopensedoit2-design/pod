@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { LINHA_300G_START } from "./lancamentos";
 import { nextPromoChange, promoAt, type PromoId } from "./promo";
 
 /**
@@ -19,6 +20,13 @@ export function promoSimulatedNow(): number | null {
   return Number.isFinite(t) ? t : null;
 }
 
+/** Vida do cache que termina em `next` (mínimo de 60 s); sem data marcada, não vence sozinho. */
+function cacheUntil(next: number | null, now: number) {
+  if (next == null) return cacheLife("max");
+  const revalidate = Math.max(60, Math.ceil((next - now) / 1000));
+  cacheLife({ stale: 300, revalidate, expire: revalidate + 86_400 });
+}
+
 /**
  * Fase usada no HTML gerado no servidor (o navegador confere e corrige pela hora dele logo depois de carregar).
  * Fica no cache da vitrine até a próxima virada de fase: a vida do cache termina na virada (mínimo de 60 s) e o
@@ -28,12 +36,16 @@ export async function getServerPromoId(): Promise<PromoId | null> {
   "use cache";
   cacheTag("promo");
   const now = promoNowServer();
-  const next = nextPromoChange(now);
-  if (next == null) {
-    cacheLife("max");
-  } else {
-    const revalidate = Math.max(60, Math.ceil((next - now) / 1000));
-    cacheLife({ stale: 300, revalidate, expire: revalidate + 86_400 });
-  }
+  cacheUntil(nextPromoChange(now), now);
   return promoAt(now)?.id ?? null;
+}
+
+/** A página da linha 300G já tem link na loja? (de src/lib/lancamentos.ts; mesma tag da virada das promoções) */
+export async function isLinha300gLive(): Promise<boolean> {
+  "use cache";
+  cacheTag("promo");
+  const now = promoNowServer();
+  const live = now >= LINHA_300G_START;
+  cacheUntil(live ? null : LINHA_300G_START, now);
+  return live;
 }
