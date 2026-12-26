@@ -26,6 +26,7 @@ export async function GET(req: Request) {
         slug,
         receiptUrl: url.searchParams.get("receipt_url"),
         captureMethod: url.searchParams.get("capture_method"),
+        baseUrl: base,
       });
       if (res.first && res.orderId) {
         const id = res.orderId;

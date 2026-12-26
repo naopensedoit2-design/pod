@@ -313,6 +313,37 @@ export const orderEvents = pgTable(
   (t) => [index("order_events_order_idx").on(t.orderId)],
 );
 
+/**
+ * Cobranças Pix do Mercado Pago, mostradas na própria loja (src/lib/pix-charges.ts). Um pedido pode ter mais de uma (o código
+ * venceu e a pessoa pediu outro): vale a mais nova, e as antigas ficam para reconhecer um pagamento que chegue nelas.
+ */
+export const pixCharges = pgTable(
+  "pix_charges",
+  {
+    id: serial("id").primaryKey(),
+    orderId: integer("order_id")
+      .notNull()
+      .references(() => orders.id, { onDelete: "cascade" }),
+    /** Chave de repetição segura: criar de novo com a mesma chave não gera outra cobrança. */
+    key: text("key").notNull().unique(),
+    /** Id da cobrança no Mercado Pago (ORD…); null enquanto a criação não respondeu. */
+    mpOrderId: text("mp_order_id").unique(),
+    mpPaymentId: text("mp_payment_id"),
+    amountCents: integer("amount_cents").notNull(),
+    /** Pix copia e cola. */
+    code: text("code"),
+    /** creating | pending | paid | expired | canceled | failed | refunded */
+    status: text("status").notNull().default("creating"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    /** Última pergunta ao Mercado Pago: limita as consultas da página do pedido. */
+    checkedAt: timestamp("checked_at", { withTimezone: true }),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("pix_charges_order_idx").on(t.orderId), index("pix_charges_status_idx").on(t.status, t.createdAt)],
+);
+
 /** Entregas de webhook já processadas (evita processar a mesma duas vezes). */
 export const webhookEvents = pgTable("webhook_events", {
   id: text("id").primaryKey(),
@@ -471,6 +502,7 @@ export type Category = typeof categories.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type OrderItem = typeof orderItems.$inferSelect;
 export type OrderEvent = typeof orderEvents.$inferSelect;
+export type PixCharge = typeof pixCharges.$inferSelect;
 export type Coupon = typeof coupons.$inferSelect;
 export type Banner = typeof banners.$inferSelect;
 export type Page = typeof pages.$inferSelect;

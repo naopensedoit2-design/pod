@@ -13,6 +13,7 @@ import { getInfinitePayConfig, paymentCheck } from "./infinitepay";
 import { formatBRL, onlyDigits, YD_STATUS_LABEL, ORDER_STATUS_LABEL } from "./format";
 import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO, posVendaConfig } from "./pos-venda";
 import { sendPurchaseToMeta } from "./meta-capi";
+import { closeOpenPix } from "./pix-close";
 
 /** Prefixo da referência externa enviada à YouDraw (ex.: LENTO-1001). */
 const REF_PREFIX = (process.env.ORDER_REF_PREFIX ?? "LENTO").toUpperCase();
@@ -71,6 +72,8 @@ export type PaymentInfo = {
   installments?: number | null;
   paidAmountCents?: number | null;
   receiptUrl?: string | null;
+  /** Quem recebeu o dinheiro ("infinitepay", "mercadopago"): é onde o estorno é feito. */
+  provider?: "infinitepay" | "mercadopago";
   source: string;
 };
 
@@ -84,6 +87,7 @@ export async function markOrderPaid(orderId: number, info: PaymentInfo): Promise
       status: sql`case when ${orders.status} = 'pending_payment' then 'paid' else ${orders.status} end`,
       paidAt: now,
       archivedAt: null, // pedido arquivado que foi pago volta para a lista do painel
+      paymentProvider: info.provider ?? undefined,
       transactionNsu: info.transactionNsu ?? undefined,
       invoiceSlug: info.invoiceSlug ?? undefined,
       captureMethod: info.captureMethod ?? undefined,
@@ -149,6 +153,16 @@ export async function markOrderPaid(orderId: number, info: PaymentInfo): Promise
   return true;
 }
 
+/**
+ * Entrou dinheiro num pedido que já estava pago por outra transação (Pix na loja e, depois, o link da InfinitePay; ou o
+ * contrário): fica no histórico e o dono recebe um e-mail para devolver um dos dois. Uma vez por pedido.
+ * `by`: "pela InfinitePay", "pelo Pix da loja (Mercado Pago)".
+ */
+export async function noteDuplicatePayment(orderId: number, by: string, amountCents: number | null, baseUrl: string) {
+  const msg = `Este pedido já estava pago e entrou outro pagamento${amountCents ? ` de ${formatBRL(amountCents)}` : ""} ${by}. Devolva um dos dois ao cliente.`;
+  if (await addEventOnce(orderId, "pagamento_em_dobro", msg)) await notifyAdmin(orderId, baseUrl, "Pagamento em dobro", msg);
+}
+
 /** Confirma um pagamento da InfinitePay consultando /payment_check (o webhook não é assinado). */
 export async function confirmInfinitePayPayment(input: {
   orderNsu: string;
@@ -156,35 +170,40 @@ export async function confirmInfinitePayPayment(input: {
   slug: string;
   receiptUrl?: string | null;
   captureMethod?: string | null;
+  baseUrl: string;
 }): Promise<{ ok: boolean; first: boolean; orderId?: number; reason?: string }> {
   const number = Number.parseInt(input.orderNsu, 10);
   if (!Number.isFinite(number)) return { ok: false, first: false, reason: "order_nsu inválido" };
   const order = await db.query.orders.findFirst({ where: eq(orders.number, number) });
   if (!order) return { ok: false, first: false, reason: "pedido não encontrado" };
-  if (order.paymentStatus === "paid") return { ok: true, first: false, orderId: order.id };
-
-  const settings = await getSettingsFresh();
-  const check = await paymentCheck(getInfinitePayConfig(settings), {
-    orderNsu: input.orderNsu,
-    transactionNsu: input.transactionNsu,
-    slug: input.slug,
-  });
-  if (!check.success || !check.paid) return { ok: false, first: false, orderId: order.id, reason: "pagamento não confirmado" };
+  const check = async () =>
+    paymentCheck(getInfinitePayConfig(await getSettingsFresh()), { orderNsu: input.orderNsu, transactionNsu: input.transactionNsu, slug: input.slug });
+  if (order.paymentStatus === "paid") {
+    // Aviso repetido da mesma transação é normal; de outra, com o pagamento confirmado, é dinheiro em dobro.
+    if (order.transactionNsu && order.transactionNsu !== input.transactionNsu) {
+      const again = await check();
+      if (again.success && again.paid) await noteDuplicatePayment(order.id, "pela InfinitePay", again.paid_amount ?? again.amount ?? null, input.baseUrl);
+    }
+    return { ok: true, first: false, orderId: order.id };
+  }
+  const result = await check();
+  if (!result.success || !result.paid) return { ok: false, first: false, orderId: order.id, reason: "pagamento não confirmado" };
 
   const first = await markOrderPaid(order.id, {
     transactionNsu: input.transactionNsu,
     invoiceSlug: input.slug,
-    captureMethod: check.capture_method ?? input.captureMethod ?? null,
-    installments: check.installments ?? null,
-    paidAmountCents: check.paid_amount ?? check.amount ?? null,
+    captureMethod: result.capture_method ?? input.captureMethod ?? null,
+    installments: result.installments ?? null,
+    paidAmountCents: result.paid_amount ?? result.amount ?? null,
     receiptUrl: input.receiptUrl ?? null,
+    provider: "infinitepay",
     source: "InfinitePay",
   });
-  if (first && check.amount && Math.abs(check.amount - order.totalCents) > 1) {
+  if (first && result.amount && Math.abs(result.amount - order.totalCents) > 1) {
     await addEvent(
       order.id,
       "warning",
-      `Atenção: valor do link (${formatBRL(check.amount)}) diferente do total do pedido (${formatBRL(order.totalCents)}). Confira antes de produzir.`,
+      `Atenção: valor do link (${formatBRL(result.amount)}) diferente do total do pedido (${formatBRL(order.totalCents)}). Confira antes de produzir.`,
     );
   }
   return { ok: true, first, orderId: order.id };
@@ -233,6 +252,9 @@ export async function processPaidOrder(orderId: number, baseUrl: string) {
     const m = tpl.adminNewOrderEmail(settings, baseUrl, fresh, fresh.items, extra);
     await sendEmail({ to: admin, ...m });
   }
+
+  // Pago (por qualquer caminho): os outros códigos Pix deste pedido deixam de valer.
+  await closeOpenPix(orderId);
 }
 
 // ----------------------------------------------------------------------------- produção (YouDraw)
@@ -522,13 +544,15 @@ export async function setOrderStatus(orderId: number, status: string, baseUrl: s
   if (status === "refunded") patch.paymentStatus = "refunded";
   await db.update(orders).set(patch).where(eq(orders.id, orderId));
   await addEvent(orderId, "status", `Status alterado para "${ORDER_STATUS_LABEL[status] ?? status}".`);
+  // Pedido cancelado não pode ser pago depois por um código Pix guardado no app do banco.
+  if (status === "canceled" || status === "refunded") await closeOpenPix(orderId);
   if (notify && status === "delivered") {
     // O "Chegou" com o convite de avaliação sai 4 dias depois da entrega (cron diário, src/lib/review-reward.ts).
     await addEvent(orderId, "email", "Entregue: o e-mail \"Chegou\" com convite de avaliação sai em 4 dias.");
   }
 }
 
-async function notifyAdmin(orderId: number, baseUrl: string, title: string, message: string) {
+export async function notifyAdmin(orderId: number, baseUrl: string, title: string, message: string) {
   const settings = await getSettingsFresh();
   const admin = adminNotifyEmail(settings);
   const order = await db.query.orders.findFirst({ where: eq(orders.id, orderId) });

@@ -6,6 +6,7 @@ import { productEvents } from "@/db/schema";
 import { maybeSendCheckoutLeadReminders } from "@/lib/checkout-leads";
 import { CHECKOUT_STEP_TYPES } from "@/lib/checkout-steps.mjs";
 import { maybeSendPaymentReminders } from "@/lib/payment-reminder";
+import { maybeCheckPendingPix } from "@/lib/pix-charges";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 
 // Interesse por produto (/admin/interesse): recebe view, add_to_cart, checkout_view (abriu o checkout) e checkout (enviou) via sendBeacon.
@@ -83,9 +84,11 @@ export async function POST(req: Request) {
     console.error("[interesse] evento não gravado:", err);
     return reply(500);
   }
-  // lembretes de pedido não pago e de checkout abandonado "de carona" nas visitas (no máximo a cada 10 min por instância)
+  // "de carona" nas visitas: Pix pago por quem fechou a página (primeiro, para o lembrete não ir a quem já pagou) e os
+  // lembretes de pedido não pago e de checkout abandonado (no máximo a cada 10 min por instância)
   after(async () => {
     const base = getBaseUrlFromRequest(req);
+    await maybeCheckPendingPix(base);
     await maybeSendPaymentReminders(base);
     await maybeSendCheckoutLeadReminders(base);
   });

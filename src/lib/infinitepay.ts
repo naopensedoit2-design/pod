@@ -1,4 +1,5 @@
 import "server-only";
+import { isMercadoPagoConfigured } from "./mercadopago";
 import type { StoreSettings } from "./settings-schema";
 
 /**
@@ -45,9 +46,17 @@ export function isPaymentTestMode(settings: StoreSettings): boolean {
   return process.env.PAYMENTS_TEST_MODE === "true" || process.env.NODE_ENV === "development";
 }
 
-/** O desconto no Pix só existe quando pode ser aplicado de verdade (API Key) ou em modo de teste. */
+/**
+ * O Pix sai na própria loja (Mercado Pago, src/lib/pix-charges.ts)? Só com a chave dele na Vercel e com a InfinitePay
+ * configurada: ela continua com o cartão e o Apple Pay, e é o plano B quando o Mercado Pago não responde.
+ */
+export function isPixInStore(settings: StoreSettings): boolean {
+  return isMercadoPagoConfigured() && isInfinitePayConfigured(settings);
+}
+
+/** O desconto no Pix só existe quando pode ser aplicado de verdade (API Key da InfinitePay, Pix na loja) ou em modo de teste. */
 export function isPixDiscountEnabled(settings: StoreSettings): boolean {
-  return Boolean(getInfinitePayConfig(settings).apiKey) || isPaymentTestMode(settings);
+  return Boolean(getInfinitePayConfig(settings).apiKey) || isPixInStore(settings) || isPaymentTestMode(settings);
 }
 
 /** Desconto no Pix do painel (vale fora das promoções de src/lib/promo.ts). */

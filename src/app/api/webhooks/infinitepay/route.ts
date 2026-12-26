@@ -26,6 +26,7 @@ export async function POST(req: Request) {
       slug,
       receiptUrl: typeof body.receipt_url === "string" ? body.receipt_url : null,
       captureMethod: typeof body.capture_method === "string" ? body.capture_method : null,
+      baseUrl,
     });
     if (res.first && res.orderId) {
       const orderId = res.orderId;
