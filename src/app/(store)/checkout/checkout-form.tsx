@@ -16,9 +16,9 @@ import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf,
 import { bundleMissing, quoteCart, type GiftOption, type QuoteCoupon } from "@/lib/promo";
 import { safeLocal } from "@/lib/safe-storage";
 import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
-import { isSaleSlug, SALE_NOTE } from "@/lib/sale";
 import { checkCouponAction, createOrderAction, ensurePaymentLinkAction, type CheckoutResult } from "../actions";
 import { RecessNote } from "@/components/store/recess-note";
+import { SaleNote } from "@/components/store/sale-note";
 
 type Form = {
   email: string;
@@ -926,7 +926,7 @@ export function CheckoutForm({
                       {l.quantity}× {l.title}
                     </span>
                     <span className="text-[13px] text-neutral-600">{l.variantLabel}</span>
-                    {isSaleSlug(l.slug) && <span className="block text-[12px] font-semibold text-brand">{SALE_NOTE}</span>}
+                    <SaleNote slug={l.slug} className="text-[12px]" />
                   </span>
                   <span>{formatBRL(l.unitPriceCents * l.quantity)}</span>
                 </li>
@@ -1282,7 +1282,7 @@ export function CheckoutForm({
                 <div className="min-w-0 flex-1 text-sm">
                   <p className="truncate font-medium">{l.title}</p>
                   <p className="text-xs text-neutral-500">{l.variantLabel}</p>
-                  {isSaleSlug(l.slug) && <p className="mt-0.5 text-[11px] font-semibold text-brand">{SALE_NOTE}</p>}
+                  <SaleNote slug={l.slug} className="mt-0.5 text-[11px]" />
                 </div>
                 <p className="text-sm font-medium">{formatBRL(l.unitPriceCents * l.quantity)}</p>
               </li>
