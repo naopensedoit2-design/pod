@@ -13,7 +13,10 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 - **Ciclo de 26/12 (08:40): dentro do teto, sem venda nova. Quem chega ao checkout não conclui.**
   - **Semana 24 a 30/12, às 08h41:** R$ 52,65 de R$ 180, 0 pedido pago. Saldo da conta antiga: R$ 96,57 na tela da Meta, que dão R$ 84,84 de anúncio, uns 3 dias (até 29/12). Mês: R$ 481,35 em 3 pedidos.
   - **Desde 24/12 (Meta, em toques):** Frio R$ 23,81, 58 visitas, 5 toques em Comprar, 1 checkout; Duet R$ 28,54, 110 visitas, 8 toques, 2 checkouts. Nenhuma compra. Visita a R$ 0,31. As duas campanhas entregam todos os dias e nenhum anúncio foi reprovado.
-  - **Checkout:** depois do #1022 não entrou pedido novo. Duas pessoas deixaram o contato no checkout e não fecharam (25/12 à tarde e 26/12 de madrugada). O 1º lembrete já saiu para as duas; o 2º delas e o do #1022 saem sozinhos.
+  - **Onde trava (vídeo V6, desde 15/12, em pessoas):** 7 abriram o checkout, 4 saíram antes de tocar em pagar, 2 pararam na InfinitePay (#1020 e #1022) e 1 comprou (#1019). Amostra pequena, indício.
+  - **A última tela do checkout está longa:** no celular, entre o número da casa e o botão "Ir para o pagamento" há uns 8 avisos e quase uma tela inteira de texto; metade explica a InfinitePay e o código do WhatsApp. Com o Pix dentro da loja esses avisos somem. Outra causa possível, que não sai agora: o prazo conta a partir de 05/01 e aparece nessa mesma tela.
+  - **Página do anúncio (E-04), parcial:** desde 25/12, 17h10, 3 de 23 pessoas do V6 puseram no carrinho; antes eram 3 de 50. Bom sinal, ler em 01/01.
+  - **Checkout abandonado:** depois do #1022 não entrou pedido novo. Duas pessoas deixaram o contato no checkout e não fecharam (25/12 à tarde e 26/12 de madrugada). O 1º lembrete já saiu para as duas; o 2º delas e o do #1022 saem sozinhos.
 - **25/12, noite: e-mails dentro do painel, publicados com o "pode" do dono e já em uso.**
   - **Pedido dele:** abrir e enviar e-mails de dentro do sistema, com as duas caixas da Resend (Contato e Admin), bonito e organizado.
   - **Como ficou:** menu **E-mails** no `/admin`, com o número de não lidas. Lê, responde, responde a todos, encaminha, escreve, anexa (até 4 MB), busca, arquiva e manda para o spam ou a lixeira (30 dias). O rascunho fica salvo no aparelho. Tudo ao vivo na Resend: nada é copiado para o banco.
@@ -21,7 +24,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
   - **Proteção:** o e-mail recebido é limpo e aberto num quadro isolado, imagem de fora só carrega com um toque, e remetente que não confere ganha aviso de golpe.
   - **Custo:** zero. O plano grátis da Resend dá 100 e-mails por dia e 3.000 por mês, somando enviados e recebidos.
   - **Painel:** a sessão é conferida na porta (`src/proxy.ts`) e em cada página. `npm run test:painel` confere.
-  - **Fechado pelo dono na mesma noite:** trocou a permissão da chave na Resend, abriu as duas caixas pelo painel e pôs o nome de remetente (Contato sai como "LENTO"). Registro da Resend: mais de 120 chamadas do painel, todas certas.
+  - **Em uso desde a mesma noite:** o painel ganhou uma chave só dele ("e-mail painel", na Vercel como `RESEND_INBOX_KEY`), e a chave "loja" segue só enviando, o que é mais seguro. O dono abriu as duas caixas e pôs o nome de remetente (Contato sai como "LENTO"). Registro da Resend: mais de 120 chamadas do painel, todas certas.
   - **Falta:** o primeiro envio de verdade pelo painel. Escrever e responder só foram testados com o servidor falso.
 - **25/12, tarde: ordem nova e cor certa no ar, remarketing pausado. O dono não quer mexer nas campanhas que rodam; o próximo passo é o pagamento.**
   - **Publicado às 17h10** (`93d89a7`, conferido no celular): quem vem do V6 vê primeiro as 6 camisetas do vídeo; as ecobags ficam no fim de "Ver tudo" para todos. Medir por 7 dias (E-04 do `CRESCIMENTO.md`).
