@@ -17,7 +17,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
   - **Proteção:** o e-mail recebido é limpo e aberto num quadro isolado, imagem de fora só carrega com um toque, e remetente que não confere ganha aviso de golpe.
   - **Custo:** zero. O plano grátis da Resend dá 100 e-mails por dia e 3.000 por mês, somando enviados e recebidos.
   - **Painel:** a sessão é conferida na porta (`src/proxy.ts`) e em cada página. `npm run test:painel` confere.
-  - **Chave no ar (25/12, 23h50 de Brasília):** o dono criou a chave "e-mail painel" (Full access), colou em `RESEND_INBOX_KEY` na Vercel e fez o Redeploy. Log do build: acesso total, lê as 2 caixas (Contato: 9 não lidas; Admin: 2). `/admin/emails` sem login vai para a tela de entrada. A `RESEND_API_KEY` não mudou e segue mandando os e-mails dos pedidos.
+  - **Chave no ar (25/12, 23h30 de Brasília):** o dono criou a chave "e-mail painel" (Full access), colou em `RESEND_INBOX_KEY` na Vercel e fez o Redeploy. Log do build: acesso total, lê as 2 caixas (Contato: 9 não lidas; Admin: 2). `/admin/emails` sem login vai para a tela de entrada. A `RESEND_API_KEY` não mudou e segue mandando os e-mails dos pedidos.
   - **Falta:** pôr o nome de remetente nas duas caixas (hoje o cliente vê só o endereço) e testar com uma mensagem de verdade.
 - **25/12, tarde: ordem nova e cor certa no ar, remarketing pausado. O dono não quer mexer nas campanhas que rodam; o próximo passo é o pagamento.**
   - **Publicado às 17h10** (`93d89a7`, conferido no celular): quem vem do V6 vê primeiro as 6 camisetas do vídeo; as ecobags ficam no fim de "Ver tudo" para todos. Medir por 7 dias (E-04 do `CRESCIMENTO.md`).
