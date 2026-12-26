@@ -2,14 +2,34 @@
 
 O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entradas novas em cima.
 
-> **Regra de nomes (dono, 22/12): base "Texture" da YouDraw = "Heavy" na loja.**
-> - A base **"Camiseta Oversized Texture"** da YouDraw não é texturizada: é algodão mais pesado e encorpado. Na loja, o nome termina em **"— Heavy"**.
+> **Regra de nomes (dono, 26/12): base "Texture" da YouDraw = "300G" na loja.** Substitui a de 22/12, que dizia "Heavy".
+> - A base **"Camiseta Oversized Texture"** da YouDraw não é texturizada: é malhão 100% algodão de 300 g/m². Na loja, o nome termina em **"— 300G"**.
 > - **Na YouDraw nada muda:** SKU, referência e nome do produto continuam "Texture". Nunca renomear lá, para não confundir o fornecedor.
-> - Produto novo nessa base: o nome na loja já sai "Camiseta <estampa> — Heavy". Se a importação trouxer "Oversized Texture", trocar só o nome na loja.
-> - Hoje são 2: **E01 Social Club — Heavy** (YouDraw: E01 Texture Off White, Azul Mediterrâneo, Bege Costeiro arte vinho) e **E03 Nothing to Prove — Heavy** (YouDraw: E03 Texture Preto e Bege Costeiro). O endereço da página da E03 continua `/produto/camiseta-e03-nothing-to-prove-oversized-texture`, para não quebrar links e anúncios.
-> - **Posição do peito na base Texture/Heavy (base 81), padrão por produto (dono, 22/12):** a referência é a **E01 Social Club Heavy**, que o dono comprou e veio perfeita: peito em `x 0.5512, y 0.314, largura 0.0992` (fração da área frontal da base 81; ver `design/piloto/job-texture-4cores.json`). Todo produto novo nessa base usa a altura `y 0.314`, com o centro em `x ≈ 0.601`. Cada produto guarda a própria instrução, porque a projeção do mockup nem sempre acerta.
-> - **E03 Nothing to Prove Heavy:** hoje o peito está em `y 0.2307` (alto, colado na gola). O certo é `x 0.5589, y 0.314, largura 0.0839, altura 0.0505`: o mesmo tamanho e o mesmo centro, só mais baixo. O dono aprovou a correção em 22/12. A API da YouDraw não move a arte de um produto pronto, então corrigir é **criar o produto de novo na YouDraw**, o que gera SKUs novos (como no `design/peito-13cm`). Está aguardando o dono decidir isso, porque ele pediu para manter os SKUs.
+> - Produto novo nessa base: o nome na loja já sai "Camiseta <estampa> — 300G". Se a importação trouxer "Oversized Texture", trocar só o nome na loja.
+> - São 2 hoje: **E01 Social Club** (YouDraw: E01 Texture Off White, Azul Mediterrâneo, Bege Costeiro arte vinho) e **E03 Nothing to Prove** (YouDraw: E03 Texture Preto e Bege Costeiro). No ar ainda aparece "Heavy": a troca entra quando o dono liberar a publicação. O endereço das páginas não muda, para não quebrar links e anúncios.
+> - **Posição do peito na base Texture (base 81), padrão por produto (dono, 22/12):** a referência é a **E01 Social Club**, que o dono comprou e veio perfeita: peito em `x 0.5512, y 0.314, largura 0.0992` (fração da área frontal da base 81; ver `design/piloto/job-texture-4cores.json`). Todo produto novo nessa base usa a altura `y 0.314`, com o centro em `x ≈ 0.601`. Cada produto guarda a própria instrução, porque a projeção do mockup nem sempre acerta.
+> - **E03 Nothing to Prove:** o peito já está na altura certa na YouDraw (`y 0.314 a 0.317`, conferido em 26/12). Não precisa refazer o produto.
 
+- **26/12, fim da tarde: linha 300G e checkout curto com Pix prontos e testados. Esperam o "publicar" do dono; nada disto está no ar.**
+  - **Pedido dele (26/12):** "300G" no lugar de "Heavy", E01 e E03 a R$ 219,90 em 05/01, página só da linha, banners por data e três lançamentos. O conteúdo está aprovado; ele quer ver antes de publicar. Post, story e e-mail só com o ok dele em cada um.
+  - **Onde está:** ramos `claude/linha-300g` e `claude/pix-na-loja`, testados juntos (tipos, lint, build, 7 suítes, 29 situações de pagamento e o teste de fumaça). Ao juntar os dois há dois conflitos pequenos: em `src/app/api/interesse/route.ts` ficam os dois avisos (lançamentos e Pix); em `checkout-form.tsx` fica a importação das ações com `startPaymentAction`, sem `isSaleSlug`.
+  - **O que entra sozinho, na data** (`src/lib/lancamentos.ts`):
+
+    | Data | O que muda |
+    | --- | --- |
+    | Na publicação | nome 300G na E01 e na E03; G3 delas como esgotado (está sem estoque na YouDraw em todas as cores) |
+    | Sex 01/01 | banner "Trezentos gramas" em 1º, página `/colecao/300g` ("A azul da foto chega na terça, 5 de janeiro") |
+    | Ter 05/01 | F*CK THE PACE 300G a R$ 219,90 com o banner dela; E01 e E03 300G passam a R$ 219,90 |
+    | Qua 13/01 | Fora do Gancho (Suedine) a R$ 139,90. **Travada no código** até a busca do nome no INPI |
+    | Qua 20/01 | Lucky 300G a R$ 219,90 com o banner dela |
+
+  - **Meta (só leitura, nada mudou nas campanhas):** os 6 vídeos não citam nome nem preço dessas peças. Os 3 carrosséis usam o catálogo: o nome troca sozinho em 1 a 2 horas e a E01 aparece com o preço novo a partir de 05/01 (foi 24% das exibições do carrossel de 20 a 26/12). Trocar o catálogo não está na lista de [edições que recomeçam o aprendizado](https://www.facebook.com/business/help/316478108955072). A F*CK THE PACE fica **fora dos catálogos** da Meta, do Google e do Pinterest: a Meta não aceita palavrão nem disfarçado com símbolo ([regra](https://www.facebook.com/business/help/1246599319516044)). A análise da Meta pode olhar também a [página de destino](https://transparency.meta.com/policies/ad-standards/), e os carrosséis abrem a página inicial, onde o banner dela aparece desde 05/01: conferir as reprovações na rotina de 05 a 08/01.
+  - **® no peito:** a regra é não usar. Está em 18 peças, entre elas a E01 e a E03. Os arquivos sem o ® da E01 e da E03 estão em `design/c17-janeiro/peito-sem-r/` (ramo da 300G), no mesmo tamanho e na mesma posição. A troca é do dono, no painel da YouDraw; SKU e custo não mudam. Depois, refazer as fotos da loja.
+  - **Texto que ficaria preso em 01/01:** o item "Até 25% OFF levando mais" da faixa de benefícios (51 páginas) e o aviso dos moletons SALE "fora do desconto progressivo". No ramo, os dois somem junto com o desconto. **Se a publicação não sair até 31/12, tirar esse item em Configurações → Faixa de benefícios.**
+  - **Fotos:** 18 fotos de detalhe de 8 camisetas não abrem na loja no ar; os arquivos estão no ramo da 300G, num commit separado (`3298ebc`), que pode sair sozinho.
+  - **Checkout:** do número da casa ao botão de pagar, 612 px hoje, 395 ao publicar e 368 com o Pix na loja (celular de 390 px). Desde 14/12, de 13 visitas que abriram o checkout, 8 saíram antes de tocar em pagar, 5 delas na tela de entrega. Sem a chave do Mercado Pago, o pagamento segue pela InfinitePay como hoje.
+  - **Falta do dono:** o "publicar"; depois, a chave do Mercado Pago só na Vercel (conta aberta em 26/12) e uma foto da tabela de medidas da Oversized Texture no painel da YouDraw (a tabela padrão da loja não tem G2).
+  - **INPI:** o site de busca esteve fora do ar a tarde toda.
 - **Ciclo de 26/12 (08:40): dentro do teto, sem venda nova. Quem chega ao checkout não conclui.**
   - **Semana 24 a 30/12, às 08h41:** R$ 52,65 de R$ 180, 0 pedido pago. Saldo da conta antiga: R$ 96,57 na tela da Meta, que dão R$ 84,84 de anúncio, uns 3 dias (até 29/12). Mês: R$ 481,35 em 3 pedidos.
   - **Desde 24/12 (Meta, em toques):** Frio R$ 23,81, 58 visitas, 5 toques em Comprar, 1 checkout; Duet R$ 28,54, 110 visitas, 8 toques, 2 checkouts. Nenhuma compra. Visita a R$ 0,31. As duas campanhas entregam todos os dias e nenhum anúncio foi reprovado.
@@ -25,7 +45,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
   - **Custo:** zero. O plano grátis da Resend dá 100 e-mails por dia e 3.000 por mês, somando enviados e recebidos.
   - **Painel:** a sessão é conferida na porta (`src/proxy.ts`) e em cada página. `npm run test:painel` confere.
   - **Em uso desde a mesma noite:** o painel ganhou uma chave só dele ("e-mail painel", na Vercel como `RESEND_INBOX_KEY`), e a chave "loja" segue só enviando, o que é mais seguro. O dono abriu as duas caixas e pôs o nome de remetente (Contato sai como "LENTO"). Registro da Resend: mais de 120 chamadas do painel, todas certas.
-  - **Falta:** o primeiro envio de verdade pelo painel. Escrever e responder só foram testados com o servidor falso.
+  - **Envio de verdade testado pelo dono em 26/12:** funcionou.
 - **25/12, tarde: ordem nova e cor certa no ar, remarketing pausado. O dono não quer mexer nas campanhas que rodam; o próximo passo é o pagamento.**
   - **Publicado às 17h10** (`93d89a7`, conferido no celular): quem vem do V6 vê primeiro as 6 camisetas do vídeo; as ecobags ficam no fim de "Ver tudo" para todos. Medir por 7 dias (E-04 do `CRESCIMENTO.md`).
   - **Remarketing | Catálogo pausado pelo dono às 17h07:** nunca teve exibição. Volta como segunda etapa quando houver uns 1.000 visitantes em 30 dias (hoje, uns 350 abriram produto desde 29/11). Não reativar sem "pode".
