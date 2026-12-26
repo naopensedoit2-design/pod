@@ -44,6 +44,7 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
 - [ ] (gerente) **Fora do Gancho (13/01):** conferir o nome no INPI (fora do ar em 26/12) e só então tirar a trava em `src/lib/lancamentos.ts`. O texto da página espera o ok do dono.
 - [ ] (dono) **Trocar a arte do peito na YouDraw, sem o ®:** E01 300G e E03 300G primeiro, com os 4 arquivos prontos; depois as outras 16 peças. O gerente manda os cliques e refaz as fotos da loja.
 - [ ] (dono) Print da tabela de medidas da "Camiseta Oversized Texture" no painel da YouDraw, para a página da linha 300G.
+- [ ] (dono, até 04/01) **Primeira peça para quem vem do vídeo V6:** hoje é a E01 300G, que passa de R$ 149,90 para R$ 219,90 em 05/01. Sugestão do gerente: pôr a E02 Run Club (R$ 119,90) na frente dela a partir desse dia (`AD_SLUGS` em `src/lib/listing-order.ts`). Levar no resumo de domingo, 27/12.
 - [ ] (gerente, até 31/12) Se a 300G não for publicada antes, tirar "Até 25% OFF levando mais" da faixa de benefícios no painel.
 - [x] **Página que o anúncio abre** (publicada em 25/12, 17h10): as 6 camisetas do vídeo primeiro para quem vem dele, ecobags no fim de "Ver tudo" para todos. Medir até 01/01 em `[funil-anuncio]` (E-04 do `CRESCIMENTO.md`).
 - [-] Remarketing de catálogo: pausado pelo dono em 25/12 (nunca teve exibição). Volta como segunda etapa do catálogo, com uns 1.000 visitantes em 30 dias e o "pode" do dono.

@@ -12,7 +12,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 
 - **26/12, fim da tarde: linha 300G e checkout curto com Pix prontos e testados. Esperam o "publicar" do dono; nada disto está no ar.**
   - **Pedido dele (26/12):** "300G" no lugar de "Heavy", E01 e E03 a R$ 219,90 em 05/01, página só da linha, banners por data e três lançamentos. O conteúdo está aprovado; ele quer ver antes de publicar. Post, story e e-mail só com o ok dele em cada um.
-  - **Onde está:** ramos `claude/linha-300g` e `claude/pix-na-loja`, testados juntos (tipos, lint, build, 7 suítes, 29 situações de pagamento e o teste de fumaça). Ao juntar os dois há dois conflitos pequenos: em `src/app/api/interesse/route.ts` ficam os dois avisos (lançamentos e Pix); em `checkout-form.tsx` fica a importação das ações com `startPaymentAction`, sem `isSaleSlug`.
+  - **Onde está:** ramos `claude/linha-300g` e `claude/pix-na-loja`, testados juntos (tipos, lint, build, 7 suítes, 29 situações de pagamento e o teste de fumaça). **A junção testada está em `claude/publicar-300g-e-checkout`: publicar é levar esse ramo para a main.** Se precisar juntar de novo, há dois conflitos pequenos: em `src/app/api/interesse/route.ts` ficam os dois avisos (lançamentos e Pix); em `checkout-form.tsx` fica a importação das ações com `startPaymentAction`, sem `isSaleSlug`.
   - **O que entra sozinho, na data** (`src/lib/lancamentos.ts`):
 
     | Data | O que muda |
