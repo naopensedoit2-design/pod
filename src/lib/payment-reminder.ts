@@ -6,7 +6,7 @@ import { isEmailConfigured, sendEmail } from "@/lib/email";
 import { paymentReminder2Email, paymentReminderEmail } from "@/lib/email-templates";
 import { pixPrice } from "@/lib/format";
 import { addEvent } from "@/lib/fulfillment";
-import { isPixDiscountEnabled } from "@/lib/infinitepay";
+import { isPixDiscountEnabled, isPixInStore } from "@/lib/infinitepay";
 import { settleOrderPix } from "@/lib/pix-charges";
 import { promoAt, promoLastDay } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
@@ -66,6 +66,7 @@ export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<
   let failed = 0;
   const settings = await getSettingsFresh();
   const phase = promoAt(promoNowServer());
+  const pixInStore = isPixInStore(settings);
   const record = async (order: Order, n: 1 | 2, r: { ok: boolean; provider: string; error?: string }) => {
     if (r.ok) {
       sent++;
@@ -106,7 +107,7 @@ export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<
         .returning();
       if (!order) continue;
       const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
-      const r = await sendEmail({ to: order.email, ...paymentReminderEmail(settings, baseUrl, order, items, promo), replyTo: settings.company.email || undefined });
+      const r = await sendEmail({ to: order.email, ...paymentReminderEmail(settings, baseUrl, order, items, promo, pixInStore), replyTo: settings.company.email || undefined });
       await record(order, 1, r);
     }
   }
@@ -143,7 +144,7 @@ export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<
     if (!order) continue;
     const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
     const pix = await pixOfOrder(order, fallbackPix);
-    const r = await sendEmail({ to: order.email, ...paymentReminder2Email(settings, baseUrl, order, items, pix), replyTo: settings.company.email || undefined });
+    const r = await sendEmail({ to: order.email, ...paymentReminder2Email(settings, baseUrl, order, items, pix, pixInStore), replyTo: settings.company.email || undefined });
     await record(order, 2, r);
   }
   return { sent, failed };

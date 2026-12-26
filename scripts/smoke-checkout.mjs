@@ -1,5 +1,5 @@
-// Teste de fumaça do checkout, SÓ LEITURA: produto → tamanho → Comprar → gaveta → checkout em 3 etapas (dados de mentira →
-// CEP público → pagamento) → confere que o botão de pagar existe. Roda depois de cada publicação para pegar erro antes do cliente.
+// Teste de fumaça do checkout, SÓ LEITURA: produto → tamanho → Comprar → gaveta → checkout em 2 etapas (dados de mentira →
+// CEP público e pagamento) → confere que o botão de pagar existe. Roda depois de cada publicação para pegar erro antes do cliente.
 //
 // Uso:  npm run smoke:checkout                          (loja no ar: https://lentoclub.com.br)
 //       npm run smoke:checkout -- http://localhost:3000 (outro endereço)
@@ -8,7 +8,7 @@
 // Garantias (o script nunca faz nada que mude a loja):
 //  - na etapa 1 digita só dados de mentira (teste@example.com, um CPF de exemplo) e eles nunca saem do navegador: o lead do
 //    carrinho abandonado, o rastreio e qualquer server action são barrados (abaixo); o CEP é público (01310-100, Av. Paulista);
-//  - não toca em "Ir para o pagamento": qualquer envio de formulário é barrado e conta como falha;
+//  - não toca no botão de pagar ("Pagar com Pix" ou "Ir para o pagamento"): qualquer envio de formulário é barrado e conta como falha;
 //  - aborta tudo que seria rastreio (Meta, Google, TikTok, /api/interesse, /api/carrinho/*) e qualquer server action.
 // Precisa do Playwright (não é dependência do projeto): `npx playwright install chromium` se não houver.
 // Saída: 0 = tudo certo, 1 = alguma conferência falhou, 2 = sem Playwright.
@@ -177,7 +177,8 @@ async function runDevice(browser, deviceName, slug) {
       await page.waitForFunction(
         () => {
           const t = document.querySelector("#etapa-2")?.textContent || "";
-          return /dias úteis/i.test(t) && /(Frete grátis|Frete R\$)/i.test(t);
+          // #number só aparece depois do CEP: antes dele a tela já diz "Frete grátis para todo o Brasil"
+          return document.querySelector("#number") && /dias úteis/i.test(t) && /(Frete grátis|Frete R\$)/i.test(t);
         },
         null,
         { timeout: 30000 },
@@ -208,9 +209,15 @@ async function runDevice(browser, deviceName, slug) {
         return b && !b.disabled;
       }, null, { timeout: 15000 });
       const label = (await main.innerText()).trim();
-      if (!/ir para o pagamento/i.test(label)) throw new Error(`texto inesperado no botão: "${label}"`);
+      if (!/ir para o pagamento|pagar com pix/i.test(label)) throw new Error(`texto inesperado no botão: "${label}"`);
       const submits = await form.locator("button[type=submit]").count();
-      const pixLine = (await form.locator("#etapa-2").innerText()).match(/Total no Pix[\s\S]*?R\$\s*[\d.,]+/i)?.[0] ?? "sem linha do Pix";
+      const text = await form.locator("#etapa-2").innerText();
+      const pixLine = text.match(/(Total no Pix|Pix\s+\d+% OFF)[\s\S]*?R\$\s*[\d.,]+/i)?.[0] ?? "sem linha do Pix";
+      // Pix na loja: a escolha entre Pix e cartão, com o Pix marcado
+      if (/pagar com pix/i.test(label)) {
+        const radios = page.locator('#etapa-2 input[name="pagamento"]');
+        if ((await radios.count()) !== 2 || !(await radios.first().isChecked())) throw new Error("a escolha entre Pix e cartão não apareceu com o Pix marcado");
+      }
       return `"${label}", ${submits} botão(ões) de pagar (etapa + barra fixa) · ${pixLine.replace(/\s+/g, " ").slice(0, 60)}`;
     });
   } catch {

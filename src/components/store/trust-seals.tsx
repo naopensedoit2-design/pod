@@ -12,7 +12,7 @@ export function TrustSeals({ freeShipping, freeShippingFromCents, className }: {
           <rect x="4.5" y="10.5" width="15" height="10" rx="1.5" />
           <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
         </svg>
-        Pagamento seguro InfinitePay
+        Pagamento seguro
       </li>
       <li className="flex items-center gap-1">
         <svg {...icon}>

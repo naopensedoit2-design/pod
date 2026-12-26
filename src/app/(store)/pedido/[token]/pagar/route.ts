@@ -13,8 +13,9 @@ import { getBaseUrlFromRequest } from "@/lib/site-url";
  * da InfinitePay (que vence em 48 h e pode nem existir, se a criação falhou): leva aqui, e a loja manda para o link que vale,
  * refazendo-o na hora quando preciso (src/lib/payment-link.ts). Pedido pago ou cancelado, e qualquer falha, caem na página do pedido.
  *
- * Quem escolheu o Pix da loja (Mercado Pago) volta para a página do pedido, com o código que vale na tela: o antigo, ou um
- * novo se ele venceu. Só se o código não sair é que segue para a InfinitePay.
+ * Com o Pix na loja (Mercado Pago), o destino é a página do pedido: quem tinha escolhido o Pix encontra o código que vale na
+ * tela (o antigo, ou um novo se ele venceu); quem foi pelo cartão escolhe de novo, Pix ou cartão. Só se o código não sair é
+ * que segue para a InfinitePay.
  */
 
 // Antivírus e pré-visualização de e-mail abrem links sozinhos: eles só veem a página do pedido, sem gerar link na InfinitePay.
@@ -39,8 +40,9 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/pedido/[token]/p
   if (!order) return go(new URL("/", base));
   const pagina = new URL(`/pedido/${order.token}`, base);
   if (ehRobo(req)) return go(pagina);
-  const pix = await lastPixCharge(order.id);
-  if (pix && pix.status !== "failed" && isPixInStore(await getSettingsFresh())) {
+  if (isPixInStore(await getSettingsFresh())) {
+    const pix = await lastPixCharge(order.id);
+    if (!pix || pix.status === "failed") return go(pagina);
     const p = await ensurePixCharge(order.id, base);
     if (p.ok || p.code !== "failed") return go(pagina);
     after(() => alertPixFailure(order, p.reason ?? p.error, base));

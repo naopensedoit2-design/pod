@@ -1,6 +1,6 @@
 // O caminho inteiro do Pix da loja com o banco LOCAL e o Mercado Pago de mentira (modo de usar em scripts/pix-test.ts).
 import { createServer, type Server } from "node:net";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, ne } from "drizzle-orm";
 
 type Check = (name: string, got: unknown, want: unknown) => void;
 
@@ -246,7 +246,8 @@ export async function run(check: Check) {
     const w = await pedido();
     await gerar(w.id);
     await ctl(`__pagar?quem=${w.number}`);
-    await db.update(pixCharges).set({ checkedAt: new Date() }).where(inArray(pixCharges.orderId, ids.filter((x) => x !== w.id)));
+    // só o deste caso está na vez de conferir (o banco local pode ter pedidos abertos de outros testes)
+    await db.update(pixCharges).set({ checkedAt: new Date() }).where(ne(pixCharges.orderId, w.id));
     const carona = await checkPendingPix(BASE, 20);
     check("de carona: acha e conclui o Pix de quem fechou a página", [carona, (await ler(w.id)).paymentStatus, (await eventos(w.id, "email")).length], [{ checked: 1, paid: 1 }, "paid", 1]);
 

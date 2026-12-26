@@ -17,7 +17,7 @@ A marca é toda configurável pelo painel (logo, cores, menu, faixas, textos, cu
 - Listagem com filtros (lançamentos, ofertas, categoria, busca) e ordenação.
 - Página de produto: galeria por cor, seletor de cor/tamanho com esgotados, tabela de medidas, formas de pagamento, cálculo de frete por CEP, produtos relacionados, dados estruturados para o Google.
 - Carrinho lateral com barra “faltam R$ X para frete grátis”.
-- Checkout em uma página: CEP com preenchimento automático, frete, cupom, validação de CPF; pagamento no checkout seguro da InfinitePay (Pix com desconto ou cartão parcelado).
+- Checkout em uma página: CEP com preenchimento automático, frete, cupom, validação de CPF; pagamento por Pix na própria loja (Mercado Pago: copia e cola, QR code e confirmação sozinha) e por cartão no checkout seguro da InfinitePay. Sem a chave do Mercado Pago, o Pix também segue pela InfinitePay.
 - Página do pedido com linha do tempo e rastreio; página “Rastreie seu pedido”.
 - Páginas institucionais (trocas, prazos, privacidade, termos, sobre), botão “Ajuda” no WhatsApp, captura de e-mail com cupom de boas-vindas.
 - Pixels de Meta, GA4 e TikTok com eventos de conversão e registro da origem (utm) de cada venda.
@@ -30,7 +30,7 @@ A marca é toda configurável pelo painel (logo, cores, menu, faixas, textos, cu
 - Categorias, cupons (%, valor fixo, frete grátis, limite de uso, validade), banners, páginas, clientes e leads (com exportação CSV), configurações e administradores.
 
 **Automação**
-1. O cliente paga na InfinitePay. O webhook e o retorno do pagamento confirmam a venda em `/payment_check`.
+1. O cliente paga. No Pix da loja, o aviso do Mercado Pago e a própria página do pedido pedem a conferência, e a venda só é confirmada quando a API deles diz que o valor inteiro entrou. No cartão, o webhook e o retorno da InfinitePay confirmam a venda em `/payment_check`.
 2. A loja envia o e-mail de confirmação, avisa você e cria o pedido na YouDraw (com chave de idempotência, sem duplicar).
 3. A YouDraw só produz depois que **você paga a produção**. Pela API isso é só por Pix (quando a YouDraw libera); sem isso, pague no painel dela. O painel mostra o Pix copia-e-cola e avisa por e-mail.
 4. Os webhooks da YouDraw atualizam o status e o rastreio. O cliente recebe e-mail ao ser enviado e, na entrega, um cupom de recompra.
@@ -83,6 +83,18 @@ Sem InfinitePay configurada e com `PAYMENTS_TEST_MODE=true`, o checkout funciona
 4. Não é preciso cadastrar webhook: cada link já leva a URL de aviso e a de retorno.
 5. Não há sandbox. Para testar, faça uma compra real de valor baixo e estorne no app.
 
+## Configurar o Pix na loja (Mercado Pago)
+
+Funciona junto com a InfinitePay, que continua com o cartão e é o plano B quando o código Pix não sai.
+
+1. Na conta do Mercado Pago, cadastre uma **chave Pix**.
+2. Em [Suas integrações](https://www.mercadopago.com.br/developers/panel/app), crie uma aplicação: **Checkout Transparente**, **API de Orders**.
+3. Em **Credenciais → Produção**, ative e copie só o **Access Token** para `MERCADOPAGO_ACCESS_TOKEN` (Vercel, Production). Publique de novo.
+4. Em **Webhooks → Modo de produção**, cadastre `https://SEU-DOMINIO/api/webhooks/mercadopago` com o evento **Order (Mercado Pago)**. A assinatura secreta (`MERCADOPAGO_WEBHOOK_SECRET`) é opcional.
+5. O log da publicação diz se a chave foi aceita e se o Pix está liberado (`[mercadopago]`) e o que houve com os códigos (`[pix]`).
+
+Para desligar, apague `MERCADOPAGO_ACCESS_TOKEN` e publique de novo. Testes sem dinheiro: `npm run test:pix` e, com um Postgres local, `npm run test:pix -- --banco`.
+
 ## Configurar a YouDraw
 
 1. No painel da YouDraw: **Menu da conta → API → Chaves → Nova chave**. Escopos: Catálogo, Artes, Criar produtos, Frete, Criar pedidos e Consultar pedidos. Marque também Gerar Pix e Consultar pagamentos, se a YouDraw liberar o Pix pela API.
@@ -129,8 +141,8 @@ Para uma loja totalmente separada: use outro banco (`DATABASE_URL`), outro proje
 ```
 src/app/(store)        loja (home, produtos, produto, checkout, pedido, rastreio, páginas)
 src/app/admin          painel (login + (panel)/...)
-src/app/api            webhooks (InfinitePay, YouDraw), frete, retorno do pagamento, cron
-src/lib                integrações (youdraw, infinitepay, email), pedidos (fulfillment), catálogo, configurações
+src/app/api            webhooks (Mercado Pago, InfinitePay, YouDraw), frete, retorno do pagamento, cron
+src/lib                integrações (youdraw, mercadopago, infinitepay, email), pedidos (fulfillment), catálogo, configurações
 src/db/schema.ts       tabelas (Drizzle ORM)
 drizzle/               migrações SQL
 scripts/               migração + dados iniciais, imagens de demonstração

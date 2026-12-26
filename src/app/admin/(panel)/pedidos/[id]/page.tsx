@@ -10,7 +10,9 @@ import { ActionButton, CopyButton } from "@/components/admin/action-button";
 import { Card, LinkButton, Notice, PageHeader, Pill, STATUS_TONE } from "@/components/admin/ui";
 import { formatBRL, formatCep, formatCpf, formatDateTime, formatPhone, onlyDigits, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
 import { isYouDrawConfigured } from "@/lib/youdraw";
+import { isMercadoPagoConfigured } from "@/lib/mercadopago";
 import { getOrderOrigin } from "@/lib/order-origin";
+import { lastPixCharge } from "@/lib/pix-charges";
 import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO } from "@/lib/pos-venda";
 import { orderDiscountLabel } from "@/lib/promo";
 import {
@@ -26,6 +28,17 @@ import {
 import { NoteForm, ShipForm } from "./forms";
 
 export const metadata: Metadata = { title: "Pedido" };
+
+/** Situação do código Pix da loja (pix_charges.status), em português. */
+const PIX_LABEL: Record<string, string> = {
+  creating: "sendo gerado",
+  pending: "aguardando pagamento",
+  paid: "pago",
+  expired: "venceu sem pagamento",
+  canceled: "cancelado",
+  failed: "não saiu (o cliente seguiu pela InfinitePay)",
+  refunded: "devolvido",
+};
 
 export default async function OrderDetailPage({ params }: PageProps<"/admin/pedidos/[id]">) {
   await requireAdmin();
@@ -49,6 +62,9 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
   // pós-venda: "a caminho" com o bilhete da pesquisa (automático na 1ª vez com rastreio; aqui dá para mandar à mão)
   const podeACaminho = paid && Boolean(order.trackingCode) && A_CAMINHO_STATUS.includes(order.status);
   const aCaminhoEm = order.events.find((e) => e.type === EVENTO_A_CAMINHO)?.createdAt ?? null;
+  // quem recebeu o dinheiro: é no app dele que o estorno é feito
+  const recebedor = order.paymentProvider === "mercadopago" ? "do Mercado Pago" : "da InfinitePay";
+  const pix = isMercadoPagoConfigured() ? await lastPixCharge(order.id) : null;
 
   return (
     <>
@@ -289,6 +305,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
                   <p>
                     {order.captureMethod === "pix" ? "Pix" : order.captureMethod === "credit_card" ? "Cartão de crédito" : order.captureMethod ?? "—"}
                     {order.installments && order.installments > 1 ? ` · ${order.installments}x` : ""}
+                    {order.paymentProvider === "mercadopago" && " · Mercado Pago"}
                   </p>
                   <p className="text-neutral-500">em {formatDateTime(order.paidAt)}</p>
                   {order.transactionNsu && <p className="text-xs text-neutral-400">NSU {order.transactionNsu}</p>}
@@ -298,6 +315,12 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
                     </a>
                   )}
                 </>
+              )}
+              {!paid && pix && (
+                <p className="text-xs text-neutral-600">
+                  Código Pix da loja: {PIX_LABEL[pix.status] ?? pix.status} · {formatBRL(pix.amountCents)}
+                  {pix.status === "pending" && pix.expiresAt && ` · vale até ${formatDateTime(pix.expiresAt)}`}
+                </p>
               )}
               {!paid && order.checkoutUrl && (
                 <p className="text-xs">
@@ -310,7 +333,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
             </div>
             <div className="mt-4 flex flex-wrap gap-2 border-t pt-4">
               {!paid && order.status === "pending_payment" && (
-                <ActionButton action={markPaidManuallyAction.bind(null, order.id)} confirm="Confirmar que este pedido foi pago (fora da InfinitePay)?">
+                <ActionButton action={markPaidManuallyAction.bind(null, order.id)} confirm="Confirmar que este pedido foi pago por fora da loja?">
                   Marcar como pago
                 </ActionButton>
               )}
@@ -355,7 +378,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
                 <ActionButton
                   action={setStatusAction.bind(null, order.id, "canceled", false)}
                   variant="danger"
-                  confirm={paid ? "Cancelar este pedido? O estorno do pagamento deve ser feito no app da InfinitePay." : "Cancelar este pedido?"}
+                  confirm={paid ? `Cancelar este pedido? O estorno do pagamento deve ser feito no app ${recebedor}.` : "Cancelar este pedido?"}
                 >
                   Cancelar
                 </ActionButton>
@@ -364,7 +387,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
                 <ActionButton
                   action={setStatusAction.bind(null, order.id, "refunded", false)}
                   variant="danger"
-                  confirm="Marcar como estornado? (o estorno em si é feito no app/conta web da InfinitePay)"
+                  confirm={`Marcar como estornado? (o estorno em si é feito no app/conta web ${recebedor})`}
                 >
                   Marcar estornado
                 </ActionButton>

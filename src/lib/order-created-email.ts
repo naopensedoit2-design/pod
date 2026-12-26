@@ -3,6 +3,7 @@ import { installmentsFor } from "@/components/store/pricing";
 import { redactEmails, sendEmail } from "@/lib/email";
 import { orderPendingPaymentEmail, type PendingPaymentOffer } from "@/lib/email-templates";
 import { addEvent, addEventOnce, getOrderWithItems } from "@/lib/fulfillment";
+import { isPixInStore } from "@/lib/infinitepay";
 import { getPricing } from "@/lib/pricing-server";
 import { getSettingsFresh } from "@/lib/settings";
 
@@ -27,7 +28,7 @@ export async function sendOrderPendingEmail(orderId: number, baseUrl: string, pi
 
     const settings = await getSettingsFresh();
     const installments = installmentsFor(order.totalCents, getPricing(settings));
-    const mail = orderPendingPaymentEmail(settings, baseUrl, order, order.items, { pix, installments });
+    const mail = orderPendingPaymentEmail(settings, baseUrl, order, order.items, { pix, installments, pixInStore: isPixInStore(settings) });
     const r = await sendEmail({ to: order.email, ...mail, replyTo: settings.company.email || undefined });
     await addEvent(orderId, "email", r.ok ? `E-mail “falta só o pagamento” enviado (${r.provider}).` : `Falha no e-mail “falta só o pagamento”: ${r.error}`);
     return r.ok ? "enviado" : "falhou";

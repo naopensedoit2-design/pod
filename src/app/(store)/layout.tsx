@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { StoreHeader } from "@/components/store/header";
 import { StoreFooter } from "@/components/store/footer";
+import { paymentCredit } from "@/components/store/pricing";
 import { CartDrawer, type CartSuggestion } from "@/components/store/cart-drawer";
 import { ClubPopup } from "@/components/store/club-popup";
 import { HelpButton } from "@/components/store/help-button";
@@ -41,7 +42,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
       <MetaPixelInline pixelId={settings.tracking.metaPixelId} />
       <StoreHeader settings={settings} />
       <main className="min-h-[50vh]">{children}</main>
-      <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
+      <StoreFooter settings={settings} pages={pages} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} paymentNote={paymentCredit(pricing)} />
       <CartDrawer pricing={pricing} suggestions={suggestions} deliveryDaysMax={settings.sales.deliveryDaysMax} giftOptions={giftOptions} />
       {/* usePathname no popup: no Suspense para não travar a pré-renderização (Cache Components) */}
       {settings.club.popupEnabled && (

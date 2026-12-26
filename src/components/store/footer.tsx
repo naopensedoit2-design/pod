@@ -7,10 +7,13 @@ export function StoreFooter({
   settings,
   pages,
   categories,
+  paymentNote,
 }: {
   settings: StoreSettings;
   pages: { slug: string; title: string }[];
   categories: { slug: string; name: string }[];
+  /** Quem processa o pagamento (paymentCredit, src/components/store/pricing.ts). */
+  paymentNote: string;
 }) {
   const { brand, company, home } = settings;
   const wa = whatsappHref(company.whatsapp);
@@ -127,7 +130,7 @@ export function StoreFooter({
           {company.document && ` · CNPJ/CPF ${company.document}`}
           {company.address && ` · ${company.address}`}
           {company.email && ` · ${company.email}`}
-          <span className="block sm:inline sm:before:content-['_·_']">Pagamentos processados com segurança pela InfinitePay.</span>
+          <span className="block sm:inline sm:before:content-['_·_']">{paymentNote}</span>
         </div>
       </div>
     </footer>

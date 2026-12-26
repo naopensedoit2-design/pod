@@ -12,6 +12,8 @@ import { saveSettingsAction, testEmailAction, testYouDrawAction } from "./action
 type Env = {
   infinitepayApiKey: boolean;
   infinitepayHandleEnv: string;
+  mercadopago: boolean;
+  mercadopagoWebhook: boolean;
   youdraw: boolean;
   youdrawWebhook: boolean;
   email: boolean;
@@ -276,7 +278,7 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
             <div className="grid gap-4 sm:grid-cols-3">
               <Field
                 label="Desconto no Pix (%)"
-                hint={`${env.infinitepayApiKey ? "Aplicado no checkout da InfinitePay." : "Só é aplicado com a API Key da InfinitePay."} Vale fora das promoções programadas; durante elas vale o Pix da promoção (src/lib/promo.ts).`}
+                hint={`${env.mercadopago ? "Aplicado no Pix da loja e no da InfinitePay." : env.infinitepayApiKey ? "Aplicado no checkout da InfinitePay." : "Só é aplicado com a API Key da InfinitePay."} Vale fora das promoções programadas; durante elas vale o Pix da promoção (src/lib/promo.ts).`}
               >
                 <input type="number" min={0} max={50} step="0.5" value={s.sales.pixDiscountPercent} onChange={(e) => patch("sales", { pixDiscountPercent: Number(e.target.value) || 0 })} className={inputClass} />
               </Field>
@@ -373,6 +375,25 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
                 {env.testMode && <li>🧪 Modo de teste ligado (PAYMENTS_TEST_MODE): sem InfinitePay configurada, os pagamentos são simulados.</li>}
               </ul>
               <p className="text-xs text-neutral-500">O webhook e o retorno do pagamento são enviados automaticamente em cada link — não é preciso cadastrar nada na InfinitePay.</p>
+            </div>
+          </Card>
+          <Card title="Mercado Pago (Pix na loja)">
+            <div className="space-y-4 text-sm">
+              <p className="text-neutral-600">
+                Com a chave, o código Pix aparece na própria loja e o pagamento se confirma sozinho. O cartão e o Apple Pay continuam na InfinitePay. Sem a chave, o Pix também segue por lá.
+              </p>
+              <ul className="space-y-1">
+                <li>{env.mercadopago ? "✅" : "⚪"} Access Token de produção (MERCADOPAGO_ACCESS_TOKEN), guardado só na Vercel</li>
+                <li>{env.mercadopagoWebhook ? "✅" : "⚪"} Assinatura secreta dos avisos (MERCADOPAGO_WEBHOOK_SECRET), opcional</li>
+              </ul>
+              <div>
+                <p className="mb-1 text-xs font-medium text-neutral-700">URL dos avisos para cadastrar no Mercado Pago (Suas integrações → sua aplicação → Webhooks → Modo de produção)</p>
+                <div className="flex gap-2">
+                  <input readOnly value={`${baseUrl}/api/webhooks/mercadopago`} className={inputClass} />
+                  <CopyButton text={`${baseUrl}/api/webhooks/mercadopago`} />
+                </div>
+                <p className="mt-1 text-xs text-neutral-500">Evento: Order (Mercado Pago).</p>
+              </div>
             </div>
           </Card>
           <Card title="YouDraw (produção e envio)">

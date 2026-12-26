@@ -5,7 +5,7 @@ import { useCart } from "@/components/store/cart-store";
 import { ProductBadges } from "@/components/store/product-card";
 import { ProductImage } from "@/components/store/product-image";
 import { ZoomGallery } from "@/components/store/zoom-gallery";
-import { installmentsFor, priceLines, type PricingConfig } from "@/components/store/pricing";
+import { installmentsFor, paymentCredit, priceLines, type PricingConfig } from "@/components/store/pricing";
 import { track } from "@/components/store/tracking";
 import type { ProductDetail } from "@/lib/catalog";
 import { RatingSummary } from "@/components/store/reviews";
@@ -515,7 +515,7 @@ function Payments({ price, pricing }: { price: number; pricing: PricingConfig })
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-neutral-500">Pagamento processado com segurança pela InfinitePay.</p>
+      <p className="mt-3 text-xs text-neutral-500">{paymentCredit(pricing)}</p>
     </div>
   );
 }

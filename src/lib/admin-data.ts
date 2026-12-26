@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db";
 import { isEmailConfigured } from "./email";
 import { getInfinitePayConfig } from "./infinitepay";
+import { isMercadoPagoConfigured } from "./mercadopago";
 import type { StoreSettings } from "./settings-schema";
 import { isYouDrawConfigured } from "./youdraw";
 
@@ -70,6 +71,11 @@ export function getSetupStatus(settings: StoreSettings) {
   const ip = getInfinitePayConfig(settings);
   return [
     { label: "Pagamentos (InfinitePay)", ok: Boolean(ip.handle || ip.apiKey), detail: ip.apiKey ? "Handle + API Key (Pix com desconto e parcelas sem juros)" : ip.handle ? "Só handle (sem desconto no Pix)" : "Defina a InfiniteTag em Configurações" },
+    {
+      label: "Pix na loja (Mercado Pago)",
+      ok: isMercadoPagoConfigured(),
+      detail: isMercadoPagoConfigured() ? "Chave configurada: o cliente paga o Pix sem sair da loja" : "Defina MERCADOPAGO_ACCESS_TOKEN na Vercel (sem ela, o Pix segue pela InfinitePay)",
+    },
     { label: "Produção (YouDraw API)", ok: isYouDrawConfigured(), detail: isYouDrawConfigured() ? "Chave configurada" : "Defina YOUDRAW_API_KEY" },
     { label: "Webhook da YouDraw", ok: Boolean(process.env.YOUDRAW_WEBHOOK_SECRET), detail: process.env.YOUDRAW_WEBHOOK_SECRET ? "Segredo configurado" : "Defina YOUDRAW_WEBHOOK_SECRET" },
     { label: "E-mails transacionais", ok: isEmailConfigured(), detail: isEmailConfigured() ? "Envio ativo" : "Defina SMTP_USER + SMTP_PASS (Gmail) ou RESEND_API_KEY" },

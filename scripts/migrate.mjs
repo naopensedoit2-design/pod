@@ -862,6 +862,30 @@ async function reportCaixaEmail() {
   console.log(`[caixa-email] ${de}: ${soEnvio ? "só envia. Falta trocar a permissão dela para Full access em resend.com/api-keys" : `a Resend recusou (HTTP ${r.status}${j?.name ? `, ${j.name}` : ""})`}`);
 }
 
+/**
+ * Pix na loja (Mercado Pago): a chave que está na Vercel vale e a conta recebe Pix? E o que aconteceu com os códigos gerados
+ * nos últimos 30 dias. Dá para saber pelo log, sem abrir o painel. Só lê, com limite de tempo, e não escreve a chave nem dado
+ * de cliente.
+ */
+async function reportMercadoPago(sql) {
+  const chave = (process.env.MERCADOPAGO_ACCESS_TOKEN || "").trim();
+  if (!chave) return console.log("[mercadopago] sem chave neste ambiente: o Pix segue pela InfinitePay");
+  const base = (process.env.VERCEL_ENV !== "production" && process.env.MERCADOPAGO_API_URL) || "https://api.mercadopago.com";
+  const avisos = process.env.MERCADOPAGO_WEBHOOK_SECRET ? "com assinatura" : "sem assinatura (opcional)";
+  try {
+    const r = await fetch(`${base.replace(/\/$/, "")}/v1/payment_methods`, { headers: { Authorization: `Bearer ${chave}` }, redirect: "error", signal: AbortSignal.timeout(8_000) });
+    const j = await r.json().catch(() => null);
+    const pix = Array.isArray(j) ? j.find((m) => m?.id === "pix") : null;
+    if (!r.ok) console.log(`[mercadopago] chave RECUSADA (HTTP ${r.status}): o Pix cai na InfinitePay até trocar MERCADOPAGO_ACCESS_TOKEN na Vercel`);
+    else console.log(`[mercadopago] chave aceita · Pix ${pix ? (pix.status === "active" ? "liberado" : `com situação "${pix.status}"`) : "NÃO aparece na lista da conta"} · avisos ${avisos}`);
+  } catch (err) {
+    console.log(`[mercadopago] sem resposta (${err?.name ?? "erro"}): a chave não foi conferida nesta publicação`);
+  }
+  const rows = await sql`select status, count(*)::int as n from pix_charges where created_at > now() - interval '30 days' group by status order by n desc`;
+  const nome = { creating: "sem resposta", pending: "esperando", paid: "pagos", expired: "venceram", canceled: "cancelados", failed: "falharam", refunded: "devolvidos" };
+  console.log(`[pix] códigos em 30 dias: ${rows.map((x) => `${x.n} ${nome[x.status] ?? x.status}`).join(" · ") || "nenhum"}`);
+}
+
 /** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).
  *  Conferido na Meta em 08/12/2026: 02/12 40,39 · 03/12 44,52 · 04/12 31,33 · 05/12 1,80 = R$ 118,04.
  *  Recibos de pagamento e Pix de saldo da Meta não são custo da LENTO (misturam a ECL; Pix é crédito). */
@@ -2283,6 +2307,7 @@ try {
   await safeStep("resultado", () => reportResultado(sql));
   await safeStep("anuncios-agora", () => reportAnuncios(sql));
   await safeStep("caixa-email", () => reportCaixaEmail());
+  await safeStep("mercadopago", () => reportMercadoPago(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

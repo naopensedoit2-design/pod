@@ -128,7 +128,7 @@ export type CheckoutResult =
       refresh?: { serverNow: number; prices: Record<number, number> };
       /** "link": o pedido foi criado, mas a InfinitePay não devolveu o link de pagamento (a tela oferece "Tentar de novo"). */
       kind?: "link";
-      /** Com kind "link": o pedido já existe; o "Tentar de novo" refaz só o link dele (ensurePaymentLinkAction), sem pedido novo. */
+      /** Com kind "link": o pedido já existe; o "Tentar de novo" paga esse mesmo pedido (startPaymentAction), sem criar outro. */
       token?: string;
     };
 
@@ -381,7 +381,10 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
 
 // ----------------------------------------------------------------------------- pagar um pedido que já existe
 
-export type StartPaymentResult = { ok: true; url: string; external: boolean; pixFailed?: boolean } | { ok: false; error: string; paid?: boolean };
+export type StartPaymentResult =
+  | { ok: true; url: string; external: boolean; pixFailed?: boolean }
+  /** `gone`: o pedido não existe mais ou foi cancelado (o checkout cria outro na hora). */
+  | { ok: false; error: string; paid?: boolean; gone?: boolean };
 
 /**
  * Paga um pedido que já existe, do jeito escolhido agora, sem criar pedido novo (botões da página do pedido, "Tentar de
@@ -392,13 +395,13 @@ export type StartPaymentResult = { ok: true; url: string; external: boolean; pix
 export async function startPaymentAction(token: string, payment: "pix" | "card"): Promise<StartPaymentResult> {
   const t = typeof token === "string" ? token.slice(0, 64) : "";
   const order = t ? await db.query.orders.findFirst({ where: eq(orders.token, t), columns: { id: true, number: true, token: true, totalCents: true } }) : null;
-  if (!order) return { ok: false, error: "Pedido não encontrado." };
+  if (!order) return { ok: false, gone: true, error: "Pedido não encontrado." };
   const baseUrl = await getBaseUrl();
   let pixFailed = false;
   if (payment === "pix" && isPixInStore(await getSettingsFresh())) {
     const pix = await ensurePixCharge(order.id, baseUrl);
     if (pix.ok) return { ok: true, url: `/pedido/${order.token}`, external: false };
-    if (pix.code !== "failed") return { ok: false, paid: pix.code === "paid", error: pix.error };
+    if (pix.code !== "failed") return { ok: false, paid: pix.code === "paid", gone: pix.code === "canceled" || pix.code === "not_found", error: pix.error };
     pixFailed = true;
     after(() => alertPixFailure(order, pix.reason ?? pix.error, baseUrl));
   }
@@ -407,6 +410,7 @@ export async function startPaymentAction(token: string, payment: "pix" | "card")
   return {
     ok: false,
     paid: r.code === "paid",
+    gone: r.code === "canceled" || r.code === "not_found",
     error:
       r.code === "failed"
         ? "Não conseguimos abrir o pagamento agora. Tente de novo em instantes ou fale com a gente."
