@@ -6,8 +6,8 @@ import { useEffect, useRef } from "react";
 /**
  * Cabeçalho próprio do checkout: "Voltar", a logo e "Compra segura". Sem faixa de promoção, menu, busca nem carrinho
  * (o cabeçalho da loja some aqui pelo CSS `body:has([data-checkout-page]) .store-chrome`, em globals.css, com a marca do
- * CheckoutMarker abaixo): menos saídas
- * no meio da compra e o primeiro campo mais perto do topo.
+ * CheckoutMarker abaixo): menos saídas no meio da compra e o primeiro campo mais perto do topo. A página do pedido usa o
+ * mesmo cabeçalho enquanto o código Pix está na tela.
  */
 export function CheckoutHeader({ logoUrl, logoHeight, name }: { logoUrl: string; logoHeight: number; name: string }) {
   const router = useRouter();

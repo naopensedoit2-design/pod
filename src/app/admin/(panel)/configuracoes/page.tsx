@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
 import { isEmailConfigured } from "@/lib/email";
 import { infinitePayHandleFromEnv } from "@/lib/infinitepay";
+import { isMercadoPagoConfigured, mercadoPagoWebhookSecret } from "@/lib/mercadopago";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 import { isYouDrawConfigured } from "@/lib/youdraw";
@@ -21,6 +22,8 @@ export default async function SettingsPage() {
         env={{
           infinitepayApiKey: Boolean(process.env.INFINITEPAY_API_KEY),
           infinitepayHandleEnv: infinitePayHandleFromEnv(),
+          mercadopago: isMercadoPagoConfigured(),
+          mercadopagoWebhook: Boolean(mercadoPagoWebhookSecret()),
           youdraw: isYouDrawConfigured(),
           youdrawWebhook: Boolean(process.env.YOUDRAW_WEBHOOK_SECRET),
           email: isEmailConfigured(),

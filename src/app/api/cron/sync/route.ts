@@ -7,6 +7,7 @@ import { getBaseUrlFromRequest } from "@/lib/site-url";
 import { isYouDrawConfigured } from "@/lib/youdraw";
 import { importarGastos } from "@/lib/meta-spend";
 import { sendPaymentReminders } from "@/lib/payment-reminder";
+import { checkPendingPix } from "@/lib/pix-charges";
 
 /**
  * Reconciliação periódica (Vercel Cron): atualiza status/rastreio dos pedidos na YouDraw
@@ -20,6 +21,8 @@ export async function GET(req: Request) {
   // gasto de anúncio da Meta vira despesa (painel → Despesas); não lança, então falha aqui não impede o resto
   const metaSpend = await importarGastos("cron");
   const baseUrl = getBaseUrlFromRequest(req);
+  // Pix da loja pago sem ninguém com a página aberta e sem o aviso do Mercado Pago: confirma antes dos lembretes
+  const pix = await checkPendingPix(baseUrl, 30).catch((e: Error) => ({ checked: 0, paid: 0, error: e.message }));
   // lembrete de pedido não pago (também roda "de carona" nas visitas, ver /api/interesse)
   const reminders = await sendPaymentReminders(baseUrl, 20).catch((e: Error) => ({ sent: 0, failed: 0, error: e.message }));
   // Pedido que nunca foi pago não chega ao envio para a Meta, que é quem apaga IP e navegador: apaga aqui, com 30 dias.
@@ -28,7 +31,7 @@ export async function GET(req: Request) {
     .set({ clientIp: null, clientUserAgent: null })
     .where(and(lt(orders.createdAt, new Date(Date.now() - 30 * 24 * 3600_000)), or(isNotNull(orders.clientIp), isNotNull(orders.clientUserAgent))))
     .catch((e: Error) => console.error("[sync] não deu para apagar IP e navegador antigos:", String(e?.message ?? e).slice(0, 200)));
-  if (!isYouDrawConfigured()) return Response.json({ ok: true, metaSpend, reminders, skipped: "YouDraw não configurada" });
+  if (!isYouDrawConfigured()) return Response.json({ ok: true, metaSpend, pix, reminders, skipped: "YouDraw não configurada" });
 
   const since = new Date(Date.now() - 45 * 24 * 3600_000);
   const settings = await getSettingsFresh();
@@ -65,5 +68,5 @@ export async function GET(req: Request) {
     if (r.ok) result.synced++;
     else if (r.error) result.errors.push(`#${o.id}: ${r.error}`);
   }
-  return Response.json({ ok: true, metaSpend, reminders, ...result });
+  return Response.json({ ok: true, metaSpend, pix, reminders, ...result });
 }

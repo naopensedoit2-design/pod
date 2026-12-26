@@ -9,7 +9,7 @@ import { safeLocal } from "@/lib/safe-storage";
 /** O evento de compra só sai nas primeiras 6 h depois do pagamento (quem abre o link do pedido depois não conta de novo). */
 const PURCHASE_WINDOW_MS = 6 * 3600_000;
 
-/** Limpa o carrinho do pedido recém-criado, dispara o evento de compra e atualiza a página enquanto o pagamento não chega. */
+/** Limpa o carrinho do pedido pago, dispara o evento de compra e atualiza a página enquanto o pagamento não chega. */
 export function OrderClientEffects({
   token,
   orderNumber,
@@ -17,6 +17,7 @@ export function OrderClientEffects({
   paidAtMs,
   totalCents,
   contentIds,
+  refresh,
 }: {
   token: string;
   /** Número do pedido: o evento de compra usa "pedido-<número>", o mesmo id do servidor. */
@@ -26,11 +27,15 @@ export function OrderClientEffects({
   paidAtMs: number | null;
   totalCents: number;
   contentIds: string[];
+  /** Atualiza a página sozinha enquanto não paga (false com o Pix na tela: o painel dele já confere, src/…/pix-panel.tsx). */
+  refresh: boolean;
 }) {
   const router = useRouter();
   const clear = useCart((s) => s.clear);
 
+  // Só com o pedido pago: quem ainda não pagou pode voltar ao checkout e trocar de ideia (outra peça, cartão no lugar do Pix).
   useEffect(() => {
+    if (!paid) return;
     try {
       if (safeLocal.getItem("loja-ultimo-pedido") === token) {
         void useCart.persist.rehydrate();
@@ -40,7 +45,7 @@ export function OrderClientEffects({
     } catch {
       // ignore
     }
-  }, [token, clear]);
+  }, [paid, token, clear]);
 
   // Purchase uma vez por pedido: só se o pagamento é de menos de 6 h (o link do pedido também abre em outro aparelho ou
   // navegador, dias depois, e cada abertura virava uma compra a mais no pixel) e uma vez por navegador (localStorage).
@@ -58,10 +63,12 @@ export function OrderClientEffects({
   }, [paid, paidAtMs, token, orderNumber, totalCents, contentIds]);
 
   useEffect(() => {
-    if (paid) return;
-    const id = window.setInterval(() => router.refresh(), 8000);
+    if (!refresh) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "visible") router.refresh();
+    }, 8000);
     return () => window.clearInterval(id);
-  }, [paid, router]);
+  }, [refresh, router]);
 
   return null;
 }

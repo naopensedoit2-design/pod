@@ -5,7 +5,7 @@ import { useCart } from "@/components/store/cart-store";
 import { ProductBadges } from "@/components/store/product-card";
 import { ProductImage } from "@/components/store/product-image";
 import { ZoomGallery } from "@/components/store/zoom-gallery";
-import { installmentsFor, priceLines, type PricingConfig } from "@/components/store/pricing";
+import { installmentsFor, paymentCredit, priceLines, type PricingConfig } from "@/components/store/pricing";
 import { track } from "@/components/store/tracking";
 import type { ProductDetail } from "@/lib/catalog";
 import { RatingSummary } from "@/components/store/reviews";
@@ -15,7 +15,8 @@ import { usePricing } from "@/components/store/promo-client";
 import { WhatsAppHelp } from "@/components/store/whatsapp-help";
 import { cn, daysText, formatBRL, formatCep, pixPrice, variantLabel, whatsappHref } from "@/lib/format";
 import { GIFT, isShirt } from "@/lib/promo";
-import { isSaleSlug, SALE_NOTE } from "@/lib/sale";
+import { isSaleSlug } from "@/lib/sale";
+import { SaleNote } from "@/components/store/sale-note";
 import { RecessNote } from "@/components/store/recess-note";
 
 const SIZE_ERROR = "Selecione um tamanho.";
@@ -301,7 +302,7 @@ export function ProductView({ product, colors, initialColor = null, sizes, prici
               </p>
             )}
             {!soldOut && <PromoLine className="mt-2.5" shirt={isShirt(product.title) && !isSaleSlug(product.slug)} />}
-            {!soldOut && isSaleSlug(product.slug) && <p className="mt-2.5 text-[12px] font-semibold text-brand">{SALE_NOTE}</p>}
+            {!soldOut && <SaleNote slug={product.slug} className="mt-2.5 text-[12px]" />}
             <TrustLine pricing={pricing} price={price} />
             {delivery && !soldOut && (
               <p className="mt-3 flex items-center gap-2 text-[12px] leading-tight font-medium">
@@ -515,7 +516,7 @@ function Payments({ price, pricing }: { price: number; pricing: PricingConfig })
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-neutral-500">Pagamento processado com segurança pela InfinitePay.</p>
+      <p className="mt-3 text-xs text-neutral-500">{paymentCredit(pricing)}</p>
     </div>
   );
 }

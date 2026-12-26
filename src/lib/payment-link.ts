@@ -120,7 +120,7 @@ export type EnsureLinkResult =
   | { ok: false; code: "not_found" | "paid" | "canceled" | "not_configured" | "failed"; error: string };
 
 /** Pix que o pedido tinha na criação (evento "created"): o link refeito cobra o mesmo que o cliente viu; sem o registro, o de hoje. */
-async function pixPercentOf(orderId: number, settings: Awaited<ReturnType<typeof getSettingsFresh>>): Promise<number> {
+export async function pixPercentOf(orderId: number, settings: Awaited<ReturnType<typeof getSettingsFresh>>): Promise<number> {
   if (!isPixDiscountEnabled(settings)) return 0;
   const [ev] = await db
     .select({ data: orderEvents.data })
@@ -197,7 +197,7 @@ export async function ensurePaymentLink(orderId: number, baseUrl: string): Promi
       if (again?.paymentStatus === "paid") return { ok: false, code: "paid", error: "Este pedido já foi pago." };
       if (again?.checkoutUrl) return { ok: true, url: again.checkoutUrl, created: false };
     }
-    await addEvent(order.id, "checkout", `Link de pagamento InfinitePay criado de novo (${state === "none" ? "o pedido ficou sem link" : "o anterior já tinha vencido"}).`);
+    await addEvent(order.id, "checkout", state === "none" ? "Link de pagamento InfinitePay criado (o pedido ainda não tinha um)." : "Link de pagamento InfinitePay criado de novo (o anterior já tinha vencido).");
     return { ok: true, url, created: true };
   } catch (err) {
     console.error(`[link] pedido ${orderId}:`, (err as Error).message?.slice(0, 200));

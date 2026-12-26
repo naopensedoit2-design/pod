@@ -172,7 +172,7 @@ check("15/12 → 2 Classic + ecobag no progressivo (15% nas camisetas)", q(comEc
 
 const fim = promoAt(at("2026-12-31T23:59:59.999-03:00"));
 const ano = promoAt(PROGRESSIVO_END);
-const painel: PricingConfig = { pixDiscountPercent: 10, pixEnabled: true, installmentsNoInterest: 3, installmentsNoInterestHigh: 6, installmentsHighFromCents: 20000, maxInstallments: 12, freeShippingThresholdCents: 9000 };
+const painel: PricingConfig = { pixDiscountPercent: 10, pixEnabled: true, pixInStore: false, installmentsNoInterest: 3, installmentsNoInterestHigh: 6, installmentsHighFromCents: 20000, maxInstallments: 12, freeShippingThresholdCents: 9000 };
 check("31/12 23:59:59 → 3 Classic com 20%", q(tres, null, fim).bundleCents, 7194, true);
 const q01 = quoteCart({ lines: tres, promo: ano, pixPercent: resolvePricing(painel, ano).pixDiscountPercent });
 check("01/01 00:00 → sem regra: 3 Classic sem desconto", [q01.promo, q01.bundleCents, q01.itemsCents], [null, 0, 35970]);

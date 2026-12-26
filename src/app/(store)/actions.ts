@@ -22,12 +22,14 @@ import {
   getInfinitePayConfig,
   isInfinitePayConfigured,
   isPaymentTestMode,
+  isPixInStore,
   pixPercentFor,
 } from "@/lib/infinitepay";
 import { GIFT, giftUnits, promoAt, quoteCart, resolveGift, type QuoteCoupon } from "@/lib/promo";
 import { queryGiftOptions } from "@/lib/catalog";
 import { sendOrderPendingEmail } from "@/lib/order-created-email";
 import { ensurePaymentLink, paymentLinkInput } from "@/lib/payment-link";
+import { alertPixFailure, ensurePixCharge } from "@/lib/pix-charges";
 import { promoNowServer } from "@/lib/promo-server";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
@@ -96,6 +98,8 @@ const checkoutSchema = z.object({
   utm: z.record(z.string(), z.string().transform((v) => v.slice(0, FBCLID_MAX))).optional(),
   /** Ecobag escolhida como brinde (variação); o servidor confere com resolveGift. */
   giftVariantId: z.number().int().positive().nullable().optional(),
+  /** Como a pessoa escolheu pagar; sem a escolha (Pix fora da loja), o link da InfinitePay oferece os dois. */
+  payment: z.enum(["pix", "card"]).optional().catch(undefined),
   /** O que o cliente viu no resumo: se não bater com o cálculo do servidor, o pedido não é criado (a tela atualiza). */
   expected: z
     .object({
@@ -108,7 +112,14 @@ const checkoutSchema = z.object({
 
 export type CheckoutInput = z.input<typeof checkoutSchema>;
 export type CheckoutResult =
-  | { ok: true; redirectUrl: string; external: boolean; token: string }
+  | {
+      ok: true;
+      redirectUrl: string;
+      external: boolean;
+      token: string;
+      /** A pessoa escolheu o Pix da loja e o código não saiu: segue pela InfinitePay, com o mesmo desconto. */
+      pixFailed?: boolean;
+    }
   | {
       ok: false;
       error: string;
@@ -117,7 +128,7 @@ export type CheckoutResult =
       refresh?: { serverNow: number; prices: Record<number, number> };
       /** "link": o pedido foi criado, mas a InfinitePay não devolveu o link de pagamento (a tela oferece "Tentar de novo"). */
       kind?: "link";
-      /** Com kind "link": o pedido já existe; o "Tentar de novo" refaz só o link dele (ensurePaymentLinkAction), sem pedido novo. */
+      /** Com kind "link": o pedido já existe; o "Tentar de novo" paga esse mesmo pedido (startPaymentAction), sem criar outro. */
       token?: string;
     };
 
@@ -209,7 +220,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   if (e && (e.itemsCents !== q.itemsCents || e.pixPercent !== pixPercent || (e.shippingCents != null && e.shippingCents !== shipping))) {
     return {
       ok: false,
-      error: "Os valores do seu pedido foram atualizados (a promoção ou um preço mudou). Confira o resumo e toque em “Ir para o pagamento” de novo.",
+      error: "Os valores do seu pedido foram atualizados (a promoção ou um preço mudou). Confira o resumo e toque no botão de pagar de novo.",
       refresh: { serverNow: now, prices: Object.fromEntries(lines.map((l) => [l.variantId ?? 0, l.unitPriceCents])) },
     };
   }
@@ -293,7 +304,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     order.id,
     "created",
     `Pedido criado — total ${formatBRL(total)} (${lines.length} item(ns))${notes.length ? `. ${notes.join(" · ")}` : ""}.`,
-    { promo: promo?.id ?? null, bundleCents: q.bundleCents, couponCents: q.couponCents, pixPercent },
+    { promo: promo?.id ?? null, bundleCents: q.bundleCents, couponCents: q.couponCents, pixPercent, payment: data.payment ?? null },
   );
 
   const baseUrl = await getBaseUrl();
@@ -309,6 +320,19 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   if (testMode) {
     queuePendingEmail();
     return { ok: true, redirectUrl: `/pedido/${token}?teste=1`, external: false, token };
+  }
+
+  // Pix na própria loja (Mercado Pago): o código aparece na página do pedido. Se ele não sair, o pedido segue pela
+  // InfinitePay logo abaixo, com o mesmo desconto, e o dono é avisado: ninguém fica sem conseguir pagar.
+  let pixFailed = false;
+  if (data.payment === "pix" && isPixInStore(settings)) {
+    const pix = await ensurePixCharge(order.id, baseUrl);
+    if (pix.ok) {
+      queuePendingEmail();
+      return { ok: true, redirectUrl: `/pedido/${token}`, external: false, token };
+    }
+    pixFailed = true;
+    after(() => alertPixFailure({ id: order.id, number: order.number, totalCents: total }, pix.reason ?? pix.error, baseUrl));
   }
 
   try {
@@ -345,7 +369,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     await db.update(orders).set({ checkoutUrl: link.url }).where(eq(orders.id, order.id));
     await addEvent(order.id, "checkout", "Link de pagamento InfinitePay criado.");
     queuePendingEmail();
-    return { ok: true, redirectUrl: link.url, external: true, token };
+    return { ok: true, redirectUrl: link.url, external: true, token, pixFailed };
   } catch (err) {
     console.error("[checkout] InfinitePay", err);
     await addEvent(order.id, "checkout_error", `Falha ao criar link de pagamento: ${(err as Error).message}`);
@@ -357,19 +381,36 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
 
 // ----------------------------------------------------------------------------- pagar um pedido que já existe
 
+export type StartPaymentResult =
+  | { ok: true; url: string; external: boolean; pixFailed?: boolean }
+  /** `gone`: o pedido não existe mais ou foi cancelado (o checkout cria outro na hora). */
+  | { ok: false; error: string; paid?: boolean; gone?: boolean };
+
 /**
- * Botão "Finalizar pagamento" da página do pedido: devolve o link da InfinitePay, refazendo-o na hora se o pedido ficou sem
- * link (a criação falhou) ou se o link venceu. Não cria pedido novo e é idempotente (src/lib/payment-link.ts).
+ * Paga um pedido que já existe, do jeito escolhido agora, sem criar pedido novo (botões da página do pedido, "Tentar de
+ * novo" e a volta ao checkout):
+ * - "pix", com o Pix na loja: garante um código que vale e devolve a página do pedido. Se o código não sair, devolve o link;
+ * - "card" (ou Pix fora da loja): o link da InfinitePay, refeito na hora se faltava ou venceu (src/lib/payment-link.ts).
  */
-export async function ensurePaymentLinkAction(token: string): Promise<{ ok: true; url: string } | { ok: false; error: string; paid?: boolean }> {
+export async function startPaymentAction(token: string, payment: "pix" | "card"): Promise<StartPaymentResult> {
   const t = typeof token === "string" ? token.slice(0, 64) : "";
-  const order = t ? await db.query.orders.findFirst({ where: eq(orders.token, t), columns: { id: true } }) : null;
-  if (!order) return { ok: false, error: "Pedido não encontrado." };
-  const r = await ensurePaymentLink(order.id, await getBaseUrl());
-  if (r.ok) return { ok: true, url: r.url };
+  const order = t ? await db.query.orders.findFirst({ where: eq(orders.token, t), columns: { id: true, number: true, token: true, totalCents: true } }) : null;
+  if (!order) return { ok: false, gone: true, error: "Pedido não encontrado." };
+  const baseUrl = await getBaseUrl();
+  let pixFailed = false;
+  if (payment === "pix" && isPixInStore(await getSettingsFresh())) {
+    const pix = await ensurePixCharge(order.id, baseUrl);
+    if (pix.ok) return { ok: true, url: `/pedido/${order.token}`, external: false };
+    if (pix.code !== "failed") return { ok: false, paid: pix.code === "paid", gone: pix.code === "canceled" || pix.code === "not_found", error: pix.error };
+    pixFailed = true;
+    after(() => alertPixFailure(order, pix.reason ?? pix.error, baseUrl));
+  }
+  const r = await ensurePaymentLink(order.id, baseUrl);
+  if (r.ok) return { ok: true, url: r.url, external: true, pixFailed };
   return {
     ok: false,
     paid: r.code === "paid",
+    gone: r.code === "canceled" || r.code === "not_found",
     error:
       r.code === "failed"
         ? "Não conseguimos abrir o pagamento agora. Tente de novo em instantes ou fale com a gente."

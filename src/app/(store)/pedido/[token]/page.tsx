@@ -10,17 +10,20 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { orderEvents, orders, products } from "@/db/schema";
 import { isEmailConfigured } from "@/lib/email";
-import { getInfinitePayConfig, isInfinitePayConfigured, isPaymentTestMode } from "@/lib/infinitepay";
-import { linkCreatedAt, linkState } from "@/lib/payment-link";
+import { getInfinitePayConfig, isInfinitePayConfigured, isPaymentTestMode, isPixInStore } from "@/lib/infinitepay";
+import { linkCreatedAt, linkState, pixPercentOf } from "@/lib/payment-link";
+import { lastPixCharge, pixAmountOf, pixViewOf } from "@/lib/pix-charges";
 import { getSettings } from "@/lib/settings";
 import type { StoreSettings } from "@/lib/settings-schema";
 import { cn, daysText, deliveryPromiseText, formatBRL, formatCep, formatDateTime, whatsappHref } from "@/lib/format";
 import { EVENTO_PESQUISA, recompensaDoEvento, recompensaVigente } from "@/lib/pos-venda";
 import { orderDiscountLabel } from "@/lib/promo";
 import { simulatePaymentAction } from "../../actions";
+import { CheckoutHeader, CheckoutMarker } from "../../checkout/checkout-header";
 import { OrderClientEffects } from "./order-effects";
 import { OrderReview } from "./order-review";
-import { FinalizarPagamento } from "./pay-button";
+import { PagarPedido } from "./pay-button";
+import { PixPanel } from "./pix-panel";
 import { canReviewOrder, reviewCouponForOrder, reviewProductsFor, reviewsForOrder } from "@/lib/review-reward";
 
 export const metadata: Metadata = { title: "Seu pedido", robots: { index: false } };
@@ -44,6 +47,27 @@ async function bilheteDestravado(orderId: number, settings: StoreSettings) {
   return ev ? (recompensaDoEvento(ev.data) ?? recompensaVigente(settings)) : null;
 }
 
+/** Com o código Pix na tela, o mesmo cabeçalho do checkout: menos saídas e o botão de copiar mais perto do topo. */
+function Moldura({ pixNaTela, brand, children }: { pixNaTela: boolean; brand: StoreSettings["brand"]; children: React.ReactNode }) {
+  return (
+    <>
+      {pixNaTela && (
+        <>
+          <CheckoutMarker />
+          <CheckoutHeader logoUrl={brand.logoUrl} logoHeight={brand.logoHeight} name={brand.name} />
+        </>
+      )}
+      <div className={cn("mx-auto max-w-3xl px-4 lg:py-14", pixNaTela ? "py-6" : "py-10")}>{children}</div>
+    </>
+  );
+}
+
+/** "27/12 às 17:32", no horário de Brasília. */
+function validadeDoPix(iso: string): string {
+  const [dia, hora] = formatDateTime(iso).split(", ");
+  return `${dia.slice(0, 5)} às ${hora}`;
+}
+
 async function OrderContent({
   params,
   searchParams,
@@ -65,9 +89,15 @@ async function OrderContent({
   // vencido, "Finalizar pagamento" pede um novo ao servidor na hora, sem criar pedido novo (src/lib/payment-link.ts).
   const payOpen = !paid && !canceled;
   const configured = isInfinitePayConfigured(settings) && order.paymentProvider !== "teste";
-  const estadoLink = payOpen ? linkState(order, await linkCreatedAt(order.id, order.createdAt), Boolean(getInfinitePayConfig(settings).apiKey)) : "fresh";
-  const pagarAgora = payOpen && Boolean(order.checkoutUrl) && (estadoLink === "fresh" || !configured);
-  const finalizar = payOpen && configured && !pagarAgora;
+  // Pix na própria loja (Mercado Pago): com um código valendo, o painel do Pix; sem código (ou vencido), os botões Pix e cartão.
+  // Abrir a página nunca cria cobrança: só os botões criam (startPaymentAction).
+  const pixLoja = payOpen && configured && isPixInStore(settings);
+  const pix = pixLoja ? pixViewOf(order, await lastPixCharge(order.id)) : null;
+  const pixNaTela = pix?.state === "waiting" || pix?.state === "generating";
+  const pixPercent = pixLoja ? await pixPercentOf(order.id, settings) : 0;
+  const estadoLink = payOpen && !pixLoja ? linkState(order, await linkCreatedAt(order.id, order.createdAt), Boolean(getInfinitePayConfig(settings).apiKey)) : "fresh";
+  const pagarAgora = payOpen && !pixLoja && Boolean(order.checkoutUrl) && (estadoLink === "fresh" || !configured);
+  const finalizar = payOpen && !pixLoja && configured && !pagarAgora;
   const waAjuda = whatsappHref(settings.company.whatsapp, `Oi! Meu pedido #${order.number} da LENTO ainda está aguardando pagamento e preciso de ajuda.`);
   // O prazo é o prometido nas Configurações (o mesmo do produto e do checkout); sem ele, o que foi calculado no pedido.
   const prazo = deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax) ?? (order.shippingDays ? `até ${daysText(order.shippingDays)}` : null);
@@ -87,7 +117,7 @@ async function OrderContent({
   const waVideo = whatsappHref(settings.company.whatsapp, `Oi! Sou cliente, pedido #${order.number}. Quero mandar meu vídeo vestindo pra avaliação.`);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 lg:py-14">
+    <Moldura pixNaTela={pixNaTela} brand={settings.brand}>
       <OrderClientEffects
         token={order.token}
         orderNumber={order.number}
@@ -95,6 +125,7 @@ async function OrderContent({
         paidAtMs={order.paidAt?.getTime() ?? null}
         totalCents={order.paidAmountCents ?? order.totalCents}
         contentIds={contentIds}
+        refresh={payOpen && !pixNaTela}
       />
       {bilhete && (
         <div role="status" className="mb-8 flex flex-wrap items-center justify-between gap-3 border-2 border-dashed border-brand bg-cream px-4 py-3.5 sm:px-5">
@@ -108,26 +139,50 @@ async function OrderContent({
       )}
       <p className="font-wide text-[11px] tracking-[0.24em] text-neutral-500 uppercase">Pedido #{order.number}</p>
       <h1 className="font-wide mt-2 text-2xl font-extrabold tracking-[0.08em] uppercase lg:text-3xl">
-        {canceled ? "Pedido cancelado" : paid ? `Valeu, ${order.name.split(" ")[0]}!` : "Aguardando pagamento"}
+        {canceled ? "Pedido cancelado" : paid ? `Valeu, ${order.name.split(" ")[0]}!` : pixNaTela ? "Falta só o Pix" : "Aguardando pagamento"}
       </h1>
-      <p className="mt-2 text-sm text-neutral-600">
-        {canceled
-          ? "Este pedido foi cancelado. Se tiver dúvidas, fale com a gente."
-          : paid
-            ? isEmailConfigured()
-              ? `Pagamento aprovado. Enviamos a confirmação para ${order.email}. Sua peça já está sendo preparada e você recebe o rastreio por e-mail assim que ela for enviada.`
-              : `Pagamento aprovado. Sua peça já está sendo preparada. Guarde o número do pedido (#${order.number}): com ele e seu e-mail você acompanha tudo em “Rastreie seu pedido”.`
-            : "Assim que o pagamento for aprovado, esta página é atualizada automaticamente."}
-      </p>
+      {!pixNaTela && (
+        <p className="mt-2 text-sm text-neutral-600">
+          {canceled
+            ? "Este pedido foi cancelado. Se tiver dúvidas, fale com a gente."
+            : paid
+              ? isEmailConfigured()
+                ? `Pagamento aprovado. Enviamos a confirmação para ${order.email}. Sua peça já está sendo preparada e você recebe o rastreio por e-mail assim que ela for enviada.`
+                : `Pagamento aprovado. Sua peça já está sendo preparada. Guarde o número do pedido (#${order.number}): com ele e seu e-mail você acompanha tudo em “Rastreie seu pedido”.`
+              : pix?.state === "expired"
+                ? "O código Pix venceu, mas seu pedido continua guardado. É só gerar outro código."
+                : "Assim que o pagamento for aprovado, esta página é atualizada automaticamente."}
+        </p>
+      )}
 
-      {!paid && !canceled && (
+      {pix && pixNaTela && (
+        <PixPanel
+          token={order.token}
+          pix={{ state: pix.state, code: pix.code, qr: pix.qr }}
+          amount={formatBRL(pix.amountCents)}
+          offNote={pixPercent > 0 ? `${pixPercent}% OFF no Pix` : null}
+          validUntil={pix.expiresAt ? validadeDoPix(pix.expiresAt) : null}
+          card={formatBRL(order.totalCents)}
+          whatsappHref={waAjuda}
+        />
+      )}
+      {payOpen && !pixNaTela && (
         <div className="mt-6 space-y-3">
+          {pixLoja && (
+            <PagarPedido
+              token={order.token}
+              pix={formatBRL(pixAmountOf(order, pixPercent))}
+              card={formatBRL(order.totalCents)}
+              whatsappHref={waAjuda}
+              falhou={query.pagamento === "falhou"}
+            />
+          )}
           {pagarAgora && order.checkoutUrl && (
             <a href={order.checkoutUrl} className="font-wide inline-flex h-12 items-center bg-btn px-8 text-xs font-bold tracking-[0.2em] text-btn-ink uppercase">
               Pagar agora
             </a>
           )}
-          {finalizar && <FinalizarPagamento token={order.token} whatsappHref={waAjuda} falhou={query.pagamento === "falhou"} />}
+          {finalizar && <PagarPedido token={order.token} whatsappHref={waAjuda} falhou={query.pagamento === "falhou"} />}
           {testMode && (
             <div className="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
               <p className="font-semibold">Modo de teste</p>
@@ -251,6 +306,12 @@ async function OrderContent({
             <dt>Total{paid && order.paidAmountCents && order.paidAmountCents !== order.totalCents ? " pago" : ""}</dt>
             <dd>{formatBRL(paid ? (order.paidAmountCents ?? order.totalCents) : order.totalCents)}</dd>
           </div>
+          {pixLoja && pixPercent > 0 && (
+            <div className="flex justify-between text-base font-bold text-emerald-800">
+              <dt>No Pix ({pixPercent}% OFF)</dt>
+              <dd>{formatBRL(pixAmountOf(order, pixPercent))}</dd>
+            </div>
+          )}
         </dl>
       </section>
 
@@ -300,7 +361,7 @@ async function OrderContent({
           Trocas e devoluções
         </Link>
       </div>
-    </div>
+    </Moldura>
   );
 }
 

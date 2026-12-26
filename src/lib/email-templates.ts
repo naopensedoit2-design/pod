@@ -94,6 +94,9 @@ ${button(`${baseUrl}/pedido/${order.token}`, "Acompanhar pedido", settings.theme
   return { subject: `Pedido #${order.number} confirmado ✦ ${settings.brand.name}`, html: layout(settings, baseUrl, "Pedido confirmado", body, `Oi! Sou cliente, pedido #${order.number}, tenho uma dúvida sobre a entrega.`) };
 }
 
+/** Com o Pix na loja, quem processa cada forma de pagamento (sem ele, os e-mails citam só a InfinitePay). */
+const QUEM_PROCESSA = "Compra segura: Pix pelo Mercado Pago e cartão pela InfinitePay";
+
 /** Lembrete para pedido criado e não pago (uma vez, de 1 h a 48 h depois): leva direto ao pagamento. */
 export function paymentReminderEmail(
   settings: StoreSettings,
@@ -101,6 +104,7 @@ export function paymentReminderEmail(
   order: Order,
   items: OrderItem[],
   promo: { label: string; pixPercent: number; lastDay: string | null } | null,
+  pixInStore = false,
 ) {
   const first = order.name.split(" ")[0];
   // O botão passa pela loja: ela leva ao link da InfinitePay que vale, ou refaz o link na hora (pedido sem link ou link vencido).
@@ -114,7 +118,7 @@ export function paymentReminderEmail(
 ${itemsTable(items, order)}
 ${pix}
 ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
-<p style="color:#777;font-size:13px">Pagamento seguro pela InfinitePay. Se você já pagou, pode ignorar este e-mail. Dúvidas? É só responder.</p>`;
+<p style="color:#777;font-size:13px">${pixInStore ? QUEM_PROCESSA : "Pagamento seguro pela InfinitePay"}. Se você já pagou, pode ignorar este e-mail. Dúvidas? É só responder.</p>`;
   return {
     subject: `Seu pedido #${order.number} está te esperando ✦ ${settings.brand.name}`,
     html: layout(settings, baseUrl, "Pedido aguardando pagamento", body, `Oi! Vim pelo e-mail da LENTO, fiquei com uma dúvida antes de fechar o pedido #${order.number}.`),
@@ -125,7 +129,8 @@ ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
  * 2º lembrete de pedido não pago (~24 h depois, src/lib/payment-reminder.ts; aprovado pelo dono em 22/12). Curto e
  * diferente do 1º: o pedido continua guardado, as peças, o botão e o aviso do código do Pix no WhatsApp (a InfinitePay
  * só mostra o QR depois do código). Sem urgência, sem cupom e sem desconto extra: o Pix é o mesmo do pedido.
- * `pix`: % e total no Pix do pedido (null sem desconto no Pix).
+ * `pix`: % e total no Pix do pedido (null sem desconto no Pix). `pixInStore`: o Pix é pago na página do pedido (Mercado
+ * Pago), sem código no WhatsApp.
  */
 export function paymentReminder2Email(
   settings: StoreSettings,
@@ -133,6 +138,7 @@ export function paymentReminder2Email(
   order: Order,
   items: OrderItem[],
   pix: { percent: number; totalCents: number } | null,
+  pixInStore = false,
 ) {
   const nome = primeiroNome(order.name);
   const payUrl = `${baseUrl}/pedido/${order.token}/pagar`;
@@ -147,7 +153,11 @@ export function paymentReminder2Email(
 ${itemsTable(items, order)}
 ${pixLinha}
 ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
-<p style="font-size:14px">No Pix, a InfinitePay manda um código no WhatsApp do celular cadastrado para confirmar. Deixe o celular por perto.</p>
+<p style="font-size:14px">${
+    pixInStore
+      ? "No Pix, o código aparece na página do seu pedido: é só copiar e colar no app do seu banco. A aprovação é na hora."
+      : "No Pix, a InfinitePay manda um código no WhatsApp do celular cadastrado para confirmar. Deixe o celular por perto."
+  }</p>
 ${prazo ? `<p style="font-size:14px">Chega em ${esc(prazo)}, contados a partir da confirmação do pagamento.</p>` : ""}
 ${recessLine(order, "0 0 14px")}
 <p style="font-size:14px">Ficou com alguma dúvida? É só responder este e-mail${wa ? ` ou <a href="${esc(wa)}" style="color:#111">chamar no WhatsApp</a>` : ""}.</p>
@@ -164,6 +174,8 @@ export type PendingPaymentOffer = {
   pix: { percent: number; totalCents: number } | null;
   /** Parcelas sem juros no cartão; 1 = sem a frase de parcelas. */
   installments: number;
+  /** O Pix é pago na própria loja, pelo Mercado Pago (isPixInStore); o cartão segue na InfinitePay. */
+  pixInStore?: boolean;
 };
 
 /**
@@ -178,7 +190,7 @@ export function orderPendingPaymentEmail(settings: StoreSettings, baseUrl: strin
   const prazo = deliveryPromiseText(settings.sales.deliveryDaysMin, settings.sales.deliveryDaysMax);
   const freteGratis = order.shippingCents === 0;
   const wa = whatsappHref(settings.company.whatsapp, `Oi! Fiz o pedido #${order.number} na LENTO e tenho uma dúvida.`);
-  const { pix, installments } = offer;
+  const { pix, installments, pixInStore } = offer;
 
   const entrega = freteGratis && prazo ? `Frete grátis e entrega em ${prazo}.` : freteGratis ? "Frete grátis." : prazo ? `Entrega em ${prazo}.` : "";
   const resumo = [pix ? "Pague no Pix e o desconto já entra." : "Falta só finalizar o pagamento.", entrega].filter(Boolean).join(" ");
@@ -212,7 +224,7 @@ ${totais}
 ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
 ${lista}
 ${recessLine(order, "4px 0 0")}
-<p style="color:#555;font-size:14px;margin:14px 0 0">Compra segura pela InfinitePay.</p>
+<p style="color:#555;font-size:14px;margin:14px 0 0">${pixInStore ? QUEM_PROCESSA : "Compra segura pela InfinitePay"}.</p>
 <p style="color:#555;font-size:14px;margin:8px 0 0">Já pagou? Pode ignorar este e-mail: a confirmação chega em instantes.</p>
 <p style="color:#555;font-size:14px;margin:8px 0 0">Dúvidas? Responda este e-mail${wa ? ` ou <a href="${wa}" style="color:#111">chame no WhatsApp</a>` : ""}.</p>`;
   return {

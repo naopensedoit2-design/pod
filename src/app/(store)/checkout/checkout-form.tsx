@@ -11,14 +11,15 @@ import { GiftNote } from "@/components/store/gift-note";
 import { setServerNow, usePricing, usePromo } from "@/components/store/promo-client";
 import { readUtm, track, trackInterest } from "@/components/store/tracking";
 import { PixHighlight, TrustSeals } from "@/components/store/trust-seals";
+import { useOnReturn } from "@/components/store/use-on-return";
 import { stepOfField, stepsFromForm, type CheckoutStepKey } from "@/lib/checkout-steps.mjs";
 import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf, onlyDigits, whatsappHref } from "@/lib/format";
 import { bundleMissing, quoteCart, type GiftOption, type QuoteCoupon } from "@/lib/promo";
 import { safeLocal } from "@/lib/safe-storage";
 import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
-import { isSaleSlug, SALE_NOTE } from "@/lib/sale";
-import { checkCouponAction, createOrderAction, ensurePaymentLinkAction, type CheckoutResult } from "../actions";
+import { checkCouponAction, createOrderAction, startPaymentAction, type CheckoutResult, type StartPaymentResult } from "../actions";
 import { RecessNote } from "@/components/store/recess-note";
+import { SaleNote } from "@/components/store/sale-note";
 
 type Form = {
   email: string;
@@ -38,9 +39,12 @@ const EMPTY: Form = { email: "", name: "", phone: "", document: "", cep: "", str
 const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
 
 /**
- * O checkout tem 3 etapas curtas, uma de cada vez: 1. Seus dados, 2. Entrega, 3. Pagamento. "Continuar" só avança com
+ * O checkout tem 2 etapas curtas, uma de cada vez: 1. Seus dados, 2. Entrega e pagamento. "Continuar" só avança com
  * a etapa toda certa (o CPF não tem como ser pulado) e o erro aparece no próprio campo. Etapa pronta vira um resumo com
  * "Alterar". Tudo continua numa página só: o preenchimento automático do celular e o "Voltar" do navegador seguem iguais.
+ *
+ * Com o Pix na loja (Mercado Pago), a pessoa escolhe Pix ou cartão aqui: o Pix abre o código na página do pedido e o cartão
+ * segue na InfinitePay. Sem ele, o botão leva à InfinitePay, que oferece os dois.
  */
 type Step = 1 | 2;
 const STEP_FIELDS = {
@@ -96,6 +100,10 @@ const FIELD_ORDER = ["document", "email", "name", "phone", "cep", "street", "num
 const SLOW_AFTER_MS = 8_000;
 /** Sem resposta por tanto tempo: a tela libera o "Tentar de novo" (se a resposta chegar depois, ela ainda vale). */
 const GIVE_UP_AFTER_MS = 30_000;
+/** Mandou para a página de pagamento e ela não abriu nesse tempo: solta o botão em vez de deixar a tela presa. */
+const LEAVE_TIMEOUT_MS = 20_000;
+/** O código Pix não saiu: tempo para ler o aviso antes de abrir a InfinitePay no lugar. */
+const DETOUR_MS = 2_200;
 
 /** Falha no envio do pedido que não é de um campo: o que mostrar e se o "Tentar de novo" adianta. */
 type Failure = { kind: "offline" | "slow" | "changed" | "link" | "server" | "other"; message: string; retry: boolean; contact?: boolean };
@@ -106,6 +114,7 @@ const FAILURE_TEXT = {
   changed: "Os valores do seu pedido mudaram (promoção ou preço). O novo total já está na tela: confira e toque em “Tentar de novo”.",
   link: "Não conseguimos abrir o pagamento agora. Seu pedido e seus dados estão salvos: toque em “Tentar de novo”.",
   linkAgain: "O pagamento ainda não abriu. Seu pedido está guardado: chame a gente no WhatsApp que a gente resolve com você agora.",
+  detour: "O código Pix não saiu agora. Estamos abrindo o pagamento pela InfinitePay, com o mesmo desconto.",
 } as const;
 
 /** O CPF nunca fica gravado no aparelho (celular compartilhado): tudo o mais do formulário segue como estava. */
@@ -262,7 +271,8 @@ function SubmitFailure({
   );
 }
 
-const isField = (el: EventTarget | null) => el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement;
+/** Campo que abre o teclado do celular (a escolha entre Pix e cartão não abre). */
+const isField = (el: EventTarget | null) => (el instanceof HTMLInputElement && el.type !== "radio") || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement;
 
 const check = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -293,6 +303,44 @@ function StepTitle({ n, title, state, onEdit }: { n: Step; title: string; state:
         </button>
       )}
     </div>
+  );
+}
+
+/** Uma forma de pagamento: o cartão inteiro é o botão, com o valor dela à direita. */
+function PayOption({
+  value,
+  checked,
+  onSelect,
+  title,
+  tag,
+  detail,
+  cents,
+}: {
+  value: "pix" | "card";
+  checked: boolean;
+  onSelect: () => void;
+  title: React.ReactNode;
+  tag?: string;
+  detail: string;
+  cents: number;
+}) {
+  return (
+    <label
+      className={cn(
+        "flex min-h-[68px] cursor-pointer items-center gap-3 border-2 px-3 py-2.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-black sm:px-4",
+        checked ? "border-neutral-900 bg-neutral-50" : "border-neutral-300 bg-white",
+      )}
+    >
+      <input type="radio" name="pagamento" value={value} checked={checked} onChange={onSelect} className="h-5 w-5 shrink-0 accent-black outline-none" />
+      <span className="min-w-0 flex-1 leading-snug">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] font-bold">
+          {title}
+          {tag && <span className="bg-emerald-700 px-1.5 py-0.5 text-[12px] leading-tight font-bold whitespace-nowrap text-white">{tag}</span>}
+        </span>
+        <span className="block text-[14px] text-neutral-700">{detail}</span>
+      </span>
+      <strong className={cn("text-[18px] whitespace-nowrap tabular-nums", !checked && "font-semibold text-neutral-700")}>{formatBRL(cents)}</strong>
+    </label>
   );
 }
 
@@ -337,10 +385,15 @@ export function CheckoutForm({
   const [failure, setFailure] = useState<Failure | null>(null);
   /** Um campo está com o cursor (no celular, o teclado está aberto): a barra fixa sai do caminho. */
   const [typing, setTyping] = useState(false);
+  /** Pix ou cartão, com o Pix na loja. O Pix vem marcado: é o mais barato para a pessoa e aprova na hora. */
+  const [method, setMethod] = useState<"pix" | "card">("pix");
+  /** O código Pix não saiu: aviso enquanto a InfinitePay abre no lugar. */
+  const [detour, setDetour] = useState(false);
   const failureRef = useRef<HTMLDivElement>(null);
   /** Número da tentativa de envio: uma resposta atrasada de uma tentativa antiga não pisa na mais nova. */
   const attemptRef = useRef(0);
   const inFlight = useRef(false);
+  const leaveTimer = useRef(0);
   const loaded = useRef(false);
 
   const subtotal = cartSubtotal(lines);
@@ -351,6 +404,7 @@ export function CheckoutForm({
   const total = Math.max(0, q.itemsCents + shipping);
   const pixTotal = q.pixItemsCents + shipping;
   const p = priceLines(total, pricing);
+  const pixInStore = pricing.pixInStore && !testMode;
   // Frete grátis já conhecido antes do CEP (limite do painel ou cupom): o cliente não fica na dúvida até o fim.
   const freeShipping =
     Boolean(coupon?.freeShipping) || (pricing.freeShippingThresholdCents > 0 && subtotal >= pricing.freeShippingThresholdCents) || (quote != null && shipping === 0);
@@ -359,8 +413,11 @@ export function CheckoutForm({
   const mainButtonRef = useRef<HTMLButtonElement>(null);
   const [mainButtonVisible, setMainButtonVisible] = useState(false);
   const viewedCheckout = useRef(false);
-  /** Pedido criado cujo link falhou: o "Tentar de novo" refaz só o link dele. */
-  const linkToken = useRef<string | null>(null);
+  /**
+   * Pedido já criado nesta tela e tudo o que ele levou. Tocar em pagar de novo sem mudar nada (a pessoa voltou do pagamento,
+   * trocou Pix por cartão ou o link falhou) paga esse mesmo pedido, em vez de criar outro. Só na memória: tem o CPF.
+   */
+  const made = useRef<{ sig: string; token: string } | null>(null);
   // "Último passo" do checkout (src/lib/checkout-steps.mjs): até que campo a pessoa chegou, sem dado pessoal (só o passo, o id
   // anônimo da sessão e o produto). Cada passo sai uma vez por carga da página; o servidor também guarda um por sessão a cada 6 h.
   const stepsSent = useRef(new Set<CheckoutStepKey>());
@@ -388,6 +445,11 @@ export function CheckoutForm({
     for (const s of stepsFromForm(form, isValidCpf)) reach(s);
   }, [hydrated, lines.length, form, reach]);
 
+  const cepDigits = onlyDigits(form.cep);
+  const lookupHere = cepLookup?.cep === cepDigits ? cepLookup : null;
+  /** CEP completo e já procurado: aparecem o endereço, o prazo e, logo abaixo, o pagamento. */
+  const showAddress = cepDigits.length === 8 && lookupHere != null && lookupHere.status !== "loading";
+
   // Celular: barra fixa com o preço e o botão da etapa, que some quando o botão da própria etapa aparece.
   useEffect(() => {
     const el = mainButtonRef.current;
@@ -395,7 +457,7 @@ export function CheckoutForm({
     const io = new IntersectionObserver(([e]) => setMainButtonVisible(e.isIntersecting), { threshold: 0.1 });
     io.observe(el);
     return () => io.disconnect();
-  }, [hydrated, lines.length, step]);
+  }, [hydrated, lines.length, step, showAddress]);
   useEffect(() => {
     document.body.dataset.stickyBuy = "on";
     return () => {
@@ -471,6 +533,23 @@ export function CheckoutForm({
     failureRef.current?.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
   }, [failure]);
 
+  /** Destrava o botão de pagar, sem cancelar a tentativa (uma resposta atrasada ainda vale). */
+  const release = useCallback(() => {
+    window.clearTimeout(leaveTimer.current);
+    inFlight.current = false;
+    submitted.current = false;
+    setSubmitting(false);
+    setSlowNotice(false);
+    setDetour(false);
+  }, []);
+
+  // Quem volta do pagamento encontra o botão pronto para tocar de novo, e não preso em "Abrindo pagamento…".
+  const onReturn = useCallback(() => {
+    attemptRef.current++;
+    release();
+  }, [release]);
+  useOnReturn(onReturn);
+
   // Esperando a resposta há mais de 8 s: avisa que está demorando, para a tela não parecer travada.
   useEffect(() => {
     if (!submitting) return;
@@ -526,7 +605,6 @@ export function CheckoutForm({
   );
 
   // CEP completo: busca endereço (ViaCEP, com a BrasilAPI de plano B) e calcula o frete.
-  const cepDigits = onlyDigits(form.cep);
   useEffect(() => {
     if (cepDigits.length !== 8) {
       setQuote(null);
@@ -636,7 +714,7 @@ export function CheckoutForm({
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // Etapa 1: vale como "Continuar". Etapa 2 (Entrega): o botão "Ir para o pagamento" leva direto à InfinitePay.
+    // Etapa 1: vale como "Continuar". Etapa 2 (Entrega): o botão leva direto ao pagamento.
     // Enter num campo nunca chega aqui (onFormKeyDown só passa para o próximo campo).
     if (step === 1) continueToDelivery();
     else void send();
@@ -647,35 +725,64 @@ export function CheckoutForm({
     setFailure({ kind, message, retry, contact });
   }
 
-  /**
-   * "Tentar de novo" depois de o link falhar: o pedido já existe, então só refaz o link dele (sem pedido novo).
-   * Falhou de novo: a mensagem passa a oferecer o WhatsApp.
-   */
-  async function retryLink(token: string) {
-    if (inFlight.current) return;
+  /** Começa uma tentativa de pagar: trava o botão e, sem resposta por muito tempo, libera o "Tentar de novo". */
+  function begin() {
+    const attempt = ++attemptRef.current;
     inFlight.current = true;
-    submitted.current = true;
+    submitted.current = true; // enviou: a saída da página (ida para o pagamento) não grava lead
     setSubmitting(true);
+    setSlowNotice(false);
     setFailure(null);
-    let r: Awaited<ReturnType<typeof ensurePaymentLinkAction>>;
+    setErrors({});
+    // A resposta que chegar depois da espera ainda vale, a não ser que a pessoa já tenha começado outra tentativa.
+    const stale = () => attemptRef.current !== attempt;
+    const giveUp = window.setTimeout(() => {
+      if (stale()) return;
+      release();
+      showFailure("slow", FAILURE_TEXT.slow, true);
+    }, GIVE_UP_AFTER_MS);
+    return { stale, answered: () => window.clearTimeout(giveUp) };
+  }
+
+  /** Vai para o pagamento: a InfinitePay ou a página do pedido, com o código Pix. O botão fica travado até a tela trocar. */
+  function leave(to: { url: string; external: boolean; pixFailed?: boolean }, stale: () => boolean) {
+    setFailure(null);
+    setSubmitting(true); // nada de segundo toque (vale também para a resposta que chegou depois da espera)
+    if (!to.external) router.push(to.url);
+    else if (to.pixFailed) {
+      setDetour(true);
+      window.setTimeout(() => {
+        if (!stale()) window.location.href = to.url;
+      }, DETOUR_MS);
+    } else window.location.href = to.url;
+    window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = window.setTimeout(() => {
+      release();
+      showFailure("slow", FAILURE_TEXT.slow, true);
+    }, LEAVE_TIMEOUT_MS);
+  }
+
+  /** Paga o pedido que já existe, sem criar outro. Falhou de novo: a mensagem passa a oferecer o WhatsApp. */
+  async function payAgain(token: string) {
+    const { stale, answered } = begin();
+    let r: StartPaymentResult;
     try {
-      r = await ensurePaymentLinkAction(token);
+      r = await startPaymentAction(token, method);
     } catch {
       r = { ok: false, error: FAILURE_TEXT.linkAgain };
     }
-    if (r.ok) {
-      setSubmitting(true);
-      window.location.href = r.url;
-      return;
-    }
-    inFlight.current = false;
-    submitted.current = false;
-    setSubmitting(false);
-    if (r.paid) router.push(`/pedido/${token}`);
-    else showFailure("link", FAILURE_TEXT.linkAgain, true, true);
+    answered();
+    if (stale()) return;
+    if (r.ok) return leave(r, stale);
+    if (r.paid) return leave({ url: `/pedido/${token}`, external: false }, stale);
+    release();
+    if (r.gone) {
+      made.current = null; // o pedido foi cancelado: este toque cria outro
+      void send();
+    } else showFailure("link", FAILURE_TEXT.linkAgain, true, true);
   }
 
-  /** Cria o pedido e leva à InfinitePay. Também é o "Tentar de novo": roda de novo do começo, com os valores da tela. */
+  /** Cria o pedido e leva ao pagamento. Também é o "Tentar de novo": roda de novo do começo, com os valores da tela. */
   async function send() {
     if (!lines.length || inFlight.current) return;
     // Falta dado? Abre a etapa e leva a tela ao campo na hora (sem esperar o servidor), com as mesmas regras do servidor.
@@ -687,14 +794,18 @@ export function CheckoutForm({
       showField(firstLocal);
       return;
     }
-    inFlight.current = true;
-    const attempt = ++attemptRef.current;
-    // enviou: a saída da página (ida para a InfinitePay) não grava lead
-    submitted.current = true;
-    setSubmitting(true);
-    setSlowNotice(false);
-    setFailure(null);
-    setErrors({});
+    const order = {
+      ...form,
+      couponCode: coupon?.code ?? "",
+      giftVariantId: useCart.getState().giftVariantId,
+      items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
+      // o que está na tela: o servidor confere antes de criar o pedido e a cobrança
+      expected: { itemsCents: q.itemsCents, pixPercent: pricing.pixDiscountPercent, shippingCents: quote ? shipping : null },
+    };
+    const sig = JSON.stringify(order);
+    if (made.current?.sig === sig) return payAgain(made.current.token);
+
+    const { stale, answered } = begin();
     // Clique em pagar: AddPaymentInfo na Meta e "checkout" (enviou) no banco. O InitiateCheckout já saiu ao abrir a página.
     track("AddPaymentInfo", {
       value: total,
@@ -702,58 +813,32 @@ export function CheckoutForm({
       contentType: "product_group",
       items: lines.map((l) => ({ productId: l.productId, variantId: l.variantId })),
     });
-    // Sem resposta por muito tempo: libera o "Tentar de novo". A resposta que chegar depois ainda vale (abaixo), a não ser
-    // que a pessoa já tenha começado outra tentativa.
-    const giveUp = window.setTimeout(() => {
-      if (attemptRef.current !== attempt) return;
-      inFlight.current = false;
-      submitted.current = false;
-      setSubmitting(false);
-      showFailure("slow", FAILURE_TEXT.slow, true);
-    }, GIVE_UP_AFTER_MS);
-    const stale = () => attemptRef.current !== attempt;
-    const finish = () => {
-      window.clearTimeout(giveUp);
-      inFlight.current = false;
-      submitted.current = false;
-      setSubmitting(false);
-    };
     let res: CheckoutResult;
     try {
-      res = await createOrderAction({
-        ...form,
-        couponCode: coupon?.code ?? "",
-        giftVariantId: useCart.getState().giftVariantId,
-        items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
-        utm: readUtm(),
-        // o que está na tela: o servidor confere antes de criar o pedido e o link
-        expected: { itemsCents: q.itemsCents, pixPercent: pricing.pixDiscountPercent, shippingCents: quote ? shipping : null },
-      });
+      res = await createOrderAction({ ...order, utm: readUtm(), payment: pixInStore ? method : undefined });
     } catch (err) {
-      window.clearTimeout(giveUp);
+      answered();
       if (stale()) return;
-      finish();
+      release();
       // sem rede o navegador lança TypeError ("Failed to fetch", "Load failed"); outro erro é do servidor
       const offline = !navigator.onLine || err instanceof TypeError;
       if (offline) showFailure("offline", FAILURE_TEXT.offline, true);
       else showFailure("server", FAILURE_TEXT.link, true);
       return;
     }
-    window.clearTimeout(giveUp);
+    answered();
+    // O pedido existe (mesmo que o link tenha falhado): o próximo toque, sem mudar nada, paga ele.
+    if (res.token) made.current = { sig, token: res.token };
     if (stale()) return; // veio atrasada e a pessoa já tentou de novo: vale a tentativa mais nova
 
     if (res.ok) {
       safeLocal.setItem("loja-ultimo-pedido", res.token);
       // pedido criado: a próxima compra começa um lead novo
       safeLocal.removeItem("loja-lead");
-      setFailure(null);
-      setSubmitting(true); // a página está saindo: nada de segundo toque (vale também para a resposta que chegou depois da espera)
-      if (res.external) window.location.href = res.redirectUrl;
-      else router.push(res.redirectUrl);
-      return;
+      return leave({ url: res.redirectUrl, external: res.external, pixFailed: res.pixFailed }, stale);
     }
 
-    finish();
+    release();
     if (res.refresh) {
       // a promoção virou ou um preço mudou: acerta o relógio e os preços; o resumo se recalcula sozinho
       setServerNow(res.refresh.serverNow);
@@ -761,22 +846,20 @@ export function CheckoutForm({
       if (cepDigits.length === 8) void fetchQuote(cepDigits);
     }
     // Erro de campo: abre a etapa do campo e leva a tela até ele (o aviso fica embaixo do próprio campo).
-    const firstKey = FIELD_ORDER.find((k) => res.fieldErrors?.[k]);
+    const fieldErrors = res.fieldErrors;
+    const firstKey = FIELD_ORDER.find((k) => fieldErrors?.[k]);
     if (firstKey) {
-      setErrors(res.fieldErrors ?? {});
+      setErrors(fieldErrors ?? {});
       showField(firstKey);
       return;
     }
-    if (res.fieldErrors?.couponCode) {
+    if (fieldErrors?.couponCode) {
       setCouponOpen(true);
-      setCouponError(res.fieldErrors.couponCode);
+      setCouponError(fieldErrors.couponCode);
     }
     // Erro geral: o aviso aparece em cima do botão, onde a pessoa está olhando, com "Tentar de novo" quando adianta.
     if (res.refresh) showFailure("changed", FAILURE_TEXT.changed, true);
-    else if (res.kind === "link") {
-      linkToken.current = res.token ?? null;
-      showFailure("link", FAILURE_TEXT.link, true);
-    }
+    else if (res.kind === "link") showFailure("link", FAILURE_TEXT.link, true);
     else showFailure("other", res.error, false);
   }
 
@@ -806,18 +889,16 @@ export function CheckoutForm({
   const showContact = showContactFields(form, errors, isValidCpf);
   // A Entrega é a última etapa (o botão dela já leva ao pagamento): só fica "pronta" a etapa 1.
   const stateOf = (s: 1 | 2): "open" | "done" | "next" => (step === s ? "open" : s === 1 && step1Ready ? "done" : "next");
-  const lookupHere = cepLookup?.cep === cepDigits ? cepLookup : null;
   /** Campo de endereço que veio do CEP e fica no cartão (sem "Alterar"); o que não veio vira campo para digitar. */
   const inCard = (k: keyof CepAddress) => !editAddress && lookupHere?.status === "found" && Boolean(lookupHere.filled[k]) && Boolean(form[k].trim());
-  const showAddress = cepDigits.length === 8 && lookupHere != null && lookupHere.status !== "loading";
   const deliveryLine = quote?.days
       ? `chega em até ${daysText(quote.days)}`
       : delivery
         ? `chega em ${delivery}`
         : "";
   const shippingLabel = quote ? (shipping === 0 ? "Frete grátis" : `Frete ${formatBRL(shipping)}`) : freeShipping ? "Frete grátis" : "";
-  // "em 3x de R$ 39,97 sem juros" (só quando há parcelas; com 1x a linha do cartão já basta)
-  const cardInstallments = /^ou \d+x de /.test(p.installmentLabel) ? `em ${p.installmentLabel.slice(3)}` : "";
+  // "em até 3x de R$ 39,97 sem juros" (só quando há parcelas; com 1x o valor do cartão já basta)
+  const cardInstallments = p.installments > 1 ? `em até ${p.installments}x de ${formatBRL(Math.ceil(total / p.installments))} sem juros` : "";
   const maskedCpf = onlyDigits(form.document).length === 11 ? `•••.•••.${form.document.slice(-6)}` : "";
 
   // enterKeyHint "next": a tecla do celular diz "Próximo" (e onKeyDown, abaixo, faz o Enter ir para o campo seguinte).
@@ -871,7 +952,9 @@ export function CheckoutForm({
   // manda um Enter; no Android ela já troca de campo sozinha). No último campo da etapa, só fecha o teclado.
   function onFormKeyDown(e: React.KeyboardEvent<HTMLFormElement>) {
     const el = e.target;
-    if (e.key !== "Enter" || e.nativeEvent.isComposing || !(el instanceof HTMLInputElement) || !el.classList.contains("field")) return;
+    if (e.key !== "Enter" || e.nativeEvent.isComposing || !(el instanceof HTMLInputElement)) return;
+    if (el.type === "radio") return e.preventDefault(); // escolher Pix ou cartão pelo teclado não é tocar em pagar
+    if (!el.classList.contains("field")) return;
     e.preventDefault();
     const fields = [...(el.closest("section")?.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".field") ?? [])].filter((f) => !f.disabled);
     const next = el.id === "document" ? undefined : fields[fields.indexOf(el) + 1];
@@ -880,7 +963,15 @@ export function CheckoutForm({
   }
 
   const primaryButton = "font-wide flex h-14 w-full items-center justify-center bg-btn text-sm font-bold tracking-[0.18em] text-btn-ink uppercase transition hover:opacity-90 disabled:opacity-50";
-  const priceNow = formatBRL(p.hasPix ? pixTotal : total);
+  // Preço à vista na tela: o da forma escolhida (Pix na loja) ou o do Pix, que a InfinitePay também cobra com desconto.
+  const inPix = pixInStore ? method === "pix" : p.hasPix;
+  const priceNow = formatBRL(inPix ? pixTotal : total);
+  const priceNote = inPix ? "no Pix" : pixInStore ? "no cartão" : "";
+  const payShort = !pixInStore ? "Ir para o pagamento" : method === "pix" ? "Pagar com Pix" : "Pagar com cartão";
+  const busyLabel = pixInStore && method === "pix" && !detour ? "Gerando o código Pix…" : "Abrindo pagamento…";
+  const addressReady = STEP_FIELDS[2].every((k) => !localErrors[k]);
+  /** O botão da própria etapa está à vista, ou o teclado está aberto: a barra fixa sai do caminho. */
+  const hideBar = (mainButtonVisible && (step === 1 || showAddress)) || typing;
 
   return (
     <form
@@ -911,7 +1002,7 @@ export function CheckoutForm({
               </span>
               <span className="text-right leading-tight">
                 <strong className="text-[17px]">{priceNow}</strong>
-                {p.hasPix && <span className="block text-[13px] text-emerald-800">no Pix</span>}
+                {priceNote && <span className={cn("block text-[13px]", inPix ? "text-emerald-800" : "text-neutral-600")}>{priceNote}</span>}
               </span>
             </summary>
             <ul className="divide-y border-t px-4">
@@ -926,7 +1017,7 @@ export function CheckoutForm({
                       {l.quantity}× {l.title}
                     </span>
                     <span className="text-[13px] text-neutral-600">{l.variantLabel}</span>
-                    {isSaleSlug(l.slug) && <span className="block text-[12px] font-semibold text-brand">{SALE_NOTE}</span>}
+                    <SaleNote slug={l.slug} className="text-[12px]" />
                   </span>
                   <span>{formatBRL(l.unitPriceCents * l.quantity)}</span>
                 </li>
@@ -988,7 +1079,7 @@ export function CheckoutForm({
                 checkOnBlur("name")();
                 saveLead();
               } })}
-              {input("phone", "Celular com WhatsApp", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true, placeholder: "(11) 99999-9999" }, { hint: "Para o código do Pix e o aviso da entrega." })}
+              {input("phone", "Celular com WhatsApp", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true, placeholder: "(11) 99999-9999" }, { hint: pixInStore ? "Para o aviso da entrega." : "Para o código do Pix e o aviso da entrega." })}
               </>
               )}
               <button ref={mainButtonRef} type="button" onClick={continueToDelivery} className={primaryButton}>
@@ -1088,157 +1179,207 @@ export function CheckoutForm({
                   )}
                 </>
               )}
-              {cepDigits.length === 8 &&
-                (quoteState.loading ? (
-                  <p className="text-[15px] text-neutral-600">Calculando o frete…</p>
-                ) : quoteState.error ? (
-                  <p className="text-[15px] text-red-700">{quoteState.error}</p>
-                ) : quote ? (
-                  <p className="flex items-center gap-2 border border-emerald-300 bg-emerald-50 px-4 py-3 text-[15px] text-emerald-900">
-                    <span className="text-emerald-700">{check}</span>
-                    <span>
-                      <strong>{shippingLabel}</strong>
-                      {deliveryLine && <> · {deliveryLine}</>}
-                    </span>
-                  </p>
-                ) : null)}
               {cepDigits.length !== 8 && freeShipping && (
                 <p className="text-[15px] text-neutral-700">
-                  <strong>Frete grátis para todo o Brasil.</strong> Digite o CEP para ver o endereço{delivery ? ` e o prazo (${delivery})` : ""}.
+                  <strong>Frete grátis para todo o Brasil</strong>
+                  {delivery ? `, chega em ${delivery}` : ""}.
                 </p>
               )}
-              <RecessNote className="text-[15px] leading-snug" />
-              {/* Pagamento junto com a entrega: sem mais uma tela antes da InfinitePay, só o preço e o que tocar lá. */}
-              <div className="border-t border-neutral-200 pt-4">
-                {p.hasPix ? (
-                  <div className="flex items-baseline justify-between gap-3 border-2 border-emerald-600 bg-emerald-50 px-4 py-3 text-emerald-950">
-                    <span className="text-[15px] font-semibold">
-                      Total no Pix
-                      <span className="block text-[13px] font-normal">{pricing.pixDiscountPercent}% OFF no Pix</span>
-                    </span>
-                    <span className="text-[26px] leading-tight font-extrabold tabular-nums">{formatBRL(pixTotal)}</span>
-                  </div>
-                ) : (
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-[17px] font-bold">Total</span>
-                    <span className="text-[24px] font-extrabold tabular-nums">{formatBRL(total)}</span>
-                  </div>
-                )}
-                <p className="mt-2 text-[15px] text-neutral-700">
-                  {p.hasPix ? <>ou {formatBRL(total)} no cartão</> : "No cartão de crédito"}
-                  {cardInstallments && <>, {cardInstallments}</>}
-                  {q.bundleCents > 0 && promo?.bundle && <> · já com {q.bundle.percent}% OFF do {promo.label}</>}
-                </p>
-                {/* A tela da InfinitePay não muda (não dá para abrir já no Pix): a pessoa chega lá sabendo o que tocar. */}
-                <p className="mt-2 text-[15px] text-neutral-700">
-                  {p.hasPix ? (
-                    <>
-                      Na próxima tela, toque em <strong>Pix</strong> para pagar <strong>{formatBRL(pixTotal)}</strong>.
-                    </>
-                  ) : (
-                    <>Na próxima tela, escolha como pagar e confirme.</>
-                  )}
-                </p>
-                {/* Marca oficial do Apple Pay (developer.apple.com/apple-pay/marketing), sem alterar: quem usa reconhece de longe. */}
-                <p className="mt-2 flex items-center gap-2 text-[15px] text-neutral-700">
-                  Também aceita
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/pagamentos/apple-pay-mark.svg" alt="Apple Pay" width={36} height={23} className="h-[23px] w-auto" />
-                  e cartão
-                </p>
-                {/* Cupom recolhido: campo sempre aberto convida a sair para procurar código. */}
-                <div className="mt-3">
-                  {coupon ? (
-                    <div>
-                      <div className="flex items-center justify-between border border-emerald-300 bg-emerald-50 px-3 py-2 text-[15px]">
-                        <span>
-                          Cupom <strong>{coupon.code}</strong> aplicado
-                        </span>
-                        <button type="button" onClick={() => setCoupon(null)} className="h-11 px-1 text-[15px] underline">
-                          Remover
-                        </button>
+              {showAddress && (
+                <>
+                  {/* Entrega em um aviso só: frete, prazo e, na pausa de fim de ano, de quando ele conta. */}
+                  {quoteState.loading ? (
+                    <p className="text-[15px] text-neutral-600">Calculando o frete…</p>
+                  ) : quoteState.error ? (
+                    <p className="text-[15px] text-red-700">{quoteState.error}</p>
+                  ) : quote ? (
+                    <div className="flex items-start gap-2 border border-emerald-300 bg-emerald-50 px-3 py-2.5 text-[15px] leading-snug text-emerald-900 sm:px-4">
+                      <span className="mt-0.5 text-emerald-700">{check}</span>
+                      <div>
+                        <p>
+                          <strong>{shippingLabel}</strong>
+                          {deliveryLine && <> · {deliveryLine}</>}
+                        </p>
+                        <RecessNote short className="text-[13px] text-emerald-900!" />
                       </div>
-                      {q.stackLimit && (
-                        <p className="mt-1.5 text-[14px] text-neutral-600">
-                          O cupom {coupon.code} vale para até 2 camisetas. Com 3 ou mais você já tem a faixa da promoção e a ecobag.
-                        </p>
-                      )}
-                      {promo && q.couponDropped && (
-                        <p className="mt-1.5 text-[14px] text-neutral-600">
-                          Você já tem o {promo.label}. O cupom não soma: vale o maior desconto ({promo.label}).
-                        </p>
-                      )}
-                      {promo && q.bundleDropped && (
-                        <p className="mt-1.5 text-[14px] text-neutral-600">
-                          O {promo.label} não soma com cupom: vale o maior desconto (cupom {coupon.code}).
-                        </p>
-                      )}
                     </div>
-                  ) : couponOpen ? (
-                    <div>
-                      <label htmlFor="coupon" className="label">
-                        Cupom de desconto
-                      </label>
-                      <div className="flex">
-                        <input
-                          id="coupon"
-                          value={couponInput}
-                          onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter") {
-                              e.preventDefault();
-                              void applyCoupon();
-                            }
-                          }}
-                          autoComplete="off"
-                          autoCapitalize="characters"
-                          autoCorrect="off"
-                          spellCheck={false}
-                          enterKeyHint="go"
-                          className="h-12 w-0 min-w-0 flex-1 border border-neutral-300 px-3 text-base uppercase outline-none focus:border-black"
-                        />
-                        <button type="button" onClick={applyCoupon} className="h-12 bg-neutral-900 px-4 text-xs font-bold tracking-wider text-white uppercase">
-                          Aplicar
-                        </button>
-                      </div>
-                      {couponError && <p className="mt-1 text-[15px] text-red-700">{couponError}</p>}
-                    </div>
-                  ) : (
-                    <button type="button" onClick={() => setCouponOpen(true)} className="h-11 text-[15px] underline underline-offset-4">
-                      Tem cupom de desconto?
-                    </button>
-                  )}
-                </div>
+                  ) : null}
 
-                {testMode && (
-                  <p className="mt-3 border border-amber-300 bg-amber-50 p-2 text-[14px] text-amber-900">
-                    Modo de teste: a InfinitePay ainda não está configurada. O pagamento será simulado.
-                  </p>
-                )}
-                {failure && <SubmitFailure ref={failureRef} failure={failure} waHref={waHref} busy={submitting} onRetry={() => void (failure.kind === "link" && linkToken.current ? retryLink(linkToken.current) : send())} />}
-                <p className="mt-4 text-[15px] text-neutral-700">O pagamento abre na página segura da InfinitePay (Pix ou cartão).</p>
-                <p className="mt-1 text-[14px] text-neutral-600">No Pix, a InfinitePay manda um código no seu WhatsApp para confirmar. Deixe o celular por perto.</p>
-                <button ref={mainButtonRef} type="submit" disabled={submitting || !hydrated || !lines.length} className={cn(primaryButton, "mt-3")}>
-                  {submitting ? "Abrindo pagamento…" : "Ir para o pagamento"}
-                </button>
-                {submitting && slowNotice && (
-                  <p role="status" className="mt-2 text-center text-[15px] font-medium text-neutral-800">
-                    Está demorando um pouco mais. Aguarde só mais um instante.
-                  </p>
-                )}
-                <TrustSeals freeShipping={freeShipping} freeShippingFromCents={pricing.freeShippingThresholdCents} className="mt-3 text-[13px]!" />
-                <p className="mt-3 text-center text-[13px] text-neutral-600">
-                  Ao finalizar você concorda com nossos{" "}
-                  <Link href="/p/termos-de-uso" className="underline">
-                    termos
-                  </Link>{" "}
-                  e a{" "}
-                  <Link href="/p/trocas-e-devolucoes" className="underline">
-                    política de trocas
-                  </Link>
-                  .
-                </p>
-              </div>
+                  {/* Pagamento junto com a entrega, com o botão logo abaixo: a escolha, o valor e mais nada no caminho. */}
+                  <div className="border-t border-neutral-200 pt-4">
+                    {pixInStore ? (
+                      <fieldset>
+                        <legend className="font-wide text-[15px] font-bold tracking-[0.12em] uppercase">Como você quer pagar?</legend>
+                        {q.bundleCents > 0 && promo?.bundle && (
+                          <p className="mt-1 text-[14px] text-neutral-700">
+                            Valores já com {q.bundle.percent}% OFF do {promo.label}.
+                          </p>
+                        )}
+                        <div className="mt-3 space-y-2">
+                          <PayOption
+                            value="pix"
+                            checked={method === "pix"}
+                            onSelect={() => setMethod("pix")}
+                            title="Pix"
+                            tag={p.hasPix ? `${pricing.pixDiscountPercent}% OFF` : undefined}
+                            detail="Aprovação na hora"
+                            cents={pixTotal}
+                          />
+                          <PayOption
+                            value="card"
+                            checked={method === "card"}
+                            onSelect={() => setMethod("card")}
+                            title={
+                              <span className="flex items-center gap-1.5">
+                                Cartão ou
+                                {/* Marca oficial do Apple Pay (developer.apple.com/apple-pay/marketing), sem alterar: quem usa reconhece de longe. */}
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src="/pagamentos/apple-pay-mark.svg" alt="Apple Pay" width={36} height={23} className="h-[21px] w-auto" />
+                              </span>
+                            }
+                            detail={p.installments > 1 ? `${p.installments}x de ${formatBRL(Math.ceil(total / p.installments))} sem juros` : "À vista"}
+                            cents={total}
+                          />
+                        </div>
+                      </fieldset>
+                    ) : (
+                      <>
+                        {p.hasPix ? (
+                          <div className="flex items-baseline justify-between gap-3 border-2 border-emerald-600 bg-emerald-50 px-4 py-3 text-emerald-950">
+                            <span className="text-[15px] font-semibold">
+                              Total no Pix
+                              <span className="block text-[13px] font-normal">{pricing.pixDiscountPercent}% OFF no Pix</span>
+                            </span>
+                            <span className="text-[26px] leading-tight font-extrabold tabular-nums">{formatBRL(pixTotal)}</span>
+                          </div>
+                        ) : (
+                          <div className="flex items-baseline justify-between">
+                            <span className="text-[17px] font-bold">Total</span>
+                            <span className="text-[24px] font-extrabold tabular-nums">{formatBRL(total)}</span>
+                          </div>
+                        )}
+                        <p className="mt-2 text-[15px] text-neutral-700">
+                          {p.hasPix ? <>ou {formatBRL(total)} no cartão ou Apple Pay</> : "No cartão ou Apple Pay"}
+                          {cardInstallments && <>, {cardInstallments}</>}
+                          {q.bundleCents > 0 && promo?.bundle && <> · já com {q.bundle.percent}% OFF do {promo.label}</>}
+                        </p>
+                      </>
+                    )}
+
+                    {testMode && (
+                      <p className="mt-3 border border-amber-300 bg-amber-50 p-2 text-[14px] text-amber-900">
+                        Modo de teste: a InfinitePay ainda não está configurada. O pagamento será simulado.
+                      </p>
+                    )}
+                    {detour && (
+                      <p role="status" className="mt-4 border-l-4 border-sky-700 bg-sky-50 px-3 py-3 text-[15px] leading-snug text-sky-950">
+                        {FAILURE_TEXT.detour}
+                      </p>
+                    )}
+                    {failure && <SubmitFailure ref={failureRef} failure={failure} waHref={waHref} busy={submitting} onRetry={() => void send()} />}
+                    {!pixInStore && !testMode && (
+                      <p className="mt-3 text-[15px] leading-snug text-neutral-700">
+                        Você paga na página segura da InfinitePay.{p.hasPix && " No Pix, ela manda um código no seu WhatsApp para confirmar."}
+                      </p>
+                    )}
+                    <button
+                      ref={mainButtonRef}
+                      type="submit"
+                      disabled={submitting || !hydrated || !lines.length}
+                      className={cn(primaryButton, "mt-4", pixInStore && "px-2 text-[14px]! tracking-[0.08em]!")}
+                    >
+                      {submitting ? busyLabel : pixInStore ? `${payShort} · ${priceNow}` : payShort}
+                    </button>
+                    {submitting && slowNotice && (
+                      <p role="status" className="mt-2 text-center text-[15px] font-medium text-neutral-800">
+                        Está demorando um pouco mais. Aguarde só mais um instante.
+                      </p>
+                    )}
+                    {pixInStore && !(submitting && slowNotice) && (
+                      <p className="mt-2 text-center text-[14px] text-neutral-600">
+                        {method === "pix" ? "O código aparece na próxima tela, para colar no app do seu banco." : "Abre a página segura da InfinitePay."}
+                      </p>
+                    )}
+
+                    {/* Cupom recolhido e depois do botão: campo sempre aberto convida a sair para procurar código. */}
+                    <div className="mt-2">
+                      {coupon ? (
+                        <div className="mt-3">
+                          <div className="flex items-center justify-between border border-emerald-300 bg-emerald-50 px-3 py-2 text-[15px]">
+                            <span>
+                              Cupom <strong>{coupon.code}</strong> aplicado
+                            </span>
+                            <button type="button" onClick={() => setCoupon(null)} className="h-11 px-1 text-[15px] underline">
+                              Remover
+                            </button>
+                          </div>
+                          {q.stackLimit && (
+                            <p className="mt-1.5 text-[14px] text-neutral-600">
+                              O cupom {coupon.code} vale para até 2 camisetas. Com 3 ou mais você já tem a faixa da promoção e a ecobag.
+                            </p>
+                          )}
+                          {promo && q.couponDropped && (
+                            <p className="mt-1.5 text-[14px] text-neutral-600">
+                              Você já tem o {promo.label}. O cupom não soma: vale o maior desconto ({promo.label}).
+                            </p>
+                          )}
+                          {promo && q.bundleDropped && (
+                            <p className="mt-1.5 text-[14px] text-neutral-600">
+                              O {promo.label} não soma com cupom: vale o maior desconto (cupom {coupon.code}).
+                            </p>
+                          )}
+                        </div>
+                      ) : couponOpen ? (
+                        <div className="mt-3">
+                          <label htmlFor="coupon" className="label">
+                            Cupom de desconto
+                          </label>
+                          <div className="flex">
+                            <input
+                              id="coupon"
+                              value={couponInput}
+                              onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") {
+                                  e.preventDefault();
+                                  void applyCoupon();
+                                }
+                              }}
+                              autoComplete="off"
+                              autoCapitalize="characters"
+                              autoCorrect="off"
+                              spellCheck={false}
+                              enterKeyHint="go"
+                              className="h-12 w-0 min-w-0 flex-1 border border-neutral-300 px-3 text-base uppercase outline-none focus:border-black"
+                            />
+                            <button type="button" onClick={applyCoupon} className="h-12 bg-neutral-900 px-4 text-xs font-bold tracking-wider text-white uppercase">
+                              Aplicar
+                            </button>
+                          </div>
+                          {couponError && <p className="mt-1 text-[15px] text-red-700">{couponError}</p>}
+                        </div>
+                      ) : (
+                        <button type="button" onClick={() => setCouponOpen(true)} className="mx-auto block h-11 text-[15px] underline underline-offset-4">
+                          Tem cupom de desconto?
+                        </button>
+                      )}
+                    </div>
+
+                    <TrustSeals freeShipping={freeShipping} freeShippingFromCents={pricing.freeShippingThresholdCents} className="mt-3 text-[13px]!" />
+                    <p className="mt-3 text-center text-[13px] text-neutral-600">
+                      Ao finalizar você concorda com nossos{" "}
+                      <Link href="/p/termos-de-uso" className="underline">
+                        termos
+                      </Link>{" "}
+                      e a{" "}
+                      <Link href="/p/trocas-e-devolucoes" className="underline">
+                        política de trocas
+                      </Link>
+                      .
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
           ) : null}
         </section>
@@ -1282,7 +1423,7 @@ export function CheckoutForm({
                 <div className="min-w-0 flex-1 text-sm">
                   <p className="truncate font-medium">{l.title}</p>
                   <p className="text-xs text-neutral-500">{l.variantLabel}</p>
-                  {isSaleSlug(l.slug) && <p className="mt-0.5 text-[11px] font-semibold text-brand">{SALE_NOTE}</p>}
+                  <SaleNote slug={l.slug} className="mt-0.5 text-[11px]" />
                 </div>
                 <p className="text-sm font-medium">{formatBRL(l.unitPriceCents * l.quantity)}</p>
               </li>
@@ -1329,21 +1470,21 @@ export function CheckoutForm({
         <div
           className={cn(
             "fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] transition-transform lg:hidden",
-            (mainButtonVisible || typing) && "pointer-events-none translate-y-full",
+            hideBar && "pointer-events-none translate-y-full",
           )}
-          aria-hidden={mainButtonVisible || typing}
+          aria-hidden={hideBar}
         >
           <div className="flex items-center gap-3">
             <p className="min-w-0 flex-1 leading-tight whitespace-nowrap">
               <strong className="block text-[17px]">{priceNow}</strong>
-              {p.hasPix && <span className="block text-[13px] font-semibold text-emerald-800">no Pix</span>}
+              {priceNote && <span className={cn("block text-[13px] font-semibold", inPix ? "text-emerald-800" : "text-neutral-600")}>{priceNote}</span>}
             </p>
             {step === 2 ? (
-              <button type="submit" tabIndex={mainButtonVisible || typing ? -1 : 0} disabled={submitting || !hydrated || !lines.length} className="font-wide h-12 shrink-0 bg-btn px-4 text-[12px] font-bold tracking-[0.1em] text-btn-ink uppercase disabled:opacity-50">
-                {submitting ? "Abrindo…" : "Ir para o pagamento"}
+              <button type="submit" tabIndex={hideBar ? -1 : 0} disabled={submitting || !hydrated || !lines.length} className="font-wide h-12 shrink-0 bg-btn px-4 text-[12px] font-bold tracking-[0.1em] text-btn-ink uppercase disabled:opacity-50">
+                {submitting ? "Abrindo…" : addressReady ? payShort : "Continuar"}
               </button>
             ) : (
-              <button type="button" tabIndex={mainButtonVisible || typing ? -1 : 0} onClick={continueToDelivery} className="font-wide h-12 shrink-0 bg-btn px-6 text-[12px] font-bold tracking-[0.1em] text-btn-ink uppercase">
+              <button type="button" tabIndex={hideBar ? -1 : 0} onClick={continueToDelivery} className="font-wide h-12 shrink-0 bg-btn px-6 text-[12px] font-bold tracking-[0.1em] text-btn-ink uppercase">
                 Continuar
               </button>
             )}

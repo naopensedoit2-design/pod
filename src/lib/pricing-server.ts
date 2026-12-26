@@ -1,6 +1,6 @@
 import "server-only";
 import { installmentsFor, type PricingConfig } from "@/components/store/pricing";
-import { effectivePixDiscount, isPixDiscountEnabled } from "./infinitepay";
+import { effectivePixDiscount, isPixDiscountEnabled, isPixInStore } from "./infinitepay";
 import type { StoreSettings } from "./settings-schema";
 
 /** Config de preço para a vitrine. O Pix da promoção em vigor entra no navegador (usePricing) e no servidor (pixPercentFor). */
@@ -13,6 +13,7 @@ export function getPricing(settings: StoreSettings): PricingConfig {
   return {
     pixDiscountPercent: effectivePixDiscount(settings),
     pixEnabled: isPixDiscountEnabled(settings),
+    pixInStore: isPixInStore(settings),
     installmentsNoInterest: settings.sales.installmentsNoInterest,
     installmentsNoInterestHigh: settings.sales.installmentsNoInterestHigh,
     installmentsHighFromCents: settings.sales.installmentsHighFromCents,

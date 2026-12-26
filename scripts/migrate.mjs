@@ -862,6 +862,30 @@ async function reportCaixaEmail() {
   console.log(`[caixa-email] ${de}: ${soEnvio ? "só envia. Falta trocar a permissão dela para Full access em resend.com/api-keys" : `a Resend recusou (HTTP ${r.status}${j?.name ? `, ${j.name}` : ""})`}`);
 }
 
+/**
+ * Pix na loja (Mercado Pago): a chave que está na Vercel vale e a conta recebe Pix? E o que aconteceu com os códigos gerados
+ * nos últimos 30 dias. Dá para saber pelo log, sem abrir o painel. Só lê, com limite de tempo, e não escreve a chave nem dado
+ * de cliente.
+ */
+async function reportMercadoPago(sql) {
+  const chave = (process.env.MERCADOPAGO_ACCESS_TOKEN || "").trim();
+  if (!chave) return console.log("[mercadopago] sem chave neste ambiente: o Pix segue pela InfinitePay");
+  const base = (process.env.VERCEL_ENV !== "production" && process.env.MERCADOPAGO_API_URL) || "https://api.mercadopago.com";
+  const avisos = process.env.MERCADOPAGO_WEBHOOK_SECRET ? "com assinatura" : "sem assinatura (opcional)";
+  try {
+    const r = await fetch(`${base.replace(/\/$/, "")}/v1/payment_methods`, { headers: { Authorization: `Bearer ${chave}` }, redirect: "error", signal: AbortSignal.timeout(8_000) });
+    const j = await r.json().catch(() => null);
+    const pix = Array.isArray(j) ? j.find((m) => m?.id === "pix") : null;
+    if (!r.ok) console.log(`[mercadopago] chave RECUSADA (HTTP ${r.status}): o Pix cai na InfinitePay até trocar MERCADOPAGO_ACCESS_TOKEN na Vercel`);
+    else console.log(`[mercadopago] chave aceita · Pix ${pix ? (pix.status === "active" ? "liberado" : `com situação "${pix.status}"`) : "NÃO aparece na lista da conta"} · avisos ${avisos}`);
+  } catch (err) {
+    console.log(`[mercadopago] sem resposta (${err?.name ?? "erro"}): a chave não foi conferida nesta publicação`);
+  }
+  const rows = await sql`select status, count(*)::int as n from pix_charges where created_at > now() - interval '30 days' group by status order by n desc`;
+  const nome = { creating: "sem resposta", pending: "esperando", paid: "pagos", expired: "venceram", canceled: "cancelados", failed: "falharam", refunded: "devolvidos" };
+  console.log(`[pix] códigos em 30 dias: ${rows.map((x) => `${x.n} ${nome[x.status] ?? x.status}`).join(" · ") || "nenhum"}`);
+}
+
 /** Gasto real de anúncio da LENTO por dia (Meta, só campanhas "LENTO": a conta também tem a ECL, de outro negócio).
  *  Conferido na Meta em 08/12/2026: 02/12 40,39 · 03/12 44,52 · 04/12 31,33 · 05/12 1,80 = R$ 118,04.
  *  Recibos de pagamento e Pix de saldo da Meta não são custo da LENTO (misturam a ECL; Pix é crédito). */
@@ -2181,6 +2205,65 @@ async function applyLancamentosC16(sql) {
   });
 }
 
+/**
+ * Linha 300G e lançamentos de janeiro (dono, 26/12/2026: "Aprovei a linha 300G e o lançamento"). Na publicação: a E01 e a
+ * E03 de 300 g trocam "Heavy" por "300G" no nome (endereço, SKU e cadastro na YouDraw, onde a base segue "Texture", ficam
+ * iguais) e os 3 produtos novos (src/data/c17-produtos.json) entram como RASCUNHO, com as fotos c17-v1. Quem põe no ar e muda
+ * preço, cada um na sua data, é src/lib/programacao.ts. Uma vez.
+ */
+async function applyLinha300g(sql) {
+  const id = "product:linha-300g:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const prods = JSON.parse(readFileSync(new URL("../src/data/c17-produtos.json", import.meta.url), "utf8"));
+  const photos = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"));
+  await sql.begin(async (tx) => {
+    for (const slug of ["camiseta-e01-social-club-oversized-texture", "camiseta-e03-nothing-to-prove-oversized-texture"]) {
+      const [p] = await tx`update products set title = replace(title, '— Heavy', '— 300G'), updated_at = now() where slug = ${slug} returning id, title`;
+      if (!p) continue;
+      await tx`update product_images set alt = replace(alt, 'Oversized Texture', '300G') where product_id = ${p.id}`;
+      console.log(`[migrate] linha 300G: /produto/${slug} agora se chama "${p.title}".`);
+    }
+    const cat = await findTshirtCategoryId(tx);
+    for (const p of prods) {
+      const [exists] = await tx`select id from products where yd_product_id = ${p.yd} or slug = ${p.slug} limit 1`;
+      if (exists) {
+        console.warn(`[migrate] linha 300G: ${p.key} já existe na loja; não mexi.`);
+        continue;
+      }
+      const [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                              values (${p.title}, ${p.slug}, ${p.desc}, ${cat}, 'draft', ${p.price}, null, true, ${p.yd}, now(), 'Cor', 'Tamanho') returning id`;
+      for (const [i, [color, hex, size, sku, cost]] of p.rows.entries()) {
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      }
+      const ph = photos[p.yd];
+      for (const [i, img] of ph.images.entries()) {
+        await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt}, ${img.color}, ${i})`;
+      }
+      await tx`insert into data_patches (id) values (${`product-photos:${p.yd}:${ph.version}`}), (${"price:10990:" + prod.id}) on conflict do nothing`;
+      console.log(`[migrate] linha 300G: rascunho /produto/${p.slug} (${p.rows.length} variações, R$ ${(p.price / 100).toFixed(2)}, ${ph.images.length} fotos).`);
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
+/**
+ * Tamanho G3 da linha 300G: a YouDraw está sem estoque em todas as cores (conferido em 26/12/2026) e a loja vendia mesmo
+ * assim. Fica "esgotado" na E01 e na E03 até o fornecedor repor: para voltar, limpar o estoque da variação no painel. Uma vez.
+ */
+async function applyG3Esgotado300g(sql) {
+  const id = "stock:300g-g3-esgotado:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  await sql.begin(async (tx) => {
+    const n = await tx`update variants set stock = 0 where option2 = 'G3' and stock is null and product_id in
+                       (select id from products where slug in ('camiseta-e01-social-club-oversized-texture', 'camiseta-e03-nothing-to-prove-oversized-texture')) returning id`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] linha 300G: ${n.length} variações G3 marcadas como esgotadas (sem estoque na YouDraw).`);
+  });
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -2232,6 +2315,8 @@ try {
   await safeStep("dopamine-off-white-v2", () => applyDopamineOffWhiteV2(sql));
   await safeStep("clubs-c12", () => applyClubsC12(sql));
   await safeStep("lancamentos-c16", () => applyLancamentosC16(sql));
+  await safeStep("linha-300g", () => applyLinha300g(sql));
+  await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
   await applyProductPhotos(sql);
@@ -2283,6 +2368,7 @@ try {
   await safeStep("resultado", () => reportResultado(sql));
   await safeStep("anuncios-agora", () => reportAnuncios(sql));
   await safeStep("caixa-email", () => reportCaixaEmail());
+  await safeStep("mercadopago", () => reportMercadoPago(sql));
 } catch (err) {
   console.error("[migrate] falhou:", err);
   process.exitCode = 1;

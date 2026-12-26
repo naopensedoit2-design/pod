@@ -14,7 +14,7 @@ export const SALE_SLUGS: readonly string[] = ["moletom-e07-chess-dept-careca", "
 
 export const SALE_LABEL = "Sale";
 
-/** Aviso curto na linha do carrinho e do checkout. */
+/** Aviso curto na página da peça, na sacola e no checkout. Mostrar pelo SaleNote, que some quando não há desconto. */
 export const SALE_NOTE = "Item SALE: fora do desconto progressivo";
 
 export function isSaleSlug(slug: string | null | undefined): boolean {

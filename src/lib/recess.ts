@@ -7,6 +7,8 @@ const RECESS_NOTICE_START = Date.parse("2026-12-23T00:00:00-03:00");
 
 /** Produto, sacola e checkout. */
 export const RECESS_TEXT_STORE = "Pausa de fim de ano de 24/12 a 04/01. Pode comprar normalmente: o prazo de entrega conta a partir de 05/01.";
+/** Fim do checkout, junto do prazo: a mesma informação em uma linha. */
+export const RECESS_TEXT_SHORT = "Pausa de fim de ano: o prazo conta a partir de 05/01.";
 /** Página do pedido e e-mails (a pessoa já comprou). */
 export const RECESS_TEXT_ORDER = "Pausa de fim de ano de 24/12 a 04/01. O prazo de entrega conta a partir de 05/01.";
 

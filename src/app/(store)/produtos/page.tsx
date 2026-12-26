@@ -6,6 +6,8 @@ import { getCategories, listProducts } from "@/lib/catalog";
 import { listingOrder } from "@/lib/listing-order";
 import { getSettings } from "@/lib/settings";
 import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
+import { LINHA_300G_PATH } from "@/lib/lancamentos";
+import { isLinha300gLive } from "@/lib/promo-server";
 import { getPricing } from "@/lib/pricing-server";
 import bannerAvif from "@/data/banner-avif.json";
 
@@ -45,15 +47,17 @@ async function Results({ searchParams }: { searchParams: PageProps<"/produtos">[
   const categoria = get("categoria");
   const sort = get("ordem") ?? (novidades ? "novidades" : undefined);
 
-  const [settings, products, categories] = await Promise.all([
+  const [settings, products, categories, linha300g] = await Promise.all([
     getSettings(),
     sale ? listProducts({ slugs: [...SALE_SLUGS], sort }) : listProducts({ q, novidades, sort, category: categoria }),
     getCategories(),
+    isLinha300gLive(),
   ]);
   const title = q ? `Busca: “${q}”` : sale ? SALE_LABEL : novidades ? settings.home.newArrivalsTitle : "Ver tudo";
   const chips = [
     { label: "Tudo", href: "/produtos", active: !sale && !novidades && !categoria && !q },
     { label: "Lançamentos", href: "/produtos?novidades=1", active: novidades },
+    ...(linha300g ? [{ label: "300G", href: LINHA_300G_PATH, active: false }] : []),
     { label: SALE_LABEL, href: "/produtos?sale=1", active: sale },
     ...categories.map((c) => ({ label: c.name, href: `/colecao/${c.slug}`, active: categoria === c.slug })),
   ];

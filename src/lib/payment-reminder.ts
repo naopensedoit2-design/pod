@@ -6,7 +6,8 @@ import { isEmailConfigured, sendEmail } from "@/lib/email";
 import { paymentReminder2Email, paymentReminderEmail } from "@/lib/email-templates";
 import { pixPrice } from "@/lib/format";
 import { addEvent } from "@/lib/fulfillment";
-import { isPixDiscountEnabled } from "@/lib/infinitepay";
+import { isPixDiscountEnabled, isPixInStore } from "@/lib/infinitepay";
+import { settleOrderPix } from "@/lib/pix-charges";
 import { promoAt, promoLastDay } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
 import { getSettingsFresh } from "@/lib/settings";
@@ -65,6 +66,7 @@ export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<
   let failed = 0;
   const settings = await getSettingsFresh();
   const phase = promoAt(promoNowServer());
+  const pixInStore = isPixInStore(settings);
   const record = async (order: Order, n: 1 | 2, r: { ok: boolean; provider: string; error?: string }) => {
     if (r.ok) {
       sent++;
@@ -95,15 +97,17 @@ export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<
   if (first.length) {
     const promo = phase ? { label: phase.label, pixPercent: phase.pixDiscountPercent, lastDay: promoLastDay(phase) } : null;
     for (const c of first) {
+      // Pix da loja: confere no Mercado Pago antes, para o lembrete nunca chegar a quem já pagou
+      if (await settleOrderPix(c.id, baseUrl)) continue;
       // marca antes de enviar: duas execuções ao mesmo tempo não mandam o lembrete duas vezes
       const [order] = await db
         .update(orders)
         .set({ paymentReminderAt: new Date() })
-        .where(and(eq(orders.id, c.id), isNull(orders.paymentReminderAt)))
+        .where(and(eq(orders.id, c.id), isNull(orders.paymentReminderAt), eq(orders.paymentStatus, "pending")))
         .returning();
       if (!order) continue;
       const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
-      const r = await sendEmail({ to: order.email, ...paymentReminderEmail(settings, baseUrl, order, items, promo), replyTo: settings.company.email || undefined });
+      const r = await sendEmail({ to: order.email, ...paymentReminderEmail(settings, baseUrl, order, items, promo, pixInStore), replyTo: settings.company.email || undefined });
       await record(order, 1, r);
     }
   }
@@ -131,15 +135,16 @@ export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<
   const fallbackPix = isPixDiscountEnabled(settings) ? (phase ? phase.pixDiscountPercent : settings.sales.pixDiscountPercent) : 0;
   for (const c of second) {
     if (!isReminder2Due(c, now)) continue;
+    if (await settleOrderPix(c.id, baseUrl)) continue;
     const [order] = await db
       .update(orders)
       .set({ paymentReminder2At: new Date() })
-      .where(and(eq(orders.id, c.id), isNull(orders.paymentReminder2At)))
+      .where(and(eq(orders.id, c.id), isNull(orders.paymentReminder2At), eq(orders.paymentStatus, "pending")))
       .returning();
     if (!order) continue;
     const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
     const pix = await pixOfOrder(order, fallbackPix);
-    const r = await sendEmail({ to: order.email, ...paymentReminder2Email(settings, baseUrl, order, items, pix), replyTo: settings.company.email || undefined });
+    const r = await sendEmail({ to: order.email, ...paymentReminder2Email(settings, baseUrl, order, items, pix, pixInStore), replyTo: settings.company.email || undefined });
     await record(order, 2, r);
   }
   return { sent, failed };

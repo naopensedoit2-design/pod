@@ -6,6 +6,8 @@ export type PricingConfig = {
   pixDiscountPercent: number;
   /** O desconto no Pix pode ser aplicado de verdade (API Key da InfinitePay ou modo de teste)? */
   pixEnabled: boolean;
+  /** Pix pago dentro da loja (Mercado Pago, src/lib/pix-charges.ts); o cartão segue na InfinitePay. */
+  pixInStore: boolean;
   installmentsNoInterest: number;
   /** Parcelas sem juros a partir de installmentsHighFromCents (pedido maior aguenta a taxa do 6x). */
   installmentsNoInterestHigh: number;
@@ -19,6 +21,10 @@ export function resolvePricing(cfg: PricingConfig, promo: Pick<PromoPhase, "pixD
   const pct = cfg.pixEnabled ? (promo ? promo.pixDiscountPercent : cfg.pixDiscountPercent) : 0;
   return pct === cfg.pixDiscountPercent ? cfg : { ...cfg, pixDiscountPercent: pct };
 }
+
+/** Quem processa o pagamento (rodapé e aba "Pagamento" do produto). */
+export const paymentCredit = (cfg: Pick<PricingConfig, "pixInStore">) =>
+  cfg.pixInStore ? "Pix processado pelo Mercado Pago e cartão pela InfinitePay, com segurança." : "Pagamentos processados com segurança pela InfinitePay.";
 
 /** Parcela mínima para exibir o parcelamento sem juros. */
 const MIN_INSTALLMENT_CENTS = 3000;
