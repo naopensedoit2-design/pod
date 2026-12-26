@@ -10,14 +10,19 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 > - **Posição do peito na base Texture/Heavy (base 81), padrão por produto (dono, 22/12):** a referência é a **E01 Social Club Heavy**, que o dono comprou e veio perfeita: peito em `x 0.5512, y 0.314, largura 0.0992` (fração da área frontal da base 81; ver `design/piloto/job-texture-4cores.json`). Todo produto novo nessa base usa a altura `y 0.314`, com o centro em `x ≈ 0.601`. Cada produto guarda a própria instrução, porque a projeção do mockup nem sempre acerta.
 > - **E03 Nothing to Prove Heavy:** hoje o peito está em `y 0.2307` (alto, colado na gola). O certo é `x 0.5589, y 0.314, largura 0.0839, altura 0.0505`: o mesmo tamanho e o mesmo centro, só mais baixo. O dono aprovou a correção em 22/12. A API da YouDraw não move a arte de um produto pronto, então corrigir é **criar o produto de novo na YouDraw**, o que gera SKUs novos (como no `design/peito-13cm`). Está aguardando o dono decidir isso, porque ele pediu para manter os SKUs.
 
-- **25/12, noite: e-mails dentro do painel, publicados com o "pode" do dono.**
+- **Ciclo de 26/12 (08:40): dentro do teto, sem venda nova. Quem chega ao checkout não conclui.**
+  - **Semana 24 a 30/12, às 08h41:** R$ 52,65 de R$ 180, 0 pedido pago. Saldo da conta antiga: R$ 96,57 na tela da Meta, que dão R$ 84,84 de anúncio, uns 3 dias (até 29/12). Mês: R$ 481,35 em 3 pedidos.
+  - **Desde 24/12 (Meta, em toques):** Frio R$ 23,81, 58 visitas, 5 toques em Comprar, 1 checkout; Duet R$ 28,54, 110 visitas, 8 toques, 2 checkouts. Nenhuma compra. Visita a R$ 0,31. As duas campanhas entregam todos os dias e nenhum anúncio foi reprovado.
+  - **Checkout:** depois do #1022 não entrou pedido novo. Duas pessoas deixaram o contato no checkout e não fecharam (25/12 à tarde e 26/12 de madrugada). O 1º lembrete já saiu para as duas; o 2º delas e o do #1022 saem sozinhos.
+- **25/12, noite: e-mails dentro do painel, publicados com o "pode" do dono e já em uso.**
   - **Pedido dele:** abrir e enviar e-mails de dentro do sistema, com as duas caixas da Resend (Contato e Admin), bonito e organizado.
   - **Como ficou:** menu **E-mails** no `/admin`, com o número de não lidas. Lê, responde, responde a todos, encaminha, escreve, anexa (até 4 MB), busca, arquiva e manda para o spam ou a lixeira (30 dias). O rascunho fica salvo no aparelho. Tudo ao vivo na Resend: nada é copiado para o banco.
   - **O que ajuda a vender:** quem escreveu e tem pedido ou carrinho parado aparece com o cartão do pedido e um botão que põe o link certo na resposta (pagar, rastrear ou voltar ao carrinho).
   - **Proteção:** o e-mail recebido é limpo e aberto num quadro isolado, imagem de fora só carrega com um toque, e remetente que não confere ganha aviso de golpe.
   - **Custo:** zero. O plano grátis da Resend dá 100 e-mails por dia e 3.000 por mês, somando enviados e recebidos.
   - **Painel:** a sessão é conferida na porta (`src/proxy.ts`) e em cada página. `npm run test:painel` confere.
-  - **Falta:** ler a linha `[caixa-email]` do log. Se a chave da loja só envia, o dono troca a permissão dela para "Full access" na Resend (passo em `EMAIL-DA-MARCA.md`). Depois, pôr o nome de remetente (hoje o cliente vê só o endereço) e testar com uma mensagem de verdade.
+  - **Fechado pelo dono na mesma noite:** trocou a permissão da chave na Resend, abriu as duas caixas pelo painel e pôs o nome de remetente (Contato sai como "LENTO"). Registro da Resend: mais de 120 chamadas do painel, todas certas.
+  - **Falta:** o primeiro envio de verdade pelo painel. Escrever e responder só foram testados com o servidor falso.
 - **25/12, tarde: ordem nova e cor certa no ar, remarketing pausado. O dono não quer mexer nas campanhas que rodam; o próximo passo é o pagamento.**
   - **Publicado às 17h10** (`93d89a7`, conferido no celular): quem vem do V6 vê primeiro as 6 camisetas do vídeo; as ecobags ficam no fim de "Ver tudo" para todos. Medir por 7 dias (E-04 do `CRESCIMENTO.md`).
   - **Remarketing | Catálogo pausado pelo dono às 17h07:** nunca teve exibição. Volta como segunda etapa quando houver uns 1.000 visitantes em 30 dias (hoje, uns 350 abriram produto desde 29/11). Não reativar sem "pode".
