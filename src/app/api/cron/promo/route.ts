@@ -17,6 +17,7 @@ export async function GET(req: Request) {
     return Response.json({ error: "não autorizado" }, { status: 401 });
   }
   revalidateTag("promo", { expire: 0 });
+  revalidateTag("products", { expire: 0 }); // rede de segurança: se um lançamento entrou e a vitrine não soube, acerta aqui
   const promo = promoAt(promoNowServer());
   const launches = await applyDueLaunches();
 
