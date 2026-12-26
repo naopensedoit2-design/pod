@@ -1,0 +1,320 @@
+{
+ "_doc": "Fotos da loja dos lançamentos de janeiro de 2027 (design/tools/photos.py). Posições medidas nos mockups da YouDraw em 26/12/2026. As artes em alta não ficam no repositório: baixar da YouDraw para design/c17-janeiro/artes/.",
+ "out": "out",
+ "items": [
+  {
+   "name": "ninguem-perguntou-o-pace-off-white-1-costas",
+   "side": "back",
+   "art": "artes/fck-costas-off.png",
+   "placement": {
+    "x": 0.326,
+    "y": 0.2418,
+    "width": 0.349,
+    "height": 0.4134
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Off White",
+   "dark": false,
+   "fringe": 3
+  },
+  {
+   "name": "ninguem-perguntou-o-pace-off-white-2-frente",
+   "side": "front",
+   "art": "artes/fck-peito-off.png",
+   "placement": {
+    "x": 0.576,
+    "y": 0.3136,
+    "width": 0.05,
+    "height": 0.0718
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Off White",
+   "dark": false,
+   "fringe": 3
+  },
+  {
+   "name": "ninguem-perguntou-o-pace-off-white-3-detalhe-costas",
+   "side": "back",
+   "art": "artes/fck-costas-off.png",
+   "placement": {
+    "x": 0.326,
+    "y": 0.2418,
+    "width": 0.349,
+    "height": 0.4134
+   },
+   "kind": "detail",
+   "base": "81",
+   "color": "Off White",
+   "dark": false,
+   "fill": 0.62,
+   "fringe": 3
+  },
+  {
+   "name": "ninguem-perguntou-o-pace-off-white-4-detalhe-frente",
+   "side": "front",
+   "art": "artes/fck-peito-off.png",
+   "placement": {
+    "x": 0.576,
+    "y": 0.3136,
+    "width": 0.05,
+    "height": 0.0718
+   },
+   "kind": "detail",
+   "base": "81",
+   "color": "Off White",
+   "dark": false,
+   "fill": 0.36,
+   "fringe": 3
+  },
+  {
+   "name": "ninguem-perguntou-o-pace-azul-mediterraneo-1-costas",
+   "side": "back",
+   "art": "artes/fck-costas-azul.png",
+   "placement": {
+    "x": 0.326,
+    "y": 0.2418,
+    "width": 0.349,
+    "height": 0.4134
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "dark": true
+  },
+  {
+   "name": "ninguem-perguntou-o-pace-azul-mediterraneo-2-frente",
+   "side": "front",
+   "art": "artes/fck-peito-azul.png",
+   "placement": {
+    "x": 0.576,
+    "y": 0.3136,
+    "width": 0.05,
+    "height": 0.0718
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "dark": true
+  },
+  {
+   "name": "ninguem-perguntou-o-pace-azul-mediterraneo-3-detalhe-costas",
+   "side": "back",
+   "art": "artes/fck-costas-azul.png",
+   "placement": {
+    "x": 0.326,
+    "y": 0.2418,
+    "width": 0.349,
+    "height": 0.4134
+   },
+   "kind": "detail",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "ninguem-perguntou-o-pace-azul-mediterraneo-4-detalhe-frente",
+   "side": "front",
+   "art": "artes/fck-peito-azul.png",
+   "placement": {
+    "x": 0.576,
+    "y": 0.3136,
+    "width": 0.05,
+    "height": 0.0718
+   },
+   "kind": "detail",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "dark": true,
+   "fill": 0.36
+  },
+  {
+   "name": "lucky-azul-mediterraneo-1-costas",
+   "side": "back",
+   "art": "artes/lucky-costas.png",
+   "placement": {
+    "x": 0.324,
+    "y": 0.2417,
+    "width": 0.352,
+    "height": 0.3985
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "dark": true
+  },
+  {
+   "name": "lucky-azul-mediterraneo-2-frente",
+   "side": "front",
+   "art": "artes/lucky-peito.png",
+   "placement": {
+    "x": 0.563,
+    "y": 0.3143,
+    "width": 0.076,
+    "height": 0.0384
+   },
+   "kind": "full",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "dark": true
+  },
+  {
+   "name": "lucky-azul-mediterraneo-3-detalhe-costas",
+   "side": "back",
+   "art": "artes/lucky-costas.png",
+   "placement": {
+    "x": 0.324,
+    "y": 0.2417,
+    "width": 0.352,
+    "height": 0.3985
+   },
+   "kind": "detail",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "lucky-azul-mediterraneo-4-detalhe-frente",
+   "side": "front",
+   "art": "artes/lucky-peito.png",
+   "placement": {
+    "x": 0.563,
+    "y": 0.3143,
+    "width": 0.076,
+    "height": 0.0384
+   },
+   "kind": "detail",
+   "base": "81",
+   "color": "Azul Mediterrâneo",
+   "dark": true,
+   "fill": 0.5
+  },
+  {
+   "name": "fora-do-gancho-marrom-1-costas",
+   "side": "back",
+   "art": "artes/gancho-costas-azul-claro.png",
+   "placement": {
+    "x": 0.296,
+    "y": 0.1788,
+    "width": 0.406,
+    "height": 0.2123
+   },
+   "kind": "full",
+   "base": "34",
+   "color": "Marrom",
+   "dark": true
+  },
+  {
+   "name": "fora-do-gancho-marrom-2-frente",
+   "side": "front",
+   "art": "artes/gancho-peito-azul-claro.png",
+   "placement": {
+    "x": 0.592,
+    "y": 0.2408,
+    "width": 0.067,
+    "height": 0.0654
+   },
+   "kind": "full",
+   "base": "34",
+   "color": "Marrom",
+   "dark": true
+  },
+  {
+   "name": "fora-do-gancho-marrom-3-detalhe-costas",
+   "side": "back",
+   "art": "artes/gancho-costas-azul-claro.png",
+   "placement": {
+    "x": 0.296,
+    "y": 0.1788,
+    "width": 0.406,
+    "height": 0.2123
+   },
+   "kind": "detail",
+   "base": "34",
+   "color": "Marrom",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "fora-do-gancho-marrom-4-detalhe-frente",
+   "side": "front",
+   "art": "artes/gancho-peito-azul-claro.png",
+   "placement": {
+    "x": 0.592,
+    "y": 0.2408,
+    "width": 0.067,
+    "height": 0.0654
+   },
+   "kind": "detail",
+   "base": "34",
+   "color": "Marrom",
+   "dark": true,
+   "fill": 0.42
+  },
+  {
+   "name": "fora-do-gancho-off-white-1-costas",
+   "side": "back",
+   "art": "artes/gancho-costas-azul.png",
+   "placement": {
+    "x": 0.296,
+    "y": 0.1788,
+    "width": 0.406,
+    "height": 0.2123
+   },
+   "kind": "full",
+   "base": "34",
+   "color": "Off-White",
+   "dark": false
+  },
+  {
+   "name": "fora-do-gancho-off-white-2-frente",
+   "side": "front",
+   "art": "artes/gancho-peito-azul.png",
+   "placement": {
+    "x": 0.592,
+    "y": 0.2408,
+    "width": 0.067,
+    "height": 0.0654
+   },
+   "kind": "full",
+   "base": "34",
+   "color": "Off-White",
+   "dark": false
+  },
+  {
+   "name": "fora-do-gancho-off-white-3-detalhe-costas",
+   "side": "back",
+   "art": "artes/gancho-costas-azul.png",
+   "placement": {
+    "x": 0.296,
+    "y": 0.1788,
+    "width": 0.406,
+    "height": 0.2123
+   },
+   "kind": "detail",
+   "base": "34",
+   "color": "Off-White",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "fora-do-gancho-off-white-4-detalhe-frente",
+   "side": "front",
+   "art": "artes/gancho-peito-azul.png",
+   "placement": {
+    "x": 0.592,
+    "y": 0.2408,
+    "width": 0.067,
+    "height": 0.0654
+   },
+   "kind": "detail",
+   "base": "34",
+   "color": "Off-White",
+   "dark": false,
+   "fill": 0.42
+  }
+ ]
+}

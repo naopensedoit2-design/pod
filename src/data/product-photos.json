@@ -1525,62 +1525,62 @@
    {
     "url": "/products/piloto/v3/e01-texture-azul-1-costas.webp",
     "color": "Azul Mediterrâneo",
-    "alt": "Camiseta E01 Social Club Oversized Texture Azul Mediterrâneo — costas"
+    "alt": "Camiseta E01 Social Club 300G Azul Mediterrâneo — costas"
    },
    {
     "url": "/products/piloto/v3/e01-texture-azul-2-frente.webp",
     "color": "Azul Mediterrâneo",
-    "alt": "Camiseta E01 Social Club Oversized Texture Azul Mediterrâneo — frente"
+    "alt": "Camiseta E01 Social Club 300G Azul Mediterrâneo — frente"
    },
    {
     "url": "/products/piloto/v3/e01-texture-azul-3-detalhe-costas.webp",
     "color": "Azul Mediterrâneo",
-    "alt": "Camiseta E01 Social Club Oversized Texture Azul Mediterrâneo — detalhe da estampa das costas"
+    "alt": "Camiseta E01 Social Club 300G Azul Mediterrâneo — detalhe da estampa das costas"
    },
    {
     "url": "/products/piloto/v3/e01-texture-chumbo-1-costas.webp",
     "color": "Chumbo Cassino",
-    "alt": "Camiseta E01 Social Club Oversized Texture Chumbo Cassino — costas"
+    "alt": "Camiseta E01 Social Club 300G Chumbo Cassino — costas"
    },
    {
     "url": "/products/piloto/v3/e01-texture-chumbo-2-frente.webp",
     "color": "Chumbo Cassino",
-    "alt": "Camiseta E01 Social Club Oversized Texture Chumbo Cassino — frente"
+    "alt": "Camiseta E01 Social Club 300G Chumbo Cassino — frente"
    },
    {
     "url": "/products/piloto/v3/e01-texture-chumbo-3-detalhe-costas.webp",
     "color": "Chumbo Cassino",
-    "alt": "Camiseta E01 Social Club Oversized Texture Chumbo Cassino — detalhe da estampa das costas"
+    "alt": "Camiseta E01 Social Club 300G Chumbo Cassino — detalhe da estampa das costas"
    },
    {
     "url": "/products/piloto/v3/e01-texture-preto-1-costas.webp",
     "color": "Preto",
-    "alt": "Camiseta E01 Social Club Oversized Texture Preto — costas"
+    "alt": "Camiseta E01 Social Club 300G Preto — costas"
    },
    {
     "url": "/products/piloto/v3/e01-texture-preto-2-frente.webp",
     "color": "Preto",
-    "alt": "Camiseta E01 Social Club Oversized Texture Preto — frente"
+    "alt": "Camiseta E01 Social Club 300G Preto — frente"
    },
    {
     "url": "/products/piloto/v3/e01-texture-preto-3-detalhe-costas.webp",
     "color": "Preto",
-    "alt": "Camiseta E01 Social Club Oversized Texture Preto — detalhe da estampa das costas"
+    "alt": "Camiseta E01 Social Club 300G Preto — detalhe da estampa das costas"
    },
    {
     "url": "/products/piloto/v3/e01-texture-bege-1-costas.webp",
     "color": "Bege Costeiro",
-    "alt": "Camiseta E01 Social Club Oversized Texture Bege Costeiro — costas"
+    "alt": "Camiseta E01 Social Club 300G Bege Costeiro — costas"
    },
    {
     "url": "/products/piloto/v3/e01-texture-bege-2-frente.webp",
     "color": "Bege Costeiro",
-    "alt": "Camiseta E01 Social Club Oversized Texture Bege Costeiro — frente"
+    "alt": "Camiseta E01 Social Club 300G Bege Costeiro — frente"
    },
    {
     "url": "/products/piloto/v3/e01-texture-bege-3-detalhe-costas.webp",
     "color": "Bege Costeiro",
-    "alt": "Camiseta E01 Social Club Oversized Texture Bege Costeiro — detalhe da estampa das costas"
+    "alt": "Camiseta E01 Social Club 300G Bege Costeiro — detalhe da estampa das costas"
    }
   ]
  },
@@ -2762,6 +2762,121 @@
     "url": "/products/eco/v3/ecobag-nap-club-2-verso.webp",
     "color": "",
     "alt": "Ecobag Nap Club — LENTO, bege, verso com a etiqueta Lento Dept. em vermelho"
+   }
+  ]
+ },
+ "85d75e2f-3f57-4f50-871e-c44dfce8478f": {
+  "version": "c17-v1",
+  "images": [
+   {
+    "url": "/products/c17/v1/ninguem-perguntou-o-pace-off-white-1-costas.webp",
+    "color": "Off White",
+    "alt": "Camiseta F*CK THE PACE Off White — costas"
+   },
+   {
+    "url": "/products/c17/v1/ninguem-perguntou-o-pace-off-white-2-frente.webp",
+    "color": "Off White",
+    "alt": "Camiseta F*CK THE PACE Off White — frente"
+   },
+   {
+    "url": "/products/c17/v1/ninguem-perguntou-o-pace-off-white-3-detalhe-costas.webp",
+    "color": "Off White",
+    "alt": "Camiseta F*CK THE PACE Off White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c17/v1/ninguem-perguntou-o-pace-off-white-4-detalhe-frente.webp",
+    "color": "Off White",
+    "alt": "Camiseta F*CK THE PACE Off White — detalhe do peito"
+   },
+   {
+    "url": "/products/c17/v1/ninguem-perguntou-o-pace-azul-mediterraneo-1-costas.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta F*CK THE PACE Azul Mediterrâneo — costas"
+   },
+   {
+    "url": "/products/c17/v1/ninguem-perguntou-o-pace-azul-mediterraneo-2-frente.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta F*CK THE PACE Azul Mediterrâneo — frente"
+   },
+   {
+    "url": "/products/c17/v1/ninguem-perguntou-o-pace-azul-mediterraneo-3-detalhe-costas.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta F*CK THE PACE Azul Mediterrâneo — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c17/v1/ninguem-perguntou-o-pace-azul-mediterraneo-4-detalhe-frente.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta F*CK THE PACE Azul Mediterrâneo — detalhe do peito"
+   }
+  ]
+ },
+ "9715ee55-ce32-4322-b843-917b4b8b9c2b": {
+  "version": "c17-v1",
+  "images": [
+   {
+    "url": "/products/c17/v1/fora-do-gancho-marrom-1-costas.webp",
+    "color": "Marrom",
+    "alt": "Camiseta Fora do Gancho Marrom — costas"
+   },
+   {
+    "url": "/products/c17/v1/fora-do-gancho-marrom-2-frente.webp",
+    "color": "Marrom",
+    "alt": "Camiseta Fora do Gancho Marrom — frente"
+   },
+   {
+    "url": "/products/c17/v1/fora-do-gancho-marrom-3-detalhe-costas.webp",
+    "color": "Marrom",
+    "alt": "Camiseta Fora do Gancho Marrom — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c17/v1/fora-do-gancho-marrom-4-detalhe-frente.webp",
+    "color": "Marrom",
+    "alt": "Camiseta Fora do Gancho Marrom — detalhe do peito"
+   },
+   {
+    "url": "/products/c17/v1/fora-do-gancho-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fora do Gancho Off-White — costas"
+   },
+   {
+    "url": "/products/c17/v1/fora-do-gancho-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fora do Gancho Off-White — frente"
+   },
+   {
+    "url": "/products/c17/v1/fora-do-gancho-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fora do Gancho Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c17/v1/fora-do-gancho-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta Fora do Gancho Off-White — detalhe do peito"
+   }
+  ]
+ },
+ "f7a73fe0-f6ea-49a7-9b65-ea885c1951c0": {
+  "version": "c17-v1",
+  "images": [
+   {
+    "url": "/products/c17/v1/lucky-azul-mediterraneo-1-costas.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta Lucky Azul Mediterrâneo — costas"
+   },
+   {
+    "url": "/products/c17/v1/lucky-azul-mediterraneo-2-frente.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta Lucky Azul Mediterrâneo — frente"
+   },
+   {
+    "url": "/products/c17/v1/lucky-azul-mediterraneo-3-detalhe-costas.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta Lucky Azul Mediterrâneo — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c17/v1/lucky-azul-mediterraneo-4-detalhe-frente.webp",
+    "color": "Azul Mediterrâneo",
+    "alt": "Camiseta Lucky Azul Mediterrâneo — detalhe do peito"
    }
   ]
  }

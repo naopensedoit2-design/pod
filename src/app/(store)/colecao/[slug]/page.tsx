@@ -6,6 +6,8 @@ import { Breadcrumb, GridSkeleton, ListingGrid, ListingHeader } from "@/componen
 import { getCategories, getCategoryBySlug, getCategorySlugs, listProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
+import { LINHA_300G_PATH } from "@/lib/lancamentos";
+import { isLinha300gLive } from "@/lib/promo-server";
 
 export async function generateStaticParams() {
   const slugs = await getCategorySlugs();
@@ -22,7 +24,7 @@ async function Collection({ params, searchParams }: PageProps<"/colecao/[slug]">
   const { slug } = await params;
   const sp = await searchParams;
   const sort = typeof sp.ordem === "string" ? sp.ordem : undefined;
-  const [cat, settings, categories] = await Promise.all([getCategoryBySlug(slug), getSettings(), getCategories()]);
+  const [cat, settings, categories, linha300g] = await Promise.all([getCategoryBySlug(slug), getSettings(), getCategories(), isLinha300gLive()]);
   if (!cat) notFound();
   const products = await listProducts({ category: slug, sort });
   return (
@@ -34,6 +36,7 @@ async function Collection({ params, searchParams }: PageProps<"/colecao/[slug]">
         count={products.length}
         chips={[
           { label: "Tudo", href: "/produtos", active: false },
+          ...(linha300g ? [{ label: "300G", href: LINHA_300G_PATH, active: false }] : []),
           ...categories.map((c) => ({ label: c.name, href: `/colecao/${c.slug}`, active: c.slug === slug })),
         ]}
       />

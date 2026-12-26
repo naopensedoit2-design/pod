@@ -14,10 +14,14 @@ const avifOf = (src: string | null | undefined) =>
 
 type Slide = PromoSlide;
 
-/** Carrossel da home. O 1º slide é o da promoção em vigor (src/lib/promo.ts) e troca sozinho na virada da fase. */
-export function HeroCarousel({ slides: panelSlides }: { slides: Slide[] }) {
+/**
+ * Carrossel da home. O 1º slide é o da promoção em vigor (src/lib/promo.ts) e troca sozinho na virada da fase; sem promoção,
+ * é o do último lançamento (src/lib/lancamentos.ts).
+ */
+export function HeroCarousel({ slides: panelSlides, launch = null }: { slides: Slide[]; launch?: Slide | null }) {
   const promo = usePromo();
-  const slides = promo ? [promo.slide, ...panelSlides] : panelSlides;
+  const first = promo?.slide ?? launch;
+  const slides = first ? [first, ...panelSlides] : panelSlides;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const track = useRef<HTMLDivElement>(null);

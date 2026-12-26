@@ -1,8 +1,9 @@
 import "server-only";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq, notInArray } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/db";
 import { productImages, products, variants } from "@/db/schema";
+import { OUT_OF_CATALOG } from "./lancamentos";
 
 export type FeedProduct = {
   slug: string;
@@ -14,13 +15,16 @@ export type FeedProduct = {
   variants: { sku: string; color: string; size: string; priceCents: number; inStock: boolean }[];
 };
 
-/** Produtos ativos (só "active": ocultos e arquivados ficam fora do catálogo da Meta). Atualiza com a tag "products". */
+/**
+ * Produtos ativos (só "active": ocultos e arquivados ficam fora do catálogo da Meta), menos os de OUT_OF_CATALOG
+ * (src/lib/lancamentos.ts). Atualiza com a tag "products".
+ */
 export async function getFeedProducts(): Promise<FeedProduct[]> {
   "use cache";
   cacheTag("products");
   cacheLife("hours");
   const rows = await db.query.products.findMany({
-    where: eq(products.status, "active"),
+    where: and(eq(products.status, "active"), notInArray(products.slug, [...OUT_OF_CATALOG])),
     orderBy: [asc(products.sortOrder), asc(products.id)],
     with: {
       images: { orderBy: [asc(productImages.sortOrder), asc(productImages.id)] },

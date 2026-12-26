@@ -6,6 +6,7 @@ import type { PricingConfig } from "@/components/store/pricing";
 import { getBanners, listProducts, type ProductCard } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
+import { LAUNCH_SLUGS, launchSlide } from "@/lib/lancamentos";
 import { allTeesRow, bestSellersRow, HOME_TOP_SLUGS, newArrivalsRow } from "@/lib/home-sections";
 import { getPricing } from "@/lib/pricing-server";
 import { getStoreReviews } from "@/lib/reviews";
@@ -34,7 +35,7 @@ function Section({ title, href, products, pricing, priority = 0 }: { title: stri
 export default async function HomePage() {
   const settings = await getSettings();
   const pinSlug = settings.home.pinnedProductSlug.trim();
-  const [banners, flaggedNew, newest, topo, porVendas, storeReviews, pinned, emOrdem, sale] = await Promise.all([
+  const [banners, flaggedNew, newest, topo, porVendas, storeReviews, pinned, emOrdem, sale, launched] = await Promise.all([
     getBanners(),
     listProducts({ novidades: true }),
     listProducts({ sort: "novidades", limit: 24 }),
@@ -44,6 +45,7 @@ export default async function HomePage() {
     pinSlug ? listProducts({ slugs: [pinSlug], limit: 1 }) : Promise.resolve([]),
     listProducts(),
     listProducts({ slugs: [...SALE_SLUGS] }),
+    listProducts({ slugs: [...LAUNCH_SLUGS] }),
   ]);
   // Mais vendidos abre a página; o produto fixo (Configurações → Página inicial) continua em 1º lugar na primeira seção.
   // Lançamentos vem embaixo, sem repetir o que já apareceu e com no máximo 2 ecobags. Regras em src/lib/home-sections.ts.
@@ -55,7 +57,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroCarousel slides={banners.filter((b) => !OLD_BLACK_BANNERS.has(b.imageDesktop ?? ""))} />
+      <HeroCarousel slides={banners.filter((b) => !OLD_BLACK_BANNERS.has(b.imageDesktop ?? ""))} launch={launchSlide(launched.map((p) => p.slug))} />
       <BenefitsBar benefits={settings.bars.benefits} />
 
       <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} priority={2} />
