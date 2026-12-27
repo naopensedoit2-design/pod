@@ -30,7 +30,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
   - **Textos do desconto:** o item "Até 25% OFF levando mais" da faixa de benefícios e o aviso dos moletons SALE "fora do desconto progressivo" agora somem sozinhos junto com o desconto, em 01/01. Conferir no ar nesse dia.
   - **Fotos:** as 18 fotos de detalhe de 8 camisetas que não abriam voltaram.
   - **Checkout:** do número da casa ao botão de pagar, 395 px no ar (eram 612) no celular de 390 px; 368 com o Pix na loja. **Linha de base para medir** (log `[funil] checkout parou em`, desde 14/12, às 18:28 de 26/12): 13 visitas abriram; 2 só abriram, 1 parou no e-mail, 5 no endereço e 5 tocaram em pagar. O log soma tudo: para ler o checkout novo, subtrair estes números.
-  - **Falta do dono:** a chave do Mercado Pago, só na Vercel (passo a passo enviado em 26/12), e uma foto da tabela de medidas da Oversized Texture no painel da YouDraw (a tabela padrão da loja não tem G2).
+  - **Falta do dono:** ligar o conector do Mercado Pago no Claude (passo a passo enviado em 27/12; depois o gerente cria a aplicação) e pôr a chave, só na Vercel, e uma foto da tabela de medidas da Oversized Texture no painel da YouDraw (a tabela padrão da loja não tem G2).
   - **INPI:** a busca de marcas esteve fora do ar em 26/12, à tarde e à noite (última tentativa às 21:13). Tentar de novo nas próximas rotinas.
 - **Ciclo de 26/12 (08:40): dentro do teto, sem venda nova. Quem chega ao checkout não conclui.**
   - **Semana 24 a 30/12, às 08h41:** R$ 52,65 de R$ 180, 0 pedido pago. Saldo da conta antiga: R$ 96,57 na tela da Meta, que dão R$ 84,84 de anúncio, uns 3 dias (até 29/12). Mês: R$ 481,35 em 3 pedidos.
