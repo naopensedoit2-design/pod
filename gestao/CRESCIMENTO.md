@@ -63,7 +63,7 @@ Passando os três: subir a verba em degraus de +50% a cada 7 dias. Se o CAC pass
 
 Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. Custo em R$ à parte: o que custa zero vem primeiro.
 
-**Topo da fila em 25/12 (noite): a #20**, o Pix dentro da loja. Nos anúncios, nada muda até a virada do ano: o dono não quer mexer nas campanhas que rodam.
+**Topo da fila em 26/12 (noite): a #20.** O checkout curto está no ar; o próximo passo é do dono: pôr a chave do Mercado Pago na Vercel, para o Pix aparecer dentro da loja. Nos anúncios, nada muda até a virada do ano: o dono não quer mexer nas campanhas que rodam.
 
 | # | Ação | Quem | Custo | Impacto | Conf. | Esforço | Risco | Prior. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -89,6 +89,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | 20 | **Checkout curto e Pix dentro da loja** (QR code e copia e cola na nossa página, confirmação automática), pelo Mercado Pago; InfinitePay para cartão e Apple Pay. Desde 14/12, 8 das 13 visitas que abriram o checkout saíram antes de tocar em pagar, 5 na tela de entrega. **Checkout curto no ar desde 26/12**; o Pix espera a chave do dono na Vercel | gerente | 0,99% por venda no Pix | 5 | 3 | 1 | 2 | 5,0 |
 | 21 | **Linha 300G** (nome, página, banners e três lançamentos com data). **No ar desde 26/12**; as datas entram sozinhas | gerente | R$ 0 | 3 | 3 | 1 | 2 | 3,0 |
 | 22 | **Mapa do site para o Google** (`sitemap.xml` e `robots.txt`): a loja não tem nenhum dos dois, e o Google só acha as páginas seguindo links | gerente + `operador-loja` | R$ 0 | 2 | 3 | 1 | 1 | 3,0 |
+| 23 | **Esconder 33 variações antigas no catálogo da Meta:** de 20 a 26/12, 44 das 621 exibições dos carrosséis mostraram estampa que não é mais vendida. Lista em `PLANO.md` | gerente, com o "pode" do dono | R$ 0 | 2 | 4 | 1 | 1 | 4,0 |
 
 ## O que não fazer agora
 
