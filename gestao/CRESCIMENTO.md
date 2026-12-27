@@ -49,6 +49,20 @@ A pergunta que decide tudo: **o que podemos fazer agora, com os recursos dispon�
 
 **Equilíbrio hoje:** com ≈ R$ 15 por pessoa com carrinho e MC de ~R$ 55, o anúncio frio só empata se **cerca de 27% dos carrinhos virarem pedido pago**. Em anúncio foram 0 de ≈ 12 pessoas. No orgânico, 1 a 2 de 8 (12 a 25%). Conclusão: anúncio frio não se paga hoje, e **fechar o checkout vem antes de qualquer verba nova**.
 
+## Resultado por semana
+
+Atualizar todo domingo. Pessoas = sessões da loja que vieram de anúncio (log `[funil-anuncio]`).
+
+| Semana | Anúncio | Vendas (receita) | Abriu peça → carrinho → checkout → pedido → pago | Pessoa no carrinho | Custo por venda |
+| --- | --- | --- | --- | --- | --- |
+| 20 a 26/12 | R$ 168,12 | 1 (R$ 258,99) | cerca de 190 → 17 → 6 → 3 → 1 | R$ 9,89 | R$ 168,12 |
+
+**20 a 26/12, o que os números dizem (1 venda: indício, não conclusão):**
+- **O anúncio custou mais do que a venda deixou.** Os portões 2 e 3 seguem fechados; o 1 não foi medido nesta semana. A verba não sobe.
+- **Onde trava:** 11 das 17 pessoas com carrinho não abriram o checkout, e 2 dos 3 pedidos não foram pagos (#1020 e #1022). O Pix dentro da loja (#20) ataca a segunda parte.
+- **Vídeo × catálogo:** o V6 trouxe todos os checkouts, pedidos e a venda (109 → 14 → 6 → 3 → 1). O catálogo trouxe gente barata que só olha (81 → 3 → 0).
+- **Campanhas (Meta, em toques):** Frio R$ 69,48, visita a R$ 0,48, 13 toques em Comprar, 3 checkouts, 1 compra. Duet R$ 63,57, visita a R$ 0,40, 17 toques, 2 checkouts, 0 compra. Conta nova, encerrada em 24/12: R$ 35,07, visita a R$ 1,03, 7 toques, 3 checkouts, 0 compra.
+
 ## Portões: quando aumentar a aquisição
 
 Só se aumenta verba de aquisição quando os três passam. Antes disso, a verba fica no teto aprovado (R$ 100 desde 11/12; **em 24/12 o dono trocou por um teto semanal**, ver "Decisão do dono sobre o teto" abaixo), só em público quente.
@@ -63,7 +77,7 @@ Passando os três: subir a verba em degraus de +50% a cada 7 dias. Se o CAC pass
 
 Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. Custo em R$ à parte: o que custa zero vem primeiro.
 
-**Topo da fila em 26/12 (noite): a #20.** O checkout curto está no ar; o próximo passo é do dono: pôr a chave do Mercado Pago na Vercel, para o Pix aparecer dentro da loja. Nos anúncios, nada muda até a virada do ano: o dono não quer mexer nas campanhas que rodam.
+**Topo da fila em 27/12: a #20.** O checkout curto está no ar; o próximo passo é do dono: liberar o Mercado Pago no Claude (o gerente cria a aplicação) e pôr a chave na Vercel, para o Pix aparecer dentro da loja. Em segundo, a #16: o texto dos anúncios vence em 31/12.
 
 | # | Ação | Quem | Custo | Impacto | Conf. | Esforço | Risco | Prior. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -144,6 +158,6 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | E-02 | Remarketing de visitas custa pouco por visita e traz de volta quem já viu | custo por visita ≤ R$ 0,25 e 1 ou mais pedido em 14 dias | 12/12 | rodando: R$ 0,05 por visualização, 3 visitas, 0 pedidos até 13/12 |
 | E-03 | Os 11 consertos do Pacote 1 reduzem o atrito do checkout no celular | checkouts abertos que chegam ao botão de pagar ≥ 30% (com 20 ou mais checkouts) e "sem origem" < 15% entre as sessões de dia de anúncio | após o deploy | Pacote 1 no ar em 14/12 (`aacf4d8`). O Pacote 2 muda o layout, então a medida vale para os dois juntos |
 | E-04 | A página que o anúncio abre com as peças do vídeo na frente faz mais gente pôr no carrinho | das pessoas que vêm do V6 e abrem um produto, 15% ou mais põem no carrinho, com 30 ou mais pessoas (13 de 44 até 22/12; 3 de 50 de 23 a 25/12, 17h10). Ler em `[funil-anuncio]` | 25/12, 17h10 | rodando; parcial em 26/12: 3 de 23; ler em 01/01 |
-| E-05 | Com a cor certa, o catálogo que já roda na Duet põe gente no carrinho pelo preço do vídeo ou menos | até R$ 7 por pessoa no carrinho e 1 ou mais no checkout, com R$ 40 ou mais gastos (base até 25/12: 65 abriram produto, 3 no carrinho a R$ 5,54 cada, 0 checkout, com metade dos cartões abrindo em outra cor). Vídeo V6: R$ 6,64. Ler em `[funil-anuncio]` | 25/12, 17h47 | rodando, sem mudar a campanha |
-| E-06 | Com a tela de entrega curta e o Pix dentro da loja, mais gente que abre o checkout paga | 60% ou mais dos pedidos enviados pagos, com 5 ou mais pedidos (base: 1 de 3 vindos de anúncio); e metade ou mais das visitas que abrem o checkout tocam em pagar, com 20 ou mais (base desde 14/12: 5 de 13) | checkout curto em 26/12, 18:29; o Pix quando a chave entrar | medindo |
+| E-05 | Com a cor certa, o catálogo que já roda na Duet põe gente no carrinho pelo preço do vídeo ou menos | até R$ 7 por pessoa no carrinho e 1 ou mais no checkout, com R$ 40 ou mais gastos (base até 25/12: 65 abriram produto, 3 no carrinho a R$ 5,54 cada, 0 checkout, com metade dos cartões abrindo em outra cor). Vídeo V6: R$ 6,64. Ler em `[funil-anuncio]` | 25/12, 17h47 | rodando, sem mudar a campanha; parcial de 26/12 a 27/12, 04h46: 17 abriram produto no carrossel principal, 0 no carrinho |
+| E-06 | Com a tela de entrega curta e o Pix dentro da loja, mais gente que abre o checkout paga | 60% ou mais dos pedidos enviados pagos, com 5 ou mais pedidos (base: 1 de 3 vindos de anúncio); e metade ou mais das visitas que abrem o checkout tocam em pagar, com 20 ou mais (base desde 14/12: 5 de 13) | checkout curto em 26/12, 18:29; o Pix quando a chave entrar | medindo; até 27/12, 04h46, ninguém tinha aberto o checkout novo |
 | E-07 | A linha 300G a R$ 219,90 põe gente no carrinho como a Suedine | com 100 ou mais pessoas na página da linha, 8 ou mais em cada 100 põem no carrinho. Ler em 31/01 | 01/01 | marcado, entra sozinho |

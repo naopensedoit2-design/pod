@@ -47,17 +47,20 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
   - [ ] (gerente) 01/01: conferir no ar o banner "Trezentos gramas", a página da linha e a saída dos textos do desconto.
   - [ ] (gerente) 05/01: conferir a F*CK THE PACE, os R$ 219,90 na E01 e na E03 e, até 08/01, se a Meta reprovou algum anúncio.
   - [ ] (gerente) 20/01: conferir a Lucky e o banner.
-- [ ] (ok) **Esconder 33 variações antigas no catálogo da Meta** (`2544741019354301`): visibilidade "hidden", em duas levas de até 25; "published" desfaz. Não mexe em campanha, verba nem público. SKUs:
+- [ ] (ok) **Esconder 33 variações antigas no catálogo da Meta** (`2544741019354301`): visibilidade "hidden", em duas levas de até 25; "published" desfaz. Não mexe em campanha, verba nem público. Pedido em 26/12 e de novo em 27/12, na mesma pergunta dos anúncios. SKUs:
   - Low Cortisol: `19mC1Wrk 1JKtS0jY 1otJY5Eg jULygXxM Q3g1jDQy uFYOAZmv DTZeP9by G2k8oqUj JvtMxXFU lJuQJP7w Q887AML0 RivvadVH 2ETvrnJs 2kw2jRbk ay89DUD5 kYjqNiAJ PmE4o1v1 Yl11rcmi`
   - E01 300G bege: `ggxci4qp hsy5bMqM hXfNpuhW MwA3381s RT0e4Rcu ZRQxiVpM` · Dopamine off-white: `24ZQ9NQH Hn8Xu1se IjrFgRwN iobgMYCv N6ThenX7 PitPWArs` · XG da E01 Suedine: `hJJQKlkQ LTmoQgl1 m5g29Zu7`
   - Regra daqui para a frente: quando uma variação sair da loja ou trocar de SKU, esconder a antiga no catálogo da Meta, porque a leitura de hora em hora não apaga.
-- [ ] (gerente) **Fora do Gancho (13/01):** conferir o nome no INPI (fora do ar em 26/12) e só então tirar a trava em `src/lib/lancamentos.ts`. O texto da página espera o ok do dono.
+- [ ] (gerente) **Fora do Gancho (13/01):** conferir o nome no INPI (em 27/12 a entrada voltou, mas a busca ainda dá erro) e só então tirar a trava em `src/lib/lancamentos.ts`. O texto da página espera o ok do dono.
 - [ ] (dono) **Trocar a arte do peito na YouDraw, sem o ®:** E01 300G e E03 300G primeiro, com os 4 arquivos prontos; depois as outras 16 peças. O gerente manda os cliques e refaz as fotos da loja.
 - [ ] (dono) Print da tabela de medidas da "Camiseta Oversized Texture" no painel da YouDraw, para a página da linha 300G.
-- [ ] (dono, até 04/01) **Primeira peça para quem vem do vídeo V6:** hoje é a E01 300G, que passa de R$ 149,90 para R$ 219,90 em 05/01. Sugestão do gerente: pôr a E02 Run Club (R$ 119,90) na frente dela a partir desse dia (`AD_SLUGS` em `src/lib/listing-order.ts`). Levar no resumo de domingo, 27/12.
+- [ ] (dono, até 04/01) **Primeira peça para quem vem do vídeo V6:** hoje é a E01 300G, que passa de R$ 149,90 para R$ 219,90 em 05/01. Sugestão do gerente: pôr a E02 Run Club (R$ 119,90) na frente dela a partir desse dia (`AD_SLUGS` em `src/lib/listing-order.ts`). Pedido em 27/12, na mesma pergunta dos anúncios.
 - [x] **Página que o anúncio abre** (publicada em 25/12, 17h10): as 6 camisetas do vídeo primeiro para quem vem dele, ecobags no fim de "Ver tudo" para todos. Medir até 01/01 em `[funil-anuncio]` (E-04 do `CRESCIMENTO.md`).
 - [-] Remarketing de catálogo: pausado pelo dono em 25/12 (nunca teve exibição). Volta como segunda etapa do catálogo, com uns 1.000 visitantes em 30 dias e o "pode" do dono.
-- [ ] (dono + gerente, até 30/12) **Anúncios depois de 31/12:** 7 dos 9 anúncios ligados prometem o desconto, que acaba nesse dia. Decidir a oferta de janeiro e trocar os textos; sem isso, pausar na virada. Levar no resumo de domingo, 27/12. É nessa troca que entra o preço no texto do catálogo.
+- [ ] (ok, até 30/12) **Anúncios depois de 31/12:** 7 dos 9 anúncios ligados prometem o desconto, que acaba nesse dia. **Proposta pedida em 27/12:** deixar o desconto acabar, como o anúncio promete, e trocar só o texto na noite de 31/12, sem mexer em vídeo, público nem verba. Trocar o texto recomeça o aprendizado desses anúncios; não há como evitar, porque o atual vence.
+  - 6 vídeos: título "Camisetas a partir de R$ 119,90"; texto "Camiseta oversized com estampa grande nas costas, desenhada no Brasil. No Pix, 10% OFF. Frete grátis pra todo o Brasil."
+  - Carrossel 120257366339300321: "Camisetas a partir de R$ 119,90, com frete grátis pra todo o Brasil. Escolhe a tua LENTO."
+  - Se o saldo acabar antes (30/12), trocar mesmo assim: uma recarga em janeiro religaria os textos vencidos. Sugestão do gerente: recarregar só com o Pix da loja ligado.
 - [x] **Saldo e gasto dos anúncios na hora** (24/12): cartão no painel, relatório pelo chat e rotina das 08:40 lendo por ele. Detalhes no `STATUS.md`.
 - [-] Somar o imposto da Meta (12,15%) nas despesas de anúncio do painel: "Agora não" (dono, 25/12). Fica sem.
 - [x] Anúncios com caixa curto (11/12): prospecção pausada; remarketing R$ 8/dia + catálogo R$ 8/dia, teto de R$ 100 vigiado pela rotina.
