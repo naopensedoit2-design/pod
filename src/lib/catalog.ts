@@ -18,6 +18,8 @@ export type ProductCard = {
   image: string | null;
   /** Foto com modelo, de costas, na mesma cor da capa: aparece no hover (desktop) ou alterna sozinha (toque). */
   modelImage: string | null;
+  /** O outro lado da peça, na mesma cor (capa de costas → frente; ecobag de frente → verso): no hover, quando não há modelo. */
+  otherSideImage: string | null;
   colors: { name: string; hex: string | null }[];
   soldOut: boolean;
 };
@@ -50,6 +52,14 @@ function isModelBack(img: { url: string; alt: string }) {
   return isModel && text.includes("costas") && !text.includes("detalhe");
 }
 
+/** Foto plana do lado que a capa não mostra. */
+function isOtherSide(cover: { url: string; alt: string }, img: { url: string; alt: string }) {
+  const text = (i: { url: string; alt: string }) => `${i.url} ${i.alt}`.toLowerCase();
+  const t = text(img);
+  if (t.includes("detalhe") || t.includes("/modelos/") || t.includes("com modelo")) return false;
+  return /costas|verso/.test(text(cover)) ? t.includes("frente") : /costas|verso/.test(t);
+}
+
 function toCard(p: CardRow): ProductCard {
   const colors: ProductCard["colors"] = [];
   for (const v of p.variants) {
@@ -57,6 +67,7 @@ function toCard(p: CardRow): ProductCard {
   }
   const soldOut = p.variants.length > 0 && p.variants.every((v) => v.stock !== null && v.stock <= 0);
   const cover = p.images[0];
+  const sameColor = cover ? p.images.filter((i) => i !== cover && (i.color ?? "") === (cover.color ?? "")) : [];
   return {
     id: p.id,
     slug: p.slug,
@@ -66,7 +77,8 @@ function toCard(p: CardRow): ProductCard {
     tags: p.tags,
     isNew: p.isNew,
     image: cover?.url ?? null,
-    modelImage: cover ? (p.images.find((i) => i !== cover && (i.color ?? "") === (cover.color ?? "") && isModelBack(i))?.url ?? null) : null,
+    modelImage: sameColor.find(isModelBack)?.url ?? null,
+    otherSideImage: sameColor.find((i) => isOtherSide(cover, i))?.url ?? null,
     colors,
     soldOut,
   };

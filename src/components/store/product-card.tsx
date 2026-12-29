@@ -51,6 +51,7 @@ export function ProductCard({ product, pricing, priority = false }: { product: C
             src={product.image}
             alt={product.title}
             modelSrc={product.modelImage}
+            otherSideSrc={product.otherSideImage}
             sizes={CARD_SIZES}
             eager={priority}
             className="transition duration-500 group-hover:scale-[1.02]"
