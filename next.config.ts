@@ -34,6 +34,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Fotos e banners têm a versão no endereço (pasta v1, v2… ou ?v=), então o navegador pode guardar: sem isto, cada página
+  // perguntava de novo por cada foto. 30 dias.
+  headers() {
+    const value = "public, max-age=2592000";
+    return ["/products/:path*", "/products-640/:path*", "/banners/:file(.*\\.avif)"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] }));
+  },
   images: {
     // 24/12: a conta Hobby estourou o limite grátis de Image Optimization (transformação nova volta 402 e a foto quebra).
     // Nada é transformado: os originais de /public/products já são WebP de ~1500 px e 70 a 160 KB. As opções abaixo

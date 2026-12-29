@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { desc, sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import { db } from "@/db";
-import { subscribers } from "@/db/schema";
 import { Card, LinkButton, PageHeader } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
+import { CLUB_PURCHASE_SOURCE, clubSourceLabel } from "@/lib/clube-origem";
 import { formatBRL, formatDate } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Clientes e leads" };
 
 export default async function CustomersPage() {
   await requireAdmin();
-  const [customers, leads] = await Promise.all([
+  const [customers, leads, [club]] = await Promise.all([
     db.execute<{ email: string; name: string; phone: string; orders: number; spent: number; last: string }>(sql`
       select lower(email) as email, max(name) as name, max(phone) as phone,
         count(*) filter (where payment_status = 'paid')::int as orders,
         coalesce(sum(coalesce(paid_amount_cents, total_cents)) filter (where payment_status = 'paid'), 0)::int as spent,
         max(created_at) as last
       from orders group by lower(email) order by spent desc, last desc limit 300`),
-    db.query.subscribers.findMany({ orderBy: [desc(subscribers.createdAt)], limit: 300 }),
+    db.execute<{ id: number; email: string; name: string; source: string; created_at: string; saiu: boolean }>(sql`
+      select s.id, s.email, s.name, s.source, s.created_at,
+        exists (select 1 from data_patches d where d.id = 'newsletter-unsub:' || lower(s.email)) as saiu
+      from subscribers s order by s.created_at desc, s.id desc limit 300`),
+    db.execute<{ total: number; compra: number }>(sql`
+      select count(*)::int as total, count(*) filter (where source = ${CLUB_PURCHASE_SOURCE})::int as compra from subscribers`),
   ]);
   const buyers = [...customers];
   const repeat = buyers.filter((c) => c.orders > 1).length;
@@ -28,14 +33,14 @@ export default async function CustomersPage() {
     <>
       <PageHeader
         title="Clientes e leads"
-        description={`${buyers.length} cliente(s) · ${repeat} recompraram · ${abandoned} só iniciaram o checkout · ${leads.length} lead(s) da newsletter`}
+        description={`${buyers.length} cliente(s) · ${repeat} recompraram · ${abandoned} só iniciaram o checkout · ${club.total} no clube`}
         actions={
           <>
             <LinkButton href="/admin/clientes/exportar?tipo=clientes" variant="secondary" size="sm" external>
               Exportar clientes (CSV)
             </LinkButton>
             <LinkButton href="/admin/clientes/exportar?tipo=leads" variant="secondary" size="sm" external>
-              Exportar leads (CSV)
+              Exportar clube (CSV)
             </LinkButton>
           </>
         }
@@ -77,15 +82,25 @@ export default async function CustomersPage() {
             </table>
           </div>
         </Card>
-        <Card title="Leads (newsletter)">
+        <Card title={`Clube (${club.total})`}>
+          <p className="mb-3 text-xs text-neutral-500">
+            Quem deixou o e-mail no site e quem comprou ({club.compra} {club.compra === 1 ? "entrou" : "entraram"} pela compra). Entra sozinho quando o pagamento é confirmado.
+          </p>
           <ul className="-my-2 divide-y text-sm">
             {leads.map((l) => (
               <li key={l.id} className="flex justify-between gap-3 py-2">
-                <span className="truncate">{l.email}</span>
-                <span className="shrink-0 text-xs text-neutral-400">{formatDate(l.createdAt)}</span>
+                <span className="min-w-0">
+                  <span className="block truncate">{l.email}</span>
+                  <span className="block truncate text-xs text-neutral-500">
+                    {clubSourceLabel(l.source)}
+                    {l.name && ` · ${l.name}`}
+                    {l.saiu && " · saiu da lista"}
+                  </span>
+                </span>
+                <span className="shrink-0 text-xs text-neutral-400">{formatDate(l.created_at)}</span>
               </li>
             ))}
-            {leads.length === 0 && <li className="py-2 text-neutral-500">Nenhum lead ainda.</li>}
+            {leads.length === 0 && <li className="py-2 text-neutral-500">Ninguém na lista ainda.</li>}
           </ul>
         </Card>
       </div>

@@ -44,7 +44,7 @@ export function PixHighlight({ pixCents, savingsCents, percent, className }: { p
         <strong className="font-wide block text-[11px] font-extrabold tracking-[0.14em] uppercase">No Pix · {percent}% off</strong>
         {savingsCents > 0 && <span>Você economiza {formatBRL(savingsCents)}</span>}
       </span>
-      <strong className="text-xl font-extrabold tabular-nums">{formatBRL(pixCents)}</strong>
+      <strong className="text-xl font-extrabold whitespace-nowrap tabular-nums">{formatBRL(pixCents)}</strong>
     </div>
   );
 }

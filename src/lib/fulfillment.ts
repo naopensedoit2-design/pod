@@ -14,6 +14,7 @@ import { formatBRL, onlyDigits, YD_STATUS_LABEL, ORDER_STATUS_LABEL } from "./fo
 import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO, posVendaConfig } from "./pos-venda";
 import { sendPurchaseToMeta } from "./meta-capi";
 import { closeOpenPix } from "./pix-close";
+import { joinClubFromOrder } from "./clube";
 
 /** Prefixo da referência externa enviada à YouDraw (ex.: LENTO-1001). */
 const REF_PREFIX = (process.env.ORDER_REF_PREFIX ?? "LENTO").toUpperCase();
@@ -149,6 +150,8 @@ export async function markOrderPaid(orderId: number, info: PaymentInfo): Promise
     `Pagamento aprovado via ${info.source} (${method}${info.installments && info.installments > 1 ? `, ${info.installments}x` : ""}${info.paidAmountCents ? `, ${formatBRL(info.paidAmountCents)}` : ""}).`,
     info,
   );
+  // Quem compra entra na lista do clube. Nunca pode atrapalhar a confirmação do pagamento.
+  await joinClubFromOrder(orderId).catch((err) => console.error("[clube] comprador não entrou na lista:", err instanceof Error ? err.name : "erro"));
   safeRevalidate("products");
   return true;
 }

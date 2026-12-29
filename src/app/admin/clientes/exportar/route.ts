@@ -1,7 +1,7 @@
-import { desc, sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import { db } from "@/db";
-import { subscribers } from "@/db/schema";
 import { getAdmin } from "@/lib/auth";
+import { clubSourceLabel } from "@/lib/clube-origem";
 
 const csv = (rows: (string | number | null)[][]) =>
   "﻿" + rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
@@ -11,8 +11,15 @@ export async function GET(req: Request) {
   const tipo = new URL(req.url).searchParams.get("tipo");
   let body: string;
   if (tipo === "leads") {
-    const rows = await db.query.subscribers.findMany({ orderBy: [desc(subscribers.createdAt)] });
-    body = csv([["email", "origem", "data"], ...rows.map((r) => [r.email, r.source, r.createdAt.toISOString()])]);
+    // Quem pediu para sair vai marcado: não pode entrar em nenhum envio.
+    const rows = await db.execute<{ email: string; name: string; source: string; created_at: string | Date; saiu: boolean }>(sql`
+      select s.email, s.name, s.source, s.created_at,
+        exists (select 1 from data_patches d where d.id = 'newsletter-unsub:' || lower(s.email)) as saiu
+      from subscribers s order by s.created_at desc, s.id desc`);
+    body = csv([
+      ["email", "nome", "origem", "data", "situacao"],
+      ...[...rows].map((r) => [r.email, r.name, clubSourceLabel(r.source), new Date(r.created_at).toISOString(), r.saiu ? "saiu da lista" : "ativo"]),
+    ]);
   } else {
     const rows = await db.execute<{ email: string; name: string; phone: string; city: string; state: string; orders: number; spent: number }>(sql`
       select lower(email) as email, max(name) as name, max(phone) as phone, max(city) as city, max(state) as state,
@@ -27,7 +34,7 @@ export async function GET(req: Request) {
   return new Response(body, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="${tipo === "leads" ? "leads" : "clientes"}.csv"`,
+      "Content-Disposition": `attachment; filename="${tipo === "leads" ? "clube" : "clientes"}.csv"`,
       "Cache-Control": "no-store",
     },
   });

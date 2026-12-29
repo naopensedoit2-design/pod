@@ -57,6 +57,8 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* título da página para o Google e os leitores de tela: na tela quem fala são os banners */}
+      <h1 className="sr-only">{settings.seo.title}</h1>
       <HeroCarousel slides={banners.filter((b) => !OLD_BLACK_BANNERS.has(b.imageDesktop ?? ""))} launches={launchSlides(launched.map((p) => p.slug))} />
       <BenefitsBar benefits={settings.bars.benefits} />
 

@@ -1375,7 +1375,11 @@ export function CheckoutForm({
                       <Link href="/p/trocas-e-devolucoes" className="underline">
                         política de trocas
                       </Link>
-                      .
+                      . Quem compra entra no{" "}
+                      <Link href="/p/politica-de-privacidade" className="underline">
+                        clube LENTO
+                      </Link>{" "}
+                      e recebe novidades por e-mail. Dá para sair quando quiser.
                     </p>
                   </div>
                 </>

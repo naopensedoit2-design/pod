@@ -46,3 +46,6 @@ __pycache__/
 
 # cópias de trabalho temporárias dos agentes (git worktree)
 .claude/worktrees/
+
+# fotos pequenas dos cartões, feitas no build (scripts/fotos-640.mjs)
+/public/products-640/

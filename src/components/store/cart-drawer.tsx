@@ -80,6 +80,19 @@ export function CartDrawer({
   const p = priceLines(q.itemsCents, pricing);
   const pixSavings = p.hasPix ? Math.max(0, q.itemsCents - p.pix) : 0;
 
+  // Selos, prazo e "continuar": presos no rodapé quando há altura; em tela baixa, no fim da lista, para sobrar lugar para as peças.
+  const extras = (
+    <>
+      <TrustSeals freeShipping={missing === 0} freeShippingFromCents={threshold} className="mt-2.5" />
+      {(deliveryDaysMax ?? 0) > 0 && <p className="mt-1.5 text-center text-xs text-neutral-700">Chega em até {daysText(deliveryDaysMax ?? 0)}</p>}
+      <RecessNote className="mt-1 text-center text-xs leading-snug text-balance" />
+      <PromoLine compact bundle={false} className="mt-2 justify-center" />
+      <button type="button" onClick={() => setOpen(false)} className="mt-1 h-11 w-full text-center text-xs tracking-wide text-neutral-600 underline">
+        Continuar comprando
+      </button>
+    </>
+  );
+
   const picks = suggestions.filter((s) => !lines.some((l) => l.productId === s.id)).slice(0, SUGGESTIONS_SHOWN);
 
   return (
@@ -152,8 +165,9 @@ export function CartDrawer({
             )}
           </div>
         ) : (
-          <div className="flex-1 overflow-y-auto px-5">
-            <GiftNote lines={lines} options={giftOptions} className="border-b py-3" />
+          <div className="flex flex-1 flex-col overflow-y-auto px-5 *:shrink-0">
+            {/* tela baixa: primeiro o que a pessoa escolheu, depois o brinde (a barra de cima já avisa que ganhou) */}
+            <GiftNote lines={lines} options={giftOptions} className="border-b py-3 [@media(max-height:820px)]:order-1 [@media(max-height:820px)]:border-t [@media(max-height:820px)]:border-b-0" />
             <ul className="divide-y">
               {lines.map((l) => {
                 const off = bundleOn ? q.bundle.byLine[l.variantId] : undefined;
@@ -184,15 +198,15 @@ export function CartDrawer({
                           Remover
                         </button>
                       </div>
-                      <div className="mt-auto flex items-center justify-between pt-3">
+                      <div className="mt-auto flex items-center justify-between gap-2 pt-3">
                         <div className="flex items-center border">
-                          <button type="button" className="h-11 w-11 text-xl" onClick={() => setQuantity(l.variantId, l.quantity - 1)} aria-label="Diminuir">
+                          <button type="button" className="h-11 w-11 text-xl max-[340px]:w-8" onClick={() => setQuantity(l.variantId, l.quantity - 1)} aria-label="Diminuir">
                             −
                           </button>
                           <span className="w-6 text-center text-sm tabular-nums">{l.quantity}</span>
                           <button
                             type="button"
-                            className="h-11 w-11 text-xl disabled:opacity-30"
+                            className="h-11 w-11 text-xl disabled:opacity-30 max-[340px]:w-8"
                             disabled={l.maxQuantity != null && l.quantity >= l.maxQuantity}
                             onClick={() => setQuantity(l.variantId, l.quantity + 1)}
                             aria-label="Aumentar"
@@ -200,11 +214,11 @@ export function CartDrawer({
                             +
                           </button>
                         </div>
-                        {/* cada preço numa peça só ("R$ 109,90" não quebra no meio em telas estreitas) */}
-                        <span className="text-right text-sm font-semibold">
+                        {/* o preço antigo em cima do novo: lado a lado, o novo saía cortado em celular de 360 px */}
+                        <span className="text-right text-sm leading-tight font-semibold">
                           {off ? (
                             <>
-                              <s className="mr-1.5 font-normal whitespace-nowrap text-neutral-400">{formatBRL(l.unitPriceCents * l.quantity)}</s>
+                              <s className="block text-xs font-normal whitespace-nowrap text-neutral-500">{formatBRL(l.unitPriceCents * l.quantity)}</s>
                               <span className="whitespace-nowrap">{formatBRL(l.unitPriceCents * l.quantity - off.discountCents)}</span>
                             </>
                           ) : (
@@ -218,24 +232,25 @@ export function CartDrawer({
               })}
             </ul>
             {picks.length > 0 && (
-              <Suggestions title="Complete o pedido" picks={picks} pricing={pricing} open={open} missing={missing} onNavigate={() => setOpen(false)} className="border-t py-5" />
+              <Suggestions title="Complete o pedido" picks={picks} pricing={pricing} open={open} missing={missing} onNavigate={() => setOpen(false)} className="order-2 border-t py-5" />
             )}
+            <div className="order-3 hidden border-t pt-1 pb-4 [@media(max-height:820px)]:block">{extras}</div>
           </div>
         )}
 
         {lines.length > 0 && (
-          <div className="shrink-0 border-t bg-white px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-10px_18px_-14px_rgba(0,0,0,0.35)]">
+          <div className="shrink-0 border-t bg-white px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] [@media(max-height:820px)]:pt-2.5 [@media(max-height:820px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_18px_-14px_rgba(0,0,0,0.35)]">
             {bundleOn && promo?.bundle && (
-              <dl className="mb-1.5 space-y-0.5 border-b pb-1.5 text-sm">
+              <dl className="mb-1.5 space-y-0.5 border-b pb-1.5 text-sm [@media(max-height:600px)]:hidden">
                 <div className="flex justify-between text-neutral-600">
                   <dt>Subtotal</dt>
                   <dd>{formatBRL(subtotal)}</dd>
                 </div>
-                <div className="flex justify-between font-semibold text-brand">
+                <div className="flex justify-between gap-3 font-semibold text-brand">
                   <dt>
                     {promo.label} · {q.bundle.percent}% OFF
                   </dt>
-                  <dd>− {formatBRL(q.bundleCents)}</dd>
+                  <dd className="whitespace-nowrap">− {formatBRL(q.bundleCents)}</dd>
                 </div>
               </dl>
             )}
@@ -254,15 +269,7 @@ export function CartDrawer({
             >
               Finalizar compra
             </Link>
-            <TrustSeals freeShipping={missing === 0} freeShippingFromCents={threshold} className="mt-2.5" />
-            {(deliveryDaysMax ?? 0) > 0 && (
-              <p className="mt-1.5 text-center text-xs text-neutral-700">Chega em até {daysText(deliveryDaysMax ?? 0)}</p>
-            )}
-            <RecessNote className="mt-1 text-center text-xs leading-snug text-balance" />
-            <PromoLine compact bundle={false} className="mt-2 justify-center" />
-            <button type="button" onClick={() => setOpen(false)} className="mt-1 h-11 w-full text-center text-xs tracking-wide text-neutral-600 underline">
-              Continuar comprando
-            </button>
+            <div className="[@media(max-height:820px)]:hidden">{extras}</div>
           </div>
         )}
       </aside>

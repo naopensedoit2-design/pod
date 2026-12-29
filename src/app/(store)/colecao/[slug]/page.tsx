@@ -17,7 +17,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/colecao/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const cat = await getCategoryBySlug(slug);
-  return { title: cat?.name ?? "Coleção", description: cat?.description || undefined };
+  return {
+    title: cat?.name ?? "Coleção",
+    description: cat ? cat.description || `${cat.name} da LENTO Social Club, com frete grátis para todo o Brasil e troca de tamanho grátis.` : undefined,
+    alternates: { canonical: `/colecao/${slug}` },
+  };
 }
 
 async function Collection({ params, searchParams }: PageProps<"/colecao/[slug]">) {

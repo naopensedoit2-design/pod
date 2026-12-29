@@ -629,8 +629,8 @@ async function reportFunil(sql) {
            count(*) filter (where exists (select 1 from orders o where lower(o.email) = l.email and o.created_at >= l.created_at))::int as pedidos
     from checkout_leads l`;
   console.log(`[funil] leads de checkout: ${leads.total} · lembrete 1: ${leads.l1} · lembrete 2: ${leads.l2} · viraram pedido: ${leads.pedidos}`);
-  const [{ n }] = await sql`select count(*)::int as n from subscribers`;
-  console.log(`[funil] lista do clube: ${n} e-mails`);
+  const [clube] = await sql`select count(*)::int as n, count(*) filter (where source = 'compra')::int as compra from subscribers`;
+  console.log(`[funil] lista do clube: ${clube.n} e-mails (${clube.compra} pela compra)`);
   // Pós-venda: respostas do bilhete do e-mail "a caminho" (src/lib/pos-venda.ts), só a contagem por opção
   const respostas = await sql`select data->>'resposta' as r, count(*)::int as n from order_events where type = 'pesquisa' group by 1`;
   const porResposta = Object.fromEntries(respostas.map((x) => [x.r, x.n]));
@@ -2352,6 +2352,40 @@ async function applyG3Esgotado300g(sql) {
   });
 }
 
+/**
+ * Quem já comprou entra na lista do clube (dono, 29/12/2026), uma vez, com a data do pagamento. Mesma regra de
+ * src/lib/clube.ts, que cuida dos próximos: fora os pedidos de teste, os cancelados e quem pediu para sair. Nenhum e-mail sai.
+ */
+async function applyClubeCompradores(sql) {
+  const id = "clube:compradores:v1";
+  await sql.begin(async (tx) => {
+    const [first] = await tx`insert into data_patches (id) values (${id}) on conflict do nothing returning id`;
+    if (!first) return;
+    const novos = await tx`
+      insert into subscribers (email, name, source, created_at)
+      select distinct on (lower(trim(o.email))) lower(trim(o.email)), trim(o.name), 'compra', coalesce(o.paid_at, o.created_at)
+      from orders o
+      where o.payment_status = 'paid' and o.status <> 'canceled' and trim(o.email) <> ''
+        and o.payment_provider is distinct from 'teste' and lower(trim(coalesce(o.utm->>'utm_source', ''))) <> 'teste'
+        and not exists (select 1 from data_patches d where d.id = 'newsletter-unsub:' || lower(trim(o.email)))
+      order by lower(trim(o.email)), coalesce(o.paid_at, o.created_at)
+      on conflict (email) do nothing returning id`;
+    console.log(`[migrate] clube: ${novos.length} clientes que já compraram entraram na lista.`);
+  });
+}
+
+/** A política de privacidade avisa que quem compra entra no clube e como sair (dono, 29/12/2026). Uma vez. */
+async function applyPrivacidadeClube(sql) {
+  const id = "paginas:privacidade-clube:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const secao = `Clube LENTO
+Quem compra na LENTO entra no clube e pode receber por e-mail nossos lançamentos e promoções. Cada e-mail do clube traz um link para sair da lista, e você também pode pedir isso a qualquer momento pelo nosso atendimento.`;
+  await sql`update pages set body = body || ${"\n\n" + secao} where slug = 'politica-de-privacidade' and body not like ${"%Clube LENTO%"}`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log("[migrate] política de privacidade: seção do clube.");
+}
+
 /** Roda uma etapa que nunca pode derrubar o deploy: erro vira log e o build segue. */
 async function safeStep(name, fn) {
   try {
@@ -2453,6 +2487,8 @@ try {
   await safeStep("privacidade-lembretes", () => applyPrivacidadeLembretes(sql));
   await safeStep("privacidade-meta", () => applyPrivacidadeMeta(sql));
   await safeStep("privacidade-meta-2", () => applyPrivacidadeMetaPreenchimento(sql));
+  await safeStep("privacidade-clube", () => applyPrivacidadeClube(sql));
+  await safeStep("clube-compradores", () => applyClubeCompradores(sql));
   await safeStep("checkout-passos", () => marcarInicioDosPassos(sql));
   await safeStep("funil", () => reportFunil(sql));
   await safeStep("funil-anuncio", () => reportFunilAnuncios(sql));

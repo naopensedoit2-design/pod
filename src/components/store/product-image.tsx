@@ -1,15 +1,10 @@
-import Image from "next/image";
 import { cn } from "@/lib/format";
-
-/** Origens que o otimizador de imagens aceita (ver `images` em next.config.ts). */
-const OPTIMIZABLE = /^\/(media|products|demo)\/[^?]+$|^https:\/\/cdn\.youdraw\.com\.br\/[^?]+$/;
 
 type Props = {
   src: string;
   alt: string;
   /** Largura ocupada na tela (atributo `sizes`), para o navegador baixar só o necessário. */
   sizes: string;
-  quality?: 75 | 90;
   eager?: boolean;
   className?: string;
   decorative?: boolean;
@@ -18,22 +13,29 @@ type Props = {
 };
 
 /**
- * Foto de produto: ocupa o quadro inteiro sem cortar (contain sobre o fundo da galeria) e é
- * entregue no tamanho e densidade de cada tela (inclusive celulares com tela 3x).
+ * As fotos da loja têm uma versão de 640 px feita no build (scripts/fotos-640.mjs) ao lado do original de ~1500 px. Em `next dev`
+ * ela pode não existir: vai só o original. Fotos enviadas pelo painel (/media) e da YouDraw têm um tamanho só.
  */
-export function ProductImage({ src, alt, sizes, quality = 75, eager = false, className, decorative = false, onLoad }: Props) {
+function srcSetOf(src: string): string | undefined {
+  if (process.env.NODE_ENV !== "production" || !/^\/products\/[^?\s,]+\.webp$/.test(src)) return undefined;
+  return `${src.replace("/products/", "/products-640/")} 640w, ${src} 1500w`;
+}
+
+/** Foto de produto: ocupa o quadro inteiro sem cortar (contain sobre o fundo da galeria), no tamanho certo para cada tela. */
+export function ProductImage({ src, alt, sizes, eager = false, className, decorative = false, onLoad }: Props) {
   return (
-    <Image
-      src={src}
+    // eslint-disable-next-line @next/next/no-img-element -- o otimizador da Vercel fica desligado (limite grátis, 24/12)
+    <img
       alt={decorative ? "" : alt}
       aria-hidden={decorative || undefined}
-      fill
-      sizes={sizes}
-      quality={quality}
-      unoptimized={!OPTIMIZABLE.test(src)}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
-      className={cn("object-contain", className)}
+      decoding="async"
+      className={cn("absolute inset-0 h-full w-full object-contain text-transparent", className)}
+      // nesta ordem: o Safari começa a baixar assim que recebe o src, antes de conhecer os tamanhos
+      sizes={sizes}
+      srcSet={srcSetOf(src)}
+      src={src}
       onLoad={onLoad}
     />
   );
