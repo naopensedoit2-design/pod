@@ -328,6 +328,42 @@
      "cx": 500,
      "seam": 154
     }
+   },
+   "Branco": {
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/CVNUe478znFZ2HLoR6wBUgwlKY8dxMZuEKj105cf.png",
+     "cx": 503,
+     "seam": 230
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/eTBsmFdfgSnjvnMJIPnZSjjcfh9iTlACA2UsZEdM.png",
+     "cx": 500,
+     "seam": 154
+    }
+   },
+   "Chumbo": {
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/hZYHjQdh99TtvnMeQrgUMSUOAtQUuMQVHfVdzjo2.png",
+     "cx": 503,
+     "seam": 230
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/seENYgsouTx76dA7nEIEyEH2aPIwzuI8aSTENvDB.png",
+     "cx": 500,
+     "seam": 154
+    }
+   },
+   "Off-White": {
+    "front": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/HBkzLkXHMZpkrdKymEOYjQI5hmjZ7sZFhr4145OO.png",
+     "cx": 503,
+     "seam": 230
+    },
+    "back": {
+     "url": "https://cdn.youdraw.com.br/catalog-uploads/mockups/Qy2ANVkZEpUInIRWhTCZ2dXPw9QkBbMRXh2Jzcw5.png",
+     "cx": 500,
+     "seam": 154
+    }
    }
   }
  },

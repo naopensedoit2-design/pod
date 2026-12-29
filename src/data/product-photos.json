@@ -2879,5 +2879,70 @@
     "alt": "Camiseta Lucky Azul Mediterrâneo — detalhe do peito"
    }
   ]
+ },
+ "492ea931-de22-419b-a773-7a24b0722560": {
+  "version": "c17-v1",
+  "images": [
+   {
+    "url": "/products/c17/v1/new-luxury-off-white-1-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta New Luxury Off-White — costas"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-off-white-2-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta New Luxury Off-White — frente"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-off-white-3-detalhe-costas.webp",
+    "color": "Off-White",
+    "alt": "Camiseta New Luxury Off-White — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-off-white-4-detalhe-frente.webp",
+    "color": "Off-White",
+    "alt": "Camiseta New Luxury Off-White — detalhe do peito"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-branca-1-costas.webp",
+    "color": "Branco",
+    "alt": "Camiseta New Luxury Branco — costas"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-branca-2-frente.webp",
+    "color": "Branco",
+    "alt": "Camiseta New Luxury Branco — frente"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-branca-3-detalhe-costas.webp",
+    "color": "Branco",
+    "alt": "Camiseta New Luxury Branco — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-branca-4-detalhe-frente.webp",
+    "color": "Branco",
+    "alt": "Camiseta New Luxury Branco — detalhe do peito"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-chumbo-1-costas.webp",
+    "color": "Chumbo",
+    "alt": "Camiseta New Luxury Chumbo — costas"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-chumbo-2-frente.webp",
+    "color": "Chumbo",
+    "alt": "Camiseta New Luxury Chumbo — frente"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-chumbo-3-detalhe-costas.webp",
+    "color": "Chumbo",
+    "alt": "Camiseta New Luxury Chumbo — detalhe da estampa das costas"
+   },
+   {
+    "url": "/products/c17/v1/new-luxury-chumbo-4-detalhe-frente.webp",
+    "color": "Chumbo",
+    "alt": "Camiseta New Luxury Chumbo — detalhe do peito"
+   }
+  ]
  }
 }

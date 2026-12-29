@@ -41,6 +41,7 @@ export const E03_300G = "camiseta-e03-nothing-to-prove-oversized-texture";
 /** Endereço sem a frase da estampa: a Meta não aceita palavrão nem com asterisco, e o endereço vai junto em qualquer link. */
 export const PACE_300G = "camiseta-ninguem-perguntou-o-pace-300g";
 export const LUCKY_300G = "camiseta-lucky-300g";
+export const NEW_LUXURY = "camiseta-new-luxury-boxy";
 export const E08 = "camiseta-e08-oversized-suedine";
 
 const PRECO_300G = 21990;
@@ -60,6 +61,20 @@ const slide = (id: number, s: { eyebrow: string; title: string; ctaLabel: string
 
 /** Em ordem de data; no mesmo dia, na ordem em que os banners aparecem. */
 export const LAUNCHES: readonly Launch[] = [
+  {
+    id: "new-luxury",
+    at: LANCAMENTO,
+    slug: NEW_LUXURY,
+    slide: slide(-14, {
+      eyebrow: "Lançamento",
+      title: "O novo luxo é quadrado. Camiseta New Luxury Off-White de costas, na frente de um quadrado vermelho, com um recado escrito à caneta. Corte boxy: ombro caído e caimento reto",
+      ctaLabel: "Ver a camiseta",
+      href: `/produto/${NEW_LUXURY}`,
+      file: "hero-5-new-luxury",
+      bgColor: "#141414",
+      textColor: "#F1E9D8",
+    }),
+  },
   {
     id: "pace-300g",
     at: LANCAMENTO,

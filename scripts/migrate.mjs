@@ -2263,11 +2263,43 @@ async function applyE08(sql) {
 }
 
 /**
+ * New Luxury (Heavy Boxy), 29/12/2026: cria o rascunho com variações e fotos; quem põe à venda é a etapa dos lançamentos. A tabela
+ * de medidas padrão da loja é da modelagem oversized e não vale para o corte boxy: fica escondida (espaço em branco) até a certa
+ * entrar pelo painel. Uma vez.
+ */
+async function applyNewLuxury(sql) {
+  const id = "product:new-luxury:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const p = JSON.parse(readFileSync(new URL("../src/data/c17-produtos.json", import.meta.url), "utf8")).find((x) => x.key === "new-luxury");
+  const ph = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"))[p.yd];
+  await sql.begin(async (tx) => {
+    let [prod] = await tx`select id from products where yd_product_id = ${p.yd} or slug = ${p.slug} limit 1`;
+    if (!prod) {
+      const cat = await findTshirtCategoryId(tx);
+      [prod] = await tx`insert into products (title, slug, description, category_id, status, price_cents, compare_at_cents, is_new, yd_product_id, yd_synced_at, option1_name, option2_name)
+                        values (${p.title}, ${p.slug}, ${p.desc}, ${cat}, 'draft', ${p.price}, null, true, ${p.yd}, now(), 'Cor', 'Tamanho') returning id`;
+      for (const [i, [color, hex, size, sku, cost]] of p.rows.entries()) {
+        await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+                 values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      }
+      for (const [i, img] of ph.images.entries()) {
+        await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt}, ${img.color}, ${i})`;
+      }
+      await tx`update products set size_chart = ' ' where id = ${prod.id}`;
+      await tx`insert into data_patches (id) values (${`product-photos:${p.yd}:${ph.version}`}), (${"price:10990:" + prod.id}) on conflict do nothing`;
+      console.log(`[migrate] New Luxury: rascunho /produto/${p.slug} (${p.rows.length} variações, ${ph.images.length} fotos).`);
+    } else console.warn("[migrate] New Luxury: já existe na loja; não mexi.");
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  });
+}
+
+/**
  * Lançamentos de 29/12/2026 na própria publicação, sem esperar a 1ª visita: o mesmo que src/lib/programacao.ts faz, com a mesma
  * marca em data_patches (quem chegar primeiro aplica; o outro não repete).
  */
 async function applyLancamentos2912(sql) {
-  for (const [id, slug] of [["pace-300g", "camiseta-ninguem-perguntou-o-pace-300g"], ["lucky-300g", "camiseta-lucky-300g"], ["e08", "camiseta-e08-oversized-suedine"]]) {
+  for (const [id, slug] of [["new-luxury", "camiseta-new-luxury-boxy"], ["pace-300g", "camiseta-ninguem-perguntou-o-pace-300g"], ["lucky-300g", "camiseta-lucky-300g"], ["e08", "camiseta-e08-oversized-suedine"]]) {
     await sql.begin(async (tx) => {
       const [first] = await tx`insert into data_patches (id) values (${`lancamento:${id}:v1`}) on conflict do nothing returning id`;
       if (!first) return;
@@ -2348,6 +2380,7 @@ try {
   await safeStep("lancamentos-c16", () => applyLancamentosC16(sql));
   await safeStep("linha-300g", () => applyLinha300g(sql));
   await safeStep("e08", () => applyE08(sql));
+  await safeStep("new-luxury", () => applyNewLuxury(sql));
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));

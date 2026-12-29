@@ -1,0 +1,192 @@
+{
+ "_doc": "Fotos da loja da New Luxury (Heavy Boxy). Posições medidas nos mockups da YouDraw em 29/12/2026. As artes em alta (LD07-boxy-*) ficam na YouDraw: baixar para artes/.",
+ "out": "out",
+ "items": [
+  {
+   "name": "new-luxury-off-white-1-costas",
+   "base": "43",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/costas-off.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "new-luxury-off-white-2-frente",
+   "base": "43",
+   "color": "Off-White",
+   "side": "front",
+   "art": "artes/frente-off.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "new-luxury-off-white-3-detalhe-costas",
+   "base": "43",
+   "color": "Off-White",
+   "side": "back",
+   "art": "artes/costas-off.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "new-luxury-off-white-4-detalhe-frente",
+   "base": "43",
+   "color": "Off-White",
+   "side": "front",
+   "art": "artes/frente-off.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.72
+  },
+  {
+   "name": "new-luxury-branca-1-costas",
+   "base": "43",
+   "color": "Branco",
+   "side": "back",
+   "art": "artes/costas-branco.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "new-luxury-branca-2-frente",
+   "base": "43",
+   "color": "Branco",
+   "side": "front",
+   "art": "artes/frente-branco.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "full",
+   "dark": false
+  },
+  {
+   "name": "new-luxury-branca-3-detalhe-costas",
+   "base": "43",
+   "color": "Branco",
+   "side": "back",
+   "art": "artes/costas-branco.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.62
+  },
+  {
+   "name": "new-luxury-branca-4-detalhe-frente",
+   "base": "43",
+   "color": "Branco",
+   "side": "front",
+   "art": "artes/frente-branco.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "detail",
+   "dark": false,
+   "fill": 0.72
+  },
+  {
+   "name": "new-luxury-chumbo-1-costas",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "back",
+   "art": "artes/costas-chumbo.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "new-luxury-chumbo-2-frente",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "front",
+   "art": "artes/frente-chumbo.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "new-luxury-chumbo-3-detalhe-costas",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "back",
+   "art": "artes/costas-chumbo.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "new-luxury-chumbo-4-detalhe-frente",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "front",
+   "art": "artes/frente-chumbo.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.72
+  }
+ ]
+}
