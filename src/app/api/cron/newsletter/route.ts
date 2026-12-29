@@ -9,21 +9,21 @@ import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 
 /**
- * Envio ÚNICO do e-mail do clube em 31/12/2026: última chamada do desconto progressivo. Só sai no dia (LAST_CALL), com a promoção
- * e as contas conferidas, uma vez (marca em data_patches antes de enviar), para a lista inteira menos quem saiu dela.
- * Quem dispara é o cron do vercel.json: sem a linha de 31/12 lá, nada sai. `?dry=1` confere e conta, sem enviar.
+ * Envio ÚNICO do e-mail do clube na noite de 29/12/2026 (ok do dono): reta final do desconto progressivo, que acaba na quinta. Só sai
+ * na janela do LAST_CALL (noite de 29/12 ou, se falhar, manhã de 30/12), com a promoção e as contas conferidas, uma vez (marca em data_patches antes de enviar), para a lista inteira menos quem saiu dela.
+ * Quem dispara é o cron do vercel.json: sem as linhas de lá, nada sai (duas na noite e uma de reserva na manhã; quem chega depois da 1ª não repete). `?dry=1` confere e conta, sem enviar.
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) return Response.json({ error: "não autorizado" }, { status: 401 });
   const dry = new URL(req.url).searchParams.get("dry") === "1";
   const now = promoNowServer();
-  if (!dry && (now < LAST_CALL.from || now >= LAST_CALL.until)) return Response.json({ ok: false, skipped: "fora do dia do envio" });
+  if (!dry && (now < LAST_CALL.from || now >= LAST_CALL.until)) return Response.json({ ok: false, skipped: "fora da hora do envio" });
 
   const settings = await getSettingsFresh();
   const mail = await lastCallContent(settings, now);
   if (!mail.ok) {
-    console.error(`[newsletter] última chamada não saiu: ${mail.reason}`);
+    console.error(`[newsletter] e-mail do clube não saiu: ${mail.reason}`);
     return Response.json({ ok: false, skipped: mail.reason });
   }
   const rows = (await db.execute(sql`
@@ -54,6 +54,6 @@ export async function GET(req: Request) {
     }
     await new Promise((ok) => setTimeout(ok, 600)); // a Resend limita os envios por segundo
   }
-  console.info(`[newsletter] última chamada 31/12: ${sent} enviados, ${failed} falhas, ${rows.length - to.length} pulados`);
+  console.info(`[newsletter] pressa do ano 29/12: ${sent} enviados, ${failed} falhas, ${rows.length - to.length} pulados`);
   return Response.json({ ok: true, sent, failed, skipped: rows.length - to.length });
 }

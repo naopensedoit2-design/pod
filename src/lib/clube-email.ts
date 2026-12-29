@@ -9,10 +9,10 @@ import { RECESS_END } from "./recess";
 import type { StoreSettings } from "./settings-schema";
 
 /**
- * Conteúdo do e-mail de última chamada do desconto progressivo (31/12/2026) para o clube, conferido com a loja na hora do envio:
- * só monta no último dia da promoção e com as contas que a arte promete (15, 20 e 25%). Fora disso devolve o motivo e nada sai.
+ * Conteúdo do e-mail da reta final do desconto progressivo para o clube, conferido com a loja na hora do envio: só monta com a
+ * promoção valendo e com as contas que a arte promete (15, 20 e 25%). Fora disso devolve o motivo e nada sai.
  */
-export const LAST_CALL = { patch: "newsletter:ultima-chamada-31-12:v1", from: Date.parse("2026-12-31T00:00:00-03:00"), until: Date.parse("2026-12-31T22:00:00-03:00") } as const;
+export const LAST_CALL = { patch: "newsletter:pressa-do-ano-29-12:v1", from: Date.parse("2026-12-29T20:00:00-03:00"), until: Date.parse("2026-12-30T12:00:00-03:00") } as const;
 
 const EXAMPLE_CENTS = 11990;
 

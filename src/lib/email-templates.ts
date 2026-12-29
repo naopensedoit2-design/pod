@@ -538,7 +538,7 @@ ${button(`${baseUrl}/admin/pedidos/${order.id}`, "Abrir no painel", "#111")}`;
 export type ClubEmailProduct = { name: string; detail: string; priceCents: number; path: string; image: string };
 
 /**
- * E-mail para o clube no último dia do desconto progressivo (31/12/2026). As faixas, o exemplo e os preços vêm de quem chama, já
+ * E-mail para o clube na reta final do desconto progressivo (enviado em 29/12/2026; acaba na quinta, 31/12). As faixas, o exemplo e os preços vêm de quem chama, já
  * conferidos com a loja. `unsubUrl`: sair da lista, obrigatório em todo envio para o clube.
  */
 export function clubLastCallEmail(
@@ -546,7 +546,7 @@ export function clubLastCallEmail(
   baseUrl: string,
   input: { unsubUrl: string; tiers: { label: string; percent: number; gift: boolean }[]; example: { shirts: number; unitCents: number; pixCents: number }; pixPercent: number; products: ClubEmailProduct[]; recess: boolean },
 ) {
-  const utm = "utm_source=email&amp;utm_medium=newsletter&amp;utm_campaign=ultima-chamada-31-12";
+  const utm = "utm_source=email&amp;utm_medium=newsletter&amp;utm_campaign=pressa-do-ano-29-12";
   const loja = `${baseUrl}/produtos?${utm}`;
   const cor = settings.theme.primary;
   const { example: ex } = input;
@@ -572,19 +572,19 @@ export function clubLastCallEmail(
   const lista = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 0;font-size:14px">${vantagens
     .map((v) => `<tr><td valign="top" style="padding:3px 10px 3px 0;color:${cor};font-weight:bold">&#10003;</td><td style="padding:3px 0">${esc(v)}</td></tr>`)
     .join("")}</table>`;
-  const hero = `<a href="${loja}"><img src="${baseUrl}/email/ultima-chamada-topo.jpg" alt="A única pressa do ano. Acaba hoje, 31/12, às 23h59: 2 peças 15% off, 3 peças 20% off, 4 ou mais 25% off." width="560" style="display:block;border:0;width:100%;height:auto;background:#C4252F;color:#F1E9D8;font-size:18px;line-height:1.5"></a>`;
-  const body = `${preheader("2 camisetas com 15% off, 3 com 20% e ecobag de brinde, 4 ou mais com 25%. Só até as 23h59.")}
-<h1 style="font-size:24px;line-height:1.25;margin:10px 0 10px">Hoje a gente abre uma exceção: corre.</h1>
-<p style="margin:0 0 16px">O ano inteiro sem pressa, menos hoje. O desconto de fim de ano acaba às 23h59, e quanto mais camisetas, maior ele fica:</p>
+  const hero = `<a href="${loja}"><img src="${baseUrl}/email/pressa-do-ano-topo.jpg" alt="A única pressa do ano. Só até quinta, 31/12, às 23h59: 2 peças 15% off, 3 peças 20% off, 4 ou mais 25% off." width="560" style="display:block;border:0;width:100%;height:auto;background:#C4252F;color:#F1E9D8;font-size:18px;line-height:1.5"></a>`;
+  const body = `${preheader("2 camisetas com 15% off, 3 com 20% e ecobag de brinde, 4 ou mais com 25%. Só até quinta, 31/12.")}
+<h1 style="font-size:24px;line-height:1.25;margin:10px 0 10px">Uma pressa por ano a gente se permite.</h1>
+<p style="margin:0 0 16px">O desconto de fim de ano acaba na quinta, 31/12, às 23h59. E quanto mais camisetas, maior ele fica:</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f5ee;table-layout:fixed"><tr>${faixas}</tr></table>
 <p style="margin:16px 0 0">Na prática: <strong>${ex.shirts} camisetas de ${formatBRL(ex.unitCents)} ficam ${formatBRL(ex.pixCents)} no Pix</strong>, com frete grátis e a ecobag junto. O desconto entra sozinho no carrinho.</p>
 ${button(loja, "Montar meu kit", settings.theme.button)}
 ${lista}
 ${novas}
 ${novas ? button(loja, "Ver todas as camisetas", settings.theme.button) : ""}
-<p style="margin:22px 0 0">Bom ano novo. Sem pressa, a partir de amanhã.</p>
+<p style="margin:22px 0 0">Bom ano novo. A partir de sexta, sem pressa de novo.</p>
 <p style="margin:4px 0 0">Equipe LENTO</p>
 ${input.recess ? `<p style="color:#777;font-size:12px;margin:24px 0 0">Pausa de fim de ano de 24/12 a 04/01: dá para comprar normalmente, e o prazo de entrega, de até ${settings.sales.deliveryDaysMax} dias úteis, conta a partir de 05/01.</p>` : ""}
 <p style="color:#777;font-size:12px;margin:${input.recess ? "8px" : "24px"} 0 0">O desconto vale para camisetas, moletons e baby looks, menos as peças em SALE. Você recebe este e-mail porque faz parte do clube LENTO: deixou seu e-mail no site ou comprou com a gente. <a href="${esc(input.unsubUrl)}" style="color:#777">Sair da lista</a>.</p>`;
-  return { subject: "A única pressa do ano acaba hoje", html: layout(settings, baseUrl, "A única pressa do ano acaba hoje", body, "Oi! Vim pelo e-mail do clube LENTO.", hero) };
+  return { subject: "A única pressa do ano acaba quinta", html: layout(settings, baseUrl, "A única pressa do ano acaba quinta", body, "Oi! Vim pelo e-mail do clube LENTO.", hero) };
 }
