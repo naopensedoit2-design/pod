@@ -42,3 +42,18 @@ for nome, src in PECAS.items():
     alfa = np.clip((macia - 0.35) / 0.3, 0, 1) * 255
     im = Image.fromarray(np.dstack([a[iy, ix], alfa]).astype(np.uint8), "RGBA")
     im.crop(im.getchannel("A").getbbox()).save(f"{R}/design/banners/v4/pecas/{nome}.png")
+
+# Ecobag do brinde: bege no fundo branco, com o vão da alça vazado
+a = np.asarray(Image.open(f"{R}/public/products/eco/v2/ecobag-sabadin-1-frente.webp").convert("RGB")).astype(np.float32)
+f = ndi.gaussian_filter(a, (1.2, 1.2, 0))
+bolsa = ndi.binary_opening(ndi.binary_closing(f.max(2) - f.min(2) > 14, iterations=2), iterations=3)
+lab, n = ndi.label(bolsa)
+bolsa = lab == 1 + np.argmax(ndi.sum(bolsa, lab, range(1, n + 1)))
+furos, n = ndi.label(~bolsa)
+for i in range(1, n + 1):
+    if (furos == i).sum() < 4000:
+        bolsa |= furos == i
+macia = ndi.gaussian_filter(ndi.binary_erosion(bolsa, iterations=2).astype(np.float32), 2.2)
+_, (iy, ix) = ndi.distance_transform_edt(~ndi.binary_erosion(bolsa, iterations=4), return_indices=True)
+im = Image.fromarray(np.dstack([a[iy, ix], np.clip((macia - 0.35) / 0.3, 0, 1) * 255]).astype(np.uint8), "RGBA")
+im.crop(im.getchannel("A").getbbox()).save(f"{R}/design/banners/v4/pecas/ecobag.png")

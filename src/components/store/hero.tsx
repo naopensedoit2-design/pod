@@ -39,7 +39,7 @@ function Countdown({ to }: { to: number }) {
   return (
     <span
       aria-hidden
-      className="absolute top-[34.22%] left-[6.48%] flex gap-[2.78cqw] [--col:13.7cqw] [--leg:2.6cqw] [--u:11.85cqw] md:top-[67.78%] md:left-[4.79%] md:gap-[1.25cqw] md:[--col:5.21cqw] md:[--leg:0.89cqw] md:[--u:5cqw]"
+      className="absolute top-[32.3%] left-[6.48%] flex gap-[1.85cqw] [--col:11.85cqw] [--leg:2.13cqw] [--u:10.37cqw] md:top-[67.78%] md:left-[4.79%] md:gap-[1.25cqw] md:[--col:5.21cqw] md:[--leg:0.89cqw] md:[--u:5cqw]"
     >
       {parts.map(([n, label]) => (
         <span key={label.slice(0, 3)} className="block w-(--col)">

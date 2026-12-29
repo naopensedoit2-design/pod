@@ -23,24 +23,30 @@ const relogio = (x, y, u, col, vao, leg) => !guia ? '' : `<div class="abs" style
 const degrau = (i, [x, y, w], p) => `<img src="${peca(PECAS[i])}" style="left:${x}px;top:${y}px;width:${w}px">${p || ''}`;
 const rotulo = (x, y, pct, nome, s, leg, cor = CREAM) => `<div class="abs" style="left:${x}px;top:${y}px;width:600px;margin-left:-300px;text-align:center"><div class="wide" style="font-size:${leg}px;letter-spacing:.06em;margin-bottom:${s * 0.09}px;white-space:nowrap">${nome}</div><div class="pct" style="font-size:${s}px;color:${cor}">${pct}<span style="font-size:.36em;margin-left:.16em">OFF</span></div></div>`;
 
+// brinde: vale de 3 peças em diante (GIFT em src/lib/promo.ts), então fica entre os degraus de 20% e 25%
+const selo = (x, y, s) => `<div class="abs wide" style="left:${x}px;top:${y}px;background:${YELLOW};color:#0D0D0D;padding:${s * 0.5}px ${s * 0.75}px;transform:rotate(-4deg);font-size:${s}px;letter-spacing:.04em;line-height:1.15;white-space:nowrap;box-shadow:0 8px 18px rgba(60,0,6,.4)">+ Ecobag de brinde<div style="font-size:.86em;margin-top:.15em">a partir de 3 peças</div></div>`;
+const ecobag = (x, y, w) => `<img src="${peca('ecobag')}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(5deg)">`;
+
 const desktop = `<div style="position:relative;width:1920px;height:720px;overflow:hidden">
   <div class="abs wide" style="left:92px;top:73px;font-size:19px">Desconto progressivo <span style="color:${YELLOW}">✦</span> até 31/12, 23h59</div>
   <div class="abs t" style="left:87px;top:112px;font-size:128px">A única<br>pressa<br>do ano.</div>
   ${relogio(92, 488, 96, 100, 24, 17)}
   <div class="abs" style="left:92px;top:634px"><span class="wide cta" style="font-size:22px;padding-bottom:6px">Montar meu kit →</span></div>
   ${degrau(0, [645, 368, 450])}${degrau(1, [972, 282, 505])}${degrau(2, [1335, 214, 530])}
+  ${ecobag(1316, 428, 176)}${selo(1092, 624, 25)}
   ${rotulo(870, 208, '15%', '2 peças', 124, 25)}
-  ${rotulo(1225, 106, '20%', '3 peças + ecobag', 140, 25)}
+  ${rotulo(1225, 106, '20%', '3 peças', 140, 25)}
   ${rotulo(1600, 24, '25%', '4 ou mais', 158, 30, YELLOW)}
 </div>`;
 const mobile = `<div style="position:relative;width:1080px;height:1350px;overflow:hidden">
-  <div class="abs wide" style="left:70px;top:58px;font-size:30px;letter-spacing:.1em;line-height:1.2">Desconto progressivo<br>até 31/12, 23h59</div>
-  <div class="abs t" style="left:62px;top:146px;font-size:152px">A única<br>pressa do ano.</div>
-  ${relogio(70, 462, 128, 148, 30, 28)}
-  <div class="abs" style="left:70px;top:672px"><span class="wide cta" style="font-size:28px">Montar meu kit →</span></div>
+  <div class="abs wide" style="left:70px;top:52px;font-size:30px;letter-spacing:.1em;line-height:1.2">Desconto progressivo<br>até 31/12, 23h59</div>
+  <div class="abs t" style="left:62px;top:130px;font-size:148px">A única<br>pressa do ano.</div>
+  ${relogio(70, 436, 112, 128, 20, 23)}
+  <div class="abs" style="left:70px;top:634px"><span class="wide cta" style="font-size:28px">Montar meu kit →</span></div>
   ${degrau(0, [-70, 1010, 480])}${degrau(1, [240, 938, 510])}${degrau(2, [590, 836, 560])}
+  ${ecobag(884, 402, 140)}${selo(632, 542, 26)}
   ${rotulo(170, 868, '15%', '2 peças', 112, 28)}
-  ${rotulo(495, 782, '20%', '3 peças + ecobag', 118, 28)}
+  ${rotulo(495, 782, '20%', '3 peças', 118, 28)}
   ${rotulo(870, 650, '25%', '4 ou mais', 154, 28, YELLOW)}
 </div>`;
 module.exports = { CSS, desktop, mobile };

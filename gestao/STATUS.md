@@ -13,7 +13,7 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 - **29/12, tarde: lançamentos antecipados a pedido do dono, banner novo do desconto e carrossel melhor.**
   - **À venda já:** F*CK THE PACE e Lucky (300G, R$ 219,90) e a **E08** (Suedine, R$ 139,90), nome por código escolhido pelo dono: não depende mais do INPI. Endereço `/produto/camiseta-e08-oversized-suedine`.
   - **Preços da E01 e da E03 300G:** continuam para 05/01, como aprovado.
-  - **Banners:** os 3 da linha entraram somados aos que já existiam. O do desconto virou "A única pressa do ano." (degraus de 15, 20 e 25% e contador ao vivo até 31/12, 23h59), com crítica do diretor de arte aplicada. Voltar ao antigo: `hero-1-progressivo-v3-*` em `src/lib/promo.ts`.
+  - **Banners:** os 3 da linha entraram somados aos que já existiam. O do desconto virou "A única pressa do ano." (degraus de 15, 20 e 25%, selo "ecobag de brinde a partir de 3 peças" e contador ao vivo até 31/12, 23h59), com crítica do diretor de arte aplicada. Voltar ao antigo: `hero-1-progressivo-v3-*` em `src/lib/promo.ts`.
   - **Carrossel:** 3 s por banner (4 s no do contador), volta contínua, setas no computador, indicadores maiores e botão de parar.
   - **Vigiar:** reprovação de anúncio na Meta (a F*CK THE PACE aparece agora na loja), em 30/12 e até 02/01; toques em Comprar das peças novas.
 - **28/12, noite: som novo confirmado pelo dono. Troca do texto dos 7 anúncios aprovada** e marcada para 31/12, 21h (detalhes no `PLANO.md`). #1023 (R$ 271,82, RJ, 27/12 16h02) não estava pago na leitura de 27/12 à noite.

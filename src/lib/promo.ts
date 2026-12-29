@@ -139,7 +139,7 @@ export const PROMO_PHASES: readonly PromoPhase[] = [
       id: -3,
       eyebrow: "Desconto progressivo",
       title:
-        "A única pressa do ano. Desconto progressivo até 31/12, às 23h59: 2 peças 15% off, 3 peças 20% off e ecobag de brinde, 4 ou mais 25% off. Três camisetas de costas, em degraus: Manga Rosa Botânica, Torra Lenta e Running Late Club",
+        "A única pressa do ano. Desconto progressivo até 31/12, às 23h59: 2 peças 15% off, 3 peças 20% off, 4 ou mais 25% off. A partir de 3 peças, ecobag de brinde. Três camisetas de costas, em degraus: Manga Rosa Botânica, Torra Lenta e Running Late Club",
       subtitle: "Frete grátis pra todo o Brasil",
       ctaLabel: "Montar meu kit",
       href: "/produtos",
