@@ -17,7 +17,8 @@ const esc = (s: string | null | undefined) =>
 const CONTATO_EMAIL = "contato@lentoclub.com.br";
 const WA_PADRAO = "Oi! Vim pelo e-mail da LENTO.";
 
-function layout(settings: StoreSettings, baseUrl: string, title: string, body: string, wa: string = WA_PADRAO) {
+/** `hero`: linha de largura total entre o logo e o texto (arte de campanha). */
+function layout(settings: StoreSettings, baseUrl: string, title: string, body: string, wa: string = WA_PADRAO, hero = "") {
   const t = settings.theme;
   const logo = settings.brand.logoUrl.startsWith("/brand/")
     ? `${baseUrl}/brand/lento-logo-email.png`
@@ -32,7 +33,8 @@ function layout(settings: StoreSettings, baseUrl: string, title: string, body: s
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:4px;overflow:hidden">
 <tr><td style="background:${t.primary};height:6px"></td></tr>
 <tr><td align="center" style="padding:28px 24px 8px"><a href="${baseUrl}"><img src="${logo}" alt="${esc(settings.brand.name)}" width="160" style="display:block;border:0;max-width:160px"></a></td></tr>
-<tr><td style="padding:8px 32px 32px;font-size:15px;line-height:1.55">${body}</td></tr>
+${hero ? `<tr><td style="padding:14px 0 12px">${hero}</td></tr>
+` : ""}<tr><td style="padding:8px 32px 32px;font-size:15px;line-height:1.55">${body}</td></tr>
 <tr><td style="background:#111;color:#bbb;font-size:12px;line-height:1.5;padding:20px 32px;text-align:center">
 ${esc(settings.brand.name)}<br>
 <a href="mailto:${CONTATO_EMAIL}" style="color:#bbb">${CONTATO_EMAIL}</a>${zap ? ` · <a href="${esc(zap)}" style="color:#bbb">WhatsApp ${esc(c.whatsapp)}</a>` : ""}
@@ -532,17 +534,57 @@ ${button(`${baseUrl}/admin/pedidos/${order.id}`, "Abrir no painel", "#111")}`;
   return { subject: `⚠️ ${title} — pedido #${order.number}`, html: layout(settings, baseUrl, title, body) };
 }
 
-/** Newsletter de 18/12/2026: desconto progressivo + cupom de membro CLUBE10 (aprovado pelo Gestor). `unsubUrl`: sair da lista. */
-export function newsletterProgressivoEmail(settings: StoreSettings, baseUrl: string, unsubUrl: string) {
-  const loja = `${baseUrl}/produtos?utm_source=email&utm_medium=newsletter&utm_campaign=progressivo-membro`;
-  const body = `<span style="display:none;max-height:0;overflow:hidden;opacity:0">Desconto de fim de ano + um mimo seu. Só até 21/12.</span>
-<h1 style="font-size:22px;margin:8px 0 12px">Mais 10% pra quem é de casa.</h1>
-<p>Você entrou pro clube da LENTO e a gente não esqueceu.</p>
-<p>O desconto de fim de ano está no ar: <strong>2 camisetas 15% off, 3 com 20% off e ecobag de brinde, 4 ou mais 25% off.</strong> Frete grátis pra todo o Brasil. No Pix, mais 10%.</p>
-<p>Como você é membro, tem <strong>mais 10% por cima</strong>. É só usar o cupom abaixo na sua primeira compra (vale para 1 ou 2 camisetas, até 21/12).</p>
-<p style="font-size:22px;letter-spacing:.15em;border:2px dashed ${settings.theme.primary};color:${settings.theme.primary};padding:12px 18px;display:inline-block"><strong>CLUBE10</strong></p>
-${button(loja, "Escolher minha camiseta", settings.theme.button)}
-<p>Sem pressa, mas o relógio do fim de ano anda.</p>
-<p style="color:#777;font-size:12px;margin-top:28px">Você recebe este e-mail porque se inscreveu na newsletter da LENTO. <a href="${unsubUrl}" style="color:#777">Sair da lista</a>.</p>`;
-  return { subject: "Mais 10% pra quem é de casa", html: layout(settings, baseUrl, "Mais 10% pra quem é de casa", body) };
+/** Camiseta mostrada no e-mail do clube: preço lido do banco na hora do envio (src/lib/clube-email.ts). */
+export type ClubEmailProduct = { name: string; detail: string; priceCents: number; path: string; image: string };
+
+/**
+ * E-mail para o clube no último dia do desconto progressivo (31/12/2026). As faixas, o exemplo e os preços vêm de quem chama, já
+ * conferidos com a loja. `unsubUrl`: sair da lista, obrigatório em todo envio para o clube.
+ */
+export function clubLastCallEmail(
+  settings: StoreSettings,
+  baseUrl: string,
+  input: { unsubUrl: string; tiers: { label: string; percent: number; gift: boolean }[]; example: { shirts: number; unitCents: number; pixCents: number }; pixPercent: number; products: ClubEmailProduct[]; recess: boolean },
+) {
+  const utm = "utm_source=email&amp;utm_medium=newsletter&amp;utm_campaign=ultima-chamada-31-12";
+  const loja = `${baseUrl}/produtos?${utm}`;
+  const cor = settings.theme.primary;
+  const { example: ex } = input;
+  const faixas = input.tiers
+    .map(
+      (f, i) => `<td width="33%" align="center" valign="top" style="padding:14px 4px;${i ? "border-left:1px solid #e5e0d6;" : ""}font-size:13px;color:#555">${esc(f.label)}<br>
+<strong style="font-size:26px;line-height:1.3;color:${cor}">${f.percent}%</strong>${f.gift ? `<br><span style="font-size:12px;color:#111">+ ecobag</span>` : ""}</td>`,
+    )
+    .join("");
+  const card = (p: ClubEmailProduct) => `<td width="50%" valign="top" style="padding:0 6px 18px"><a href="${baseUrl}${p.path}?${utm}" style="color:#111;text-decoration:none">
+<img src="${baseUrl}${p.image}" alt="Camiseta ${esc(p.name)}, vista de costas" width="236" style="display:block;border:0;width:100%;height:auto">
+<span style="display:block;padding-top:6px;font-size:14px;font-weight:bold;line-height:1.35">${esc(p.name)}</span>
+<span style="display:block;font-size:13px;color:#555;line-height:1.4">${esc(p.detail)}</span>
+<span style="display:block;font-size:14px;line-height:1.5">${formatBRL(p.priceCents)}</span></a></td>`;
+  const linhas: string[] = [];
+  for (let i = 0; i < input.products.length; i += 2) linhas.push(`<tr>${card(input.products[i])}${input.products[i + 1] ? card(input.products[i + 1]) : "<td></td>"}</tr>`);
+  const novas = linhas.length
+    ? `<h2 style="font-size:18px;margin:30px 0 4px">Acabaram de chegar</h2>
+<p style="margin:0 0 14px;color:#555;font-size:14px">E já entram no desconto.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed">${linhas.join("")}</table>`
+    : "";
+  const vantagens = ["Frete grátis para todo o Brasil", `Mais ${input.pixPercent}% de desconto no Pix`, "Troca de tamanho grátis em até 30 dias"];
+  const lista = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 0;font-size:14px">${vantagens
+    .map((v) => `<tr><td valign="top" style="padding:3px 10px 3px 0;color:${cor};font-weight:bold">&#10003;</td><td style="padding:3px 0">${esc(v)}</td></tr>`)
+    .join("")}</table>`;
+  const hero = `<a href="${loja}"><img src="${baseUrl}/email/ultima-chamada-topo.jpg" alt="A única pressa do ano. Acaba hoje, 31/12, às 23h59: 2 peças 15% off, 3 peças 20% off, 4 ou mais 25% off." width="560" style="display:block;border:0;width:100%;height:auto;background:#C4252F;color:#F1E9D8;font-size:18px;line-height:1.5"></a>`;
+  const body = `${preheader("2 camisetas com 15% off, 3 com 20% e ecobag de brinde, 4 ou mais com 25%. Só até as 23h59.")}
+<h1 style="font-size:24px;line-height:1.25;margin:10px 0 10px">Hoje a gente abre uma exceção: corre.</h1>
+<p style="margin:0 0 16px">O ano inteiro sem pressa, menos hoje. O desconto de fim de ano acaba às 23h59, e quanto mais camisetas, maior ele fica:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f5ee;table-layout:fixed"><tr>${faixas}</tr></table>
+<p style="margin:16px 0 0">Na prática: <strong>${ex.shirts} camisetas de ${formatBRL(ex.unitCents)} ficam ${formatBRL(ex.pixCents)} no Pix</strong>, com frete grátis e a ecobag junto. O desconto entra sozinho no carrinho.</p>
+${button(loja, "Montar meu kit", settings.theme.button)}
+${lista}
+${novas}
+${novas ? button(loja, "Ver todas as camisetas", settings.theme.button) : ""}
+<p style="margin:22px 0 0">Bom ano novo. Sem pressa, a partir de amanhã.</p>
+<p style="margin:4px 0 0">Equipe LENTO</p>
+${input.recess ? `<p style="color:#777;font-size:12px;margin:24px 0 0">Pausa de fim de ano de 24/12 a 04/01: dá para comprar normalmente, e o prazo de entrega, de até ${settings.sales.deliveryDaysMax} dias úteis, conta a partir de 05/01.</p>` : ""}
+<p style="color:#777;font-size:12px;margin:${input.recess ? "8px" : "24px"} 0 0">O desconto vale para camisetas, moletons e baby looks, menos as peças em SALE. Você recebe este e-mail porque faz parte do clube LENTO: deixou seu e-mail no site ou comprou com a gente. <a href="${esc(input.unsubUrl)}" style="color:#777">Sair da lista</a>.</p>`;
+  return { subject: "A única pressa do ano acaba hoje", html: layout(settings, baseUrl, "A única pressa do ano acaba hoje", body, "Oi! Vim pelo e-mail do clube LENTO.", hero) };
 }

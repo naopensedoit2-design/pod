@@ -1,47 +1,41 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/db";
+import { LAST_CALL, lastCallContent } from "@/lib/clube-email";
 import { isEmailConfigured, redactEmails, sendEmail } from "@/lib/email";
-import { newsletterProgressivoEmail } from "@/lib/email-templates";
-import { hasPaidOrder, MEMBER_COUPON } from "@/lib/first-order";
-import { isUnsubscribed, unsubUrl } from "@/lib/newsletter";
-import { promoAt, quoteCart } from "@/lib/promo";
+import { clubLastCallEmail } from "@/lib/email-templates";
+import { unsubUrl } from "@/lib/newsletter";
 import { promoNowServer } from "@/lib/promo-server";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 
 /**
- * Envio ÚNICO da newsletter do desconto progressivo + CLUBE10 (aprovado pelo Gestor em 17/12/2026 para 18/12 às 9h,
- * Vercel Cron "0 12 18 12 *" = 09:00 em Brasília). Antes de enviar confere se a fase e o cupom estão valendo; só manda uma
- * vez (marca em data_patches antes de enviar); pula quem saiu da lista ou já comprou. `?dry=1` só conta, não envia.
+ * Envio ÚNICO do e-mail do clube em 31/12/2026: última chamada do desconto progressivo. Só sai no dia (LAST_CALL), com a promoção
+ * e as contas conferidas, uma vez (marca em data_patches antes de enviar), para a lista inteira menos quem saiu dela.
+ * Quem dispara é o cron do vercel.json: sem a linha de 31/12 lá, nada sai. `?dry=1` confere e conta, sem enviar.
  */
-const PATCH = "newsletter:progressivo-clube10:v1";
-
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) return Response.json({ error: "não autorizado" }, { status: 401 });
   const dry = new URL(req.url).searchParams.get("dry") === "1";
   const now = promoNowServer();
-  const phase = promoAt(now);
-  if (phase?.id !== "progressivo" || now >= MEMBER_COUPON.endsAt) return Response.json({ ok: false, skipped: "promoção ou cupom fora do prazo", phase: phase?.id ?? null });
-  // o cupom soma de verdade? 2 camisetas de R$ 119,90: esperado 15% da fase + 10% do cupom
-  const line = { key: 1, unitPriceCents: 11990, quantity: 2, title: "Camiseta teste" };
-  const q = quoteCart({ lines: [line], promo: phase, coupon: { code: MEMBER_COUPON.code, label: "", discountCents: 0, freeShipping: false, stack: { percent: MEMBER_COUPON.percent, maxUnits: MEMBER_COUPON.maxUnits } }, pixPercent: phase.pixDiscountPercent });
-  if (q.bundleCents !== 3598 || q.couponCents !== 2398) return Response.json({ ok: false, skipped: "conta do cupom não bateu", bundle: q.bundleCents, coupon: q.couponCents });
-  if (!isEmailConfigured()) return Response.json({ ok: false, skipped: "e-mail não configurado" });
-
-  const rows = (await db.execute(sql`select email from subscribers order by id`)) as unknown as { email: string }[];
-  const to: string[] = [];
-  for (const r of rows) {
-    const email = r.email.trim().toLowerCase();
-    if ((await isUnsubscribed(email)) || (await hasPaidOrder(email, ""))) continue;
-    to.push(email);
-  }
-  if (dry) return Response.json({ ok: true, dry: true, leads: rows.length, enviaria: to.length });
-
-  const first = await db.execute(sql`insert into data_patches (id) values (${PATCH}) on conflict do nothing returning id`);
-  if (!first.length) return Response.json({ ok: true, skipped: "já enviado" });
+  if (!dry && (now < LAST_CALL.from || now >= LAST_CALL.until)) return Response.json({ ok: false, skipped: "fora do dia do envio" });
 
   const settings = await getSettingsFresh();
+  const mail = await lastCallContent(settings, now);
+  if (!mail.ok) {
+    console.error(`[newsletter] última chamada não saiu: ${mail.reason}`);
+    return Response.json({ ok: false, skipped: mail.reason });
+  }
+  const rows = (await db.execute(sql`
+    select s.email, exists (select 1 from data_patches d where d.id = 'newsletter-unsub:' || lower(trim(s.email))) as saiu
+    from subscribers s order by s.id`)) as unknown as { email: string; saiu: boolean }[];
+  const to = [...new Set(rows.filter((r) => !r.saiu).map((r) => r.email.trim().toLowerCase()))];
+  if (dry) return Response.json({ ok: true, dry: true, lista: rows.length, enviaria: to.length, pecas: mail.content.products.length, email: isEmailConfigured() });
+  if (!isEmailConfigured()) return Response.json({ ok: false, skipped: "e-mail não configurado" });
+
+  const first = await db.execute(sql`insert into data_patches (id) values (${LAST_CALL.patch}) on conflict do nothing returning id`);
+  if (!first.length) return Response.json({ ok: true, skipped: "já enviado" });
+
   const baseUrl = await getBaseUrl();
   let sent = 0;
   let failed = 0;
@@ -49,7 +43,7 @@ export async function GET(req: Request) {
     const u = unsubUrl(baseUrl, email);
     const r = await sendEmail({
       to: email,
-      ...newsletterProgressivoEmail(settings, baseUrl, u),
+      ...clubLastCallEmail(settings, baseUrl, { ...mail.content, unsubUrl: u }),
       replyTo: settings.company.email || undefined,
       headers: { "List-Unsubscribe": `<${u}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
     });
@@ -58,7 +52,8 @@ export async function GET(req: Request) {
       failed++;
       console.error(`[newsletter] falhou: ${redactEmails(r.error ?? "erro")}`);
     }
+    await new Promise((ok) => setTimeout(ok, 600)); // a Resend limita os envios por segundo
   }
-  console.info(`[newsletter] progressivo+CLUBE10: ${sent} enviados, ${failed} falhas, ${rows.length - to.length} pulados`);
+  console.info(`[newsletter] última chamada 31/12: ${sent} enviados, ${failed} falhas, ${rows.length - to.length} pulados`);
   return Response.json({ ok: true, sent, failed, skipped: rows.length - to.length });
 }

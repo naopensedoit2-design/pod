@@ -3,7 +3,7 @@
 // Uso: npm run test:checkout   (sai com erro se alguma conta não bater)
 import { strict as assert } from "node:assert";
 import type { Order, OrderItem } from "../src/db/schema";
-import { orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminder2Email, paymentReminderEmail } from "../src/lib/email-templates";
+import { clubLastCallEmail, orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminder2Email, paymentReminderEmail } from "../src/lib/email-templates";
 import { isReminder2Due, REMINDER2 } from "../src/lib/payment-reminder";
 import { calcularResultado, lerPremissas, pedidosParaEmpatar, rotuloImposto, IMPOSTO_E_TAXA_PCT_PADRAO, MARGEM_POR_PEDIDO_CENTS } from "../src/lib/breakeven";
 import { arrivals, initialState, isTestOrder, markAllSeen, markSeen, nextDelayMs, parseState, pendingAlerts, type RecentOrder } from "../src/lib/order-alerts";
@@ -29,6 +29,21 @@ function check(name: string, got: unknown, want: unknown) {
   assert.deepEqual(got, want, `${name}: veio ${JSON.stringify(got)}, esperado ${JSON.stringify(want)}`);
   n++;
   console.log(`ok  ${name}: ${JSON.stringify(got)}`);
+}
+
+// --- e-mail do clube (última chamada, 31/12): sempre com a saída da lista, com origem nos links e sem palavra proibida
+{
+  const m = clubLastCallEmail(parseSettings({}), "https://loja.test", {
+    unsubUrl: "https://loja.test/api/newsletter/sair?e=a%40b.test&t=abc",
+    tiers: [{ label: "2 peças", percent: 15, gift: false }, { label: "3 peças", percent: 20, gift: true }],
+    example: { shirts: 3, unitCents: 11990, pixCents: 25898 },
+    pixPercent: 10,
+    products: [{ name: "Lucky", detail: "Linha 300G", priceCents: 21990, path: "/produto/camiseta-lucky-300g", image: "/email/novo-lucky.jpg" }],
+    recess: true,
+  });
+  check("clube: saída da lista no e-mail", m.html.includes('href="https://loja.test/api/newsletter/sair?e=a%40b.test&amp;t=abc"'), true);
+  check("clube: sem palavra proibida", /sob demanda|sob encomenda|produ[çc][ãa]o|produzid|®|undefined|NaN/i.test(m.subject + m.html.replace(/<[^>]+>/g, " ")), false);
+  check("clube: links da loja com a origem do e-mail", [...m.html.matchAll(/href="https:\/\/loja\.test\/produto[^"]*"/g)].every((l) => l[0].includes("utm_source=email")), true);
 }
 
 // --- "Ver tudo", a página que os anúncios abrem: peças do anúncio primeiro, ecobags no fim, nada perdido nem repetido
