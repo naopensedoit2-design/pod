@@ -14,12 +14,13 @@ import {
   type RecentOrder,
   type SeenState,
 } from "@/lib/order-alerts";
+import { tocarPedido } from "@/lib/order-sound";
 import { cn, formatBRL } from "@/lib/format";
 
 /*
  * Aviso de pedido novo no painel (pedido do dono, 23/12). Sem custo e sem serviço de push: com o painel ABERTO e a aba
- * visível, consulta /api/admin/pedidos/novos a cada 60 s (para quando a aba some, consulta na hora quando volta, e espera
- * mais a cada erro). Pedido PAGO novo: faixa verde pulsando e o título da aba alternando. Pedido criado aguardando pagamento:
+ * visível, consulta /api/admin/pedidos/novos a cada 60 s (consulta na hora quando a aba volta, e espera mais a cada erro).
+ * Com a aba escondida, para; com o som ligado, continua, para o som chamar mesmo atrás de outra janela. Pedido PAGO novo: faixa verde pulsando e o título da aba alternando. Pedido criado aguardando pagamento:
  * faixa amarela discreta. Na primeira resposta depois de abrir nada toca: o que já esperava aparece só em faixa e selo.
  * O "visto" fica neste navegador (localStorage; sem ele, vale até fechar a aba). Painel fechado: o aviso é o e-mail.
  */
@@ -57,28 +58,19 @@ const assinarSom = (cb: () => void) => {
 let somNaAba: boolean | null = null;
 const lerSom = () => somNaAba ?? store.get(KEY_SOM) === "1";
 
-/** Bipe curto feito no navegador (sem arquivo): 2 notas para pago, 1 para pedido aguardando. */
-function bipe(ctx: AudioContext | null, pago: boolean) {
+/** Toca o som do pedido; se o navegador suspendeu o áudio, acorda antes. */
+async function tocar(ctx: AudioContext | null, pago: boolean) {
   if (!ctx) return;
   try {
-    const notas = pago ? [880, 1320] : [660];
-    notas.forEach((f, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.frequency.value = f;
-      o.connect(g);
-      g.connect(ctx.destination);
-      const t = ctx.currentTime + i * 0.18;
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      o.start(t);
-      o.stop(t + 0.17);
-    });
+    if (ctx.state !== "running") await ctx.resume();
+    tocarPedido(ctx, pago);
   } catch {
     // áudio indisponível: segue sem som
   }
 }
+
+/** Com a aba escondida só vale consultar se o som estiver ligado. */
+const deveConsultar = () => document.visibilityState === "visible" || lerSom();
 
 type Ctx = {
   pagos: RecentOrder[];
@@ -87,6 +79,9 @@ type Ctx = {
   novos: Map<number, "pago" | "criado">;
   som: boolean;
   alternarSom: () => void;
+  /** Falso até o primeiro toque na página: o navegador só libera áudio depois de um gesto. */
+  audioPronto: boolean;
+  ouvirSom: () => void;
   dispensar: (o: RecentOrder) => void;
   marcarTodos: () => void;
 };
@@ -106,6 +101,31 @@ export function OrderAlertsProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<AudioContext | null>(null);
   const pathRef = useRef(pathname);
   const [pagoChegou, setPagoChegou] = useState(0);
+  const [audioPronto, setAudioPronto] = useState(false);
+
+  /** Só dentro de um toque ou tecla. */
+  const liberarAudio = useCallback(() => {
+    try {
+      audioRef.current ??= new AudioContext();
+      void audioRef.current.resume().then(
+        () => setAudioPronto(true),
+        () => {},
+      );
+    } catch {
+      audioRef.current = null;
+    }
+  }, []);
+
+  // Som já ligado e página recarregada: o primeiro toque em qualquer lugar libera o áudio (sem isto, ficava mudo)
+  useEffect(() => {
+    if (!som || audioPronto) return;
+    window.addEventListener("click", liberarAudio);
+    window.addEventListener("keydown", liberarAudio);
+    return () => {
+      window.removeEventListener("click", liberarAudio);
+      window.removeEventListener("keydown", liberarAudio);
+    };
+  }, [som, audioPronto, liberarAudio]);
 
   useEffect(() => {
     pathRef.current = pathname;
@@ -124,7 +144,7 @@ export function OrderAlertsProvider({ children }: { children: ReactNode }) {
     let emAndamento = false;
 
     const consultar = async () => {
-      if (!vivo || emAndamento || document.visibilityState !== "visible") return;
+      if (!vivo || emAndamento || !deveConsultar()) return;
       emAndamento = true;
       try {
         const r = await fetch("/api/admin/pedidos/novos", { cache: "no-store", credentials: "same-origin" });
@@ -148,7 +168,7 @@ export function OrderAlertsProvider({ children }: { children: ReactNode }) {
         chavesRef.current = chegou.keys;
         setPedidos(data.pedidos);
         if (chegou.pagos || chegou.criados) {
-          if (lerSom()) bipe(audioRef.current, chegou.pagos > 0);
+          if (lerSom()) void tocar(audioRef.current, chegou.pagos > 0);
           if (chegou.pagos) setPagoChegou((n) => n + 1);
           if (pathRef.current === "/admin/pedidos") router.refresh();
         }
@@ -161,12 +181,14 @@ export function OrderAlertsProvider({ children }: { children: ReactNode }) {
     };
     const agendar = () => {
       window.clearTimeout(timer);
-      if (!vivo || document.visibilityState !== "visible") return;
+      if (!vivo || !deveConsultar()) return;
       timer = window.setTimeout(consultar, nextDelayMs(errosRef.current));
     };
     const aoMudarVisibilidade = () => {
-      window.clearTimeout(timer);
-      if (document.visibilityState === "visible") void consultar();
+      if (document.visibilityState === "visible") {
+        window.clearTimeout(timer);
+        void consultar();
+      } else agendar();
     };
 
     void consultar();
@@ -222,15 +244,14 @@ export function OrderAlertsProvider({ children }: { children: ReactNode }) {
         store.set(KEY_SOM, v ? "1" : "0");
         somOuvintes.forEach((cb) => cb());
         if (v) {
-          try {
-            // criado no toque (o navegador só libera áudio depois de um gesto)
-            audioRef.current ??= new AudioContext();
-            void audioRef.current.resume();
-            bipe(audioRef.current, false);
-          } catch {
-            audioRef.current = null;
-          }
+          liberarAudio();
+          void tocar(audioRef.current, true);
         }
+      },
+      audioPronto,
+      ouvirSom: () => {
+        liberarAudio();
+        void tocar(audioRef.current, true);
       },
       dispensar: (o) => {
         if (estadoRef.current) salvar(markSeen(estadoRef.current, o));
@@ -240,7 +261,7 @@ export function OrderAlertsProvider({ children }: { children: ReactNode }) {
         setPagoChegou(0);
       },
     };
-  }, [alerts, som, salvar]);
+  }, [alerts, som, audioPronto, liberarAudio, salvar]);
 
   return <AlertsContext.Provider value={ctx}>{children}</AlertsContext.Provider>;
 }
@@ -350,8 +371,14 @@ export function OrderAlertsToolbar() {
         <button type="button" onClick={a.alternarSom} aria-pressed={a.som} className="h-10 rounded-md border border-neutral-300 px-3 text-sm">
           {a.som ? "Desligar som" : "Ligar som"}
         </button>
+        {a.som && (
+          <button type="button" onClick={a.ouvirSom} className="h-10 rounded-md border border-neutral-300 px-3 text-sm">
+            Ouvir som
+          </button>
+        )}
       </div>
-      <p className="mt-2 text-xs leading-snug text-neutral-500">Atualiza sozinho a cada 1 min com o painel aberto. Fechado, o aviso é o e-mail “Pedido pago”.</p>
+      {a.som && !a.audioPronto && <p className="mt-2 text-sm font-medium text-amber-900">Clique em qualquer lugar da página para o som funcionar.</p>}
+      <p className="mt-2 text-xs leading-snug text-neutral-500">Toca em pedido novo e em pedido pago. Atualiza sozinho a cada 1 min com o painel aberto. Fechado, o aviso é o e-mail “Pedido pago”.</p>
     </div>
   );
 }
