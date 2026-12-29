@@ -1,4 +1,4 @@
-// Stories 1080x1920 dos lançamentos e do desconto (29/12/2026), no estilo dos banners da home.
+// Stories 9:16 em PNG, 2160x3840 (o dobro do Instagram), dos lançamentos e do desconto (29/12/2026), no estilo dos banners da home.
 // Uso: python3 design/stories/2026-12-29/pecas.py; NODE_PATH=$(npm root -g) node design/stories/2026-12-29/stories.js
 // Área segura: nada importante acima de y=250 nem abaixo de y=1680. Entre y=1530 e y=1670 fica livre para a figurinha de link.
 const { chromium } = require('playwright');
@@ -53,9 +53,9 @@ const S = {
 (async () => {
   const b = await chromium.launch(), out = __dirname + '/prontos'; fs.mkdirSync(out, { recursive: true });
   await Promise.all(Object.entries(S).map(async ([n, h]) => {
-    const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+    const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
     await p.setContent(`<style>${CSS}</style>${h}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
-    await p.screenshot({ path: `${out}/story-${n}.jpg`, type: 'jpeg', quality: 95 });
+    await p.screenshot({ path: `${out}/story-${n}.png` });
   }));
   await b.close();
 })();
