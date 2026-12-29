@@ -2263,6 +2263,31 @@ async function applyE08(sql) {
 }
 
 /**
+ * F*CK THE PACE com a estampa nova (dono, 29/12/2026: nota de rodapé "Greece, 336 BC. Nobody asked."). A YouDraw não troca a arte
+ * de um produto pronto, então ele foi refeito lá: a peça da loja passa a apontar para o novo (id, SKUs, fotos e texto), tudo junto.
+ * Pedido feito antes guarda o SKU antigo e não muda. Uma vez. Roda antes de applyProductPhotos, que casa as fotos pelo id novo.
+ */
+async function applyPaceV2(sql) {
+  const id = "product:pace-300g:v2";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const map = JSON.parse(readFileSync(new URL("../src/data/pace-v2.json", import.meta.url), "utf8"));
+  const p = JSON.parse(readFileSync(new URL("../src/data/c17-produtos.json", import.meta.url), "utf8")).find((x) => x.yd === map.to);
+  await sql.begin(async (tx) => {
+    const [prod] = await tx`update products set yd_product_id = ${map.to}, description = ${p.desc}, updated_at = now() where yd_product_id = ${map.from} returning id`;
+    let n = 0;
+    if (prod) {
+      for (const [from, to] of map.skus) {
+        n += (await tx`update variants set sku = ${to}, yd_sku = ${to} where product_id = ${prod.id} and yd_sku = ${from} returning id`).length;
+      }
+      if (n !== map.skus.length) throw new Error(`F*CK THE PACE: ${n} de ${map.skus.length} SKUs trocados; nada mudou`);
+    }
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(prod ? `[migrate] F*CK THE PACE: estampa nova ligada (${n} SKUs).` : "[migrate] F*CK THE PACE: já nasce com a estampa nova.");
+  });
+}
+
+/**
  * New Luxury (Heavy Boxy), 29/12/2026: cria o rascunho com variações e fotos; quem põe à venda é a etapa dos lançamentos. A tabela
  * de medidas padrão da loja é da modelagem oversized e não vale para o corte boxy: fica escondida (espaço em branco) até a certa
  * entrar pelo painel. Uma vez.
@@ -2379,6 +2404,7 @@ try {
   await safeStep("clubs-c12", () => applyClubsC12(sql));
   await safeStep("lancamentos-c16", () => applyLancamentosC16(sql));
   await safeStep("linha-300g", () => applyLinha300g(sql));
+  await safeStep("pace-v2", () => applyPaceV2(sql));
   await safeStep("e08", () => applyE08(sql));
   await safeStep("new-luxury", () => applyNewLuxury(sql));
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));

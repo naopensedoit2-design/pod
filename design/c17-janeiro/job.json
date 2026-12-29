@@ -5,12 +5,12 @@
   {
    "name": "ninguem-perguntou-o-pace-off-white-1-costas",
    "side": "back",
-   "art": "artes/fck-costas-off.png",
+   "art": "artes/fck-costas-v2-off.png",
    "placement": {
     "x": 0.326,
     "y": 0.2418,
     "width": 0.349,
-    "height": 0.4134
+    "height": 0.3992
    },
    "kind": "full",
    "base": "81",
@@ -37,12 +37,12 @@
   {
    "name": "ninguem-perguntou-o-pace-off-white-3-detalhe-costas",
    "side": "back",
-   "art": "artes/fck-costas-off.png",
+   "art": "artes/fck-costas-v2-off.png",
    "placement": {
     "x": 0.326,
     "y": 0.2418,
     "width": 0.349,
-    "height": 0.4134
+    "height": 0.3992
    },
    "kind": "detail",
    "base": "81",
@@ -71,12 +71,12 @@
   {
    "name": "ninguem-perguntou-o-pace-azul-mediterraneo-1-costas",
    "side": "back",
-   "art": "artes/fck-costas-azul.png",
+   "art": "artes/fck-costas-v2-azul.png",
    "placement": {
     "x": 0.326,
     "y": 0.2418,
     "width": 0.349,
-    "height": 0.4134
+    "height": 0.3992
    },
    "kind": "full",
    "base": "81",
@@ -101,12 +101,12 @@
   {
    "name": "ninguem-perguntou-o-pace-azul-mediterraneo-3-detalhe-costas",
    "side": "back",
-   "art": "artes/fck-costas-azul.png",
+   "art": "artes/fck-costas-v2-azul.png",
    "placement": {
     "x": 0.326,
     "y": 0.2418,
     "width": 0.349,
-    "height": 0.4134
+    "height": 0.3992
    },
    "kind": "detail",
    "base": "81",

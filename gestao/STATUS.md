@@ -12,7 +12,8 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 
 - **29/12, tarde: lançamentos antecipados a pedido do dono, banner novo do desconto e carrossel melhor.**
   - **À venda já:** F*CK THE PACE e Lucky (300G, R$ 219,90) e a **E08** (Suedine, R$ 139,90), nome por código escolhido pelo dono: não depende mais do INPI. Endereço `/produto/camiseta-e08-oversized-suedine`.
-  - **New Luxury (Boxy), R$ 229,90** (preço da tabela por tecido): off-white, branco e chumbo, P ao XG, com o banner "O novo luxo é quadrado." (`design/banners/v5/`). A tabela de medidas está escondida nela: a padrão é da modelagem oversized. Falta do dono: print das medidas da Heavy Boxy na YouDraw.
+  - **New Luxury (Boxy), R$ 229,90** (preço da tabela por tecido): off-white, branco e chumbo, P ao XG, com o banner "O novo luxo tem corte boxy." (vinho e dourado; a 1ª versão, preta e vermelha, o dono não gostou) (`design/banners/v5/`). A tabela de medidas está escondida nela: a padrão é da modelagem oversized. Falta do dono: print das medidas da Heavy Boxy na YouDraw.
+  - **F*CK THE PACE com a estampa nova** (dono, opção B): a nota de rodapé virou "Greece, 336 BC. Nobody asked.". Produto refeito na YouDraw (`ecb61422-20f3-49b7-b595-990777628499`, artes 139587 e 139588) e loja religada: SKUs, fotos, texto e banner. O antigo (`85d75e2f-3f57-4f50-871e-c44dfce8478f`) segue ativo lá e não é mais usado: inativar só com o ok do dono.
   - **Preços da E01 e da E03 300G:** continuam para 05/01, como aprovado.
   - **Banners:** os 3 da linha entraram somados aos que já existiam. O do desconto virou "A única pressa do ano." (degraus de 15, 20 e 25%, selo "ecobag de brinde a partir de 3 peças" e contador ao vivo até 31/12, 23h59), com crítica do diretor de arte aplicada. Voltar ao antigo: `hero-1-progressivo-v3-*` em `src/lib/promo.ts`.
   - **Carrossel:** 3 s por banner (4 s no do contador), volta contínua, setas no computador, indicadores maiores e botão de parar.

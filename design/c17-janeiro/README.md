@@ -4,7 +4,7 @@ Aprovados pelo dono em 26/12/2026. Datas, preços e banners: `src/lib/lancamento
 
 | Dia | Peça | Base | Cores | Preço | YouDraw |
 | --- | --- | --- | --- | --- | --- |
-| Ter 05/01 | Camiseta F\*CK THE PACE — 300G | 81 | Off White, Azul Mediterrâneo | R$ 219,90 | `85d75e2f-3f57-4f50-871e-c44dfce8478f` |
+| Ter 05/01 | Camiseta F\*CK THE PACE — 300G | 81 | Off White, Azul Mediterrâneo | R$ 219,90 | `ecb61422-20f3-49b7-b595-990777628499` |
 | Ter 29/12 | Camiseta E08 — Oversized Suedine | 34 | Off-White, Marrom | R$ 139,90 | `9715ee55-ce32-4322-b843-917b4b8b9c2b` |
 | Qua 20/01 | Camiseta Lucky — 300G | 81 | Azul Mediterrâneo | R$ 219,90 | `f7a73fe0-f6ea-49a7-9b65-ea885c1951c0` |
 
