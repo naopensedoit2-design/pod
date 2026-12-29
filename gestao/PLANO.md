@@ -43,7 +43,7 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
   - **27/12, o dono pediu para o gerente criar a aplicação pelo conector oficial.** Solução escolhida: Checkout Transparente com a API de Orders, só para o Pix (é o que a loja já usa); cartão segue na InfinitePay. O dono liga o conector em https://claude.ai/customize/connectors (URL `https://mcp.mercadopago.com/mcp`, login OAuth com registro automático, país Brasil, `get_credentials` bloqueada) e escreve "conectei".
   - Depois, o gerente: `application_list` (não duplicar), `create_application` (`online_payments`, `checkout_api`, `orders`, site da loja) e `save_webhook` (`https://lentoclub.com.br/api/webhooks/mercadopago`, evento de orders). O dono ativa a produção e leva o Access Token para a Vercel; escreve "colei".
   - Se o conector falhar (a documentação deles não cita o claude.ai), criar à mão no painel: Criar aplicação, Checkout Transparente, API de Orders.
-- [~] **Linha 300G e lançamentos de janeiro:** no ar desde 26/12; as datas entram sozinhas. Em 31/01, decidir se a linha cresce (só com 100 pessoas ou mais na página). Post, story e e-mail de cada data só com o ok do dono.
+- [~] **Linha 300G e lançamentos de janeiro:** no ar desde 26/12; as camisetas novas entraram em 29/12, a pedido do dono. Falta a troca de preço da E01 e da E03 (05/01, sozinha). Em 31/01, decidir se a linha cresce (só com 100 pessoas ou mais na página). Post, story e e-mail de cada data só com o ok do dono.
   - [ ] (gerente) 01/01: conferir no ar o banner "Trezentos gramas", a página da linha e a saída dos textos do desconto.
   - [ ] (gerente) 05/01: conferir a F*CK THE PACE, os R$ 219,90 na E01 e na E03 e, até 08/01, se a Meta reprovou algum anúncio.
   - [ ] (gerente) 20/01: conferir a Lucky e o banner.
@@ -51,7 +51,7 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
   - Low Cortisol: `19mC1Wrk 1JKtS0jY 1otJY5Eg jULygXxM Q3g1jDQy uFYOAZmv DTZeP9by G2k8oqUj JvtMxXFU lJuQJP7w Q887AML0 RivvadVH 2ETvrnJs 2kw2jRbk ay89DUD5 kYjqNiAJ PmE4o1v1 Yl11rcmi`
   - E01 300G bege: `ggxci4qp hsy5bMqM hXfNpuhW MwA3381s RT0e4Rcu ZRQxiVpM` · Dopamine off-white: `24ZQ9NQH Hn8Xu1se IjrFgRwN iobgMYCv N6ThenX7 PitPWArs` · XG da E01 Suedine: `hJJQKlkQ LTmoQgl1 m5g29Zu7`
   - Regra daqui para a frente: quando uma variação sair da loja ou trocar de SKU, esconder a antiga no catálogo da Meta, porque a leitura de hora em hora não apaga.
-- [ ] (gerente) **Fora do Gancho (13/01):** conferir o nome no INPI (em 27/12 a entrada voltou, mas a busca ainda dá erro) e só então tirar a trava em `src/lib/lancamentos.ts`. O texto da página espera o ok do dono.
+- [x] **Camiseta do telefone:** no ar em 29/12 como **E08**, por decisão do dono (só o código no nome; sem depender do INPI).
 - [ ] (dono) **Trocar a arte do peito na YouDraw, sem o ®:** E01 300G e E03 300G primeiro, com os 4 arquivos prontos; depois as outras 16 peças. O gerente manda os cliques e refaz as fotos da loja.
 - [ ] (dono) Print da tabela de medidas da "Camiseta Oversized Texture" no painel da YouDraw, para a página da linha 300G.
 - [ ] (dono, até 04/01) **Primeira peça para quem vem do vídeo V6:** hoje é a E01 300G, que passa de R$ 149,90 para R$ 219,90 em 05/01. Sugestão do gerente: pôr a E02 Run Club (R$ 119,90) na frente dela a partir desse dia (`AD_SLUGS` em `src/lib/listing-order.ts`). Pedido em 27/12, na mesma pergunta dos anúncios.

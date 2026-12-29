@@ -4,7 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { blueArrives, dueLaunches, E01_300G, E03_300G, FORA_DO_GANCHO, launchDay, LAUNCHES, launchSlide, LINHA_300G_SLUGS, LINHA_300G_START, LUCKY_300G, nextLaunchAt, OUT_OF_CATALOG, PACE_300G } from "../src/lib/lancamentos";
+import { blueArrives, dueLaunches, E01_300G, E08, E03_300G, launchDay, LAUNCHES, launchSlides, LINHA_300G_SLUGS, LUCKY_300G, nextLaunchAt, OUT_OF_CATALOG, PACE_300G } from "../src/lib/lancamentos";
 import { pixPrice } from "../src/lib/format";
 import { PROGRESSIVO_END, promoAt, PROMO_PHASES, textFitsPromo } from "../src/lib/promo";
 import { priceLines, type PricingConfig } from "../src/components/store/pricing";
@@ -23,7 +23,7 @@ const json = <T>(path: string): T => JSON.parse(readFileSync(new URL(path, impor
 const inPublic = (url: string) => existsSync(new URL(`../public${url}`, import.meta.url));
 const br = (s: string) => Date.parse(`${s}-03:00`);
 const ids = (t: number) => dueLaunches(t).map((l) => l.id);
-const imageOf = (onSale: string[]) => launchSlide(onSale)?.imageDesktop;
+const imagesOf = (onSale: string[]) => launchSlides(onSale).map((s) => s.imageDesktop);
 
 type Product = { yd: string; title: string; slug: string; price: number; desc: string; rows: [string, string, string, string, number][] };
 type Photos = Record<string, { version: string; images: { url: string; color: string; alt: string }[] }>;
@@ -36,39 +36,36 @@ const painel = { pixDiscountPercent: 10, pixEnabled: true, installmentsNoInteres
 const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
 
 // ------------------------------------------------------------------ datas
-check("nada entra antes de 01/01", () => assert.deepEqual(ids(br("2026-12-31T23:59:59")), []));
-check("01/01: só o banner da linha", () => assert.deepEqual(ids(br("2027-01-01T00:00:00")), ["linha-300g"]));
-check("04/01 23:59:59: a azul ainda não", () => assert.deepEqual(ids(br("2027-01-04T23:59:59")), ["linha-300g"]));
-check("05/01 00:00: entra a camiseta do dia 5", () => assert.deepEqual(ids(br("2027-01-05T00:00:00")), ["linha-300g", "pace-300g"]));
-check("13/01: Fora do Gancho espera a conferência da marca", () => {
-  assert.ok(LAUNCHES.find((l) => l.slug === FORA_DO_GANCHO)?.hold);
-  assert.deepEqual(ids(br("2027-01-13T12:00:00")), ["linha-300g", "pace-300g"]);
-});
-check("20/01: entra a Lucky", () => assert.deepEqual(ids(br("2027-01-20T00:00:00")), ["linha-300g", "pace-300g", "lucky-300g"]));
+const NO_DIA = ["pace-300g", "lucky-300g", "linha-300g", "e08"];
+check("nada entra antes de 29/12", () => assert.deepEqual(ids(br("2026-12-28T23:59:59")), []));
+check("29/12: as 3 camisetas e o banner da linha", () => assert.deepEqual(ids(br("2026-12-29T00:00:00")), NO_DIA));
+check("04/01 23:59:59: os preços ainda não mudam", () => assert.deepEqual(ids(br("2027-01-04T23:59:59")), NO_DIA));
+check("05/01 00:00: mudam os preços da E01 e da E03", () => assert.deepEqual(ids(br("2027-01-05T00:00:00")), [...NO_DIA, "precos-300g"]));
 check("datas em ordem e à meia-noite de Brasília", () => {
   const at = LAUNCHES.map((l) => l.at);
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
   for (const t of at) assert.equal((t - 3 * 3600_000) % 86_400_000, 0);
 });
-check("dias da semana do plano", () => assert.deepEqual(LAUNCHES.map((l) => launchDay(l.at)), ["sexta, 1 de janeiro", "terça, 5 de janeiro", "quarta, 13 de janeiro", "quarta, 20 de janeiro"]));
 check("próxima data", () => {
-  assert.equal(nextLaunchAt(br("2027-01-01T10:00:00")), br("2027-01-05T00:00:00"));
-  assert.equal(nextLaunchAt(br("2027-01-05T00:00:00")), br("2027-01-20T00:00:00")); // a do dia 13 está em espera
-  assert.equal(nextLaunchAt(br("2027-01-20T00:00:00")), null);
+  assert.equal(launchDay(LAUNCHES.at(-1)!.at), "terça, 5 de janeiro");
+  assert.equal(nextLaunchAt(br("2026-12-29T10:00:00")), br("2027-01-05T00:00:00"));
+  assert.equal(nextLaunchAt(br("2027-01-05T00:00:00")), null);
 });
 
-// ------------------------------------------------------------------ banner da home
-check("o banner da linha entra no instante em que o desconto acaba", () => {
-  assert.equal(PROGRESSIVO_END, LINHA_300G_START);
-  assert.equal(promoAt(LINHA_300G_START), null);
-  assert.ok(promoAt(LINHA_300G_START - 1));
+// ------------------------------------------------------------------ banners da home
+check("banners das peças à venda, na ordem; o da linha sempre", () => {
+  const b = (f: string) => `/banners/${f}-desktop.jpg`;
+  assert.deepEqual(imagesOf([]), [b("hero-1-linha-300g")]);
+  assert.deepEqual(imagesOf([PACE_300G]), [b("hero-2-ninguem-perguntou-o-pace"), b("hero-1-linha-300g")]);
+  assert.deepEqual(imagesOf([LUCKY_300G, PACE_300G]), [b("hero-2-ninguem-perguntou-o-pace"), b("hero-3-lucky"), b("hero-1-linha-300g")]);
 });
-check("banner certo em cada fase", () => {
-  assert.equal(imageOf([]), "/banners/hero-1-linha-300g-desktop.jpg");
-  assert.equal(imageOf([PACE_300G]), "/banners/hero-2-ninguem-perguntou-o-pace-desktop.jpg");
-  assert.equal(imageOf([LUCKY_300G, PACE_300G]), "/banners/hero-3-lucky-desktop.jpg");
+check("contador do desconto termina junto com o desconto", () => {
+  const p = promoAt(br("2026-12-31T23:59:59"))!;
+  assert.equal(p.slide.countdownTo, p.endsAt);
+  assert.equal(p.endsAt, PROGRESSIVO_END);
+  assert.equal(promoAt(PROGRESSIVO_END), null);
+  for (const f of [p.slide.imageDesktop!, p.slide.imageMobile!]) assert.ok(inPublic(f) && avif[f] && inPublic(f.replace(".jpg", ".avif")), f);
 });
-check("banner nunca leva a produto que não está à venda", () => assert.equal(launchSlide([])?.href, "/colecao/300g"));
 check("arquivos, AVIF, textos e ids dos banners", () => {
   const slides = LAUNCHES.flatMap((l) => (l.slide ? [l.slide] : []));
   const all = [...slides, ...PROMO_PHASES.map((p) => p.slide)].map((s) => s.id);
@@ -82,13 +79,13 @@ check("arquivos, AVIF, textos e ids dos banners", () => {
   }
 });
 check("aviso da azul some quando ela entra", () => {
-  assert.equal(blueArrives([E01_300G, E03_300G]), "terça, 5 de janeiro");
+  assert.equal(blueArrives([E01_300G, E03_300G]), "terça, 29 de dezembro");
   assert.equal(blueArrives([PACE_300G]), null);
 });
 
 // ------------------------------------------------------------------ preços
-check("preços aprovados: 219,90 na linha, 139,90 na Fora do Gancho", () => {
-  assert.deepEqual([PACE_300G, LUCKY_300G, FORA_DO_GANCHO].map((s) => bySlug(s).price), [21990, 21990, 13990]);
+check("preços aprovados: 219,90 na linha, 139,90 na E08", () => {
+  assert.deepEqual([PACE_300G, LUCKY_300G, E08].map((s) => bySlug(s).price), [21990, 21990, 13990]);
   assert.deepEqual(LAUNCHES.flatMap((l) => l.prices ?? []), [
     { slug: E01_300G, fromCents: 14990, toCents: 21990 },
     { slug: E03_300G, fromCents: 19990, toCents: 21990 },
@@ -112,9 +109,9 @@ check("sem desconto por quantidade: saem as faixas e o progressivo, ficam Pix, c
 });
 
 // ------------------------------------------------------------------ produtos novos
-const PROIBIDO = /sob demanda|sob encomenda|produ[çc][ãa]o|produzid|®|marca registrada|offline|heavy|texture/i;
-check("3 produtos, com os endereços combinados", () => assert.deepEqual(products.map((p) => p.slug).sort(), [PACE_300G, LUCKY_300G, FORA_DO_GANCHO].sort()));
-check("textos sem palavra proibida nem Offline", () => {
+const PROIBIDO = /sob demanda|sob encomenda|produ[çc][ãa]o|produzid|®|marca registrada|offline|gancho|heavy|texture/i;
+check("3 produtos, com os endereços combinados", () => assert.deepEqual(products.map((p) => p.slug).sort(), [PACE_300G, LUCKY_300G, E08].sort()));
+check("textos sem palavra proibida nem os nomes que a marca não pode usar", () => {
   for (const p of products) for (const t of [p.title, p.slug, p.desc]) assert.doesNotMatch(t, PROIBIDO, p.slug);
   for (const p of products) for (const i of photos[p.yd].images) assert.doesNotMatch(`${i.url} ${i.alt}`, PROIBIDO, i.url);
 });
@@ -128,7 +125,7 @@ check("SKUs únicos, G3 sem estoque fora, 4 fotos por cor", () => {
   assert.equal(new Set(skus).size, skus.length);
   assert.ok(skus.every((s) => /^[A-Za-z0-9]{8}$/.test(s)));
   for (const p of products) {
-    if (p.slug !== FORA_DO_GANCHO) assert.deepEqual([...new Set(p.rows.map((r) => r[2]))], ["P", "M", "G", "GG", "G2"]);
+    if (p.slug !== E08) assert.deepEqual([...new Set(p.rows.map((r) => r[2]))], ["P", "M", "G", "GG", "G2"]);
     for (const color of new Set(p.rows.map((r) => r[0]))) assert.equal(photos[p.yd].images.filter((i) => i.color === color).length, 4, `${p.slug} ${color}`);
   }
 });

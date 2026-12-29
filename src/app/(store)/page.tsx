@@ -6,7 +6,7 @@ import type { PricingConfig } from "@/components/store/pricing";
 import { getBanners, listProducts, type ProductCard } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { SALE_LABEL, SALE_SLUGS } from "@/lib/sale";
-import { LAUNCH_SLUGS, launchSlide } from "@/lib/lancamentos";
+import { LAUNCH_SLUGS, launchSlides } from "@/lib/lancamentos";
 import { allTeesRow, bestSellersRow, HOME_TOP_SLUGS, newArrivalsRow } from "@/lib/home-sections";
 import { getPricing } from "@/lib/pricing-server";
 import { getStoreReviews } from "@/lib/reviews";
@@ -57,7 +57,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroCarousel slides={banners.filter((b) => !OLD_BLACK_BANNERS.has(b.imageDesktop ?? ""))} launch={launchSlide(launched.map((p) => p.slug))} />
+      <HeroCarousel slides={banners.filter((b) => !OLD_BLACK_BANNERS.has(b.imageDesktop ?? ""))} launches={launchSlides(launched.map((p) => p.slug))} />
       <BenefitsBar benefits={settings.bars.benefits} />
 
       <Section title={home.bestSellersTitle} href="/produtos?ordem=mais-vendidos" products={maisVendidos} pricing={pricing} priority={2} />

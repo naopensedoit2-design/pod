@@ -1,14 +1,14 @@
 /**
- * Lançamentos com data marcada (linha 300G e Fora do Gancho): fonte única das datas, dos preços que mudam e do 1º banner da
- * home. Sem dependência de servidor: serve à página, ao cron e aos testes (npm run test:lancamentos).
+ * Lançamentos com data marcada (linha 300G e E08): fonte única das datas, dos preços que mudam e dos banners deles na home.
+ * Sem dependência de servidor: serve à página, ao cron e aos testes (npm run test:lancamentos).
  *
  * Como cada um entra sozinho:
  * - o produto é criado como rascunho na publicação (scripts/migrate.mjs, applyLinha300g) e passa a ativo na data dele;
  * - quem aplica é src/lib/programacao.ts, uma vez só por lançamento, chamado pelo cron da meia-noite e "de carona" nas visitas;
- * - o banner da home é o do último lançamento que já está à venda e só aparece sem promoção em vigor (hero.tsx): por isso o
- *   da linha 300G entra em 01/01, quando o desconto progressivo acaba.
+ * - o banner entra quando a peça está à venda, logo depois do slide da promoção e antes dos banners do painel.
  *
- * Aprovado pelo dono em 26/12/2026: datas, preços, banners e textos.
+ * Antecipados pelo dono em 29/12/2026: as camisetas e os banners entram todos nesse dia. Os preços da E01 e da E03 seguem
+ * para 05/01, como aprovado em 26/12.
  */
 import type { PromoSlide } from "./promo";
 
@@ -16,8 +16,9 @@ import type { PromoSlide } from "./promo";
 const brasilia = (day: string) => Date.parse(`${day}T00:00:00-03:00`);
 
 export const LINHA_300G_PATH = "/colecao/300g";
-/** A página abre pelo endereço antes disso, mas só ganha link na loja a partir daqui. */
-export const LINHA_300G_START = brasilia("2027-01-01");
+/** Dia em que as camisetas novas entraram à venda e a linha ganhou link na loja. */
+export const LANCAMENTO = brasilia("2026-12-29");
+export const LINHA_300G_START = LANCAMENTO;
 
 export type LaunchPrice = { slug: string; fromCents: number; toCents: number };
 
@@ -29,7 +30,7 @@ export type Launch = {
   slug?: string;
   /** Preços que mudam nesse instante. Só muda quem ainda está em `fromCents`: preço trocado no painel fica como está. */
   prices?: readonly LaunchPrice[];
-  /** 1º banner da home a partir daí. */
+  /** Banner da home a partir daí. */
   slide?: PromoSlide;
   /** Espera uma conferência de gente: enquanto existir, não entra sozinho nem com a data vencida. */
   hold?: string;
@@ -40,7 +41,7 @@ export const E03_300G = "camiseta-e03-nothing-to-prove-oversized-texture";
 /** Endereço sem a frase da estampa: a Meta não aceita palavrão nem com asterisco, e o endereço vai junto em qualquer link. */
 export const PACE_300G = "camiseta-ninguem-perguntou-o-pace-300g";
 export const LUCKY_300G = "camiseta-lucky-300g";
-export const FORA_DO_GANCHO = "camiseta-fora-do-gancho-oversized-suedine";
+export const E08 = "camiseta-e08-oversized-suedine";
 
 const PRECO_300G = 21990;
 
@@ -57,8 +58,36 @@ const slide = (id: number, s: { eyebrow: string; title: string; ctaLabel: string
   textColor: s.textColor,
 });
 
-/** Em ordem de data. */
+/** Em ordem de data; no mesmo dia, na ordem em que os banners aparecem. */
 export const LAUNCHES: readonly Launch[] = [
+  {
+    id: "pace-300g",
+    at: LANCAMENTO,
+    slug: PACE_300G,
+    slide: slide(-12, {
+      eyebrow: "Lançamento",
+      title: "Ninguém perguntou o pace. Camiseta F*CK THE PACE Off White de costas, com quatro corredores gregos de elmo e escudo. Malhão de 300 g/m²",
+      ctaLabel: "Ver sem pressa",
+      href: `/produto/${PACE_300G}`,
+      file: "hero-2-ninguem-perguntou-o-pace",
+      bgColor: "#1D4796",
+      textColor: "#F1E9D8",
+    }),
+  },
+  {
+    id: "lucky-300g",
+    at: LANCAMENTO,
+    slug: LUCKY_300G,
+    slide: slide(-13, {
+      eyebrow: "Lançamento",
+      title: "I'm not rich, just lucky. Camiseta Lucky Azul Mediterrâneo de costas, com um texto creme e a palavra Lucky em amarelo por cima",
+      ctaLabel: "Ver a camiseta",
+      href: `/produto/${LUCKY_300G}`,
+      file: "hero-3-lucky",
+      bgColor: "#F4C93B",
+      textColor: "#1D4796",
+    }),
+  },
   {
     id: "linha-300g",
     at: LINHA_300G_START,
@@ -72,43 +101,14 @@ export const LAUNCHES: readonly Launch[] = [
       textColor: "#0D0D0D",
     }),
   },
+  { id: "e08", at: LANCAMENTO, slug: E08 },
   {
-    id: "pace-300g",
+    id: "precos-300g",
     at: brasilia("2027-01-05"),
-    slug: PACE_300G,
     prices: [
       { slug: E01_300G, fromCents: 14990, toCents: PRECO_300G },
       { slug: E03_300G, fromCents: 19990, toCents: PRECO_300G },
     ],
-    slide: slide(-12, {
-      eyebrow: "Lançamento",
-      title: "Ninguém perguntou o pace. Camiseta F*CK THE PACE Off White de costas, com quatro corredores gregos de elmo e escudo. Malhão de 300 g/m²",
-      ctaLabel: "Ver sem pressa",
-      href: `/produto/${PACE_300G}`,
-      file: "hero-2-ninguem-perguntou-o-pace",
-      bgColor: "#1D4796",
-      textColor: "#F1E9D8",
-    }),
-  },
-  {
-    id: "fora-do-gancho",
-    at: brasilia("2027-01-13"),
-    slug: FORA_DO_GANCHO,
-    hold: "conferir a marca Fora do Gancho no INPI",
-  },
-  {
-    id: "lucky-300g",
-    at: brasilia("2027-01-20"),
-    slug: LUCKY_300G,
-    slide: slide(-13, {
-      eyebrow: "Lançamento",
-      title: "I'm not rich, just lucky. Camiseta Lucky Azul Mediterrâneo de costas, com um texto creme e a palavra Lucky em amarelo por cima",
-      ctaLabel: "Ver a camiseta",
-      href: `/produto/${LUCKY_300G}`,
-      file: "hero-3-lucky",
-      bgColor: "#F4C93B",
-      textColor: "#1D4796",
-    }),
   },
 ];
 
@@ -135,10 +135,9 @@ export function nextLaunchAt(now: number): number | null {
 /** Produtos que decidem o banner: a página precisa saber quais já estão à venda. */
 export const LAUNCH_SLUGS: readonly string[] = LAUNCHES.flatMap((l) => (l.slug && l.slide ? [l.slug] : []));
 
-/** 1º banner da home quando não há promoção: o do último lançamento cujo produto está à venda. */
-export function launchSlide(onSale: readonly string[]): PromoSlide | null {
-  const live = LAUNCHES.filter((l) => l.slide && (!l.slug || onSale.includes(l.slug)));
-  return live.at(-1)?.slide ?? null;
+/** Banners dos lançamentos que já estão à venda, na ordem da lista. */
+export function launchSlides(onSale: readonly string[]): PromoSlide[] {
+  return LAUNCHES.flatMap((l) => (l.slide && !l.hold && (!l.slug || onSale.includes(l.slug)) ? [l.slide] : []));
 }
 
 const weekday = new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "America/Sao_Paulo" });
@@ -149,7 +148,7 @@ export function launchDay(at: number): string {
   return `${weekday.format(at).replace("-feira", "")}, ${dayAndMonth.format(at)}`;
 }
 
-/** Data da camiseta azul do 1º banner, enquanto ela não está à venda. */
+/** Data da camiseta azul do banner da linha, enquanto ela não está à venda. */
 export function blueArrives(onSale: readonly string[]): string | null {
   const pace = LAUNCHES.find((l) => l.slug === PACE_300G);
   return !pace || onSale.includes(PACE_300G) ? null : launchDay(pace.at);

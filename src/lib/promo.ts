@@ -45,10 +45,13 @@ export type BundleRule = EveryRule | TiersRule;
 /**
  * 1º slide do carrossel da home durante a fase (mesmo formato dos banners do painel). Artes v2 (aprovadas pelo dono em
  * 09/12/2026) em design/banners/v2/folha.js: banner-1 Black → hero-1-black-v2-*, banner-2 Leve 2 → hero-1-leve2-v2-*,
- * banner-5 Desconto progressivo → hero-1-progressivo-* (mesmo estilo, fotos de modelo que já estavam no site).
+ * Desconto progressivo → hero-1-unica-pressa-* (design/banners/v4/folha.js, últimos dias; antes, hero-1-progressivo-v3-*).
  * Os slides 2 (Plano de Sábado) e 3 (Run Club) vêm do banco (scripts/migrate.mjs, applyHeroV2).
  */
-export type PromoSlide = Pick<Banner, "id" | "eyebrow" | "title" | "subtitle" | "ctaLabel" | "href" | "imageDesktop" | "imageMobile" | "bgColor" | "textColor">;
+export type PromoSlide = Pick<Banner, "id" | "eyebrow" | "title" | "subtitle" | "ctaLabel" | "href" | "imageDesktop" | "imageMobile" | "bgColor" | "textColor"> & {
+  /** Contador ao vivo escrito por cima da arte (hero.tsx) até este instante (ms). */
+  countdownTo?: number;
+};
 
 export type PromoPhase = {
   id: PromoId;
@@ -134,16 +137,17 @@ export const PROMO_PHASES: readonly PromoPhase[] = [
     },
     slide: {
       id: -3,
-      eyebrow: "Fim de ano",
+      eyebrow: "Desconto progressivo",
       title:
-        "Desconto progressivo de fim de ano, até 31/12: 2 peças 15% off, 3 peças 20% off e ecobag de brinde, 4 ou mais 25% off, frete grátis para todo o Brasil. Três pessoas de costas vestindo as camisetas Dopamine azul royal, Espresso Yourself e Long Coffee Zero Hurry",
+        "A única pressa do ano. Desconto progressivo até 31/12, às 23h59: 2 peças 15% off, 3 peças 20% off e ecobag de brinde, 4 ou mais 25% off. Três camisetas de costas, em degraus: Manga Rosa Botânica, Torra Lenta e Running Late Club",
       subtitle: "Frete grátis pra todo o Brasil",
       ctaLabel: "Montar meu kit",
       href: "/produtos",
-      imageDesktop: "/banners/hero-1-progressivo-v3-desktop.jpg",
-      imageMobile: "/banners/hero-1-progressivo-v3-mobile.jpg",
-      bgColor: "#F1E9D8",
-      textColor: "#0D0D0D",
+      imageDesktop: "/banners/hero-1-unica-pressa-desktop.jpg",
+      imageMobile: "/banners/hero-1-unica-pressa-mobile.jpg",
+      bgColor: "#C4252F",
+      textColor: "#F1E9D8",
+      countdownTo: PROGRESSIVO_END,
     },
   },
 ];

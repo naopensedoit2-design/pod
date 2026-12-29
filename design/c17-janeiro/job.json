@@ -193,7 +193,7 @@
    "fill": 0.5
   },
   {
-   "name": "fora-do-gancho-marrom-1-costas",
+   "name": "e08-marrom-1-costas",
    "side": "back",
    "art": "artes/gancho-costas-azul-claro.png",
    "placement": {
@@ -208,7 +208,7 @@
    "dark": true
   },
   {
-   "name": "fora-do-gancho-marrom-2-frente",
+   "name": "e08-marrom-2-frente",
    "side": "front",
    "art": "artes/gancho-peito-azul-claro.png",
    "placement": {
@@ -223,7 +223,7 @@
    "dark": true
   },
   {
-   "name": "fora-do-gancho-marrom-3-detalhe-costas",
+   "name": "e08-marrom-3-detalhe-costas",
    "side": "back",
    "art": "artes/gancho-costas-azul-claro.png",
    "placement": {
@@ -239,7 +239,7 @@
    "fill": 0.62
   },
   {
-   "name": "fora-do-gancho-marrom-4-detalhe-frente",
+   "name": "e08-marrom-4-detalhe-frente",
    "side": "front",
    "art": "artes/gancho-peito-azul-claro.png",
    "placement": {
@@ -255,7 +255,7 @@
    "fill": 0.42
   },
   {
-   "name": "fora-do-gancho-off-white-1-costas",
+   "name": "e08-off-white-1-costas",
    "side": "back",
    "art": "artes/gancho-costas-azul.png",
    "placement": {
@@ -270,7 +270,7 @@
    "dark": false
   },
   {
-   "name": "fora-do-gancho-off-white-2-frente",
+   "name": "e08-off-white-2-frente",
    "side": "front",
    "art": "artes/gancho-peito-azul.png",
    "placement": {
@@ -285,7 +285,7 @@
    "dark": false
   },
   {
-   "name": "fora-do-gancho-off-white-3-detalhe-costas",
+   "name": "e08-off-white-3-detalhe-costas",
    "side": "back",
    "art": "artes/gancho-costas-azul.png",
    "placement": {
@@ -301,7 +301,7 @@
    "fill": 0.62
   },
   {
-   "name": "fora-do-gancho-off-white-4-detalhe-frente",
+   "name": "e08-off-white-4-detalhe-frente",
    "side": "front",
    "art": "artes/gancho-peito-azul.png",
    "placement": {

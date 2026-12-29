@@ -2248,6 +2248,20 @@ async function applyLinha300g(sql) {
   });
 }
 
+/** 29/12/2026: a camiseta do telefone passa a se chamar só pelo código, E08 (nome, endereço e texto; ainda rascunho). Uma vez. */
+async function applyE08(sql) {
+  const id = "product:e08:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const p = JSON.parse(readFileSync(new URL("../src/data/c17-produtos.json", import.meta.url), "utf8")).find((x) => x.key === "e08");
+  await sql.begin(async (tx) => {
+    const n = await tx`update products set title = ${p.title}, slug = ${p.slug}, description = ${p.desc}, updated_at = now()
+                       where yd_product_id = ${p.yd} and status = 'draft' returning id`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] E08: ${n.length} rascunho renomeado para /produto/${p.slug}.`);
+  });
+}
+
 /**
  * Tamanho G3 da linha 300G: a YouDraw está sem estoque em todas as cores (conferido em 26/12/2026) e a loja vendia mesmo
  * assim. Fica "esgotado" na E01 e na E03 até o fornecedor repor: para voltar, limpar o estoque da variação no painel. Uma vez.
@@ -2316,6 +2330,7 @@ try {
   await safeStep("clubs-c12", () => applyClubsC12(sql));
   await safeStep("lancamentos-c16", () => applyLancamentosC16(sql));
   await safeStep("linha-300g", () => applyLinha300g(sql));
+  await safeStep("e08", () => applyE08(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
