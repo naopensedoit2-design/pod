@@ -2263,6 +2263,23 @@ async function applyE08(sql) {
 }
 
 /**
+ * Lançamentos de 29/12/2026 na própria publicação, sem esperar a 1ª visita: o mesmo que src/lib/programacao.ts faz, com a mesma
+ * marca em data_patches (quem chegar primeiro aplica; o outro não repete).
+ */
+async function applyLancamentos2912(sql) {
+  for (const [id, slug] of [["pace-300g", "camiseta-ninguem-perguntou-o-pace-300g"], ["lucky-300g", "camiseta-lucky-300g"], ["e08", "camiseta-e08-oversized-suedine"]]) {
+    await sql.begin(async (tx) => {
+      const [first] = await tx`insert into data_patches (id) values (${`lancamento:${id}:v1`}) on conflict do nothing returning id`;
+      if (!first) return;
+      const on = await tx`update products set status = 'active', is_new = true, created_at = now(), updated_at = now()
+                          where slug = ${slug} and status in ('draft', 'unlisted') returning id`;
+      if (!on.length) throw new Error(`${slug} não está na loja como rascunho`);
+      console.log(`[migrate] lançamento: /produto/${slug} à venda.`);
+    });
+  }
+}
+
+/**
  * Tamanho G3 da linha 300G: a YouDraw está sem estoque em todas as cores (conferido em 26/12/2026) e a loja vendia mesmo
  * assim. Fica "esgotado" na E01 e na E03 até o fornecedor repor: para voltar, limpar o estoque da variação no painel. Uma vez.
  */
@@ -2331,6 +2348,7 @@ try {
   await safeStep("lancamentos-c16", () => applyLancamentosC16(sql));
   await safeStep("linha-300g", () => applyLinha300g(sql));
   await safeStep("e08", () => applyE08(sql));
+  await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
