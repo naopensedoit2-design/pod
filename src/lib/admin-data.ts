@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "drizzle-orm";
 import { db } from "@/db";
+import { ARCHIVED_TEST_SQL } from "@/lib/order-archive";
 import { isEmailConfigured } from "./email";
 import { getInfinitePayConfig } from "./infinitepay";
 import { isMercadoPagoConfigured } from "./mercadopago";
@@ -31,6 +32,7 @@ export async function getDashboardStats() {
       from orders
       where payment_status = 'paid' and status in ('paid')
         and (yd_order_id is null or yd_status = 'pending_payment' or yd_error is not null)
+        and not ${ARCHIVED_TEST_SQL}
       order by created_at desc limit 20`),
   ]);
   const revenue30 = n(month);

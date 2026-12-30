@@ -21,7 +21,7 @@ import {
 import { sendEmail } from "@/lib/email";
 import { orderPaidEmail, reviewRequestEmail } from "@/lib/email-templates";
 import { reviewProductsFor } from "@/lib/review-reward";
-import { ARCHIVABLE_PAID_STATUS } from "@/lib/order-archive";
+import { ARCHIVABLE_PAID_STATUS, TEST_ORDER_SQL } from "@/lib/order-archive";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 
@@ -144,7 +144,7 @@ export async function archiveOrdersAction(_prev: ActionResult, formData: FormDat
     .where(
       restore
         ? and(inArray(orders.id, ids), isNotNull(orders.archivedAt))
-        : and(inArray(orders.id, ids), isNull(orders.archivedAt), or(ne(orders.paymentStatus, "paid"), inArray(orders.status, ARCHIVABLE_PAID_STATUS))),
+        : and(inArray(orders.id, ids), isNull(orders.archivedAt), or(ne(orders.paymentStatus, "paid"), inArray(orders.status, ARCHIVABLE_PAID_STATUS), TEST_ORDER_SQL)),
     )
     .returning({ id: orders.id });
   for (const o of changed) await addEvent(o.id, "note", restore ? "Pedido desarquivado no painel." : "Pedido arquivado no painel (não foi cancelado).");

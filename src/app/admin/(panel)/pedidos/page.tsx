@@ -7,7 +7,7 @@ import { EmptyState, PageHeader, Pill, STATUS_TONE, inputClass } from "@/compone
 import { requireAdmin } from "@/lib/auth";
 import { getOrderOrigin } from "@/lib/order-origin";
 import { cn, formatBRL, formatDateTime, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
-import { canArchiveOrder } from "@/lib/order-archive";
+import { ARCHIVED_TEST_SQL, canArchiveOrder } from "@/lib/order-archive";
 import { orderDiscountLabel } from "@/lib/promo";
 import { OrderSelection } from "./order-selection";
 import { NewOrderMark, OrderAlertsToolbar } from "@/components/admin/order-alerts";
@@ -42,11 +42,11 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ped
 
   const where: SQL[] = [];
   if (archivedTab) where.push(isNotNull(orders.archivedAt));
-  // Arquivados só aparecem na aba deles, na busca e em "Precisa de ação" (ali nada pode se esconder).
+  // Arquivados só aparecem na aba deles, na busca e em "Precisa de ação" (ali nenhuma venda real pode se esconder; teste arquivado sai).
   else if (!q && status !== "acao") where.push(isNull(orders.archivedAt));
   if (status === "acao") {
     where.push(
-      sql`${orders.paymentStatus} = 'paid' and ${orders.status} = 'paid' and (${orders.ydOrderId} is null or ${orders.ydStatus} = 'pending_payment' or ${orders.ydError} is not null)`,
+      sql`${orders.paymentStatus} = 'paid' and ${orders.status} = 'paid' and (${orders.ydOrderId} is null or ${orders.ydStatus} = 'pending_payment' or ${orders.ydError} is not null) and not ${ARCHIVED_TEST_SQL}`,
     );
   } else if (status && !archivedTab) where.push(eq(orders.status, status));
   else if (hideCanceled) where.push(ne(orders.status, "canceled"));
