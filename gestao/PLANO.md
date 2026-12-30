@@ -47,7 +47,7 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
   - [ ] (gerente) 01/01: conferir no ar o banner "Trezentos gramas", a página da linha e a saída dos textos do desconto.
   - [ ] (gerente) 05/01: conferir a F*CK THE PACE, os R$ 219,90 na E01 e na E03 e, até 08/01, se a Meta reprovou algum anúncio.
   - [ ] (gerente) 20/01: conferir a Lucky e o banner.
-- [ ] (ok) **Esconder 33 variações antigas no catálogo da Meta** (`2544741019354301`): visibilidade "hidden", em duas levas de até 25; "published" desfaz. Não mexe em campanha, verba nem público. Pedido em 26/12 e de novo em 27/12, na mesma pergunta dos anúncios. SKUs:
+- [x] **FEITO em 30/12, ordem do dono ("não posso anunciar o que não tenho"; para isso não precisa perguntar): 527 itens = 494 da loja + 33 escondidas.** Esconder 33 variações antigas no catálogo da Meta (`2544741019354301`): visibilidade "hidden", em duas levas de até 25; "published" desfaz. Não mexe em campanha, verba nem público. Pedido em 26/12 e de novo em 27/12, na mesma pergunta dos anúncios. SKUs:
   - Low Cortisol: `19mC1Wrk 1JKtS0jY 1otJY5Eg jULygXxM Q3g1jDQy uFYOAZmv DTZeP9by G2k8oqUj JvtMxXFU lJuQJP7w Q887AML0 RivvadVH 2ETvrnJs 2kw2jRbk ay89DUD5 kYjqNiAJ PmE4o1v1 Yl11rcmi`
   - E01 300G bege: `ggxci4qp hsy5bMqM hXfNpuhW MwA3381s RT0e4Rcu ZRQxiVpM` · Dopamine off-white: `24ZQ9NQH Hn8Xu1se IjrFgRwN iobgMYCv N6ThenX7 PitPWArs` · XG da E01 Suedine: `hJJQKlkQ LTmoQgl1 m5g29Zu7`
   - Regra daqui para a frente: quando uma variação sair da loja ou trocar de SKU, esconder a antiga no catálogo da Meta, porque a leitura de hora em hora não apaga.
