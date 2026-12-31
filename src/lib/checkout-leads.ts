@@ -4,6 +4,7 @@ import { and, desc, eq, gt, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { checkoutLeads, variants, type CheckoutLead, type CheckoutLeadItem } from "@/db/schema";
 import type { CartLine } from "@/components/store/cart-store";
+import { compradorBloqueado, emailLiberado } from "./bloqueio";
 import { validateCoupon } from "@/lib/coupons";
 import { isEmailConfigured, redactEmails, sendEmail } from "@/lib/email";
 import { checkoutReminderEmail, type CheckoutReminderOffer } from "@/lib/email-templates";
@@ -114,6 +115,7 @@ export async function saveCheckoutLead(input: {
   const items = await snapshotItems(input.items);
   if (!items.length) return "ignored";
   const email = input.email.trim().toLowerCase();
+  if (await compradorBloqueado({ email })) return "ignored";
   const firstName = cleanFirstName(input.name);
   return db.transaction(async (tx): Promise<"saved"> => {
     // duas gravações do mesmo navegador ao mesmo tempo (sair do campo + fechar a aba) não criam dois leads
@@ -172,6 +174,7 @@ export async function stopCheckoutLead(token: string): Promise<boolean> {
 function sendable(now: number) {
   return and(
     isNull(checkoutLeads.stoppedAt),
+    emailLiberado(checkoutLeads.email),
     noOrderSince(sql`${checkoutLeads.createdAt} - interval '48 hours'`),
     sql`not exists (select 1 from checkout_leads s where s.email = ${checkoutLeads.email} and s.stopped_at is not null)`,
     sql`not exists (select 1 from checkout_leads r where r.email = ${checkoutLeads.email} and r.id <> ${checkoutLeads.id}

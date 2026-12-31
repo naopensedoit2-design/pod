@@ -9,6 +9,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { orderItems, orders, subscribers, variants } from "@/db/schema";
 import { cleanFbCookie, FBCLID_MAX } from "@/lib/click-id";
+import { compradorBloqueado } from "@/lib/bloqueio";
 import { validateCoupon } from "@/lib/coupons";
 import { isFirstOrderCode, isMemberCode, validateFirstOrderCoupon, validateMemberCoupon } from "@/lib/first-order";
 import { sendEmail } from "@/lib/email";
@@ -135,6 +136,9 @@ export type CheckoutResult =
       token?: string;
     };
 
+/** Comprador bloqueado: sem dizer o motivo, mas com um caminho para quem foi bloqueado por engano. */
+const COMPRA_NAO_LIBERADA = "Não conseguimos concluir este pedido. Se precisar de ajuda, escreva para pedidos@lentoclub.com.br.";
+
 export async function createOrderAction(input: CheckoutInput): Promise<CheckoutResult> {
   const parsed = checkoutSchema.safeParse(input);
   if (!parsed.success) {
@@ -144,6 +148,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
   }
   const data = parsed.data;
   if (!(await ipDentroDoLimite("pedido")) || !(await dentroDoLimite("pedidoEmail", data.email))) return { ok: false, error: MUITAS_TENTATIVAS };
+  if (await compradorBloqueado(data, { contar: true })) return { ok: false, error: COMPRA_NAO_LIBERADA };
   const settings = await getSettingsFresh();
 
   // Itens: preço e disponibilidade sempre vêm do banco.
@@ -398,9 +403,10 @@ export type StartPaymentResult =
  */
 export async function startPaymentAction(token: string, payment: "pix" | "card"): Promise<StartPaymentResult> {
   const t = typeof token === "string" ? token.slice(0, 64) : "";
-  const order = t ? await db.query.orders.findFirst({ where: eq(orders.token, t), columns: { id: true, number: true, token: true, totalCents: true } }) : null;
+  const order = t ? await db.query.orders.findFirst({ where: eq(orders.token, t), columns: { id: true, number: true, token: true, totalCents: true, document: true, email: true } }) : null;
   if (!order) return { ok: false, gone: true, error: "Pedido não encontrado." };
   if (!(await ipDentroDoLimite("pagar"))) return { ok: false, error: MUITAS_TENTATIVAS };
+  if (await compradorBloqueado(order, { contar: true })) return { ok: false, error: COMPRA_NAO_LIBERADA };
   const baseUrl = await getBaseUrl();
   let pixFailed = false;
   if (payment === "pix" && isPixInStore(await getSettingsFresh())) {
@@ -478,6 +484,7 @@ export async function subscribeAction(_prev: unknown, formData: FormData) {
   if (!ok) return { ok: false, message: "Digite um e-mail válido." };
   if (formData.get("consent") !== "on") return { ok: false, message: "Marque a caixa para receber as novidades." };
   if (!(await ipDentroDoLimite("clube"))) return { ok: false, message: MUITAS_TENTATIVAS };
+  if (await compradorBloqueado({ email })) return { ok: false, message: "Não foi possível entrar na lista com este e-mail." };
   const settings = await getSettingsFresh();
   const inserted = await db
     .insert(subscribers)

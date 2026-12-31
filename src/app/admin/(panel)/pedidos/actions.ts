@@ -18,6 +18,7 @@ import {
   syncOrderFromYouDraw,
   getOrderWithItems,
 } from "@/lib/fulfillment";
+import { bloquearComprador, desbloquearComprador } from "@/lib/bloqueio";
 import { sendEmail } from "@/lib/email";
 import { orderPaidEmail, reviewRequestEmail } from "@/lib/email-templates";
 import { reviewProductsFor } from "@/lib/review-reward";
@@ -130,6 +131,17 @@ export async function sendOnTheWayAction(orderId: number): Promise<ActionResult>
   if (r.status === "enviado") return { ok: true, message: "E-mail \"a caminho\" enviado." };
   if (r.status === "falhou") return { ok: false, message: r.error ?? "Falha no envio." };
   return { ok: false, message: "Só para pedido pago, com rastreio e ainda não entregue." };
+}
+
+/** Bloqueia (ou libera) o CPF e o e-mail deste pedido (src/lib/bloqueio.ts). O pedido em si não muda. */
+export async function blockBuyerAction(orderId: number, block: boolean): Promise<ActionResult> {
+  await requireAdmin();
+  const order = await db.query.orders.findFirst({ where: eq(orders.id, orderId), columns: { id: true, number: true, document: true, email: true } });
+  if (!order) return { ok: false, message: "Pedido não encontrado." };
+  await (block ? bloquearComprador(order) : desbloquearComprador(order));
+  await addEvent(order.id, "note", block ? "Comprador bloqueado no painel (CPF e e-mail)." : "Comprador liberado no painel.");
+  refresh();
+  return { ok: true, message: block ? "Comprador bloqueado." : "Comprador liberado." };
 }
 
 /** Arquiva ou desarquiva os pedidos marcados na lista. Só muda onde eles aparecem no painel: nada é cancelado nem avisado. */

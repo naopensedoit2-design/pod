@@ -51,6 +51,15 @@ export const adminLoginCodes = pgTable("admin_login_codes", {
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 });
 
+/** Compradores bloqueados (src/lib/bloqueio.ts): `key` é "cpf:<números>" ou "email:<endereço>"; `orderNumber`, o pedido que deu origem. */
+export const buyerBlocks = pgTable("buyer_blocks", {
+  key: text("key").primaryKey(),
+  orderNumber: integer("order_number"),
+  attempts: integer("attempts").notNull().default(0),
+  lastAttemptAt: timestamp("last_attempt_at", { withTimezone: true }),
+  createdAt: createdAt(),
+});
+
 /** Imagens enviadas pelo painel, guardadas no próprio banco e servidas em /media/{id}. */
 export const media = pgTable("media", {
   id: uuid("id").primaryKey().defaultRandom(),

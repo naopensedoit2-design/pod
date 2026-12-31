@@ -9,6 +9,7 @@ import { orderEvents, orders } from "@/db/schema";
 import { ActionButton, CopyButton } from "@/components/admin/action-button";
 import { Card, LinkButton, Notice, PageHeader, Pill, STATUS_TONE } from "@/components/admin/ui";
 import { formatBRL, formatCep, formatCpf, formatDateTime, formatPhone, onlyDigits, ORDER_STATUS_LABEL, YD_STATUS_LABEL } from "@/lib/format";
+import { situacaoDoBloqueio } from "@/lib/bloqueio";
 import { isYouDrawConfigured } from "@/lib/youdraw";
 import { isMercadoPagoConfigured } from "@/lib/mercadopago";
 import { getOrderOrigin } from "@/lib/order-origin";
@@ -16,6 +17,7 @@ import { lastPixCharge } from "@/lib/pix-charges";
 import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO } from "@/lib/pos-venda";
 import { orderDiscountLabel } from "@/lib/promo";
 import {
+  blockBuyerAction,
   generatePixAction,
   markPaidManuallyAction,
   requestReviewAction,
@@ -64,6 +66,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
   const aCaminhoEm = order.events.find((e) => e.type === EVENTO_A_CAMINHO)?.createdAt ?? null;
   // quem recebeu o dinheiro: é no app dele que o estorno é feito
   const recebedor = order.paymentProvider === "mercadopago" ? "do Mercado Pago" : "da InfinitePay";
+  const bloqueio = await situacaoDoBloqueio(order);
   const pix = isMercadoPagoConfigured() ? await lastPixCharge(order.id) : null;
 
   return (
@@ -290,6 +293,35 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
               {order.neighborhood} · {order.city}/{order.state}
               <br />
               CEP {formatCep(order.cep)}
+            </div>
+            <div className="mt-4 space-y-2 border-t border-neutral-200 pt-4 text-sm">
+              {bloqueio ? (
+                <>
+                  <p>
+                    <Pill tone="red">bloqueado</Pill>
+                  </p>
+                  <p className="text-xs text-neutral-500">
+                    Este CPF e este e-mail não compram mais na loja.{" "}
+                    {bloqueio.ultima ? `Tentou de novo ${bloqueio.tentativas}x, a última em ${formatDateTime(bloqueio.ultima)}.` : "Não tentou de novo."}
+                  </p>
+                  <ActionButton action={blockBuyerAction.bind(null, order.id, false)} confirm="Liberar este CPF e este e-mail para comprar de novo?">
+                    Liberar comprador
+                  </ActionButton>
+                  <p className="pt-1">
+                    <LinkButton href={`/admin/pedidos/${order.id}/boletim`} variant="secondary" size="sm">
+                      Registro para boletim
+                    </LinkButton>
+                  </p>
+                </>
+              ) : (
+                <ActionButton
+                  action={blockBuyerAction.bind(null, order.id, true)}
+                  variant="danger"
+                  confirm="Bloquear este CPF e este e-mail? A pessoa não consegue mais fazer pedido nem recebe e-mails da loja."
+                >
+                  Bloquear comprador
+                </ActionButton>
+              )}
             </div>
           </Card>
 

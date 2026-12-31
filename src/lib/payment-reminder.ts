@@ -2,6 +2,7 @@ import "server-only";
 import { and, eq, gt, isNotNull, isNull, lt, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { orderEvents, orderItems, orders, type Order } from "@/db/schema";
+import { emailLiberado } from "./bloqueio";
 import { isEmailConfigured, sendEmail } from "@/lib/email";
 import { paymentReminder2Email, paymentReminderEmail } from "@/lib/email-templates";
 import { pixPrice } from "@/lib/format";
@@ -90,6 +91,7 @@ export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<
         lt(orders.createdAt, new Date(now - REMINDER1.minAgeMs)),
         gt(orders.createdAt, new Date(now - REMINDER1.maxAgeMs)),
         notPaidLater,
+        emailLiberado(orders.email),
       ),
     )
     .orderBy(orders.createdAt)
@@ -128,6 +130,7 @@ export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<
         gt(orders.createdAt, new Date(now - REMINDER2.maxAgeMs)),
         lt(orders.paymentReminderAt, new Date(now - REMINDER2.minAfterFirstMs)),
         notPaidLater,
+        emailLiberado(orders.email),
       ),
     )
     .orderBy(orders.createdAt)

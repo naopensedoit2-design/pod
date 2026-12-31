@@ -638,6 +638,8 @@ async function reportFunil(sql) {
     const igual = (await Promise.all(senhas.map((c) => bcrypt.compare(inicial, c.password_hash)))).some(Boolean);
     console.log(`[seguranca] senha do painel ainda é a inicial: ${igual ? "SIM, trocar em Minha conta" : "não"}`);
   }
+  const [blq] = await sql`select count(*)::int as n, coalesce(max(attempts), 0)::int as t from buyer_blocks`;
+  console.log(`[seguranca] bloqueios (CPF e e-mail): ${blq.n} · mais tentativas barradas de um só: ${blq.t}`);
   const [clube] = await sql`select count(*)::int as n, count(*) filter (where source = 'compra')::int as compra from subscribers`;
   console.log(`[funil] lista do clube: ${clube.n} e-mails (${clube.compra} pela compra)`);
   // Pós-venda: respostas do bilhete do e-mail "a caminho" (src/lib/pos-venda.ts), só a contagem por opção
@@ -2383,6 +2385,40 @@ async function applyClubeCompradores(sql) {
   });
 }
 
+/**
+ * Bloqueia o comprador dos pedidos de teste de 30/12 à noite (dono, 31/12/2026), uma vez: o CPF do #1034 e os e-mails usados com ele.
+ * CPF e e-mail saem do banco e ficam só nele. Quem já pagou algum pedido fica de fora. Os próximos: botão no pedido (src/lib/bloqueio.ts).
+ */
+async function applyBloqueio3012(sql) {
+  const id = "bloqueio:pedidos-30-12:v1";
+  await sql.begin(async (tx) => {
+    const [first] = await tx`insert into data_patches (id) values (${id}) on conflict do nothing returning id`;
+    if (!first) return;
+    const lista = await tx`select number, regexp_replace(document, '\\D', '', 'g') as cpf, lower(trim(email)) as email, payment_status, client_ip from orders where number between 1028 and 1034 order by number`;
+    const cpf = lista.find((o) => o.number === 1034)?.cpf;
+    console.log(`[seguranca] pedidos de 30/12, final do CPF: ${lista.map((o) => `#${o.number} …${o.cpf.slice(-5)} ${o.payment_status}`).join(" · ") || "nenhum"}`);
+    const comIp = lista.filter((o) => o.client_ip);
+    console.log(`[seguranca] IP guardado em ${comIp.length} de ${lista.length} pedidos · ${new Set(comIp.map((o) => o.client_ip)).size} IP(s) diferente(s)`);
+    if (!cpf) return;
+    // Vai para o texto do boletim (src/lib/boletim.ts), junto com os dados que o banco já tem
+    const nota = "Na mesma noite, os registros do servidor mostram formulários com defeito enviados às páginas de rastreio e de pagamento (22h09 às 22h21) e à entrada do painel administrativo (22h52). A loja recusou todos, e não foi encontrado acesso ao painel nem a dados de clientes. Não está provado que foi a mesma pessoa.";
+    await tx`update orders set admin_note = ${nota} where number = 1034 and admin_note = ''`;
+    const [{ pagos }] = await tx`select count(*)::int as pagos from orders where payment_status = 'paid' and regexp_replace(document, '\\D', '', 'g') = ${cpf}`;
+    if (pagos) return void console.log(`[seguranca] CPF com ${pagos} pedido(s) pago(s): nada foi bloqueado.`);
+    const novos = await tx`
+      insert into buyer_blocks (key, order_number)
+      select distinct on (k) k, number from (
+        select 'cpf:' || ${cpf}::text as k, 1034 as number
+        union all
+        select 'email:' || lower(trim(o.email)), o.number from orders o
+        where o.number between 1028 and 1034 and regexp_replace(o.document, '\\D', '', 'g') = ${cpf}
+          and not exists (select 1 from orders p where lower(trim(p.email)) = lower(trim(o.email)) and p.payment_status = 'paid')
+      ) x order by k, number
+      on conflict (key) do nothing returning key`;
+    console.log(`[seguranca] bloqueados: ${novos.filter((n) => n.key.startsWith("cpf:")).length} CPF e ${novos.filter((n) => n.key.startsWith("email:")).length} e-mail(s).`);
+  });
+}
+
 /** A política de privacidade avisa que quem compra entra no clube e como sair (dono, 29/12/2026). Uma vez. */
 async function applyPrivacidadeClube(sql) {
   const id = "paginas:privacidade-clube:v1";
@@ -2452,6 +2488,7 @@ try {
   await safeStep("new-luxury", () => applyNewLuxury(sql));
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
+  await safeStep("bloqueio-30-12", () => applyBloqueio3012(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
   await applyProductPhotos(sql);

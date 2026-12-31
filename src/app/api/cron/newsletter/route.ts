@@ -27,7 +27,8 @@ export async function GET(req: Request) {
     return Response.json({ ok: false, skipped: mail.reason });
   }
   const rows = (await db.execute(sql`
-    select s.email, exists (select 1 from data_patches d where d.id = 'newsletter-unsub:' || lower(trim(s.email))) as saiu
+    select s.email, exists (select 1 from data_patches d where d.id = 'newsletter-unsub:' || lower(trim(s.email)))
+                    or exists (select 1 from buyer_blocks b where b.key = 'email:' || lower(trim(s.email))) as saiu
     from subscribers s order by s.id`)) as unknown as { email: string; saiu: boolean }[];
   const to = [...new Set(rows.filter((r) => !r.saiu).map((r) => r.email.trim().toLowerCase()))];
   if (dry) return Response.json({ ok: true, dry: true, lista: rows.length, enviaria: to.length, pecas: mail.content.products.length, email: isEmailConfigured() });

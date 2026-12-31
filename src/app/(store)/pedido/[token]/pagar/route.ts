@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { after, NextResponse, type NextRequest } from "next/server";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
+import { compradorBloqueado } from "@/lib/bloqueio";
 import { isPixInStore } from "@/lib/infinitepay";
 import { ensurePaymentLink } from "@/lib/payment-link";
 import { alertPixFailure, ensurePixCharge, lastPixCharge } from "@/lib/pix-charges";
@@ -36,10 +37,11 @@ function go(to: URL | string) {
 export async function GET(req: NextRequest, ctx: RouteContext<"/pedido/[token]/pagar">) {
   const base = getBaseUrlFromRequest(req);
   const { token } = await ctx.params;
-  const order = token && token.length <= 64 ? await db.query.orders.findFirst({ where: eq(orders.token, token), columns: { id: true, number: true, token: true, totalCents: true } }) : null;
+  const order = token && token.length <= 64 ? await db.query.orders.findFirst({ where: eq(orders.token, token), columns: { id: true, number: true, token: true, totalCents: true, document: true, email: true } }) : null;
   if (!order) return go(new URL("/", base));
   const pagina = new URL(`/pedido/${order.token}`, base);
   if (ehRobo(req)) return go(pagina);
+  if (await compradorBloqueado(order, { contar: true })) return go(pagina);
   if (isPixInStore(await getSettingsFresh())) {
     const pix = await lastPixCharge(order.id);
     if (!pix || pix.status === "failed") return go(pagina);

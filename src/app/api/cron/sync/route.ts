@@ -1,3 +1,4 @@
+import { compradorLiberado } from "@/lib/bloqueio";
 import { and, desc, eq, gt, isNotNull, isNull, lt, notInArray, or } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
@@ -25,11 +26,11 @@ export async function GET(req: Request) {
   const pix = await checkPendingPix(baseUrl, 30).catch((e: Error) => ({ checked: 0, paid: 0, error: e.message }));
   // lembrete de pedido não pago (também roda "de carona" nas visitas, ver /api/interesse)
   const reminders = await sendPaymentReminders(baseUrl, 20).catch((e: Error) => ({ sent: 0, failed: 0, error: e.message }));
-  // Pedido que nunca foi pago não chega ao envio para a Meta, que é quem apaga IP e navegador: apaga aqui, com 30 dias.
+  // Pedido que nunca foi pago não chega ao envio para a Meta, que é quem apaga IP e navegador: apaga aqui, com 30 dias. O de comprador bloqueado fica.
   await db
     .update(orders)
     .set({ clientIp: null, clientUserAgent: null })
-    .where(and(lt(orders.createdAt, new Date(Date.now() - 30 * 24 * 3600_000)), or(isNotNull(orders.clientIp), isNotNull(orders.clientUserAgent))))
+    .where(and(lt(orders.createdAt, new Date(Date.now() - 30 * 24 * 3600_000)), or(isNotNull(orders.clientIp), isNotNull(orders.clientUserAgent)), compradorLiberado(orders.document, orders.email)))
     .catch((e: Error) => console.error("[sync] não deu para apagar IP e navegador antigos:", String(e?.message ?? e).slice(0, 200)));
   if (!isYouDrawConfigured()) return Response.json({ ok: true, metaSpend, pix, reminders, skipped: "YouDraw não configurada" });
 
