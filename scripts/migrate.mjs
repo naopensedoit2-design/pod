@@ -1634,7 +1634,7 @@ Cuidados: lave do avesso, em água fria, e não passe ferro sobre a estampa. Ela
 
 ${cuidados}
 
-Levando 3 camisetas, ela vai de brinde no mesmo pacote.`,
+Levando 3 camisetas, ela vai de brinde. Pode chegar em um pacote separado.`,
     },
     {
       ydId: "4dd7f8e6-ae8a-44fe-9a4b-8b1f7760ef77",
@@ -2419,6 +2419,17 @@ async function applyBloqueio3012(sql) {
   });
 }
 
+/** O brinde pode chegar em outro pacote (dono, 31/12/2026): a descrição da ecobag dizia "no mesmo pacote". Uma vez. */
+async function applyBrindeOutroPacote(sql) {
+  const id = "produto:brinde-outro-pacote:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const r = await sql`update products set description = replace(description, 'vai de brinde no mesmo pacote.', 'vai de brinde. Pode chegar em um pacote separado.'), updated_at = now()
+                      where description like '%vai de brinde no mesmo pacote.%' returning id`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(`[migrate] brinde em outro pacote: ${r.length} descrição(ões) corrigida(s).`);
+}
+
 /** A política de privacidade avisa que quem compra entra no clube e como sair (dono, 29/12/2026). Uma vez. */
 async function applyPrivacidadeClube(sql) {
   const id = "paginas:privacidade-clube:v1";
@@ -2489,6 +2500,7 @@ try {
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("bloqueio-30-12", () => applyBloqueio3012(sql));
+  await safeStep("brinde-outro-pacote", () => applyBrindeOutroPacote(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
   await applyProductPhotos(sql);

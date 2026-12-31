@@ -19,10 +19,10 @@ export type Pacote = {
 export type SituacaoPacote = "etiqueta" | "caminho" | "saiu" | "entregue" | "problema";
 
 /**
- * E-mails de entrega ao cliente ("a caminho" por pacote, 2 pacotes, saiu para entrega, entregue). DESLIGADOS até o dono aprovar os textos: e-mail a cliente só com
- * o ok dele. Os avisos ao dono (problema na entrega, pacote parado) não dependem disto.
+ * E-mails de entrega ao cliente ("a caminho" por pacote, 2 pacotes, saiu para entrega, entregue). Aprovados pelo dono em 31/12/2026, com estes textos: mudou o texto, novo
+ * ok. Os avisos ao dono (problema na entrega, pacote parado) não dependem disto.
  */
-const APROVADO_PELO_DONO = false;
+const APROVADO_PELO_DONO = true;
 export const AVISOS_DE_ENTREGA = APROVADO_PELO_DONO || (process.env.VERCEL_ENV !== "production" && process.env.AVISOS_DE_ENTREGA === "1");
 
 const semFuso = (s: string) => s.slice(0, 19);

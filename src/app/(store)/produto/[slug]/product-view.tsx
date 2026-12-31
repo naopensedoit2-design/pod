@@ -325,7 +325,7 @@ export function ProductView({ product, colors, initialColor = null, sizes, prici
 
           {GIFT && isShirt(product.title) && !isSaleSlug(product.slug) && (
             <p className="my-4 bg-neutral-50 px-3 py-2 text-[13px]">
-              🎁 Levando {GIFT.minUnits} camisetas, a <strong>{GIFT.title}</strong> vai de brinde no mesmo pacote.
+              🎁 Levando {GIFT.minUnits} camisetas, a <strong>{GIFT.title}</strong> vai de brinde. Pode chegar em um pacote separado.
             </p>
           )}
           <ShippingCalculator variantId={selected?.id ?? product.variants[0]?.id} freeAbove={pricing.freeShippingThresholdCents} priceCents={price} />

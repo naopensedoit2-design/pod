@@ -59,7 +59,7 @@ Fixar no perfil. No story, mesma imagem com a figurinha de link.
 Leve 2 começou. A 2ª peça sai com 30% off (na de menor valor), e no Pix ainda tem mais 10%. Frete grátis pra todo o Brasil.
 
 Uma pra você, outra pro seu parceiro de corrida. Ou de café.
-Levando 3 camisetas, a Ecobag Sabadin vai de brinde no mesmo pacote.
+Levando 3 camisetas, a Ecobag Sabadin vai de brinde. Pode chegar em um pacote separado.
 
 Link na bio.
 #lentosocialclub #streetwearbrasil #camisetaoversized #oversized
@@ -93,7 +93,7 @@ Link na bio.
 
 ### 6 · ter 15/12, 12h · Feed: ecobag de brinde
 ```
-Brinde de verdade: levando 3 camisetas, a Ecobag Sabadin vai junto, de graça, no mesmo pacote.
+Brinde de verdade: levando 3 camisetas, a Ecobag Sabadin vai junto, de graça. Pode chegar em um pacote separado.
 
 Sábado: 8:50 corrida leve. 9:05 café sem pressa.
 

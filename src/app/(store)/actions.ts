@@ -239,7 +239,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     return { ok: false, error: "Pagamentos ainda não estão configurados nesta loja. Fale com a gente pelo WhatsApp." };
   }
 
-  // Brinde (src/lib/promo.ts): a partir de N camisetas, a ecobag vai junto, de graça, no mesmo pacote da YouDraw.
+  // Brinde (src/lib/promo.ts): a partir de N camisetas, a ecobag vai junto, de graça, no mesmo pedido da YouDraw (costuma sair em outro pacote).
   // Fica fora das contas: não entra na regra da fase (Leve 2, progressivo), no cupom, no Pix nem no link de pagamento.
   // 24/12: a pessoa escolhe qual ecobag (resolveGift): só ecobag ativa, fora da SALE, com SKU da YouDraw; só com direito;
   // uma só; escolha inválida ou sem escolha → a padrão.

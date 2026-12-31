@@ -49,7 +49,7 @@ export function GiftNote({
           <img src={foto} alt="" className="aspect-[3/4] w-14 shrink-0 bg-white object-contain" />
           <div className="min-w-0 flex-1 text-sm">
             <p className="font-semibold">{nome}</p>
-            <p className="text-xs text-neutral-600">Grátis por levar {GIFT.minUnits} camisetas ou mais, no mesmo pacote.</p>
+            <p className="text-xs text-neutral-600">Grátis por levar {GIFT.minUnits} camisetas ou mais. Pode chegar em um pacote separado.</p>
           </div>
           {options.length > 1 && (
             <button
