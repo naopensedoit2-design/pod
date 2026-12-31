@@ -109,6 +109,13 @@ export type YdShipment = {
   carrier: string | null;
   provider: string;
   tracking_url: string | null;
+  /** label_created, in_transit, delivered, delivery_issue, returned, canceled, other. O aviso (webhook) não traz; o detalhe do pedido, sim. */
+  status?: string;
+  shipped_at?: string | null;
+  delivered_at?: string | null;
+  /** Só no detalhe do pedido (GET /orders/{id}): peças do pacote e leituras da transportadora. */
+  items?: { sku: string; quantity: number }[];
+  tracking_events?: { occurred_at: string | null; status?: string; description?: string; location?: string | null }[];
 };
 
 export type YdOrder = {

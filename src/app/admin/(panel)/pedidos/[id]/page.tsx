@@ -12,6 +12,7 @@ import { formatBRL, formatCep, formatCpf, formatDateTime, formatPhone, onlyDigit
 import { situacaoDoBloqueio } from "@/lib/bloqueio";
 import { isYouDrawConfigured } from "@/lib/youdraw";
 import { isMercadoPagoConfigured } from "@/lib/mercadopago";
+import { caminhoDoPacote, dividirPecas, nomeDasPecas, SITUACAO_LABEL, situacaoDoPacote } from "@/lib/envio";
 import { getOrderOrigin } from "@/lib/order-origin";
 import { lastPixCharge } from "@/lib/pix-charges";
 import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO } from "@/lib/pos-venda";
@@ -66,6 +67,8 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
   const aCaminhoEm = order.events.find((e) => e.type === EVENTO_A_CAMINHO)?.createdAt ?? null;
   // quem recebeu o dinheiro: é no app dele que o estorno é feito
   const recebedor = order.paymentProvider === "mercadopago" ? "do Mercado Pago" : "da InfinitePay";
+  const pacotes = order.shipments ?? [];
+  const { porPacote, faltam } = dividirPecas(pacotes, order.items);
   const bloqueio = await situacaoDoBloqueio(order);
   const pix = isMercadoPagoConfigured() ? await lastPixCharge(order.id) : null;
 
@@ -211,7 +214,40 @@ export default async function OrderDetailPage({ params }: PageProps<"/admin/pedi
 
               {paid && !hasPod && <Notice tone="blue">Nenhum item está vinculado à YouDraw: produção e envio são manuais.</Notice>}
 
-              {order.trackingCode && (
+              {pacotes.length > 0 && (
+                <ul className="space-y-3">
+                  {pacotes.map((p, i) => {
+                    const ultima = caminhoDoPacote(p)[0];
+                    const link = canonicalTrackingUrl(p.url);
+                    const s = situacaoDoPacote(p);
+                    return (
+                      <li key={p.codigo} className="rounded-md border border-neutral-200 p-3">
+                        <p className="flex flex-wrap items-center gap-2">
+                          <strong>{pacotes.length > 1 ? `Pacote ${i + 1} de ${pacotes.length}` : "Pacote"}</strong>
+                          <Pill tone={s === "entregue" ? "green" : s === "problema" ? "red" : "blue"}>{SITUACAO_LABEL[s]}</Pill>
+                        </p>
+                        {porPacote[i].length > 0 && <p className="mt-1">{nomeDasPecas(porPacote[i])}</p>}
+                        {ultima && (
+                          <p className="mt-1 text-neutral-600">
+                            {ultima.texto}, {formatDateTime(ultima.em)}
+                          </p>
+                        )}
+                        <p className="mt-1 text-xs text-neutral-500">
+                          {p.transportadora} · {p.codigo}{" "}
+                          {link && (
+                            <a href={link} target="_blank" rel="noreferrer" className="underline">
+                              abrir
+                            </a>
+                          )}
+                        </p>
+                      </li>
+                    );
+                  })}
+                  {faltam.length > 0 && <li className="text-xs text-amber-700">Ainda sem pacote: {nomeDasPecas(faltam)}.</li>}
+                </ul>
+              )}
+
+              {order.trackingCode && !pacotes.length && (
                 <p>
                   Rastreio: <strong>{order.trackingCode}</strong>
                   {order.carrier && ` · ${order.carrier}`}{" "}

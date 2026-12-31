@@ -1,3 +1,4 @@
+import type { Pacote } from "@/lib/envio";
 import { relations, sql } from "drizzle-orm";
 import {
   boolean,
@@ -272,6 +273,9 @@ export const orders = pgTable(
     trackingCode: text("tracking_code"),
     trackingUrl: text("tracking_url"),
     carrier: text("carrier"),
+    /** Todos os pacotes, com peças e leituras (src/lib/envio.ts). trackingCode é o do primeiro. shipmentsAt: última busca na YouDraw. */
+    shipments: jsonb("shipments").$type<Pacote[]>(),
+    shipmentsAt: timestamp("shipments_at", { withTimezone: true }),
     shippedAt: timestamp("shipped_at", { withTimezone: true }),
     deliveredAt: timestamp("delivered_at", { withTimezone: true }),
     canceledAt: timestamp("canceled_at", { withTimezone: true }),

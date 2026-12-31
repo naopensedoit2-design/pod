@@ -5,11 +5,15 @@ import { recessAppliesToOrder } from "@/lib/recess";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { Suspense } from "react";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { orderEvents, orders, products } from "@/db/schema";
 import { isEmailConfigured } from "@/lib/email";
+import { dividirPecas, resumoDoEnvio, situacaoDoPacote } from "@/lib/envio";
+import { avisarEntrega, buscarPacotes } from "@/lib/envio-avisos";
+import { getBaseUrl } from "@/lib/site-url";
 import { getInfinitePayConfig, isInfinitePayConfigured, isPaymentTestMode, isPixInStore } from "@/lib/infinitepay";
 import { linkCreatedAt, linkState, pixPercentOf } from "@/lib/payment-link";
 import { lastPixCharge, pixAmountOf, pixViewOf } from "@/lib/pix-charges";
@@ -22,6 +26,7 @@ import { simulatePaymentAction } from "../../actions";
 import { CheckoutHeader, CheckoutMarker } from "../../checkout/checkout-header";
 import { OrderClientEffects } from "./order-effects";
 import { OrderReview } from "./order-review";
+import { Pacotes } from "./pacotes";
 import { PagarPedido } from "./pay-button";
 import { PixPanel } from "./pix-panel";
 import { canReviewOrder, reviewCouponForOrder, reviewProductsFor, reviewsForOrder } from "@/lib/review-reward";
@@ -84,7 +89,22 @@ async function OrderContent({
   const testMode = isPaymentTestMode(settings);
   const paid = order.paymentStatus === "paid";
   const canceled = order.status === "canceled" || order.status === "refunded";
-  const current = Math.max(0, STEPS.findIndex((s) => s.key === order.status));
+  // Pacotes: busca as leituras novas na YouDraw ao abrir (no máximo a cada 15 min por pedido). Se ela demorar, mostra o que já tem.
+  let pacotes = order.shipments ?? [];
+  if (paid && !canceled && order.ydOrderId && (order.status !== "delivered" || !order.shipments)) {
+    const busca = buscarPacotes(order.id);
+    after(async () => {
+      if (await busca) await avisarEntrega(order.id, await getBaseUrl());
+    });
+    pacotes = (await Promise.race([busca, new Promise<null>((r) => setTimeout(() => r(null), 3000))])) ?? pacotes;
+  }
+  const { faltam } = dividirPecas(pacotes, order.items);
+  const pecasQueFaltam = faltam.reduce((n, p) => n + p.quantity, 0);
+  const tudoEntregue = pacotes.length > 0 && !pecasQueFaltam && pacotes.every((p) => situacaoDoPacote(p) === "entregue");
+  const saiu = pacotes.some((p) => p.leituras.length > 0 || situacaoDoPacote(p) !== "etiqueta");
+  const current = Math.max(0, STEPS.findIndex((s) => s.key === order.status), tudoEntregue ? 4 : saiu ? 3 : 0);
+  const data = (d: Date | string | null | undefined) => (d ? formatDateTime(d).slice(0, 5) : "");
+  const datas = [data(order.createdAt), data(order.paidAt), "", data(pacotes[0]?.postadoEm ?? order.shippedAt), tudoEntregue ? data(pacotes.map((p) => p.entregueEm ?? "").sort().at(-1)) : data(order.deliveredAt)];
   // Pagamento: com o link da InfinitePay valendo, "Pagar agora" leva direto a ele. Sem link (a criação falhou) ou com o link
   // vencido, "Finalizar pagamento" pede um novo ao servidor na hora, sem criar pedido novo (src/lib/payment-link.ts).
   const payOpen = !paid && !canceled;
@@ -145,6 +165,12 @@ async function OrderContent({
         <p className="mt-2 text-sm text-neutral-600">
           {canceled
             ? "Este pedido foi cancelado. Se tiver dúvidas, fale com a gente."
+            : paid && (pacotes.length > 0 || current >= 3)
+              ? pacotes.length
+                ? resumoDoEnvio(pacotes, pecasQueFaltam)
+                : current === 4
+                  ? "Seu pedido foi entregue."
+                  : "Seu pedido já foi enviado."
             : paid
               ? isEmailConfigured()
                 ? `Pagamento aprovado. Enviamos a confirmação para ${order.email}. Sua peça já está sendo preparada e você recebe o rastreio por e-mail assim que ela for enviada.`
@@ -230,12 +256,17 @@ async function OrderContent({
               <p className={cn("mt-2 text-[10px] leading-tight tracking-wide uppercase sm:text-[11px]", i <= current ? "font-bold text-black" : "text-neutral-400")}>
                 {s.label}
               </p>
+              {i <= current && datas[i] && <p className="mt-0.5 text-[11px] text-neutral-500">{datas[i]}</p>}
             </li>
           ))}
         </ol>
       )}
 
-      {order.trackingCode && (
+      {!canceled && pacotes.length > 0 && <Pacotes pacotes={pacotes} items={order.items} />}
+      {paid && !canceled && !pacotes.length && !order.trackingCode && order.items.length > 1 && (
+        <p className="mt-6 text-sm text-neutral-600">As peças podem sair de lugares diferentes. Se o seu pedido vier em mais de um pacote, você acompanha cada um por aqui.</p>
+      )}
+      {order.trackingCode && !pacotes.length && (
         <div className="mt-8 border-2 border-black p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>

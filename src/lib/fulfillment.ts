@@ -1,5 +1,6 @@
 import "server-only";
 import { canonicalTrackingUrl } from "@/lib/tracking-url";
+import { AVISOS_DE_ENTREGA, dividirPecas, pacotesDaYouDraw } from "@/lib/envio";
 import { randomUUID } from "node:crypto";
 import { and, eq, ne, sql } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
@@ -402,10 +403,17 @@ export type OnTheWayResult = { status: "enviado" | "falhou" | "ja_enviado" | "in
 export async function sendOnTheWayEmail(orderId: number, baseUrl: string, opts: { origem: string; reenviar?: boolean }): Promise<OnTheWayResult> {
   const order = await getOrderWithItems(orderId);
   if (!order || order.paymentStatus !== "paid" || !order.trackingCode || !A_CAMINHO_STATUS.includes(order.status)) return { status: "indisponivel" };
-  const primeiro = await addEventOnce(orderId, EVENTO_A_CAMINHO, `Pós-venda: "a caminho" com o bilhete da pesquisa (${opts.origem}).`, { origem: opts.origem });
+  const primeiro = await addEventOnce(orderId, EVENTO_A_CAMINHO, `Pós-venda: "a caminho" com o bilhete da pesquisa (${opts.origem}).`, { origem: opts.origem, pacotes: Math.max(1, order.shipments?.length ?? 1) });
   if (!primeiro && !opts.reenviar) return { status: "ja_enviado" };
   const settings = await getSettingsFresh();
-  const mail = tpl.orderOnTheWayEmail(settings, baseUrl, order, order.items, posVendaConfig(settings));
+  const mail = tpl.orderOnTheWayEmail(
+    settings,
+    baseUrl,
+    order,
+    order.items,
+    posVendaConfig(settings),
+    AVISOS_DE_ENTREGA && order.shipments?.length ? { pacotes: order.shipments, ...dividirPecas(order.shipments, order.items) } : null,
+  );
   const r = await sendEmail({ to: order.email, ...mail, replyTo: settings.company.email || undefined });
   await addEvent(
     orderId,
@@ -418,7 +426,13 @@ export async function sendOnTheWayEmail(orderId: number, baseUrl: string, opts: 
 /** Aplica o estado de um pedido da YouDraw ao pedido da loja (status, rastreio, e-mails). */
 export async function applyYouDrawOrder(order: Order, yd: YdOrder, baseUrl: string) {
   const now = new Date();
-  const shipment = yd.shipments?.find((s) => s.tracking_code) ?? null;
+  // Um pedido pode sair em mais de um pacote. O código principal é o primeiro que apareceu e não muda quando chega outro
+  // (antes, o segundo pacote tomava o lugar do primeiro, e o cliente perdia o código que tinha recebido por e-mail).
+  const comCodigo = (yd.shipments ?? []).filter((s) => s.tracking_code && s.status !== "canceled");
+  const shipment = comCodigo.find((s) => s.tracking_code === order.trackingCode) ?? comCodigo[0] ?? null;
+  const conhecidos = [order.trackingCode, ...(order.shipments ?? []).map((p) => p.codigo)];
+  // pedido de antes dos pacotes (shipments vazio): só registra o que já existia, sem contar como código novo
+  const outrosNovos = order.trackingCode && !order.shipments ? [] : comCodigo.filter((s) => s !== shipment && !conhecidos.includes(s.tracking_code));
   const patch: Partial<Order> = {
     ydStatus: yd.status,
     ydSyncedAt: now,
@@ -427,6 +441,12 @@ export async function applyYouDrawOrder(order: Order, yd: YdOrder, baseUrl: stri
     updatedAt: now,
   };
   if (yd.amounts?.total_cents) patch.ydCostCents = yd.amounts.total_cents;
+
+  // O aviso (webhook) traz só os códigos; as peças e as leituras vêm no detalhe do pedido, que não pode ser trocado por menos
+  if (yd.shipments?.some((s) => s.tracking_events)) {
+    patch.shipments = pacotesDaYouDraw(yd.shipments);
+    patch.shipmentsAt = now;
+  }
 
   const trackingNew = Boolean(shipment && shipment.tracking_code !== order.trackingCode);
   if (shipment && trackingNew) {
@@ -463,8 +483,8 @@ export async function applyYouDrawOrder(order: Order, yd: YdOrder, baseUrl: stri
       `YouDraw: ${YD_STATUS_LABEL[order.ydStatus ?? ""] ?? order.ydStatus ?? "—"} → ${YD_STATUS_LABEL[yd.status] ?? yd.status}.`,
     );
   }
-  if (trackingNew && shipment) {
-    await addEvent(order.id, "tracking", `Código de rastreio: ${shipment.tracking_code}${shipment.carrier ? ` (${shipment.carrier})` : ""}.`);
+  for (const s of [...(trackingNew && shipment ? [shipment] : []), ...outrosNovos]) {
+    await addEvent(order.id, "tracking", `Código de rastreio${s === shipment ? "" : " de outro pacote"}: ${s.tracking_code}${s.carrier ? ` (${s.carrier})` : ""}.`);
   }
 
   const settings = await getSettingsFresh();

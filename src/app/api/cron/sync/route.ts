@@ -1,8 +1,9 @@
 import { compradorLiberado } from "@/lib/bloqueio";
+import { atualizarEnvio } from "@/lib/envio-avisos";
 import { and, desc, eq, gt, isNotNull, isNull, lt, notInArray, or } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
-import { submitOrderToYouDraw, syncOrderFromYouDraw } from "@/lib/fulfillment";
+import { submitOrderToYouDraw } from "@/lib/fulfillment";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
 import { isYouDrawConfigured } from "@/lib/youdraw";
@@ -65,7 +66,7 @@ export async function GET(req: Request) {
     .orderBy(desc(orders.createdAt))
     .limit(60);
   for (const o of open) {
-    const r = await syncOrderFromYouDraw(o.id, baseUrl);
+    const r = await atualizarEnvio(o.id, baseUrl);
     if (r.ok) result.synced++;
     else if (r.error) result.errors.push(`#${o.id}: ${r.error}`);
   }

@@ -15,11 +15,11 @@ import {
   setOrderShipped,
   setOrderStatus,
   submitOrderToYouDraw,
-  syncOrderFromYouDraw,
   getOrderWithItems,
 } from "@/lib/fulfillment";
 import { bloquearComprador, desbloquearComprador } from "@/lib/bloqueio";
 import { sendEmail } from "@/lib/email";
+import { atualizarEnvio } from "@/lib/envio-avisos";
 import { orderPaidEmail, reviewRequestEmail } from "@/lib/email-templates";
 import { reviewProductsFor } from "@/lib/review-reward";
 import { ARCHIVABLE_PAID_STATUS, TEST_ORDER_SQL } from "@/lib/order-archive";
@@ -44,7 +44,7 @@ export async function generatePixAction(orderId: number): Promise<ActionResult> 
 
 export async function syncYouDrawAction(orderId: number): Promise<ActionResult> {
   await requireAdmin();
-  const res = await syncOrderFromYouDraw(orderId, await getBaseUrl());
+  const res = await atualizarEnvio(orderId, await getBaseUrl());
   refresh();
   return res.ok ? { ok: true, message: "Status atualizado com a YouDraw." } : { ok: false, message: res.error ?? "Falha ao sincronizar." };
 }

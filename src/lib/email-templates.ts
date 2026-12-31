@@ -1,7 +1,8 @@
+import { caminhoDoPacote, nomeDasPecas, SITUACAO_LABEL, situacaoDoPacote, type Pacote, type PecaDoPacote } from "./envio";
 import "server-only";
 import { canonicalTrackingUrl, isJtTracking } from "@/lib/tracking-url";
 import type { CheckoutLeadItem, Order, OrderItem } from "@/db/schema";
-import { deliveryPromiseText, formatBRL, whatsappHref } from "./format";
+import { deliveryPromiseText, formatBRL, formatDateTime, whatsappHref } from "./format";
 import { linkPesquisa, PESQUISA_OPCOES, type PosVendaConfig } from "./pos-venda";
 import { orderDiscountLabel } from "./promo";
 import { RECESS_END, RECESS_TEXT_ORDER, recessAppliesToOrder } from "./recess";
@@ -372,27 +373,86 @@ function bilhete(settings: StoreSettings, baseUrl: string, order: Order, cfg: Po
 </td></tr></table>`;
 }
 
+type EnvioDoEmail = { pacotes: Pacote[]; porPacote: PecaDoPacote<OrderItem>[][]; faltam: PecaDoPacote<OrderItem>[] };
+
+/** Um pacote no e-mail: peças, situação e a última leitura. */
+function pacoteEmail(envio: EnvioDoEmail, i: number) {
+  const p = envio.pacotes[i];
+  const s = situacaoDoPacote(p);
+  const ultima = caminhoDoPacote(p)[0];
+  const cor = s === "entregue" ? "#0a7d4b" : s === "problema" ? "#C4252F" : "#1F3D9C";
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;margin:10px 0 0"><tr><td style="padding:14px 16px;font-size:14px;line-height:1.5">
+<strong style="color:${cor}">${envio.pacotes.length > 1 ? `Pacote ${i + 1} de ${envio.pacotes.length} · ` : ""}${SITUACAO_LABEL[s]}</strong><br>
+<strong style="font-size:16px">${esc(nomeDasPecas(envio.porPacote[i]) || "Seu pedido")}</strong>
+${ultima && s !== "entregue" ? `<br><span style="color:#555">${esc(ultima.texto)}${ultima.em ? `, ${esc(formatDateTime(ultima.em))}` : ""}</span>` : ""}
+<br><span style="color:#777;font-size:13px">${p.transportadora ? `${esc(p.transportadora)} · ` : ""}${esc(p.codigo)}</span></td></tr></table>`;
+}
+
+const falaDoEnvio = (order: Order) => `Oi! Sou cliente, pedido #${order.number}, tenho uma dúvida sobre a entrega.`;
+const paginaDoPedido = (baseUrl: string, order: Order) => `${baseUrl}/pedido/${order.token}`;
+
+/** O pedido vai chegar em mais de um pacote (src/lib/envio-avisos.ts). */
+export function splitShipmentEmail(settings: StoreSettings, baseUrl: string, order: Order, envio: EnvioDoEmail) {
+  const n = envio.pacotes.length;
+  const body = `${preheader("Está tudo certo: cada pacote tem o seu rastreio.")}
+<h1 style="font-size:22px;margin:8px 0 6px">${esc(primeiroNome(order.name))}, seu pedido vem em ${n} pacotes.</h1>
+<p style="margin:0 0 6px">As peças saem de lugares diferentes, então os pacotes podem chegar em dias diferentes. Está tudo certo com o seu pedido.</p>
+${envio.pacotes.map((_, i) => pacoteEmail(envio, i)).join("\n")}
+${button(paginaDoPedido(baseUrl, order), "Acompanhar os pacotes", settings.theme.button)}`;
+  return { subject: `Seu pedido #${order.number} vem em ${n} pacotes`, html: layout(settings, baseUrl, "Seu pedido vem em mais de um pacote", body, falaDoEnvio(order)) };
+}
+
+/** Saiu para entrega. */
+export function outForDeliveryEmail(settings: StoreSettings, baseUrl: string, order: Order, envio: EnvioDoEmail, i: number) {
+  const varios = envio.pacotes.length > 1;
+  const body = `${preheader("Se puder, deixe alguém para receber.")}
+<h1 style="font-size:22px;margin:8px 0 6px">${esc(primeiroNome(order.name))}, ${varios ? "um pacote saiu" : "seu pedido saiu"} para entrega.</h1>
+<p style="margin:0 0 6px">Já está com o entregador. Se puder, deixe alguém em casa para receber.</p>
+${pacoteEmail(envio, i)}
+<div style="height:16px;line-height:16px">&nbsp;</div>
+${address(order)}
+${button(paginaDoPedido(baseUrl, order), "Acompanhar a entrega", settings.theme.button)}`;
+  return { subject: `Saiu para entrega ✦ pedido #${order.number}`, html: layout(settings, baseUrl, "Saiu para entrega", body, falaDoEnvio(order)) };
+}
+
+/** Um pacote chegou. No último, o pedido inteiro. O pedido de avaliação é outro e-mail, 4 dias depois (review-reward.ts). */
+export function deliveredPackageEmail(settings: StoreSettings, baseUrl: string, order: Order, envio: EnvioDoEmail, i: number) {
+  const outros = envio.pacotes.map((_, k) => k).filter((k) => k !== i && situacaoDoPacote(envio.pacotes[k]) !== "entregue");
+  const falta = outros.length > 0 || envio.faltam.length > 0;
+  const nome = esc(primeiroNome(order.name));
+  const body = `${preheader(falta ? "O resto do pedido está a caminho." : "Não recebeu? Responda este e-mail.")}
+<h1 style="font-size:22px;margin:8px 0 6px">${falta ? `${nome}, chegou uma parte do seu pedido.` : `${nome}, seu pedido chegou.`}</h1>
+<p style="margin:0 0 6px">${falta ? "A transportadora marcou este pacote como entregue. O resto vem separado, e está tudo certo." : "A transportadora marcou a entrega como feita."}</p>
+${pacoteEmail(envio, i)}
+${falta ? `<p style="margin:22px 0 0"><strong>O que ainda vai chegar</strong></p>${outros.map((k) => pacoteEmail(envio, k)).join("\n")}${envio.faltam.length ? `<p style="margin:12px 0 0;font-size:14px">Em preparo: ${esc(nomeDasPecas(envio.faltam))}.</p>` : ""}` : ""}
+${button(paginaDoPedido(baseUrl, order), "Ver meu pedido", settings.theme.button)}
+<p style="color:#555;font-size:14px;margin:18px 0 0">Não recebeu? Responda este e-mail que a gente resolve.</p>`;
+  return { subject: falta ? `Chegou uma parte do seu pedido #${order.number}` : `Seu pedido #${order.number} chegou ✦ LENTO`, html: layout(settings, baseUrl, "Pedido entregue", body, falaDoEnvio(order)) };
+}
+
 /** "A caminho": status visual, rastreio e o bilhete (pesquisa de 1 toque; a recompensa vem de src/lib/pos-venda.ts). */
-export function orderOnTheWayEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[], cfg: PosVendaConfig) {
+export function orderOnTheWayEmail(settings: StoreSettings, baseUrl: string, order: Order, items: OrderItem[], cfg: PosVendaConfig, envio: EnvioDoEmail | null = null) {
   const nome = primeiroNome(order.name);
   // a foto e o nome mostram a peça paga, não o brinde
   const lista = [...items].sort((a, b) => Number(b.unitPriceCents > 0) - Number(a.unitPriceCents > 0) || a.id - b.id);
   const vai = pecasDoPedido(lista);
   const produto = nomeProduto(lista);
   const variacao = lista.length === 1 ? lista[0].variantLabel : "";
-  const track = canonicalTrackingUrl(order.trackingUrl) || `${baseUrl}/pedido/${order.token}`;
+  // Com os pacotes (src/lib/envio.ts): a nossa página, que mostra o caminho, e só as peças que saíram de verdade
+  const parte = Boolean(envio && (envio.faltam.length || envio.pacotes.length > 1));
+  const track = envio ? paginaDoPedido(baseUrl, order) : canonicalTrackingUrl(order.trackingUrl) || `${baseUrl}/pedido/${order.token}`;
   const img = fotoEmail(baseUrl, lista[0]?.imageUrl);
   const peca = `<strong>${esc(produto)}</strong>${variacao ? `<br><span style="color:#777;font-size:13px">${esc(variacao)}</span>` : ""}`;
   const comeco = (order.number ?? 0) <= 1030;
   const body = `${preheader(`Rastreio aqui dentro e um bilhete que vale ${cfg.surveyPercent}% OFF na próxima compra.`)}
-<h1 style="font-size:22px;margin:8px 0 6px">${esc(nome)}, ${vai.titulo}.</h1>
-<p style="margin:0 0 14px">${vai.despachada}</p>
-${img ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 8px"><tr><td style="padding-right:14px" valign="top"><img src="${img}" width="96" alt="" style="display:block;border:0;width:96px;background:#f4f2ee"></td><td valign="middle" style="font-size:15px">${peca}</td></tr></table>` : `<p style="font-size:15px">${peca}</p>`}
+<h1 style="font-size:22px;margin:8px 0 6px">${esc(nome)}, ${envio?.faltam.length ? "uma parte do seu pedido está a caminho" : vai.titulo}.</h1>
+<p style="margin:0 0 14px">${parte ? "As peças saem de lugares diferentes, então vêm em mais de um pacote e podem chegar em dias diferentes. Está tudo certo com o seu pedido." : vai.despachada}</p>
+${parte ? "" : img ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 8px"><tr><td style="padding-right:14px" valign="top"><img src="${img}" width="96" alt="" style="display:block;border:0;width:96px;background:#f4f2ee"></td><td valign="middle" style="font-size:15px">${peca}</td></tr></table>` : `<p style="font-size:15px">${peca}</p>`}
 ${statusLinha(2)}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;margin:14px 0 0"><tr><td style="padding:14px 16px;font-size:14px">
-Código de rastreio${order.carrier ? ` (${esc(order.carrier)})` : ""}<br><strong style="font-size:18px;letter-spacing:.08em">${esc(order.trackingCode ?? "")}</strong></td></tr></table>
-${button(track, vai.onde, settings.theme.button)}
-${isJtTracking(order.trackingUrl, order.carrier) ? `<p style="color:#555;font-size:14px;margin:0">No site da J&amp;T, cole o código acima no campo de rastreio, toque em pesquisar e arraste a peça do quebra-cabeça para ver o caminho da sua encomenda.</p>` : ""}
+${envio ? `${envio.pacotes.map((_, i) => pacoteEmail(envio, i)).join("\n")}${envio.faltam.length ? `<p style="margin:12px 0 0;font-size:14px">Ainda em preparo, vai em outro pacote: <strong>${esc(nomeDasPecas(envio.faltam))}</strong>.</p>` : ""}` : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;margin:14px 0 0"><tr><td style="padding:14px 16px;font-size:14px">
+Código de rastreio${order.carrier ? ` (${esc(order.carrier)})` : ""}<br><strong style="font-size:18px;letter-spacing:.08em">${esc(order.trackingCode ?? "")}</strong></td></tr></table>`}
+${button(track, envio ? "Acompanhar o pedido" : vai.onde, settings.theme.button)}
+${!envio && isJtTracking(order.trackingUrl, order.carrier) ? `<p style="color:#555;font-size:14px;margin:0">No site da J&amp;T, cole o código acima no campo de rastreio, toque em pesquisar e arraste a peça do quebra-cabeça para ver o caminho da sua encomenda.</p>` : ""}
 ${bilhete(settings, baseUrl, order, cfg)}
 <p style="margin:24px 0 0">${vai.chegar}, tem mais uma surpresa.</p>
 <p style="margin-top:24px">A LENTO é uma marca pequena, feita com calma aqui no Brasil${comeco ? ", e o seu pedido foi um dos primeiros da loja" : ""}. Cada pedido é comemorado por aqui. Obrigado por confiar na gente.</p>

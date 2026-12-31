@@ -1,9 +1,10 @@
 import { after } from "next/server";
 import { db } from "@/db";
 import { webhookEvents } from "@/db/schema";
+import { avisarEntrega } from "@/lib/envio-avisos";
 import { addEvent, applyYouDrawOrder, findOrderForYouDraw } from "@/lib/fulfillment";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
-import { verifyYouDrawSignature, type YdOrder } from "@/lib/youdraw";
+import { verifyYouDrawSignature, youdraw, type YdOrder } from "@/lib/youdraw";
 
 /** Webhook da YouDraw: order.created, order.status_changed, order.tracking_updated, payment.paid, payment.expired. */
 export async function POST(req: Request) {
@@ -41,7 +42,10 @@ export async function POST(req: Request) {
           if (type.startsWith("payment.")) {
             await addEvent(order.id, "youdraw_payment", type === "payment.paid" ? "Pix da produção confirmado pela YouDraw." : "Pix da produção expirou ou falhou.");
           }
-          await applyYouDrawOrder(order, ydOrder, baseUrl);
+          // O aviso traz só os códigos: busca o detalhe, com as peças e as leituras de cada pacote. Se falhar, vale o aviso.
+          const detalhe = ydOrder.shipments?.length ? await youdraw.getOrder(ydOrder.public_code || ydOrder.id).catch(() => null) : null;
+          await applyYouDrawOrder(order, detalhe ?? ydOrder, baseUrl);
+          await avisarEntrega(order.id, baseUrl);
         } catch (err) {
           console.error("[youdraw] falha ao aplicar webhook", err);
         }

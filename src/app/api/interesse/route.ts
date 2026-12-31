@@ -1,3 +1,4 @@
+import { maybeAtualizarEnvios } from "@/lib/envio-avisos";
 import { sql } from "drizzle-orm";
 import { after } from "next/server";
 import { z } from "zod";
@@ -93,6 +94,7 @@ export async function POST(req: Request) {
     await maybeCheckPendingPix(base);
     await maybeSendPaymentReminders(base);
     await maybeSendCheckoutLeadReminders(base);
+    await maybeAtualizarEnvios(base);
   });
   return reply(204);
 }
