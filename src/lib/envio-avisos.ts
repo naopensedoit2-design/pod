@@ -57,19 +57,23 @@ export async function avisarEntrega(orderId: number, baseUrl: string): Promise<v
   if (!AVISOS_DE_ENTREGA) return;
 
   const settings = await getSettingsFresh();
-  const enviar = async (tipo: string, rotulo: string, mail: { subject: string; html: string }) => {
-    if (!(await addEventOnce(order.id, tipo, `Aviso de entrega: ${rotulo}.`))) return;
+  type Mail = { subject: string; html: string };
+  const mandar = async (rotulo: string, mail: Mail) => {
     const r = await sendEmail({ to: order.email, ...mail, replyTo: settings.company.email || undefined });
     await addEvent(order.id, "email", r.ok ? `E-mail "${rotulo}" enviado ao cliente (${r.provider}).` : `Falha no e-mail "${rotulo}": ${r.error}`);
   };
+  const enviar = async (tipo: string, rotulo: string, mail: Mail) => {
+    if (await addEventOnce(order.id, tipo, `Aviso de entrega: ${rotulo}.`)) await mandar(rotulo, mail);
+  };
   const envio = { pacotes, porPacote, faltam };
 
-  // Entregue: até 2 dias depois. Um e-mail por pacote; no último, o do pedido inteiro
-  let avisouEntrega = false;
-  for (const [i, p] of pacotes.entries()) {
-    if (situacaoDoPacote(p) !== "entregue" || agora - (Date.parse(p.entregueEm ?? "") || 0) > 48 * HORA) continue;
-    await enviar(`entregue:${p.codigo}`, pacotes.length > 1 ? `pacote ${i + 1} de ${pacotes.length} entregue` : "pedido entregue", deliveredPackageEmail(settings, baseUrl, order, envio, i));
-    avisouEntrega = true;
+  // Entregue: até 2 dias depois. Pacotes que chegam juntos viram um e-mail só; quando não falta nada, é o do pedido inteiro
+  const recentes = pacotes.filter((p) => situacaoDoPacote(p) === "entregue" && agora - (Date.parse(p.entregueEm ?? "") || 0) <= 48 * HORA);
+  const novos: string[] = [];
+  for (const p of recentes) if (await addEventOnce(order.id, `entregue:${p.codigo}`, `Pacote entregue (${p.transportadora ?? "transportadora"}, ${p.codigo}).`)) novos.push(p.codigo);
+  if (novos.length) {
+    const tudo = !faltam.length && pacotes.every((p) => situacaoDoPacote(p) === "entregue");
+    await mandar(tudo ? "pedido entregue" : "chegou uma parte do pedido", deliveredPackageEmail(settings, baseUrl, order, envio));
   }
   // Saiu para entrega: só no mesmo dia (até 10 h depois da leitura)
   for (const [i, p] of pacotes.entries()) {
@@ -77,7 +81,7 @@ export async function avisarEntrega(orderId: number, baseUrl: string): Promise<v
       await enviar(`saiu:${p.codigo}`, "saiu para entrega", outForDeliveryEmail(settings, baseUrl, order, envio, i));
   }
   // Mais de um pacote: avisa quando o seguinte aparece, se o "a caminho" já tinha ido com menos pacotes
-  if (pacotes.length > 1 && !avisouEntrega && pacotes.some((p) => situacaoDoPacote(p) !== "entregue")) {
+  if (pacotes.length > 1 && !recentes.length && pacotes.some((p) => situacaoDoPacote(p) !== "entregue")) {
     const [ev] = await db
       .select({ data: orderEvents.data })
       .from(orderEvents)

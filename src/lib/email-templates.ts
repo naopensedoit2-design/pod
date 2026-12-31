@@ -317,7 +317,12 @@ ${address(order)}`;
   return { subject: `Pedido #${order.number} enviado — acompanhe a entrega`, html: layout(settings, baseUrl, "Pedido enviado", body, `Oi! Sou cliente, pedido #${order.number}, tenho uma dúvida sobre a entrega.`) };
 }
 
-const primeiroNome = (nome: string) => (nome.trim().split(/\s+/)[0] || "").replace(/^./, (c) => c.toUpperCase());
+/** "VITOR ALMEIDA" ou "vitor" → "Vitor": muita gente preenche o checkout em maiúsculas. "DeLuca" fica como está. */
+const primeiroNome = (nome: string) => {
+  const n = nome.trim().split(/\s+/)[0] || "";
+  const base = n === n.toLocaleUpperCase("pt-BR") ? n.toLocaleLowerCase("pt-BR") : n;
+  return base.replace(/^./, (c) => c.toLocaleUpperCase("pt-BR"));
+};
 const nomeProduto = (items: OrderItem[]) => {
   const t = (items[0]?.title ?? "camiseta").split(" — ")[0].trim();
   return items.length > 1 ? `${t} e mais ${items.length - 1} peça${items.length > 2 ? "s" : ""}` : t;
@@ -415,16 +420,19 @@ ${button(paginaDoPedido(baseUrl, order), "Acompanhar a entrega", settings.theme.
   return { subject: `Saiu para entrega ✦ pedido #${order.number}`, html: layout(settings, baseUrl, "Saiu para entrega", body, falaDoEnvio(order)) };
 }
 
-/** Um pacote chegou. No último, o pedido inteiro. O pedido de avaliação é outro e-mail, 4 dias depois (review-reward.ts). */
-export function deliveredPackageEmail(settings: StoreSettings, baseUrl: string, order: Order, envio: EnvioDoEmail, i: number) {
-  const outros = envio.pacotes.map((_, k) => k).filter((k) => k !== i && situacaoDoPacote(envio.pacotes[k]) !== "entregue");
+/** Chegou uma parte ou, quando não falta nada, o pedido inteiro. O pedido de avaliação é outro e-mail, 4 dias depois (review-reward.ts). */
+export function deliveredPackageEmail(settings: StoreSettings, baseUrl: string, order: Order, envio: EnvioDoEmail) {
+  const indices = envio.pacotes.map((_, k) => k);
+  const chegaram = indices.filter((k) => situacaoDoPacote(envio.pacotes[k]) === "entregue");
+  const outros = indices.filter((k) => !chegaram.includes(k));
   const falta = outros.length > 0 || envio.faltam.length > 0;
   const nome = esc(primeiroNome(order.name));
+  const lista = (ks: number[]) => ks.map((k) => pacoteEmail(envio, k)).join("\n");
   const body = `${preheader(falta ? "O resto do pedido está a caminho." : "Não recebeu? Responda este e-mail.")}
 <h1 style="font-size:22px;margin:8px 0 6px">${falta ? `${nome}, chegou uma parte do seu pedido.` : `${nome}, seu pedido chegou.`}</h1>
-<p style="margin:0 0 6px">${falta ? "A transportadora marcou este pacote como entregue. O resto vem separado, e está tudo certo." : "A transportadora marcou a entrega como feita."}</p>
-${pacoteEmail(envio, i)}
-${falta ? `<p style="margin:22px 0 0"><strong>O que ainda vai chegar</strong></p>${outros.map((k) => pacoteEmail(envio, k)).join("\n")}${envio.faltam.length ? `<p style="margin:12px 0 0;font-size:14px">Em preparo: ${esc(nomeDasPecas(envio.faltam))}.</p>` : ""}` : ""}
+<p style="margin:0 0 6px">${falta ? `A transportadora marcou ${chegaram.length > 1 ? "estes pacotes" : "este pacote"} como entregue${chegaram.length > 1 ? "s" : ""}. O resto vem separado, e está tudo certo.` : "A transportadora marcou a entrega como feita. Esperamos que você goste."}</p>
+${lista(chegaram)}
+${falta ? `<p style="margin:22px 0 0"><strong>O que ainda vai chegar</strong></p>${lista(outros)}${envio.faltam.length ? `<p style="margin:12px 0 0;font-size:14px">Em preparo: ${esc(nomeDasPecas(envio.faltam))}.</p>` : ""}` : ""}
 ${button(paginaDoPedido(baseUrl, order), "Ver meu pedido", settings.theme.button)}
 <p style="color:#555;font-size:14px;margin:18px 0 0">Não recebeu? Responda este e-mail que a gente resolve.</p>`;
   return { subject: falta ? `Chegou uma parte do seu pedido #${order.number}` : `Seu pedido #${order.number} chegou ✦ LENTO`, html: layout(settings, baseUrl, "Pedido entregue", body, falaDoEnvio(order)) };
@@ -440,14 +448,16 @@ export function orderOnTheWayEmail(settings: StoreSettings, baseUrl: string, ord
   const variacao = lista.length === 1 ? lista[0].variantLabel : "";
   // Com os pacotes (src/lib/envio.ts): a nossa página, que mostra o caminho, e só as peças que saíram de verdade
   const parte = Boolean(envio && (envio.faltam.length || envio.pacotes.length > 1));
+  // SKU que não bateu: não dá para dizer quais peças saíram
+  const semPecas = Boolean(envio?.porPacote.some((p) => !p.length));
   const track = envio ? paginaDoPedido(baseUrl, order) : canonicalTrackingUrl(order.trackingUrl) || `${baseUrl}/pedido/${order.token}`;
   const img = fotoEmail(baseUrl, lista[0]?.imageUrl);
   const peca = `<strong>${esc(produto)}</strong>${variacao ? `<br><span style="color:#777;font-size:13px">${esc(variacao)}</span>` : ""}`;
   const comeco = (order.number ?? 0) <= 1030;
   const body = `${preheader(`Rastreio aqui dentro e um bilhete que vale ${cfg.surveyPercent}% OFF na próxima compra.`)}
-<h1 style="font-size:22px;margin:8px 0 6px">${esc(nome)}, ${envio?.faltam.length ? "uma parte do seu pedido está a caminho" : vai.titulo}.</h1>
-<p style="margin:0 0 14px">${parte ? "As peças saem de lugares diferentes, então vêm em mais de um pacote e podem chegar em dias diferentes. Está tudo certo com o seu pedido." : vai.despachada}</p>
-${parte ? "" : img ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 8px"><tr><td style="padding-right:14px" valign="top"><img src="${img}" width="96" alt="" style="display:block;border:0;width:96px;background:#f4f2ee"></td><td valign="middle" style="font-size:15px">${peca}</td></tr></table>` : `<p style="font-size:15px">${peca}</p>`}
+<h1 style="font-size:22px;margin:8px 0 6px">${esc(nome)}, ${envio?.faltam.length ? "uma parte do seu pedido está a caminho" : semPecas ? "seu pedido está a caminho" : vai.titulo}.</h1>
+<p style="margin:0 0 14px">${parte ? "As peças saem de lugares diferentes, então vêm em mais de um pacote e podem chegar em dias diferentes. Está tudo certo com o seu pedido." : semPecas ? "Você acompanha cada passo na página do pedido." : vai.despachada}</p>
+${parte || semPecas ? "" : img ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 8px"><tr><td style="padding-right:14px" valign="top"><img src="${img}" width="96" alt="" style="display:block;border:0;width:96px;background:#f4f2ee"></td><td valign="middle" style="font-size:15px">${peca}</td></tr></table>` : `<p style="font-size:15px">${peca}</p>`}
 ${statusLinha(2)}
 ${envio ? `${envio.pacotes.map((_, i) => pacoteEmail(envio, i)).join("\n")}${envio.faltam.length ? `<p style="margin:12px 0 0;font-size:14px">Ainda em preparo, vai em outro pacote: <strong>${esc(nomeDasPecas(envio.faltam))}</strong>.</p>` : ""}` : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;margin:14px 0 0"><tr><td style="padding:14px 16px;font-size:14px">
 Código de rastreio${order.carrier ? ` (${esc(order.carrier)})` : ""}<br><strong style="font-size:18px;letter-spacing:.08em">${esc(order.trackingCode ?? "")}</strong></td></tr></table>`}
