@@ -3,8 +3,10 @@ import { db } from "@/db";
 import { getAdmin } from "@/lib/auth";
 import { clubSourceLabel } from "@/lib/clube-origem";
 
+/** Texto que começa com = + - @ vira fórmula no Excel: o apóstrofo desliga (telefone e número continuam como estão). */
+const celula = (v: string | number | null) => String(v ?? "").replace(/^(?=[=+\-@\t\r])(?![+-]?[\d\s().,-]+$)/, "'");
 const csv = (rows: (string | number | null)[][]) =>
-  "﻿" + rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+  "﻿" + rows.map((r) => r.map((v) => `"${celula(v).replace(/"/g, '""')}"`).join(";")).join("\n");
 
 export async function GET(req: Request) {
   if (!(await getAdmin())) return new Response("Não autorizado", { status: 401 });

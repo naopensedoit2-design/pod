@@ -530,3 +530,10 @@ export const expenses = pgTable(
 );
 
 export type Expense = typeof expenses.$inferSelect;
+
+/** Contagem de tentativas por ação (src/lib/limites.ts). A chave é um código, nunca o IP ou o e-mail. */
+export const rateLimits = pgTable("rate_limits", {
+  key: text("key").primaryKey(),
+  hits: integer("hits").notNull().default(0),
+  resetAt: timestamp("reset_at", { withTimezone: true }).notNull(),
+});

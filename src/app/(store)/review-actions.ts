@@ -9,6 +9,7 @@ import { adminAlertEmail } from "@/lib/email-templates";
 import { addEvent } from "@/lib/fulfillment";
 import { deleteStoredMedia, storeImage } from "@/lib/media";
 import { canReviewOrder, reviewProductsFor, reviewsForOrder } from "@/lib/review-reward";
+import { ipDentroDoLimite, MUITAS_TENTATIVAS } from "@/lib/limites";
 import { getSettingsFresh } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/site-url";
 
@@ -45,6 +46,7 @@ export async function submitReviewAction(_prev: ReviewFormState, fd: FormData): 
   const [prod] = await db.select({ id: products.id }).from(products).where(eq(products.id, v.productId)).limit(1);
   if (!prod) return { ok: false, message: "Produto não encontrado." };
 
+  if (!(await ipDentroDoLimite("avaliacao"))) return { ok: false, message: MUITAS_TENTATIVAS };
   await db.insert(reviews).values({
     productId: v.productId,
     name: v.name,
@@ -84,6 +86,7 @@ export async function submitOrderReviewAction(_prev: ReviewFormState, fd: FormDa
   let photoUrl: string | null = null;
   const file = fd.get("photo");
   if (file instanceof File && file.size > 0) {
+    if (/svg|xml/i.test(file.type)) return { ok: false, message: "Envie a foto em JPG, PNG ou WebP." };
     try {
       photoUrl = await storeImage(Buffer.from(await file.arrayBuffer()), file.type || "application/octet-stream", `avaliacao-pedido-${order.number}`);
     } catch (err) {

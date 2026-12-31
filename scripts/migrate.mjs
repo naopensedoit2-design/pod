@@ -629,6 +629,9 @@ async function reportFunil(sql) {
            count(*) filter (where exists (select 1 from orders o where lower(o.email) = l.email and o.created_at >= l.created_at))::int as pedidos
     from checkout_leads l`;
   console.log(`[funil] leads de checkout: ${leads.total} · lembrete 1: ${leads.l1} · lembrete 2: ${leads.l2} · viraram pedido: ${leads.pedidos}`);
+  // Painel: quantas contas e quando cada uma entrou pela última vez (sem e-mail nem nome)
+  const contas = await sql`select id, to_char(last_login_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as entrou from admin_users order by id`;
+  console.log(`[seguranca] contas do painel: ${contas.length} · última entrada: ${contas.map((c) => `#${c.id} ${c.entrou ?? "nunca"}`).join(" · ")}`);
   const [clube] = await sql`select count(*)::int as n, count(*) filter (where source = 'compra')::int as compra from subscribers`;
   console.log(`[funil] lista do clube: ${clube.n} e-mails (${clube.compra} pela compra)`);
   // Pós-venda: respostas do bilhete do e-mail "a caminho" (src/lib/pos-venda.ts), só a contagem por opção

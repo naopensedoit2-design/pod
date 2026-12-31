@@ -4,6 +4,7 @@
 import { strict as assert } from "node:assert";
 import type { Order, OrderItem } from "../src/db/schema";
 import { clubLastCallEmail, orderOnTheWayEmail, orderPendingPaymentEmail, paymentReminder2Email, paymentReminderEmail } from "../src/lib/email-templates";
+import { cobreOPedido } from "../src/lib/pagamento-valor";
 import { isReminder2Due, REMINDER2 } from "../src/lib/payment-reminder";
 import { calcularResultado, lerPremissas, pedidosParaEmpatar, rotuloImposto, IMPOSTO_E_TAXA_PCT_PADRAO, MARGEM_POR_PEDIDO_CENTS } from "../src/lib/breakeven";
 import { arrivals, initialState, isTestOrder, markAllSeen, markSeen, nextDelayMs, parseState, pendingAlerts, type RecentOrder } from "../src/lib/order-alerts";
@@ -30,6 +31,9 @@ function check(name: string, got: unknown, want: unknown) {
   n++;
   console.log(`ok  ${name}: ${JSON.stringify(got)}`);
 }
+
+// --- InfinitePay: só aprova o pagamento que cobre o pedido
+check("valor pago cobre: cheio, Pix com desconto, cartão com juros; não cobre: menor, zero, sem valor", [{ amount: 28776, paid_amount: 25899 }, { paid_amount: 25899 }, { amount: 28776, paid_amount: 31000 }, { amount: 100, paid_amount: 100 }, { paid_amount: 100 }, { amount: 0 }, {}].map((p) => cobreOPedido(p, 28776)), [true, true, true, false, false, false, false]);
 
 // --- e-mail do clube (última chamada, 31/12): sempre com a saída da lista, com origem nos links e sem palavra proibida
 {

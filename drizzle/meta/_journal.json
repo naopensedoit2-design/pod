@@ -99,6 +99,13 @@
       "when": 1798313299923,
       "tag": "0013_unusual_ultimates",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798684412082,
+      "tag": "0014_gorgeous_squadron_supreme",
+      "breakpoints": true
     }
   ]
 }

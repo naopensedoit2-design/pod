@@ -31,6 +31,7 @@ import { sendOrderPendingEmail } from "@/lib/order-created-email";
 import { ensurePaymentLink, paymentLinkInput } from "@/lib/payment-link";
 import { alertPixFailure, ensurePixCharge } from "@/lib/pix-charges";
 import { promoNowServer } from "@/lib/promo-server";
+import { ipDentroDoLimite, MUITAS_TENTATIVAS } from "@/lib/limites";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
 import { getBaseUrl } from "@/lib/site-url";
@@ -38,6 +39,7 @@ import { getBaseUrl } from "@/lib/site-url";
 // ----------------------------------------------------------------------------- cupom
 
 export async function checkCouponAction(code: string, subtotalCents: number, email = "", document = "") {
+  if (!(await ipDentroDoLimite("cupom"))) return { ok: false as const, error: MUITAS_TENTATIVAS, serverNow: promoNowServer() };
   const settings = await getSettingsFresh();
   if (isMemberCode(code)) {
     const m = await validateMemberCoupon({ email, document }, promoNowServer());
@@ -63,12 +65,13 @@ export async function checkCouponAction(code: string, subtotalCents: number, ema
 
 // ----------------------------------------------------------------------------- checkout
 
+/** Nome e endereço de gente não têm código nem link; o tamanho também tem teto. */
+const texto = (max: number) => z.string().trim().max(max, "Texto muito longo.").refine((v) => !/[<>{}\\]|https?:|www\./i.test(v), "Tire os símbolos ou links deste campo.");
+
 const checkoutSchema = z.object({
-  email: z.string().trim().toLowerCase().email("E-mail inválido."),
-  name: z
-    .string()
-    .trim()
-    .min(5, "Informe nome e sobrenome.")
+  email: z.string().trim().toLowerCase().max(200, "E-mail inválido.").email("E-mail inválido."),
+  name: texto(120)
+    .refine((v) => v.length >= 5, "Informe nome e sobrenome.")
     .refine((v) => v.split(/\s+/).length >= 2, "Informe nome e sobrenome."),
   phone: z
     .string()
@@ -79,11 +82,11 @@ const checkoutSchema = z.object({
     .string()
     .transform(onlyDigits)
     .refine((v) => v.length === 8, "CEP inválido."),
-  street: z.string().trim().min(2, "Informe a rua."),
-  number: z.string().trim().min(1, "Informe o número."),
-  complement: z.string().trim().max(120).default(""),
-  neighborhood: z.string().trim().min(2, "Informe o bairro."),
-  city: z.string().trim().min(2, "Informe a cidade."),
+  street: texto(200).refine((v) => v.length >= 2, "Informe a rua."),
+  number: texto(20).refine((v) => v.length >= 1, "Informe o número."),
+  complement: texto(120).default(""),
+  neighborhood: texto(120).refine((v) => v.length >= 2, "Informe o bairro."),
+  city: texto(120).refine((v) => v.length >= 2, "Informe a cidade."),
   state: z
     .string()
     .trim()
@@ -140,6 +143,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     return { ok: false, error: "Confira os dados destacados.", fieldErrors };
   }
   const data = parsed.data;
+  if (!(await ipDentroDoLimite("pedido"))) return { ok: false, error: MUITAS_TENTATIVAS };
   const settings = await getSettingsFresh();
 
   // Itens: preço e disponibilidade sempre vêm do banco.
@@ -396,6 +400,7 @@ export async function startPaymentAction(token: string, payment: "pix" | "card")
   const t = typeof token === "string" ? token.slice(0, 64) : "";
   const order = t ? await db.query.orders.findFirst({ where: eq(orders.token, t), columns: { id: true, number: true, token: true, totalCents: true } }) : null;
   if (!order) return { ok: false, gone: true, error: "Pedido não encontrado." };
+  if (!(await ipDentroDoLimite("pagar"))) return { ok: false, error: MUITAS_TENTATIVAS };
   const baseUrl = await getBaseUrl();
   let pixFailed = false;
   if (payment === "pix" && isPixInStore(await getSettingsFresh())) {
@@ -456,6 +461,7 @@ export async function trackOrderAction(_prev: unknown, formData: FormData) {
   const number = Number.parseInt(String(formData.get("number") ?? "").replace(/\D/g, ""), 10);
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!number || !email) return { error: "Informe o número do pedido e o e-mail." };
+  if (!(await ipDentroDoLimite("rastreio"))) return { error: MUITAS_TENTATIVAS };
   const order = await db.query.orders.findFirst({
     where: and(eq(orders.number, number), eq(sql`lower(${orders.email})`, email)),
     columns: { token: true },
@@ -471,10 +477,11 @@ export async function subscribeAction(_prev: unknown, formData: FormData) {
   const ok = z.string().email().safeParse(email).success;
   if (!ok) return { ok: false, message: "Digite um e-mail válido." };
   if (formData.get("consent") !== "on") return { ok: false, message: "Marque a caixa para receber as novidades." };
+  if (!(await ipDentroDoLimite("clube"))) return { ok: false, message: MUITAS_TENTATIVAS };
   const settings = await getSettingsFresh();
   const inserted = await db
     .insert(subscribers)
-    .values({ email, source: String(formData.get("source") ?? "newsletter") })
+    .values({ email, source: String(formData.get("source") ?? "newsletter").slice(0, 30) })
     .onConflictDoNothing()
     .returning({ id: subscribers.id });
   if (inserted.length > 0) {

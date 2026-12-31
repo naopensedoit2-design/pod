@@ -38,7 +38,14 @@ const nextConfig: NextConfig = {
   // perguntava de novo por cada foto. 30 dias.
   headers() {
     const value = "public, max-age=2592000";
-    return ["/products/:path*", "/products-640/:path*", "/banners/:file(.*\\.avif)"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] }));
+    const seguranca = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" }, // ninguém põe a loja ou o painel dentro de outra página
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "geolocation=(), microphone=(), display-capture=()" },
+    ];
+    const fotos = ["/products/:path*", "/products-640/:path*", "/banners/:file(.*\\.avif)"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] }));
+    return [{ source: "/:path*", headers: seguranca }, ...fotos];
   },
   images: {
     // 24/12: a conta Hobby estourou o limite grátis de Image Optimization (transformação nova volta 402 e a foto quebra).

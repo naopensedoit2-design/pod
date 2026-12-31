@@ -15,6 +15,7 @@ import { A_CAMINHO_STATUS, EVENTO_A_CAMINHO, posVendaConfig } from "./pos-venda"
 import { sendPurchaseToMeta } from "./meta-capi";
 import { closeOpenPix } from "./pix-close";
 import { joinClubFromOrder } from "./clube";
+import { cobreOPedido } from "./pagamento-valor";
 
 /** Prefixo da referência externa enviada à YouDraw (ex.: LENTO-1001). */
 const REF_PREFIX = (process.env.ORDER_REF_PREFIX ?? "LENTO").toUpperCase();
@@ -191,6 +192,12 @@ export async function confirmInfinitePayPayment(input: {
   }
   const result = await check();
   if (!result.success || !result.paid) return { ok: false, first: false, orderId: order.id, reason: "pagamento não confirmado" };
+  if (!cobreOPedido(result, order.totalCents)) {
+    const recebido = result.amount ?? result.paid_amount;
+    const msg = `Entrou um pagamento pela InfinitePay ${recebido ? `de ${formatBRL(recebido)}` : "sem valor informado"}, e o pedido é de ${formatBRL(order.totalCents)}. O pedido NÃO foi aprovado nem enviado. Confira no app da InfinitePay.`;
+    if (await addEventOnce(order.id, "pagamento_valor", msg)) await notifyAdmin(order.id, input.baseUrl, "Pagamento com valor diferente", msg);
+    return { ok: false, first: false, orderId: order.id, reason: "valor não cobre o pedido" };
+  }
 
   const first = await markOrderPaid(order.id, {
     transactionNsu: input.transactionNsu,

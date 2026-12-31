@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { dentroDoLimite, ipDe } from "@/lib/limites";
 import { saveCheckoutLead } from "@/lib/checkout-leads";
 
 // Lead de checkout (src/lib/checkout-leads.ts): o checkout manda quando a pessoa sai do campo de e-mail (ou do nome, ou
@@ -37,6 +38,7 @@ export async function POST(req: Request) {
   }
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) return reply(400);
+  if (!(await dentroDoLimite("lead", ipDe(req.headers)))) return reply(429);
   try {
     const { cid, email, name, items } = parsed.data;
     await saveCheckoutLead({ clientId: cid, email, name, items });
