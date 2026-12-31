@@ -31,7 +31,7 @@ import { sendOrderPendingEmail } from "@/lib/order-created-email";
 import { ensurePaymentLink, paymentLinkInput } from "@/lib/payment-link";
 import { alertPixFailure, ensurePixCharge } from "@/lib/pix-charges";
 import { promoNowServer } from "@/lib/promo-server";
-import { ipDentroDoLimite, MUITAS_TENTATIVAS } from "@/lib/limites";
+import { dentroDoLimite, ipDentroDoLimite, MUITAS_TENTATIVAS } from "@/lib/limites";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
 import { getBaseUrl } from "@/lib/site-url";
@@ -143,7 +143,7 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     return { ok: false, error: "Confira os dados destacados.", fieldErrors };
   }
   const data = parsed.data;
-  if (!(await ipDentroDoLimite("pedido"))) return { ok: false, error: MUITAS_TENTATIVAS };
+  if (!(await ipDentroDoLimite("pedido")) || !(await dentroDoLimite("pedidoEmail", data.email))) return { ok: false, error: MUITAS_TENTATIVAS };
   const settings = await getSettingsFresh();
 
   // Itens: preço e disponibilidade sempre vêm do banco.

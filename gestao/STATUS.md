@@ -10,6 +10,11 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 > - **Posição do peito na base Texture (base 81), padrão por produto (dono, 22/12):** a referência é a **E01 Social Club**, que o dono comprou e veio perfeita: peito em `x 0.5512, y 0.314, largura 0.0992` (fração da área frontal da base 81; ver `design/piloto/job-texture-4cores.json`). Todo produto novo nessa base usa a altura `y 0.314`, com o centro em `x ≈ 0.601`. Cada produto guarda a própria instrução, porque a projeção do mockup nem sempre acerta.
 > - **E03 Nothing to Prove:** o peito já está na altura certa na YouDraw (`y 0.314 a 0.317`, conferido em 26/12). Não precisa refazer o produto.
 
+- **30/12, noite: painel com segunda chave** (o dono confirmou que não pediu teste de segurança a ninguém e pediu reforço).
+  - **Código no e-mail:** aparelho novo pede, além da senha, 6 números que chegam nos e-mails de aviso do dono (`ADMIN_NOTIFY_EMAIL`). O aparelho fica liberado por 90 dias. Quem já estava dentro continua.
+  - **Minha conta:** trocar a senha tira os outros aparelhos; botão "Sair de todos os aparelhos"; senha nova com 10 caracteres ou mais.
+  - **Avisos por e-mail:** aparelho novo, senha trocada, administrador novo e tentativas barradas (no máximo 1 a cada 6 horas por assunto).
+  - **Emergência, se o e-mail falhar:** `ADMIN_SEM_CODIGO=1` na Vercel e um Redeploy; apagar depois.
 - **29/12, tarde: lançamentos antecipados a pedido do dono, banner novo do desconto e carrossel melhor.**
   - **À venda já:** F*CK THE PACE e Lucky (300G, R$ 219,90) e a **E08** (Suedine, R$ 139,90), nome por código escolhido pelo dono: não depende mais do INPI. Endereço `/produto/camiseta-e08-oversized-suedine`.
   - **New Luxury (Boxy), R$ 229,90** (preço da tabela por tecido): off-white, branco e chumbo, P ao XG, com o banner "O novo luxo tem corte boxy." (vinho e dourado; a 1ª versão, preta e vermelha, o dono não gostou) (`design/banners/v5/`). A tabela de medidas está escondida nela: a padrão é da modelagem oversized. Falta do dono: print das medidas da Heavy Boxy na YouDraw.

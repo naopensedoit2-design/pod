@@ -36,6 +36,8 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
 
 ## Agora (P0) — atualizado em 26/12, à noite
 - [x] **E-mails no painel** (no ar em 25/12, à noite, e em uso): as duas caixas da Resend em `/admin/emails`, com o pedido do cliente ao lado e o link de pagamento a um toque. Chave própria do painel e nome de remetente prontos. O dono testou o envio de verdade em 26/12. Como usar: `EMAIL-DA-MARCA.md`.
+- [ ] (dono) **Segurança das contas:** verificação em duas etapas nos dois Gmails de aviso, GitHub, Vercel, Resend, Mercado Pago, InfinitePay, Meta, YouDraw e no registro do domínio. Trocar a senha do painel.
+- [ ] (dono, precisa do ok: muda o DNS) **E-mails falsos em nome da loja:** passar o DMARC de `p=none` para `p=quarantine`, depois de conferir que tudo sai assinado.
 - [ ] (dono, decidir sem pressa) **Repositório do GitHub público ou privado.** Hoje é público. Se virar privado sem outro ajuste, a Vercel para de publicar: no plano grátis ela só aceita versões assinadas pelo dono da conta, e as nossas saem assinadas pelo Claude ([regra](https://vercel.com/docs/git)).
 - [x] **Cartão do catálogo na cor certa** (publicado em 25/12, 17h46): 66 de 66 conferidos na loja no ar, e a Meta já releu o catálogo.
 - [-] Mudar a Duet para só catálogo: recusado pelo dono em 25/12. **Não pausar nem mudar as campanhas que rodam.** O catálogo segue na Duet como está; medir com a cor certa (E-05 do `CRESCIMENTO.md`).

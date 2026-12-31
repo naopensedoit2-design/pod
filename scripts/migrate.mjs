@@ -632,6 +632,12 @@ async function reportFunil(sql) {
   // Painel: quantas contas e quando cada uma entrou pela última vez (sem e-mail nem nome)
   const contas = await sql`select id, to_char(last_login_at at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as entrou from admin_users order by id`;
   console.log(`[seguranca] contas do painel: ${contas.length} · última entrada: ${contas.map((c) => `#${c.id} ${c.entrou ?? "nunca"}`).join(" · ")}`);
+  const inicial = process.env.ADMIN_PASSWORD;
+  if (inicial) {
+    const senhas = await sql`select password_hash from admin_users`;
+    const igual = (await Promise.all(senhas.map((c) => bcrypt.compare(inicial, c.password_hash)))).some(Boolean);
+    console.log(`[seguranca] senha do painel ainda é a inicial: ${igual ? "SIM, trocar em Minha conta" : "não"}`);
+  }
   const [clube] = await sql`select count(*)::int as n, count(*) filter (where source = 'compra')::int as compra from subscribers`;
   console.log(`[funil] lista do clube: ${clube.n} e-mails (${clube.compra} pela compra)`);
   // Pós-venda: respostas do bilhete do e-mail "a caminho" (src/lib/pos-venda.ts), só a contagem por opção

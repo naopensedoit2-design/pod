@@ -42,7 +42,8 @@ export function isInfinitePayConfigured(settings: StoreSettings): boolean {
 
 /** Modo de teste: permite simular pagamentos quando a InfinitePay ainda não está configurada. */
 export function isPaymentTestMode(settings: StoreSettings): boolean {
-  if (isInfinitePayConfigured(settings)) return false;
+  // Na loja de verdade nunca, mesmo com a variável ligada ou a InfinitePay desconfigurada: pagamento simulado seria pedido de graça.
+  if (process.env.VERCEL_ENV === "production" || isInfinitePayConfigured(settings)) return false;
   return process.env.PAYMENTS_TEST_MODE === "true" || process.env.NODE_ENV === "development";
 }
 

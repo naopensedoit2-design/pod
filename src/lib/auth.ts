@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { count, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { adminUsers } from "@/db/schema";
-import { readSessionToken, secretKey, SESSION_COOKIE } from "./session-token";
+import { isRevoked, readSignedId, secretKey, SESSION_COOKIE } from "./session-token";
 
 export { SESSION_COOKIE };
 const MAX_AGE = 60 * 60 * 24 * 7;
@@ -34,14 +34,14 @@ export async function destroySession() {
 }
 
 export async function getAdmin(): Promise<AdminSession | null> {
-  const id = await readSessionToken((await cookies()).get(SESSION_COOKIE)?.value);
-  if (!id) return null;
+  const s = await readSignedId((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!s) return null;
   try {
     const admin = await db.query.adminUsers.findFirst({
-      where: eq(adminUsers.id, id),
-      columns: { id: true, email: true, name: true },
+      where: eq(adminUsers.id, s.id),
+      columns: { id: true, email: true, name: true, sessionsAfter: true },
     });
-    return admin ?? null;
+    return admin && !isRevoked(s.at, admin.sessionsAfter) ? { id: admin.id, email: admin.email, name: admin.name } : null;
   } catch {
     return null;
   }
@@ -68,10 +68,11 @@ export async function verifyLogin(emailRaw: string, password: string): Promise<A
   if (user) {
     const ok = await bcrypt.compare(password, user.passwordHash);
     if (!ok) return null;
-    await db.update(adminUsers).set({ lastLoginAt: new Date() }).where(eq(adminUsers.id, user.id));
     return { id: user.id, email: user.email, name: user.name };
   }
 
+  // conta que não existe demora o mesmo que senha errada: o tempo não conta quais e-mails têm acesso
+  await bcrypt.compare(password, "$2b$11$C6UzMDM.H6dfI/f/IKcEeO7uQ1rZk0iJcJH0t1vC0o4lTnVqYt1ZK");
   const [{ total }] = await db.select({ total: count() }).from(adminUsers);
   const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const envPassword = process.env.ADMIN_PASSWORD;

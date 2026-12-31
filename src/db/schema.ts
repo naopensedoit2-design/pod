@@ -38,6 +38,17 @@ export const adminUsers = pgTable("admin_users", {
   passwordHash: text("password_hash").notNull(),
   createdAt: createdAt(),
   lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
+  /** Sessões e aparelhos liberados antes disto não valem mais (senha trocada ou "Sair de todos os aparelhos"). */
+  sessionsAfter: timestamp("sessions_after", { withTimezone: true }),
+});
+
+/** Código de 6 números pedido no primeiro acesso de um aparelho (src/lib/codigo-acesso.ts). Só o hash; some depois do uso. */
+export const adminLoginCodes = pgTable("admin_login_codes", {
+  id: text("id").primaryKey(),
+  adminId: integer("admin_id").notNull().references(() => adminUsers.id, { onDelete: "cascade" }),
+  codeHash: text("code_hash").notNull(),
+  attempts: integer("attempts").notNull().default(0),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 });
 
 /** Imagens enviadas pelo painel, guardadas no próprio banco e servidas em /media/{id}. */

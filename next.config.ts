@@ -45,7 +45,9 @@ const nextConfig: NextConfig = {
       { key: "Permissions-Policy", value: "geolocation=(), microphone=(), display-capture=()" },
     ];
     const fotos = ["/products/:path*", "/products-640/:path*", "/banners/:file(.*\\.avif)"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] }));
-    return [{ source: "/:path*", headers: seguranca }, ...fotos];
+    // Fora /media, que tem a política própria dela para SVG
+    const politica = [{ key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" }];
+    return [{ source: "/:path*", headers: seguranca }, { source: "/:path((?!media/).*)", headers: politica }, ...fotos];
   },
   images: {
     // 24/12: a conta Hobby estourou o limite grátis de Image Optimization (transformação nova volta 402 e a foto quebra).

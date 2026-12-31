@@ -7,7 +7,7 @@ import { ActionForm } from "@/components/admin/form-state";
 import { Card, Field, PageHeader, inputClass } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
-import { addAdminAction, changePasswordAction, removeAdminAction } from "./actions";
+import { addAdminAction, changePasswordAction, removeAdminAction, signOutEverywhereAction } from "./actions";
 
 export const metadata: Metadata = { title: "Minha conta" };
 
@@ -24,11 +24,19 @@ export default async function AccountPage() {
               <Field label="Senha atual">
                 <input name="current" type="password" autoComplete="current-password" required className={inputClass} />
               </Field>
-              <Field label="Nova senha (mín. 8 caracteres)">
-                <input name="next" type="password" autoComplete="new-password" required minLength={8} className={inputClass} />
+              <Field label="Nova senha (mín. 10 caracteres)">
+                <input name="next" type="password" autoComplete="new-password" required minLength={10} maxLength={72} className={inputClass} />
               </Field>
             </div>
           </ActionForm>
+          <div className="mt-6 border-t border-neutral-200 pt-4">
+            <p className="mb-3 text-sm text-neutral-600">
+              Aparelho novo pede, além da senha, um código que chega no seu e-mail. Perdeu o celular ou desconfia de alguém? Saia de todos.
+            </p>
+            <ActionButton action={signOutEverywhereAction} confirm="Sair de todos os aparelhos, inclusive deste? Para voltar, você vai precisar da senha e do código do e-mail.">
+              Sair de todos os aparelhos
+            </ActionButton>
+          </div>
         </Card>
         <Card title="Administradores">
           <ul className="mb-5 divide-y text-sm">
@@ -52,7 +60,7 @@ export default async function AccountPage() {
                 <input name="email" type="email" required className={inputClass} />
               </Field>
               <Field label="Senha inicial">
-                <input name="password" type="password" required minLength={8} className={inputClass} />
+                <input name="password" type="password" required minLength={10} maxLength={72} className={inputClass} />
               </Field>
             </div>
           </ActionForm>
