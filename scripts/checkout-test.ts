@@ -22,7 +22,9 @@ import { comoData } from "../src/lib/growth-queries.mjs";
 import { formatCpf, isValidCpf } from "../src/lib/format";
 import { STEP1_FIELDS, showContactFields } from "../src/lib/checkout-fields";
 import { arrivalDate, arrivalText } from "../src/lib/arrival";
-import { tabelaDeMedidas } from "../src/lib/medidas";
+import guiaMedidas from "../src/data/medidas-youdraw.json";
+import { medidasDaModelagem, tabelaDeMedidas } from "../src/lib/medidas";
+import { sortSizes } from "../src/lib/sizes";
 import { createSafeStorage } from "../src/lib/safe-storage";
 import { parseSettings } from "../src/lib/settings-schema";
 
@@ -79,11 +81,20 @@ check("valor pago cobre: cheio, Pix com desconto, cartão com juros; não cobre:
 }
 
 // --- prazo prometido: "chega em {texto}"
+const boxy = medidasDaModelagem("Camiseta Oversized Heavy Boxy");
+check("medidas: a Heavy Boxy é a do painel da YouDraw", boxy.split("\n"), ["Tamanho | Largura (cm) | Comprimento (cm)", "P | 60 | 66", "M | 62 | 68,5", "G | 66 | 71", "GG | 69 | 73,5", "XG | 72 | 76"]);
+check("medidas: modelagem fora do guia, vazia ou com nome de objeto fica sem tabela", ["Camiseta Nova", "", null, "constructor"].map(medidasDaModelagem), ["", "", "", ""]);
+check("medidas: a página mostra só os tamanhos à venda", tabelaDeMedidas(boxy, ["m", "GG"]).split("\n").slice(1), ["M | 62 | 68,5", "GG | 69 | 73,5"]);
+check("medidas: campo vazio ou só com espaço não mostra; tabela sem tamanhos aparece inteira", [tabelaDeMedidas("", ["P"]), tabelaDeMedidas(" ", ["P"]), tabelaDeMedidas("Medida | Valor\nAlça | 60 cm", ["Único"])], ["", "", "Medida | Valor\nAlça | 60 cm"]);
 check(
-  "medidas: a própria vem primeiro; a padrão é só de camiseta; espaço esconde",
-  [["Camiseta A — Oversized Classic", ""], ["Camiseta B — Boxy", "P | 60 | 66"], ["Camiseta C", " "], ["Baby Look D", ""], ["Baby Look D", "P | 40 | 58"], ["Moletom E — Careca", ""], ["Ecobag F", ""]].map(([title, sizeChart]) => tabelaDeMedidas({ title, sizeChart }, "padrão")),
-  ["padrão", "P | 60 | 66", " ", "", "P | 40 | 58", "", ""],
+  "medidas: em toda modelagem, do menor para o maior a peça só cresce, entre 40 e 100 cm",
+  Object.entries(guiaMedidas.modelagens as Record<string, Record<string, number[]>>).filter(([, t]) => {
+    const l = Object.values(t);
+    return l.length < 4 || l.some(([a, b], i) => a < 40 || b > 100 || (i > 0 && (a <= l[i - 1][0] || b <= l[i - 1][1]))) || Object.keys(t).join() !== sortSizes(Object.keys(t)).join();
+  }).map(([m]) => m),
+  [],
 );
+check("medidas: toda peça aponta para uma modelagem do guia", Object.values(guiaMedidas.pecas).filter((m) => !medidasDaModelagem(m)), []);
 check("início 0 → só o teto", deliveryPromiseText(0, 12), "até 12 dias úteis");
 check("início igual ao fim → só o teto", deliveryPromiseText(12, 12), "até 12 dias úteis");
 check("intervalo", deliveryPromiseText(10, 15), "10 a 15 dias úteis");

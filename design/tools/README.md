@@ -30,6 +30,7 @@ O script instala as fontes e o opentype.js (`npm install` nesta pasta), o sharp 
 | `preview.js` | Arte no mockup da YouDraw, com frente e costas, uma ou mais cores e recorte de perto (`--zoom`). Também mostra o placement. |
 | `mockups.json` / `mockup.js` | Mockups lisos e a geometria de cada base e cor (centro da peça e costura da gola), mais o cálculo do placement. |
 | `produce.js` | Prévias e criação dos produtos na YouDraw a partir de um `drop.json`. `get <id>` lê um produto. |
+| `medidas.py` | Guia de medidas oficial de uma modelagem da YouDraw, lido na vitrine deles (Loppi). A linha sai pronta para `src/data/medidas-youdraw.json`. |
 | `photos.py` | Fotos 3:4 em alta para a loja, com a estampa assentada no tecido. |
 
 ## Receitas rápidas

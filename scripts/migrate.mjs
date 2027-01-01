@@ -2365,19 +2365,34 @@ async function applyNewLuxuryCores(sql) {
 }
 
 /**
- * New Luxury: medidas da Heavy Boxy, do guia do painel da YouDraw (print do dono, 01/01/2027). Até aqui a tabela ficava escondida,
- * porque a padrão da loja não vale para o corte boxy. Só entra se ninguém pôs outra pelo painel. Uma vez.
+ * Medidas de cada modelagem da YouDraw (src/data/medidas-youdraw.json) no campo "Tabela de medidas" das peças que estão sem nenhuma.
+ * Tabela posta pelo painel fica como está. Uma vez.
  */
-async function applyNewLuxuryMedidas(sql) {
-  const id = "product:new-luxury:medidas:v1";
+async function applyMedidas(sql) {
+  const id = "products:medidas-youdraw:v1";
   const [done] = await sql`select 1 from data_patches where id = ${id}`;
   if (done) return;
-  const medidas = ["Tamanho | Largura (cm) | Comprimento (cm)", "P | 60 | 66", "M | 62 | 68,5", "G | 66 | 71", "GG | 69 | 73,5", "XG | 72 | 76"].join("\n");
+  const guia = JSON.parse(readFileSync(new URL("../src/data/medidas-youdraw.json", import.meta.url), "utf8"));
+  const cm = (n) => String(n).replace(".", ",");
+  const texto = (tamanhos) => ["Tamanho | Largura (cm) | Comprimento (cm)", ...Object.entries(tamanhos).map(([t, [l, c]]) => `${t} | ${cm(l)} | ${cm(c)}`)].join("\n");
   await sql.begin(async (tx) => {
-    const on = await tx`update products set size_chart = ${medidas}, updated_at = now() where slug = 'camiseta-new-luxury-boxy' and trim(size_chart) = '' returning id`;
+    let n = 0;
+    for (const [slug, modelagem] of Object.entries(guia.pecas)) {
+      if (!guia.modelagens[modelagem]) throw new Error(`medidas: modelagem sem guia (${modelagem})`);
+      n += (await tx`update products set size_chart = ${texto(guia.modelagens[modelagem])}, updated_at = now() where slug = ${slug} and trim(size_chart) = '' returning id`).length;
+    }
     await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
-    console.log(on.length ? "[migrate] New Luxury: tabela de medidas do corte boxy na página." : "[migrate] New Luxury: já tinha tabela de medidas; não mexi.");
+    console.log(`[migrate] medidas: ${n} peça(s) com a tabela da própria modelagem.`);
   });
+}
+
+/** No log de toda publicação, só leitura: peça de vestir à venda sem tabela de medidas, e variação à venda com código da YouDraw que já foi trocado. */
+async function logPecas(sql) {
+  const sem = await sql`select slug from products where status = 'active' and title not ilike 'ecobag%' and trim(size_chart) = '' order by slug`;
+  const trocados = JSON.parse(readFileSync(new URL("../src/data/sku-remap-peito13.json", import.meta.url), "utf8")).produtos.flatMap((p) => p.skus.map(([de]) => de));
+  const velhos = await sql`select p.slug, count(*)::int as n from variants v join products p on p.id = v.product_id where p.status = 'active' and v.yd_sku = any(${trocados}) group by 1 order by 1`;
+  const sku = await sql`select count(*)::int as n, count(v.yd_sku)::int as com from variants v join products p on p.id = v.product_id where p.status = 'active'`;
+  console.log(`[pecas] à venda sem tabela de medidas: ${sem.map((p) => p.slug).join(", ") || "nenhuma"} · códigos da YouDraw em ${sku[0].com} de ${sku[0].n} variações; já trocados e ainda em uso: ${velhos.map((v) => `${v.slug} (${v.n})`).join(", ") || "nenhum"}`);
 }
 
 /**
@@ -2570,7 +2585,8 @@ try {
   await safeStep("new-luxury", () => applyNewLuxury(sql));
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
   await safeStep("new-luxury-cores", () => applyNewLuxuryCores(sql));
-  await safeStep("new-luxury-medidas", () => applyNewLuxuryMedidas(sql));
+  await safeStep("medidas", () => applyMedidas(sql));
+  await safeStep("pecas", () => logPecas(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("bloqueio-30-12", () => applyBloqueio3012(sql));
   await safeStep("banner-brinde-fora", () => applyBannerBrindeFora(sql));

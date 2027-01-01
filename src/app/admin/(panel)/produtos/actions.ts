@@ -10,6 +10,7 @@ import { requireAdmin } from "@/lib/auth";
 import { applyCompareAtChange, applyPriceChange, applyVariantPriceChange, MIN_PRICE_CENTS } from "@/lib/bulk-price";
 import { slugify } from "@/lib/format";
 import { importRemoteImage } from "@/lib/media";
+import { medidasDaModelagem } from "@/lib/medidas";
 import { productPhotosFor } from "@/lib/product-photos";
 import { getSettingsFresh } from "@/lib/settings";
 import { youdraw, YouDrawError, type YdProduct } from "@/lib/youdraw";
@@ -374,6 +375,7 @@ async function importOne(ydId: string, priceCentsOverride?: number): Promise<Imp
       title: yd.name,
       slug,
       description: yd.description ?? "",
+      sizeChart: medidasDaModelagem(yd.base_product),
       status: "draft",
       priceCents: price,
       ydProductId: yd.id,

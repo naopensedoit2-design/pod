@@ -168,18 +168,6 @@ export const settingsSchema = z.object({
       tiktokPixelId: z.string().default(""),
     })
     .prefault({}),
-  sizeChartDefault: z
-    .string()
-    .default(
-      [
-        "Tamanho | Largura (cm) | Comprimento (cm)",
-        "P | 52 | 70",
-        "M | 55 | 72",
-        "G | 58 | 74",
-        "GG | 61 | 76",
-        "XG | 64 | 78",
-      ].join("\n"),
-    ),
 });
 
 export type StoreSettings = z.infer<typeof settingsSchema>;

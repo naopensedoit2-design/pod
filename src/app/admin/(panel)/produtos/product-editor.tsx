@@ -469,12 +469,12 @@ export function ProductEditor({
           </div>
         </Card>
         <Card title="Tabela de medidas">
-          <Field label="Uma linha por tamanho, colunas separadas por |" hint="Vazio: camiseta usa a tabela padrão (Configurações); baby look, moletom e ecobag ficam sem tabela.">
+          <Field label="Uma linha por tamanho, colunas separadas por |" hint="Produto importado da YouDraw já vem com a da modelagem. A página mostra só os tamanhos à venda; vazio, não mostra tabela.">
             <textarea
               value={sizeChart}
               onChange={(e) => setSizeChart(e.target.value)}
               rows={7}
-              placeholder={"Tamanho | Largura | Comprimento\nP | 52 | 70\nM | 55 | 72"}
+              placeholder={"Tamanho | Largura (cm) | Comprimento (cm)\nP | 52 | 72\nM | 54 | 74"}
               className={cn(inputClass, "font-mono text-xs")}
             />
           </Field>

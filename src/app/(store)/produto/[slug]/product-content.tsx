@@ -98,7 +98,7 @@ export async function ProductContent({ params }: { params: Promise<{ slug: strin
         initialColor={colorFromSlug(colors.map((c) => c.name), cor)}
         sizes={sizes}
         pricing={pricing}
-        sizeChart={tabelaDeMedidas(product, settings.sizeChartDefault)}
+        sizeChart={tabelaDeMedidas(product.sizeChart, sizes)}
         rating={{ average: reviewData.average, count: reviewData.count }}
         storeRating={{ average: storeReviews.average, count: storeReviews.count }}
         whatsapp={settings.company.whatsapp}

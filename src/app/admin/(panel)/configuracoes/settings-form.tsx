@@ -352,9 +352,6 @@ export function SettingsForm({ initial, env, baseUrl }: { initial: StoreSettings
               </Field>
             </div>
           </Card>
-          <Card title="Tabela de medidas padrão (só camisetas)">
-            <textarea value={s.sizeChartDefault} onChange={(e) => setS((p) => ({ ...p, sizeChartDefault: e.target.value }))} rows={7} className={cn(inputClass, "font-mono text-xs")} />
-          </Card>
         </div>
       )}
 
