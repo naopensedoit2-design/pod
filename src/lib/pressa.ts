@@ -11,8 +11,8 @@ import { isSaleSlug } from "./sale";
 export const PRESSA = {
   /** Trava de publicação: com false, nada aparece na loja e o servidor não dá desconto. Aprovada pelo dono em 01/01/2027. */
   aprovada: true,
-  /** Banner da home (PRESSA_SLIDE): só com o ok do dono para a arte. */
-  banner: false as boolean,
+  /** Banner da home (PRESSA_SLIDE). Arte aprovada pelo dono em 01/01/2027. */
+  banner: true as boolean,
   id: "pressa",
   label: "Desconto com pressa",
   startsAt: Date.parse("2027-01-02T00:00:00-03:00"),
