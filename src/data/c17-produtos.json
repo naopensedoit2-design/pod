@@ -237,7 +237,7 @@
   "yd": "492ea931-de22-419b-a773-7a24b0722560",
   "title": "Camiseta New Luxury — Boxy",
   "slug": "camiseta-new-luxury-boxy",
-  "price": 22990,
+  "price": 21990,
   "desc": "Um recado escrito à caneta nas costas, do jeito que se deixa um bilhete para alguém.\n\nNa frente, a frase pequena de um lado do peito e o selo oval da Lento do outro.\n\nTecido: 100% algodão penteado, fio 20.1, 220 g/m². Malha encorpada e toque macio.\nCaimento: boxy, com ombro caído e corte reto. Gola canelada de 3 cm e barra de 4 cm.\nEstampa: DTF de alta definição nas costas e no peito. Cor viva que aguenta lavagem (lave do avesso e ela dura mais).",
   "rows": [
    [
@@ -343,6 +343,76 @@
     "#4a4a4a",
     "XG",
     "gGtS2kN2",
+    8481
+   ],
+   [
+    "Chumbo e azul",
+    "radial-gradient(circle, #a9ccec 36%, #4a4a4a 39%)",
+    "P",
+    "Q9kFrobr",
+    8481
+   ],
+   [
+    "Chumbo e azul",
+    "radial-gradient(circle, #a9ccec 36%, #4a4a4a 39%)",
+    "M",
+    "ODej0UmH",
+    8481
+   ],
+   [
+    "Chumbo e azul",
+    "radial-gradient(circle, #a9ccec 36%, #4a4a4a 39%)",
+    "G",
+    "cm2i8qXy",
+    8481
+   ],
+   [
+    "Chumbo e azul",
+    "radial-gradient(circle, #a9ccec 36%, #4a4a4a 39%)",
+    "GG",
+    "bRYfqT1q",
+    8481
+   ],
+   [
+    "Chumbo e azul",
+    "radial-gradient(circle, #a9ccec 36%, #4a4a4a 39%)",
+    "XG",
+    "o6W6HyrB",
+    8481
+   ],
+   [
+    "Chumbo e rosa",
+    "radial-gradient(circle, #f69faf 36%, #4a4a4a 39%)",
+    "P",
+    "tvchPChM",
+    8481
+   ],
+   [
+    "Chumbo e rosa",
+    "radial-gradient(circle, #f69faf 36%, #4a4a4a 39%)",
+    "M",
+    "KOgw09F6",
+    8481
+   ],
+   [
+    "Chumbo e rosa",
+    "radial-gradient(circle, #f69faf 36%, #4a4a4a 39%)",
+    "G",
+    "tEk1EWAd",
+    8481
+   ],
+   [
+    "Chumbo e rosa",
+    "radial-gradient(circle, #f69faf 36%, #4a4a4a 39%)",
+    "GG",
+    "5QfzfwQa",
+    8481
+   ],
+   [
+    "Chumbo e rosa",
+    "radial-gradient(circle, #f69faf 36%, #4a4a4a 39%)",
+    "XG",
+    "uaVu8i4N",
     8481
    ]
   ]

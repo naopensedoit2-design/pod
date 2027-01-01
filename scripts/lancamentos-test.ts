@@ -90,8 +90,8 @@ check("aviso da azul some quando ela entra", () => {
 });
 
 // ------------------------------------------------------------------ preços
-check("preços aprovados: 219,90 na linha, 139,90 na E08", () => {
-  assert.deepEqual([PACE_300G, LUCKY_300G, E08, NEW_LUXURY].map((s) => bySlug(s).price), [21990, 21990, 13990, 22990]);
+check("preços aprovados: 219,90 na linha e na New Luxury, 139,90 na E08", () => {
+  assert.deepEqual([PACE_300G, LUCKY_300G, E08, NEW_LUXURY].map((s) => bySlug(s).price), [21990, 21990, 13990, 21990]);
   assert.deepEqual(LAUNCHES.flatMap((l) => l.prices ?? []), [
     { slug: E01_300G, fromCents: 14990, toCents: 21990 },
     { slug: E03_300G, fromCents: 19990, toCents: 21990 },
@@ -133,6 +133,16 @@ check("SKUs únicos, G3 sem estoque fora, 4 fotos por cor", () => {
   for (const p of products) {
     if (/300g$/.test(p.slug)) assert.deepEqual([...new Set(p.rows.map((r) => r[2]))], ["P", "M", "G", "GG", "G2"]);
     for (const color of new Set(p.rows.map((r) => r[0]))) assert.equal(photos[p.yd].images.filter((i) => i.color === color).length, 4, `${p.slug} ${color}`);
+  }
+});
+check("New Luxury: cada cor e tamanho com o SKU da YouDraw (conferido em 01/01/2027), inclusive as 3 canetas na malha Chumbo", () => {
+  const por = (cor: string) => bySlug(NEW_LUXURY).rows.filter((r) => r[0] === cor).map((r) => `${r[2]} ${r[3]}`);
+  assert.deepEqual([...new Set(bySlug(NEW_LUXURY).rows.map((r) => r[0]))], ["Off-White", "Branco", "Chumbo", "Chumbo e azul", "Chumbo e rosa"]);
+  assert.deepEqual(por("Chumbo"), ["P QGDZKgqA", "M WsNEow1X", "G nRm6tF8s", "GG lFiTQjZx", "XG gGtS2kN2"]);
+  assert.deepEqual(por("Chumbo e azul"), ["P Q9kFrobr", "M ODej0UmH", "G cm2i8qXy", "GG bRYfqT1q", "XG o6W6HyrB"]);
+  assert.deepEqual(por("Chumbo e rosa"), ["P tvchPChM", "M KOgw09F6", "G tEk1EWAd", "GG 5QfzfwQa", "XG uaVu8i4N"]);
+  for (const [cor, arq] of [["Chumbo e azul", "chumbo-azul"], ["Chumbo e rosa", "chumbo-rosa"]]) {
+    assert.ok(photos[bySlug(NEW_LUXURY).yd].images.filter((i) => i.color === cor).every((i) => i.url.includes(`new-luxury-${arq}-`)), cor);
   }
 });
 check("página 300G: só a linha, sem Suedine", () => assert.deepEqual([...LINHA_300G_SLUGS].sort(), [E01_300G, E03_300G, PACE_300G, LUCKY_300G].sort()));

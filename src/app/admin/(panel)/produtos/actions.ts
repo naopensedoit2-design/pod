@@ -361,6 +361,9 @@ async function importOne(ydId: string, priceCentsOverride?: number): Promise<Imp
   const settings = await getSettingsFresh();
   const vs = variantsFromYd(yd);
   if (!vs.length) return { ok: false, error: "Este produto ainda não tem variações com SKU na YouDraw (a composição pode estar em andamento)." };
+  // entrou na loja como cor de outra peça (a New Luxury azul e a rosa): mesma página, dois produtos na YouDraw
+  const naLoja = await db.query.variants.findFirst({ where: inArray(variants.ydSku, vs.map((v) => v.sku)), columns: { productId: true } });
+  if (naLoja) return { ok: true, id: naLoja.productId, existing: true };
   const maxCost = Math.max(...vs.map((v) => v.productionCostCents ?? 0));
   const price = priceCentsOverride ?? (maxCost > 0 ? roundPrice(maxCost * settings.integrations.defaultMarkup) : 9990);
 
@@ -470,6 +473,7 @@ export async function importAllYouDrawProductsAction(input: { priceCents?: numbe
     if (p.media && p.media.status !== "ready") { out.skipped.push(`${p.name} (mockup: ${p.media.status})`); continue; }
     const r = await importOne(p.id, price);
     if (!r.ok) { out.failed.push({ name: p.name, error: r.error }); continue; }
+    if (r.existing) { out.skipped.push(`${p.name} (já está na loja, como cor de outra peça)`); continue; }
     const patch: { status?: "active"; compareAtCents?: number } = {};
     if (input.publish) patch.status = "active";
     if (price && input.compareAtCents && input.compareAtCents > price) patch.compareAtCents = Math.round(input.compareAtCents);

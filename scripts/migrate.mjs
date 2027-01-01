@@ -2329,6 +2329,44 @@ async function applyNewLuxury(sql) {
 }
 
 /**
+ * New Luxury, 01/01/2027: R$ 219,90 e duas cores novas na mesma página, "Chumbo e azul" e "Chumbo e rosa" (a mesma malha, com outra
+ * caneta). Na YouDraw cada caneta é um produto à parte; o pedido vai pelo SKU da variação, então aqui elas são cores da mesma peça.
+ * Só acrescenta: não apaga nem reordena o que já está na loja. Uma vez. Trava: com NEW_LUXURY_CORES false, nada muda na loja.
+ */
+const NEW_LUXURY_CORES = false;
+async function applyNewLuxuryCores(sql) {
+  if (!NEW_LUXURY_CORES) return;
+  const id = "product:new-luxury:cores-e-preco:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const p = JSON.parse(readFileSync(new URL("../src/data/c17-produtos.json", import.meta.url), "utf8")).find((x) => x.key === "new-luxury");
+  const ph = JSON.parse(readFileSync(new URL("../src/data/product-photos.json", import.meta.url), "utf8"))[p.yd];
+  await sql.begin(async (tx) => {
+    const [prod] = await tx`select id from products where yd_product_id = ${p.yd} limit 1`;
+    if (!prod) throw new Error("New Luxury: a peça não está na loja");
+    const preco = await tx`update products set price_cents = ${p.price} where id = ${prod.id} and price_cents = 22990 returning id`;
+    const skus = new Set((await tx`select yd_sku from variants where yd_sku is not null`).map((v) => v.yd_sku));
+    const urls = new Set((await tx`select url from product_images where product_id = ${prod.id}`).map((i) => i.url));
+    let n = 0;
+    let f = 0;
+    for (const [i, [color, hex, size, sku, cost]] of p.rows.entries()) {
+      if (skus.has(sku)) continue;
+      await tx`insert into variants (product_id, option1, option1_hex, option2, sku, yd_sku, production_cost_cents, weight_grams, sort_order)
+               values (${prod.id}, ${color}, ${hex}, ${size}, ${sku}, ${sku}, ${cost}, 0, ${i})`;
+      n++;
+    }
+    for (const [i, img] of ph.images.entries()) {
+      if (urls.has(img.url)) continue;
+      await tx`insert into product_images (product_id, url, alt, color, sort_order) values (${prod.id}, ${img.url}, ${img.alt}, ${img.color}, ${i})`;
+      f++;
+    }
+    await tx`update products set updated_at = now() where id = ${prod.id}`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(`[migrate] New Luxury: ${preco.length ? "preço novo, " : ""}${n} variações e ${f} fotos a mais.`);
+  });
+}
+
+/**
  * Lançamentos de 29/12/2026 na própria publicação, sem esperar a 1ª visita: o mesmo que src/lib/programacao.ts faz, com a mesma
  * marca em data_patches (quem chegar primeiro aplica; o outro não repete).
  */
@@ -2517,6 +2555,7 @@ try {
   await safeStep("e08", () => applyE08(sql));
   await safeStep("new-luxury", () => applyNewLuxury(sql));
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
+  await safeStep("new-luxury-cores", () => applyNewLuxuryCores(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("bloqueio-30-12", () => applyBloqueio3012(sql));
   await safeStep("banner-brinde-fora", () => applyBannerBrindeFora(sql));

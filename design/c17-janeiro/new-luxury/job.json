@@ -187,6 +187,130 @@
    "kind": "detail",
    "dark": true,
    "fill": 0.72
+  },
+  {
+   "name": "new-luxury-chumbo-azul-1-costas",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "back",
+   "art": "artes/costas-chumbo-azul.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "new-luxury-chumbo-azul-2-frente",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "front",
+   "art": "artes/frente-chumbo-azul.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "new-luxury-chumbo-azul-3-detalhe-costas",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "back",
+   "art": "artes/costas-chumbo-azul.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "new-luxury-chumbo-azul-4-detalhe-frente",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "front",
+   "art": "artes/frente-chumbo-azul.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.72
+  },
+  {
+   "name": "new-luxury-chumbo-rosa-1-costas",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "back",
+   "art": "artes/costas-chumbo-rosa.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "new-luxury-chumbo-rosa-2-frente",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "front",
+   "art": "artes/frente-chumbo-rosa.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "full",
+   "dark": true
+  },
+  {
+   "name": "new-luxury-chumbo-rosa-3-detalhe-costas",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "back",
+   "art": "artes/costas-chumbo-rosa.png",
+   "placement": {
+    "x": 0.356,
+    "y": 0.245,
+    "width": 0.288,
+    "height": 0.428
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.62
+  },
+  {
+   "name": "new-luxury-chumbo-rosa-4-detalhe-frente",
+   "base": "43",
+   "color": "Chumbo",
+   "side": "front",
+   "art": "artes/frente-chumbo-rosa.png",
+   "placement": {
+    "x": 0.345,
+    "y": 0.318,
+    "width": 0.312,
+    "height": 0.0385
+   },
+   "kind": "detail",
+   "dark": true,
+   "fill": 0.72
   }
  ]
 }

@@ -1,5 +1,5 @@
 // Stories 9:16 em PNG, 2160x3840 (o dobro do Instagram), dos lançamentos e do desconto (29/12/2026), no estilo dos banners da home.
-// Uso: python3 design/stories/2026-12-29/pecas.py; NODE_PATH=$(npm root -g) node design/stories/2026-12-29/stories.js
+// Uso: python3 design/stories/2026-12-29/pecas.py; NODE_PATH=$(npm root -g) node design/stories/2026-12-29/stories.js [um só: 2-new-luxury]
 // Área segura: nada importante acima de y=250 nem abaixo de y=1680. Entre y=1530 e y=1670 fica livre para a figurinha de link.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -40,7 +40,7 @@ const S = {
   '2-new-luxury': lanca({ bg: 'radial-gradient(circle at 56% 52%,#7A1626 0,#5A0E1B 48%,#430912 100%)', cor: CREAM, dest: GOLD, topo: 'Corte boxy', fonte: 'pf', tam: 168, titulo: `O novo luxo<br>tem <span style="color:${GOLD}">corte boxy.</span>`, peca: 'new-luxury', x: 118, y: 694, w: 844, logo: CREAM,
     fundo: `<img class="fundo" src="${b64(P + 'recado.png')}" style="left:60px;top:120px;width:1080px;transform:rotate(-6deg);opacity:.13;filter:brightness(0) sepia(1) saturate(20) hue-rotate(-50deg) brightness(2.2)">`,
     extra: marca(266, 794, 176, 778, 'Ombro<br>caído', 'right:912px;top:764px;text-align:right') + marca(802, 1262, 862, 1262, 'Caimento<br>reto', 'left:874px;top:1248px'),
-    nota: 'Camiseta New Luxury.<br>Algodão penteado, 220 g/m².', preco: 'R$ 229,90' }),
+    nota: 'Camiseta New Luxury.<br>Algodão penteado, 220 g/m².', preco: 'R$ 219,90' }),
   '3-fck-the-pace': lanca({ bg: '#1D4796', cor: CREAM, dest: '#F2643C', topo: 'Linha 300G', fonte: 'pf', tam: 160, titulo: `Ninguém<br>perguntou<br>o pace.${estrela('#F2643C')}`, peca: 'pace', x: 176, y: 772, w: 728, logo: CREAM,
     fundo: `<img class="fundo" src="${b64(P + 'pace-arte.png')}" style="left:-260px;top:150px;width:1640px;opacity:.07">`,
     nota: 'Camiseta F*CK THE PACE.<br>Malhão 100% algodão, 300 g/m².', preco: 'R$ 219,90' }),
@@ -52,7 +52,7 @@ const S = {
 };
 (async () => {
   const b = await chromium.launch(), out = __dirname + '/prontos'; fs.mkdirSync(out, { recursive: true });
-  await Promise.all(Object.entries(S).map(async ([n, h]) => {
+  await Promise.all(Object.entries(S).filter(([n]) => !process.argv[2] || n === process.argv[2]).map(async ([n, h]) => {
     const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
     await p.setContent(`<style>${CSS}</style>${h}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
     await p.screenshot({ path: `${out}/story-${n}.png` });
