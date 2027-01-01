@@ -141,6 +141,7 @@ function Campanhas({ r }: { r: AdsReport }) {
               <div className="min-w-0">
                 <p className="break-words text-neutral-900">{x.nome}</p>
                 <p className="mt-0.5 text-xs text-neutral-500">
+                  {x.inicio && `começa em ${formatDateTime(x.inicio)} · `}
                   {x.situacao === "encerrada"
                     ? `terminou em ${x.fim ? formatDateTime(x.fim) : "data não informada"}`
                     : x.orcamentoDiaCents

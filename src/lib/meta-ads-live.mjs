@@ -48,10 +48,10 @@ export const GRAPH = `${SERVIDOR}/${VERSAO}`;
  *   motivo: string | null,
  *   formato: string | null,
  * }} Saldo
- * @typedef {"rodando" | "encerrada" | "sem conjunto rodando" | "em análise" | "com problema"} SituacaoCampanha
+ * @typedef {"rodando" | "agendada" | "encerrada" | "sem conjunto rodando" | "em análise" | "com problema"} SituacaoCampanha
  * @typedef {{
  *   id: string, nome: string, situacao: SituacaoCampanha, orcamentoDiaCents: number | null, orcamentoTotalCents: number | null,
- *   fim: string | null, hojeCents: number | null, semanaCents: number | null,
+ *   inicio: string | null, fim: string | null, hojeCents: number | null, semanaCents: number | null,
  * }} Campanha
  * @typedef {{
  *   id: string, nome: string,
@@ -346,10 +346,11 @@ const orcamento = (v) => (Number(v) > 0 ? Math.round(Number(v)) : null);
 const somaOuNull = (xs) => (xs.some((x) => x != null) ? xs.reduce((/** @type {number} */ s, x) => s + (x ?? 0), 0) : null);
 
 /**
- * Situação de verdade de uma campanha: a Meta deixa "ACTIVE" mesmo depois da data de fim.
+ * Situação de verdade de uma campanha: a Meta deixa "ACTIVE" mesmo depois da data de fim e antes da de início.
+ * `inicio` só vem na campanha que ainda não começou.
  * @param {any} c campanha com `adsets`
  * @param {number} agora
- * @returns {{ situacao: SituacaoCampanha, orcamentoDiaCents: number | null, orcamentoTotalCents: number | null, fim: string | null }}
+ * @returns {{ situacao: SituacaoCampanha, orcamentoDiaCents: number | null, orcamentoTotalCents: number | null, inicio: string | null, fim: string | null }}
  */
 export function lerCampanha(c, agora) {
   /** @type {any[]} */
@@ -359,14 +360,18 @@ export function lerCampanha(c, agora) {
   const vivos = ligados.filter((a) => !passou(a.end_time));
   const fins = ligados.map((a) => quando(a.end_time));
   const fimMs = quando(c.stop_time) ?? (fins.length && fins.every((f) => f != null) ? Math.max(.../** @type {number[]} */ (fins)) : null);
+  const inicios = vivos.map((a) => quando(a.start_time) ?? 0);
+  const comecaMs = Math.max(quando(c.start_time) ?? 0, inicios.length ? Math.min(...inicios) : 0);
   /** @type {SituacaoCampanha} */
   let situacao = "rodando";
   if (passou(c.stop_time) || (ligados.length > 0 && !vivos.length)) situacao = "encerrada";
   else if (c.effective_status === "WITH_ISSUES") situacao = "com problema";
   else if (c.effective_status === "IN_PROCESS") situacao = "em análise";
   else if (conjuntos.length > 0 && !vivos.length) situacao = "sem conjunto rodando";
+  else if (comecaMs > agora) situacao = "agendada";
   return {
     situacao,
+    inicio: situacao === "agendada" ? new Date(comecaMs).toISOString() : null,
     orcamentoDiaCents: orcamento(c.daily_budget) ?? somaOuNull(vivos.map((a) => orcamento(a.daily_budget))),
     orcamentoTotalCents: orcamento(c.lifetime_budget) ?? somaOuNull(vivos.map((a) => orcamento(a.lifetime_budget))),
     fim: fimMs == null ? null : new Date(fimMs).toISOString(),
@@ -405,7 +410,7 @@ export async function lerConta(id, o) {
     listar(
       url("/campaigns", {
         effective_status: JSON.stringify(["ACTIVE", "WITH_ISSUES", "IN_PROCESS"]),
-        fields: "id,name,effective_status,daily_budget,lifetime_budget,stop_time,adsets.limit(50){effective_status,daily_budget,lifetime_budget,end_time}",
+        fields: "id,name,effective_status,daily_budget,lifetime_budget,start_time,stop_time,adsets.limit(50){effective_status,daily_budget,lifetime_budget,start_time,end_time}",
         limit: "100",
       }),
       c,
@@ -525,6 +530,11 @@ export async function relatorioAnuncios(o) {
     if (c.rodando !== false && c.saldo.anuncioCents != null && c.saldo.anuncioCents <= 0) avisos.push(`O saldo da ${c.nome} acabou: os anúncios dela param até recarregar.`);
     else if (c.diasDeSaldo != null && c.diasDeSaldo < DIAS_DE_SALDO_MIN) {
       avisos.push(`O saldo da ${c.nome} dá para menos de ${DIAS_DE_SALDO_MIN} dias (${brl(c.saldo.anuncioCents ?? 0)} de anúncio).`);
+    }
+    const marcada = c.campanhas.find((x) => x.situacao === "agendada");
+    if (marcada?.inicio && c.saldo.anuncioCents != null && c.saldo.anuncioCents < (marcada.orcamentoDiaCents ?? 1)) {
+      const [, m, d] = brDay(Date.parse(marcada.inicio)).split("-");
+      avisos.push(`Uma campanha começa em ${d}/${m} na ${c.nome}, que tem ${brl(c.saldo.anuncioCents)} de saldo: recarregue antes, senão ela não roda.`);
     }
   }
   if (semana.bateu) avisos.push(`Teto da semana batido: ${brl(semana.gastoLidoCents)} de ${brl(semana.tetoCents)}.`);

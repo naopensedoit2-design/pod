@@ -606,6 +606,19 @@ void (async () => {
     situacao({ effective_status: "WITH_ISSUES", adsets: conjunto() }),
     situacao({ effective_status: "IN_PROCESS", adsets: conjunto() }),
   ], ["rodando", "rodando", "encerrada", "rodando", "sem conjunto rodando", "com problema", "em análise"]);
+  const marcada = (c: object) => { const x = lerCampanha({ effective_status: "ACTIVE", ...c }, agora); return [x.situacao, x.inicio]; };
+  check("campanha: publicada com data para começar aparece como agendada, e no dia passa a rodando", [
+    marcada({ start_time: "2027-01-05T06:00:00-0300", adsets: conjunto({ start_time: "2027-01-05T06:00:00-0300" }) }),
+    marcada({ adsets: conjunto({ start_time: "2026-12-24T20:01:00-0300" }) }),
+    marcada({ start_time: "2026-12-24T19:59:00-0300", adsets: conjunto({ start_time: "2026-12-24T19:59:00-0300" }) }),
+    marcada({ start_time: "2026-12-20T06:00:00-0300", adsets: { data: [...conjunto({ start_time: "2026-12-20T06:00:00-0300" }).data, ...conjunto({ start_time: "2027-01-05T06:00:00-0300" }).data] } }),
+  ], [["agendada", "2027-01-05T09:00:00.000Z"], ["agendada", "2026-12-24T23:01:00.000Z"], ["rodando", null], ["rodando", null]]);
+  const picole = lista([{ id: "20", name: "LENTO | Desconto com pressa", effective_status: "ACTIVE", daily_budget: "2000", start_time: "2027-01-05T06:00:00-0300", adsets: conjunto({ daily_budget: undefined, start_time: "2027-01-05T06:00:00-0300" }) }]);
+  const agendada = async (saldo: string) => { const x = await ler({ ...certo, [`${nova}:campaigns`]: picole, [`${nova}:saldo`]: saldoPix(saldo) }); return [x.contas[1].rodando, x.contas[1].campanhas[0].situacao, x.avisos.filter((v) => v.includes("Conta nova"))]; };
+  check("anúncios agora: campanha agendada em conta sem saldo avisa para recarregar antes; com saldo, não avisa", [await agendada("R$ 0,07"), await agendada("R$ 159,00")], [
+    [false, "agendada", ["Uma campanha começa em 05/01 na Conta nova (LENTO), que tem R$ 0,06 de saldo: recarregue antes, senão ela não roda."]],
+    [false, "agendada", []],
+  ]);
 
   // saldo sem permissão: de dois jeitos (campo não vem ou erro só nele); o gasto continua
   const r2 = await ler({ ...certo, [`${antiga}:saldo`]: { body: { id: "act_1" } }, [`${nova}:saldo`]: semAcesso });
