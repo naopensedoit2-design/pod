@@ -1632,9 +1632,7 @@ Cuidados: lave do avesso, em água fria, e não passe ferro sobre a estampa. Ela
       title: "Ecobag Sabadin — Lento Run Club",
       description: `A ecobag do Plano de Sábado: o horário riscado à mão (6:30 virou 8:50), a corrida leve e o café sem pressa, sobre um LENTO RUN CLUB gigante em tom sobre tom. Cabe o pão da padaria, a garrafa e a camiseta da corrida.
 
-${cuidados}
-
-Levando 3 camisetas, ela vai de brinde. Pode chegar em um pacote separado.`,
+${cuidados}`,
     },
     {
       ydId: "4dd7f8e6-ae8a-44fe-9a4b-8b1f7760ef77",
@@ -2419,6 +2417,17 @@ async function applyBloqueio3012(sql) {
   });
 }
 
+/** Brinde encerrado (dono, 01/01/2027: "Pode encerrar"): a descrição da ecobag não promete mais. Uma vez. */
+async function applyBrindeEncerrado(sql) {
+  const id = "produto:brinde-encerrado:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const r = await sql`update products set description = regexp_replace(description, '\\s*Levando 3 camisetas, ela vai de brinde[^\\n]*', ''), updated_at = now()
+                      where description like '%Levando 3 camisetas, ela vai de brinde%' returning id`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(`[migrate] brinde encerrado: ${r.length} descrição(ões) sem a promessa.`);
+}
+
 /** O banner "3 peças + ecobag de brinde" sai da home com o fim da promoção (dono, 01/01/2027). Uma vez: dá para religar no painel. */
 async function applyBannerBrindeFora(sql) {
   const id = "banner:ecobag-brinde-fora:v1";
@@ -2512,6 +2521,7 @@ try {
   await safeStep("bloqueio-30-12", () => applyBloqueio3012(sql));
   await safeStep("banner-brinde-fora", () => applyBannerBrindeFora(sql));
   await safeStep("brinde-outro-pacote", () => applyBrindeOutroPacote(sql));
+  await safeStep("brinde-encerrado", () => applyBrindeEncerrado(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
   await applyProductPhotos(sql);

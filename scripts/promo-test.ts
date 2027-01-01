@@ -9,6 +9,7 @@ import {
   PROGRESSIVO_START,
   bundleMissing,
   bundleRuleText,
+  GIFT,
   giftUnits,
   resolveGift,
   type GiftOption,
@@ -60,7 +61,7 @@ check("próxima virada a partir de 15/12", nextPromoChange(PROGRESSIVO_START), P
 check("sem virada depois de 01/01", nextPromoChange(PROGRESSIVO_END), null);
 check("Pix Black / Leve 2 / progressivo", [B?.pixDiscountPercent, A?.pixDiscountPercent, P?.pixDiscountPercent], [20, 10, 10]);
 check("datas do Leve 2 e do progressivo", [promoFirstDay(A!), promoLastDay(A!), promoFirstDay(P!), promoLastDay(P!)], ["11/12", "14/12", "15/12", "31/12"]);
-check("faixas do progressivo (texto da faixa)", tiersText(P!.bundle as TiersRule), "2 peças 15% · 3 peças 20% + ecobag · 4 ou mais 25%");
+check("faixas do progressivo (texto da faixa)", tiersText(P!.bundle as TiersRule), "2 peças 15% · 3 peças 20% · 4 ou mais 25%");
 check("regra do Leve 2 por extenso", bundleRuleText(A!.bundle!), "a cada 2 peças, a de menor valor sai com 30% OFF");
 check("painel: programação com o progressivo", promoScheduleText().includes("Desconto progressivo de 15/12 a 31/12 (Pix 10%, 2 peças 15% OFF"), true);
 
@@ -116,7 +117,7 @@ const p3 = q([line(1, CLASSIC, 3)]);
 check("P: 3 Classic → 20% em cada (23,98 × 3)", [p3.bundle.percent, p3.bundleCents], [20, 7194]);
 check("P: 3 Classic no cartão", p3.itemsCents, 28776, true);
 check("P: 3 Classic no Pix = 287,76 × 0,9", p3.pixItemsCents, 25898, true);
-check("P: 3 Classic → ecobag de brinde (GIFT, 3+ camisetas)", giftUnits([{ title: CAM, quantity: 3 }]) >= 3, true);
+check("P: 3 Classic contam 3 camisetas", giftUnits([{ title: CAM, quantity: 3 }]) >= 3, true);
 const p4 = q([line(1, CLASSIC, 4)]);
 check("P: 4 Classic → 25% em cada (29,98 × 4)", [p4.bundle.percent, p4.bundleCents, p4.itemsCents], [25, 11992, 35968]);
 check("P: 4 Classic no Pix = 359,68 × 0,9", p4.pixItemsCents, 32371, true);
@@ -178,7 +179,7 @@ const q01 = quoteCart({ lines: tres, promo: ano, pixPercent: resolvePricing(pain
 check("01/01 00:00 → sem regra: 3 Classic sem desconto", [q01.promo, q01.bundleCents, q01.itemsCents], [null, 0, 35970]);
 check("01/01 00:00 → Pix do painel (10% em produção)", q01.pixItemsCents, 32373, true);
 check("01/01 00:00 → cupom volta a valer sozinho", quoteCart({ lines: tres, promo: ano, coupon: pct(10, 3 * CLASSIC), pixPercent: 10 }).couponCents, 3597, true);
-check("01/01 00:00 → brinde continua (3 camisetas)", giftUnits([{ title: CAM, quantity: 3 }]) >= 3, true);
+check("01/01 00:00 → a conta de camisetas não muda", giftUnits([{ title: CAM, quantity: 3 }]) >= 3, true);
 
 // Cupom de membro CLUBE10 (17/12/2026): soma com o progressivo, só até 2 camisetas
 const M: QuoteCoupon = { code: "CLUBE10", label: "+10% de membro", discountCents: 0, freeShipping: false, stack: { percent: 10, maxUnits: 2 } };
@@ -221,14 +222,15 @@ const ECOS: GiftOption[] = [
   { variantId: 503, productId: 53, slug: "ecobag-claramente", title: "Ecobag Claramente", image: null, ydSku: "CLA1" },
 ];
 const tresCam = [{ title: CAM, quantity: 3 }];
-check("brinde: 3 camisetas e escolha válida → a escolhida", resolveGift(tresCam, ECOS, 503)?.variantId, 503);
-check("brinde: escolha inválida (não é ecobag disponível) → a padrão (Sabadin)", resolveGift(tresCam, ECOS, 999)?.variantId, 501);
-check("brinde: sem escolha → a padrão, mesmo fora da 1ª posição", resolveGift(tresCam, [ECOS[1], ECOS[0]], null)?.variantId, 501);
-check("brinde: padrão indisponível → a primeira da lista", resolveGift(tresCam, [ECOS[2], ECOS[1]], null)?.variantId, 503);
-check("brinde: 2 camisetas → sem direito, mesmo escolhendo", resolveGift([{ title: CAM, quantity: 2 }], ECOS, 502), null);
-check("brinde: moletom SALE não conta para o direito", resolveGift([{ title: CAM, quantity: 2 }, { title: "Moletom E07 Chess Dept. — Careca", quantity: 1, slug: "moletom-e07-chess-dept-careca" }], ECOS, 502), null);
-check("brinde: ecobags no carrinho não contam", resolveGift([{ title: CAM, quantity: 2 }, { title: "Ecobag Sabadin", quantity: 3 }], ECOS, 502), null);
-check("brinde: sem ecobag disponível → sem brinde", resolveGift(tresCam, [], 502), null);
+if (GIFT) check("brinde: 3 camisetas e escolha válida → a escolhida", resolveGift(tresCam, ECOS, 503)?.variantId, 503);
+if (GIFT) check("brinde: escolha inválida (não é ecobag disponível) → a padrão (Sabadin)", resolveGift(tresCam, ECOS, 999)?.variantId, 501);
+if (GIFT) check("brinde: sem escolha → a padrão, mesmo fora da 1ª posição", resolveGift(tresCam, [ECOS[1], ECOS[0]], null)?.variantId, 501);
+if (GIFT) check("brinde: padrão indisponível → a primeira da lista", resolveGift(tresCam, [ECOS[2], ECOS[1]], null)?.variantId, 503);
+if (GIFT) check("brinde: 2 camisetas → sem direito, mesmo escolhendo", resolveGift([{ title: CAM, quantity: 2 }], ECOS, 502), null);
+if (GIFT) check("brinde: moletom SALE não conta para o direito", resolveGift([{ title: CAM, quantity: 2 }, { title: "Moletom E07 Chess Dept. — Careca", quantity: 1, slug: "moletom-e07-chess-dept-careca" }], ECOS, 502), null);
+if (GIFT) check("brinde: ecobags no carrinho não contam", resolveGift([{ title: CAM, quantity: 2 }, { title: "Ecobag Sabadin", quantity: 3 }], ECOS, 502), null);
+if (GIFT) check("brinde: sem ecobag disponível → sem brinde", resolveGift(tresCam, [], 502), null);
+check("brinde encerrado em 01/01/2027: 3 camisetas não levam ecobag", GIFT ? null : resolveGift(tresCam, ECOS, 502), null);
 
 // Parcelas sem juros: 3x até R$ 199,99; 6x a partir de R$ 200 (decisão do dono, 15/12: o 6x só cabe na margem em pedido maior)
 check("parcelas: R$ 119,90 → 3x sem juros", installmentsFor(11990, painel), 3);
