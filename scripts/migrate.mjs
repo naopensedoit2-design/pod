@@ -2331,11 +2331,9 @@ async function applyNewLuxury(sql) {
 /**
  * New Luxury, 01/01/2027: R$ 219,90 e duas cores novas na mesma página, "Chumbo e azul" e "Chumbo e rosa" (a mesma malha, com outra
  * caneta). Na YouDraw cada caneta é um produto à parte; o pedido vai pelo SKU da variação, então aqui elas são cores da mesma peça.
- * Só acrescenta: não apaga nem reordena o que já está na loja. Uma vez. Trava: com NEW_LUXURY_CORES false, nada muda na loja.
+ * Só acrescenta: não apaga nem reordena o que já está na loja. Uma vez. Publicado com o ok do dono em 01/01 ("Publicar tudo").
  */
-const NEW_LUXURY_CORES = false;
 async function applyNewLuxuryCores(sql) {
-  if (!NEW_LUXURY_CORES) return;
   const id = "product:new-luxury:cores-e-preco:v1";
   const [done] = await sql`select 1 from data_patches where id = ${id}`;
   if (done) return;
