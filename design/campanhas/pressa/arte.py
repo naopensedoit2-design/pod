@@ -9,6 +9,7 @@ SABORES = {"go-slow": 7, "manga-rosa": 4, "caipirinha": 9, "caramelo": 12, "crea
 
 def um(j):
     nome, peca, larg, tipo, q, tempo = j
+    if tipo == "gota": salva(gota_solta(larg), f"{AQUI}/arte/{nome}.png"); return nome, larg
     p = Picole(f"{AQUI}/pecas/{peca}.png", larg, topo=80 if tipo == "gelo" else 30, semente=SABORES[peca])
     a = sobrou(p) if tipo == "sobrou" else p.quadro(q, tempo, poca=tipo == "poca", caindo=tipo == "poca")
     if tipo == "gelo": a = gelo(p, a)
@@ -16,7 +17,7 @@ def um(j):
 
 
 if __name__ == "__main__":
-    J = [(n, n, 1500 if n == "go-slow" else 1100, "poca", 1.0, 1.3 + s * .37) for n, s in SABORES.items()]
-    J += [("go-slow-cheio", "go-slow", 1000, "poca", .16, 1.3), ("go-slow-meio", "go-slow", 1000, "poca", .62, 2.1), ("go-slow-gelo", "go-slow", 1500, "gelo", .42, 1.3), ("sobrou", "go-slow", 1500, "sobrou", 1, 0), ("go-slow-palito", "go-slow", 1500, "livre", 1.0, 1.3), ("manga-rosa-palito", "manga-rosa", 1100, "livre", 1.0, 2.0), ("torra-lenta-palito", "torra-lenta", 1100, "livre", 1.0, 3.0), ("caipirinha-palito", "caipirinha", 1100, "livre", 1.0, 2.0)]
+    J = [(n, n, 1500 if n == "go-slow" else 1100, "livre", 1.0, 1.3 + s * .37) for n, s in SABORES.items()]
+    J += [("go-slow-cheio", "go-slow", 1000, "livre", .16, 1.3), ("go-slow-meio", "go-slow", 1000, "livre", .62, 2.1), ("go-slow-gelo", "go-slow", 1500, "gelo", .42, 1.3), ("sobrou", "go-slow", 1500, "sobrou", 1, 0), ("gota", "", 520, "gota", 0, 0)]
     with ProcessPoolExecutor(4) as e:
         for r in e.map(um, J): print(*r)

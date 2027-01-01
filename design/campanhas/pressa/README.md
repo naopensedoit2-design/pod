@@ -1,6 +1,6 @@
 # Kit "Desconto com pressa" (02 a 18/01/2027)
 
-A camiseta de verdade vira picolé: a barra derrete na cor do tecido, e "Finalizar compra" congela. Mesmas cores da loja: amarelo enquanto derrete, azul quando congela. Só fotos das peças à venda, sem crédito de IA e sem música de terceiros.
+A camiseta de verdade vira picolé: a barra derrete na cor do tecido, cada gota que cai leva "−R$ 1" e "Finalizar compra" congela. Mesmas cores da loja: amarelo enquanto derrete, azul quando congela. Crítica do `diretor-de-arte` aplicada em 01/01. Só fotos das peças à venda, sem crédito de IA e sem música de terceiros.
 
 **Nada daqui vai ao ar sem o ok do dono, peça por peça.**
 
@@ -17,6 +17,7 @@ A camiseta de verdade vira picolé: a barra derrete na cor do tecido, e "Finaliz
 ## Regra de escrita
 
 - Sempre "R$ 20 OFF" ou "R$ 20 de desconto". "R$ 20 por camiseta" sozinho parece o preço da camiseta.
+- Nos stories, deixar livre a faixa de y 1530 a 1670 (adesivo de link). No banner do celular, a navegação da loja cobre de x 310 a 770, de y 1240 para baixo.
 - Dizer que derrete R$ 1 por minuto. O desconto cheio só existe no primeiro minuto.
 - Letra miúda: uma compra por CPF; não vale para moletom, ecobag e SALE; não soma com cupom; até 18/01.
 

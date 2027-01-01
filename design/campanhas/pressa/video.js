@@ -1,21 +1,22 @@
 // Vídeo da campanha (9:16 e 4:5, 10,4 s, 30 qps). Os quadros da camiseta vêm de video_quadros.py; o som, de video_som.py.
 // Uso: node design/campanhas/pressa/video.js <pasta dos quadros> <som.wav> <pasta de saída>
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'); const { spawn } = require('child_process');
-const { CSS, AM, TINTA, VM, CR, AZ, arte, logo, AJUSTA } = require('./kit.js');
+const { CSS, AM, TINTA, VM, CR, AZ, arte, logo, gota, trio, AJUSTA } = require('./kit.js');
 const [Q, SOM, OUT] = process.argv.slice(2); const FPS = 30, DUR = 10.4, N = Math.round(FPS * DUR), ult = fs.readdirSync(Q).filter((f) => /^p\d+\.png$/.test(f)).length - 1;
-const F = { '9x16': { w: 1080, h: 1920, titulo: 268, num: 250, peca: [100, 590, 880], fim: 560 }, '4x5': { w: 1080, h: 1350, titulo: 62, num: 46, peca: [184, 356, 700], fim: 300 } };
-const html = (f) => `<style>${CSS}
+const F = { '9x16': { w: 1080, h: 1920, titulo: 268, num: 250, peca: [110, 592, 860], gota: 156, trio: 800, fim: 560 }, '4x5': { w: 1080, h: 1350, titulo: 62, num: 46, peca: [192, 372, 690], gota: 132, trio: 650, fim: 300 } };
+const html = (f) => `<!doctype html><meta charset="utf-8"><style>${CSS}
 #palco{position:relative;width:${f.w}px;height:${f.h}px;overflow:hidden;background:${AM}}#palco>*{position:absolute}#frio{inset:0;background:${AZ}}
-#num{white-space:nowrap}.cam{left:0;right:0;text-align:center}</style>
+#num{white-space:nowrap}.ab{position:absolute}.cam{left:0;right:0;text-align:center}</style>
 <div id="palco"><div id="frio"></div>
-<img id="peca" style="left:${f.peca[0]}px;top:${f.peca[1]}px;width:${f.peca[2]}px">
+${[0, 1, 2, 3, 4].map((i) => gota(0, 0, f.gota, `id="g${i}"`)).join('')}${[0, 1, 2].map((i) => `<img id="m${i}" src="${arte('gota')}" style="left:0;top:0;width:${f.gota * .24}px">`).join('')}
+<img id="peca" style="left:${f.peca[0]}px;top:${f.peca[1]}px;width:${f.peca[2]}px;transform-origin:50% 45%">
 <div id="t1" style="left:0;top:0"><div class="x" data-cabe="940" style="position:absolute;left:70px;top:${f.titulo}px;font-size:60px">A gente não tem pressa.</div></div>
 <div id="t2" style="left:0;top:0;color:${VM}"><div class="x" data-cabe="940" style="position:absolute;left:70px;top:${f.titulo + 72}px;font-size:60px">Esse desconto tem.</div></div>
 <div id="n1" class="cam" style="top:${f.num}px"><div class="x" id="num" style="font-size:138px;letter-spacing:-.045em">R$ 20 OFF</div><div class="x" style="font-size:47px;letter-spacing:-.015em;margin-top:12px">em cada camiseta, no carrinho</div><div class="i" id="s1" style="font-size:45px;font-weight:700;margin-top:14px">Derrete R$ 1 por minuto.</div></div>
 <div id="c1" class="cam" style="top:${f.num + 6}px;color:${CR}"><div class="x" style="font-size:84px">Finalizou, congelou.</div><div class="x" style="font-size:112px;color:${AM};margin-top:14px;letter-spacing:-.04em">R$ 15 OFF</div><div class="i" id="c3" style="font-size:45px;font-weight:700;margin-top:14px">Garantido por 30 minutos.</div></div>
 <div id="fim" style="inset:0;background:${AM}"><img src="${logo('lento-logo')}" style="position:absolute;left:${(f.w - 470) / 2}px;top:${f.fim - 250}px;width:470px">
 <div class="cam" style="position:absolute;top:${f.fim + 78}px"><div class="x" style="font-size:78px">Escolha a sua</div><div class="x" style="font-size:78px;color:${VM};margin-top:6px">antes que derreta.</div><div class="i" style="font-size:42px;margin-top:34px;font-weight:700">Até 18/01 em lentoclub.com.br</div><div class="i" style="font-size:28px;margin-top:12px;font-weight:500">Uma compra por CPF. Não vale para moletom, ecobag e SALE.</div></div>
-<img src="${arte('manga-rosa-palito')}" style="position:absolute;left:-60px;top:${f.h - (f.h > 1500 ? 770 : 610)}px;width:${f.h > 1500 ? 560 : 500}px"><img src="${arte('torra-lenta-palito')}" style="position:absolute;right:-60px;top:${f.h - (f.h > 1500 ? 760 : 604)}px;width:${f.h > 1500 ? 560 : 500}px"><img src="${arte('go-slow-palito')}" style="position:absolute;left:${(f.w - (f.h > 1500 ? 700 : 620)) / 2}px;top:${f.h - (f.h > 1500 ? 860 : 690)}px;width:${f.h > 1500 ? 700 : 620}px;filter:drop-shadow(0 10px 24px rgba(90,60,0,.28))"></div></div>`;
+<div style="position:absolute;left:0;top:${f.h - f.trio}px;width:${f.w}px;height:${f.trio}px">${trio(...(f.h > 1500 ? [[-92, 92, 540], [632, 92, 540], [190, 0, 700]] : [[-60, 84, 470], [670, 84, 470], [230, 0, 620]])).replaceAll('<img src', '<img class="ab" src').replaceAll('<div style="left', '<div class="ab" style="left')}</div></div></div>`;
 // linha do tempo: t em segundos
 const MOVE = async (t, url, f) => {
   const $ = (i) => document.getElementById(i), lim = (x) => Math.min(1, Math.max(0, x)), sai = (x) => 1 - (1 - lim(x)) ** 3, mola = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2);
@@ -30,7 +31,11 @@ const MOVE = async (t, url, f) => {
   mostra($('s1'), t > A + .35 && t < C ? sai((t - A - .35) / .25) : 0);
   // congela: o azul entra de baixo para cima com um tranco
   const fr = sai((t - C) / 0.26); $('frio').style.clipPath = `inset(${(1 - fr) * 100}% 0 0 0)`; const ec = mola((t - C - .06) / .34); mostra($('c1'), t > C + .06 && t < D ? 1 : 0); $('c1').style.transform = `scale(${.9 + .1 * ec})`; mostra($('c3'), t > C + .3 && t < D ? sai((t - C - .3) / .25) : 0);
-  const tr = t > C && t < C + .4 ? Math.sin((t - C) * 70) * 9 * (1 - (t - C) / .4) : 0; img.style.transform = `translate(${tr}px,${Math.sin(t * 1.7) * (t < C ? 4 : 0)}px) scale(${1 + .035 * lim((t - C) / 2.2)})`;
+  const tr = t > C && t < C + .4 ? Math.sin((t - C) * 70) * 9 * (1 - (t - C) / .4) : 0; const ba = 4.5 + 1.8 * Math.sin(Math.min(t, C) * 1.9); img.style.transform = `translate(${tr}px,0) rotate(${ba}deg) scale(${1 + .035 * lim((t - C) / 2.2)})`;
+  // as gotas: cada real que cai solta uma, com "−R$ 1" escrito; congelou, param de cair
+  const [px, py, pw] = f.peca, barra = py + pw * .90, U = [.30, .60, .44, .66, .36];
+  const cai2 = (e, nasce, u, w) => { const d = t - nasce; if (d < 0 || d > 1.2 || t > C + .12) return mostra(e, 0); const y = barra + 1650 * d * d + 40 * d, k = Math.min(1, .25 + d / .16); mostra(e, 1); e.style.transform = `translate(${px + pw * u - w / 2}px,${y}px) scale(${k})`; e.style.transformOrigin = '50% 0'; };
+  U.forEach((u, n) => cai2($('g' + n), A + .45 + (n + 1) * passo - .04, u, f.gota)); [[.35, .34], [1.05, .62], [1.75, .47]].forEach(([n, u], q) => cai2($('m' + q), n, u, f.gota * .24));
   const ef = sai((t - D) / .34); $('fim').style.transform = `translateY(${(1 - ef) * f.h}px)`; mostra($('fim'), t >= D ? 1 : 0);
 };
 (async () => {

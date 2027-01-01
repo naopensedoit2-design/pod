@@ -18,7 +18,7 @@ def inicia():
 
 def um(a):
     saida, i = a; t = min(i / FPS, CONGELA)
-    q = P.quadro(quanto(t), 0.9 + t * 1.25, poca=True, caindo=i / FPS <= CONGELA)
+    q = P.quadro(quanto(t), 0.9 + t * 1.25, poca=False, caindo=False)
     if i / FPS > CONGELA: q = gelo(P, q, float(np.clip((i / FPS - CONGELA) / 0.30, 0, 1)) ** 0.6, baixo=276)
     Image.fromarray((q * 255 + .5).astype(np.uint8), "RGBA").save(f"{saida}/p{i:03d}.png", compress_level=1); return i
 

@@ -29,8 +29,8 @@ export const PRESSA = {
 /** 1º banner da home enquanto a campanha recebe gente nova (arte: design/campanhas/pressa/kit.js). Entra e sai sozinho. */
 export const PRESSA_SLIDE: PromoSlide = {
   id: -20,
-  eyebrow: "De 2 a 18 de janeiro",
-  title: "A gente não tem pressa. Esse desconto tem. Pôs a camiseta no carrinho, ganhou R$ 20 OFF. Só que derrete: R$ 1 por minuto",
+  eyebrow: "Até 18 de janeiro",
+  title: "A gente não tem pressa. Esse desconto tem. R$ 20 OFF por camiseta. No carrinho, derrete R$ 1 por minuto. Até 18 de janeiro",
   subtitle: "",
   ctaLabel: "Escolher a minha",
   href: "/colecao/camisetas",

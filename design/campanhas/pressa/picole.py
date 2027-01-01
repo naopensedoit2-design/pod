@@ -75,11 +75,11 @@ class Picole:
         larg_b = self.x1 - self.x0
         self.gotas = [dict(x=float(self.x0 + (u + r.uniform(-.008, .008)) * larg_b), c=float(np.clip(c * r.uniform(.86, 1.10), .06, 1.05)), r=float(g * r.uniform(.94, 1.06) * k), f=float(r.uniform(0, 1)), t=float(r.uniform(-1, 1) * 3 * k)) for u, c, g in mapa]
         for g in self.gotas: g["y"] = float(self.yb[int(g["x"])])
-        # duas ou três em cada manga, menores
+        # duas em cada manga, separadas: uma curta e uma longa (três coladas pareciam dedos)
         for a0, a1 in ((np.where(col)[0].min() + 46 * k, self.x0 - 26 * k), (self.x1 + 26 * k, np.where(col)[0].max() - 46 * k)):
-            for u in (0.34, 0.62, 0.90) if a1 - a0 > 120 * k else (0.5,):
+            for iu, u in enumerate((0.30, 0.74) if a1 - a0 > 120 * k else (0.5,)):
                 x = a0 + (a1 - a0) * (u if a0 < self.xc else 1 - u) + r.uniform(-8, 8) * k
-                self.gotas.append(dict(x=float(x), y=float(self.yb[int(x)]), c=float(r.uniform(0.10, 0.36)), r=float(r.uniform(9, 12.5) * k), f=float(r.uniform(0, 1)), t=0.0, manga=True))
+                self.gotas.append(dict(x=float(x), y=float(self.yb[int(x)]), c=float((0.34, 0.95)[iu] * r.uniform(.9, 1.1)), r=float((12, 15)[iu] * k), f=float(r.uniform(0, 1)), t=0.0, manga=True))
         faixa = self.rgb[int(self.barra - 90 * k):int(self.barra - 40 * k), int(self.x0 + 40 * k):int(self.x1 - 40 * k)]
         self.cor = np.median(faixa.reshape(-1, 3), 0)
         claro = self.cor.mean() > 0.55
@@ -130,7 +130,7 @@ class Picole:
             r = g["r"] * (0.55 + 0.45 * vida)
             g1 = capsula(Xs, Ys, g["x"], g["y"] - 26 * k, g["y"] + L, r * 0.72, g["t"])
             ponta = np.hypot(Xs - g["x"] - g["t"] * np.sin((L + 26 * k) / 47.0), (Ys - (g["y"] + L)) * 0.86) - r * 1.06
-            d = junta(d, junta(g1, ponta, 22 * k), (30 if g.get("manga") else 44) * k)
+            d = junta(d, junta(g1, ponta, 22 * k), (15 if g.get("manga") else 44) * k)
             pert = np.exp(-((Xs - g["x"]) / (r * 2.1)) ** 2)
             flui += min(L * 0.50, 84 * k) * pert * suave(g["y"] - 190 * k, g["y"] + 6 * k, Ys)
             molha = np.maximum(molha, pert * suave(g["y"] - (70 + 70 * g["c"]) * k, g["y"] - 10 * k, Ys) * vida)
@@ -239,8 +239,8 @@ def gelo(p, quadro, forca=1.0, semente=3, baixo=232):
         x, y = x0 + ax * (x1 - x0), y0 + ay * (y1 - y0)
         for _ in range(n_):
             a = np.radians(ang + r.uniform(-34, 34)); l = r.uniform(26, 62) * k; nx, ny = x + np.cos(a) * l, y + np.sin(a) * l
-            dr.line((x, y, nx, ny), fill=int(r.uniform(140, 235)), width=max(1, round(r.uniform(1.4, 3.2) * k)))
-            if r.uniform() > .55: dr.line((nx, ny, nx + np.cos(a + 1) * l * .6, ny + np.sin(a + 1) * l * .6), fill=130, width=max(1, round(1.6 * k)))
+            dr.line((x, y, nx, ny), fill=int(r.uniform(140, 235)), width=max(1, round(r.uniform(5, 9) * k)))
+            if r.uniform() > .55: dr.line((nx, ny, nx + np.cos(a + 1) * l * .6, ny + np.sin(a + 1) * l * .6), fill=130, width=max(1, round(4 * k)))
             x, y = nx, ny
     racha = ndi.gaussian_filter(np.asarray(ri).astype(np.float32) / 255, 0.9 * k)
     bol = np.zeros(X.shape, np.float32)
@@ -249,11 +249,11 @@ def gelo(p, quadro, forca=1.0, semente=3, baixo=232):
         if p.a[int(np.clip(by, 0, p.H - 1)), int(bx)] > .5 and r.uniform() < .8: continue
         j = np.s_[int(max(0, by - 14 * k)):int(by + 14 * k), int(max(0, bx - 14 * k)):int(bx + 14 * k)]
         dd = np.hypot(X[j] - bx, Y[j] - by); bol[j] = np.maximum(bol[j], np.exp(-((dd - br) / (1.5 * k)) ** 2) * .55 + (np.hypot(X[j] - bx + br * .35, Y[j] - by + br * .4) < br * .28) * .9)
-    agua = np.array([0.66, 0.86, 0.965]); fundo = np.array([0.42, 0.69, 0.88])
+    agua = np.array([0.80, 0.93, 0.99]); fundo = np.array([0.42, 0.69, 0.88])
     a_in = den[..., 3:]
     dif = (-gx * LUZ[0] - gy * LUZ[1] + LUZ[2]) / n / LUZ[2]
     cor_gelo = np.clip(agua * (0.74 + 0.26 * np.clip(dif, 0, 1.3))[..., None], 0, 1) * (1 - 0.35 * np.exp(-np.clip(-d, 0, None) / (11 * k)))[..., None] + fundo * (0.35 * np.exp(-np.clip(-d, 0, None) / (11 * k)))[..., None]
-    alfa_gelo = np.clip(0.50 + 0.34 * np.exp(-np.clip(-d, 0, None) / (30 * k)), 0, 0.92)
+    alfa_gelo = np.clip(0.80 + 0.18 * np.exp(-np.clip(-d, 0, None) / (30 * k)), 0, 0.98)
     rgb = den[..., :3] * np.array([0.90, 0.965, 1.0]) + cor_gelo * (1 - a_in) * alfa_gelo[..., None]
     al = den[..., 3] + (1 - den[..., 3]) * alfa_gelo
     cor = rgb / np.maximum(al, 1e-4)[..., None]
@@ -284,6 +284,17 @@ def sobrou(p, altura=760):
         g = junta(capsula(X, Y, p.xc + x * k, y0 + yy * k, y0 + (yy + l) * k, r * .62 * k), np.hypot(X - p.xc - x * k, Y - y0 - (yy + l) * k) - r * k, 14 * k)
         p._sobre(sai, np.s_[:, :], banha(np.broadcast_to(p.cor, X.shape + (3,)), g, r * k, p.sombra, p.brilho), np.clip(0.5 - g / 1.4, 0, 1))
     return np.clip(sai, 0, 1)
+
+
+def gota_solta(larg=520):
+    """Gota grande e lisa, com lugar para escrever "−R$ 1"."""
+    alt = round(larg * 720 / 520); s = larg / 520; Y, X = np.mgrid[0:alt, 0:larg].astype(np.float32)
+    r1, r2, yb, yt = 222 * s, 10 * s, alt - 238 * s, 34 * s; h = yb - yt; px, py = np.abs(X - larg / 2), yb - Y
+    b = (r1 - r2) / h; a = np.sqrt(1 - b * b); q = py * a - px * b
+    d = np.where(q < 0, np.hypot(px, py) - r1, np.where(q > a * h, np.hypot(px, py - h) - r2, px * a + py * b - r1))
+    m = np.clip(.5 - d / 1.4, 0, 1); dentro = ndi.gaussian_filter(-ndi.distance_transform_edt(m > .5), 10 * s)
+    cor = np.array([0.925, 0.908, 0.862]); c = banha(np.broadcast_to(cor, d.shape + (3,)), dentro, 150 * s, np.clip(cor * np.array([.62, .52, .36]) / cor.max(), 0, 1), 0.75)
+    return np.dstack([c, m])
 
 
 def salva(a, arq):
