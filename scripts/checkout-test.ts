@@ -22,6 +22,7 @@ import { comoData } from "../src/lib/growth-queries.mjs";
 import { formatCpf, isValidCpf } from "../src/lib/format";
 import { STEP1_FIELDS, showContactFields } from "../src/lib/checkout-fields";
 import { arrivalDate, arrivalText } from "../src/lib/arrival";
+import { tabelaDeMedidas } from "../src/lib/medidas";
 import { createSafeStorage } from "../src/lib/safe-storage";
 import { parseSettings } from "../src/lib/settings-schema";
 
@@ -78,6 +79,11 @@ check("valor pago cobre: cheio, Pix com desconto, cartão com juros; não cobre:
 }
 
 // --- prazo prometido: "chega em {texto}"
+check(
+  "medidas: a própria vem primeiro; a padrão é só de camiseta; espaço esconde",
+  [["Camiseta A — Oversized Classic", ""], ["Camiseta B — Boxy", "P | 60 | 66"], ["Camiseta C", " "], ["Baby Look D", ""], ["Baby Look D", "P | 40 | 58"], ["Moletom E — Careca", ""], ["Ecobag F", ""]].map(([title, sizeChart]) => tabelaDeMedidas({ title, sizeChart }, "padrão")),
+  ["padrão", "P | 60 | 66", " ", "", "P | 40 | 58", "", ""],
+);
 check("início 0 → só o teto", deliveryPromiseText(0, 12), "até 12 dias úteis");
 check("início igual ao fim → só o teto", deliveryPromiseText(12, 12), "até 12 dias úteis");
 check("intervalo", deliveryPromiseText(10, 15), "10 a 15 dias úteis");

@@ -6,6 +6,7 @@ import { ProductGrid } from "@/components/store/product-card";
 import { getProductBySlug, listProducts, sortSizes } from "@/lib/catalog";
 import { colorFromSlug } from "@/lib/color-path";
 import { deliveryPromiseText } from "@/lib/format";
+import { tabelaDeMedidas } from "@/lib/medidas";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
 import { getProductReviews, getStoreReviews } from "@/lib/reviews";
@@ -97,7 +98,7 @@ export async function ProductContent({ params }: { params: Promise<{ slug: strin
         initialColor={colorFromSlug(colors.map((c) => c.name), cor)}
         sizes={sizes}
         pricing={pricing}
-        sizeChart={product.sizeChart || settings.sizeChartDefault}
+        sizeChart={tabelaDeMedidas(product, settings.sizeChartDefault)}
         rating={{ average: reviewData.average, count: reviewData.count }}
         storeRating={{ average: storeReviews.average, count: storeReviews.count }}
         whatsapp={settings.company.whatsapp}

@@ -469,7 +469,7 @@ export function ProductEditor({
           </div>
         </Card>
         <Card title="Tabela de medidas">
-          <Field label="Uma linha por tamanho, colunas separadas por |" hint="Deixe vazio para usar a tabela padrão (Configurações).">
+          <Field label="Uma linha por tamanho, colunas separadas por |" hint="Vazio: camiseta usa a tabela padrão (Configurações); baby look, moletom e ecobag ficam sem tabela.">
             <textarea
               value={sizeChart}
               onChange={(e) => setSizeChart(e.target.value)}

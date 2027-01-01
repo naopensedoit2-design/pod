@@ -64,7 +64,7 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
   - Regra daqui para a frente: quando uma variação sair da loja ou trocar de SKU, esconder a antiga no catálogo da Meta, porque a leitura de hora em hora não apaga.
 - [x] **Camiseta do telefone:** no ar em 29/12 como **E08**, por decisão do dono (só o código no nome; sem depender do INPI).
 - [ ] (dono) **Trocar a arte do peito na YouDraw, sem o ®:** E01 300G e E03 300G primeiro, com os 4 arquivos prontos; depois as outras 16 peças. O gerente manda os cliques e refaz as fotos da loja.
-- [ ] (dono) Print da tabela de medidas da "Camiseta Oversized Texture" no painel da YouDraw, para a página da linha 300G.
+- [ ] (dono) Prints do "Guia de medidas" da YouDraw, um por modelagem, para a tabela de cada página: **Oversized Classic primeiro (24 peças)**, depois Oversized Texture (linha 300G), Oversized Suedine, Oversized Cotton, Streetwear 30.1, Manga Longa, Baby Look e os 2 moletons. A Boxy entrou em 01/01.
 - [ ] (dono, até 04/01) **Primeira peça para quem vem do vídeo V6:** hoje é a E01 300G, que passa de R$ 149,90 para R$ 219,90 em 05/01. Sugestão do gerente: pôr a E02 Run Club (R$ 119,90) na frente dela a partir desse dia (`AD_SLUGS` em `src/lib/listing-order.ts`). Pedido em 27/12, na mesma pergunta dos anúncios.
 - [x] **Página que o anúncio abre** (publicada em 25/12, 17h10): as 6 camisetas do vídeo primeiro para quem vem dele, ecobags no fim de "Ver tudo" para todos. Medir até 01/01 em `[funil-anuncio]` (E-04 do `CRESCIMENTO.md`).
 - [-] Remarketing de catálogo: pausado pelo dono em 25/12 (nunca teve exibição). Volta como segunda etapa do catálogo, com uns 1.000 visitantes em 30 dias e o "pode" do dono.
@@ -128,7 +128,6 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
 - [ ] Mais tecidos e cores por estampa (Cotton, Suedine), com a descrição de cada tecido.
 - [ ] Teste do Pix 20% (só durante a Black) com a margem de `PRECOS-MARGENS.md`.
 - [ ] Prova social: avaliações e fotos de clientes na página.
-- [ ] Tabela de medidas por base (medir peça física).
 - [ ] Segunda coleção (C03): briefing → skill `estampas-lento`.
 - [ ] (dono) Altinha: escolher entre as 2 opções da C14 (`design/c14-altinha/`) e aplicar na YouDraw. Longão de Domingo (C13, nota 7) pode subir também. Altinha e Cardio da C13 foram reprovadas. → eu crio na loja (ok)
 - [ ] Novas estampas para Cardio Club, Longão e outros temas, cada uma com linguagem própria (sem o molde da Run Club). Carteado de reserva.
