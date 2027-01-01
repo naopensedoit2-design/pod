@@ -2419,6 +2419,16 @@ async function applyBloqueio3012(sql) {
   });
 }
 
+/** O banner "3 peças + ecobag de brinde" sai da home com o fim da promoção (dono, 01/01/2027). Uma vez: dá para religar no painel. */
+async function applyBannerBrindeFora(sql) {
+  const id = "banner:ecobag-brinde-fora:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const r = await sql`update banners set is_active = false where is_active and image_desktop like '/banners/hero-2-ecobag-brinde%' returning id`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(`[migrate] banner da ecobag de brinde: ${r.length} desligado(s).`);
+}
+
 /** O brinde pode chegar em outro pacote (dono, 31/12/2026): a descrição da ecobag dizia "no mesmo pacote". Uma vez. */
 async function applyBrindeOutroPacote(sql) {
   const id = "produto:brinde-outro-pacote:v1";
@@ -2500,6 +2510,7 @@ try {
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("bloqueio-30-12", () => applyBloqueio3012(sql));
+  await safeStep("banner-brinde-fora", () => applyBannerBrindeFora(sql));
   await safeStep("brinde-outro-pacote", () => applyBrindeOutroPacote(sql));
   await safeStep("ecobags-verao", () => applyEcobagsVerao(sql));
   await applyYdRelinkPeito13(sql); // fora do safeStep: tem que vir antes das fotos e do catalog-sync, ou o build para
