@@ -96,7 +96,7 @@ Prioridade = (impacto × confiança) ÷ (esforço + risco), cada nota de 1 a 5. 
 | 13 | Pop-up do clube: não abrir na 1ª visita à página do produto (tapa o botão Comprar). Entra no Pacote 2 (abre na lista de produtos e na saída; o e-mail continua sendo captado) | `operador-loja` | R$ 0 | 2 | 2 | 1 | 2 | 1,3 |
 | 14 | **Robustez:** se o navegador recusar o acesso ao `localStorage` (modo privado, alguns navegadores internos), a loja inteira falha com "página não carregou" (achado do Pacote 1). Proteger o acesso e cair para a memória do navegador | `operador-loja` | R$ 0 | 3 | 2 | 1 | 1 | 3,0 |
 | 15 | ~~A página que o anúncio abre mostra primeiro o que o vídeo mostrou~~ | gerente | R$ 0 | - | - | - | - | **no ar em 25/12, 17h10** (`93d89a7`); medir no E-04 |
-| 16 | **Anúncios depois de 31/12:** os textos prometem o desconto "até 31/12"; decidir a oferta de janeiro e trocar, ou pausar na virada | dono + gerente | R$ 0 | 3 | 4 | 2 | 1 | 4,0 |
+| 16 | ~~Anúncios depois de 31/12: trocar os textos que prometiam o desconto "até 31/12"~~ | gerente | R$ 0 | - | - | - | - | **feito em 31/12, 21h**; conferir a aprovação da Meta |
 | 17 | ~~Remarketing de catálogo sem entrega desde 18/12~~ | gerente | - | - | - | - | - | **pausado pelo dono em 25/12**; volta com uns 1.000 visitantes em 30 dias |
 | 18 | ~~O cartão do catálogo abre a peça na cor que mostra~~ | gerente | R$ 0 | - | - | - | - | **no ar em 25/12, 17h46** (`5937a90`); 66 de 66 conferidos |
 | 19 | ~~Catálogo para público aberto na Duet, só carrossel~~ | gerente | - | - | - | - | - | **recusado pelo dono em 25/12**: não mexer nas campanhas que rodam |
