@@ -10,6 +10,9 @@ import { cartCount, cartSubtotal, promoLines, useCart } from "./cart-store";
 import { priceLines, type PricingConfig } from "./pricing";
 import { BundleProgress, PromoLine } from "./promo-bar";
 import { usePricing, usePromo } from "./promo-client";
+import { contaNaPressa, FORA_PELO_PRECO, foraPeloPreco } from "@/lib/pressa";
+import { PressaNoCarrinho, PressaRegra, reais } from "./pressa-avisos";
+import { congelarPressa, usePressa, usePressaNoCarrinho } from "./pressa-client";
 import { SaleNote } from "./sale-note";
 import { CardPhoto } from "./card-photo";
 import { GiftNote } from "./gift-note";
@@ -50,6 +53,8 @@ export function CartDrawer({
   const promo = usePromo();
   const pricing = usePricing(basePricing);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const pressa = usePressa();
+  usePressaNoCarrinho(open);
 
   useEffect(() => {
     void useCart.persist.rehydrate();
@@ -72,12 +77,16 @@ export function CartDrawer({
   const subtotal = cartSubtotal(lines);
   const count = cartCount(lines);
   // Mesmo cálculo do servidor (src/lib/promo.ts): regra da fase (Leve 2, progressivo) e Pix da promoção em vigor.
-  const q = quoteCart({ lines: promoLines(lines), promo, pixPercent: pricing.pixDiscountPercent });
+  const q = quoteCart({ lines: promoLines(lines), promo, pixPercent: pricing.pixDiscountPercent, pressaUnitCents: pressa?.unitCents });
   const bundleOn = q.bundleCents > 0;
   const threshold = pricing.freeShippingThresholdCents;
   const missing = Math.max(0, threshold - subtotal);
   const progress = threshold > 0 ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 0;
   const p = priceLines(q.itemsCents, pricing);
+  const camisetas = lines.reduce((n, l) => n + (contaNaPressa(l) ? l.quantity : 0), 0);
+  /** A faixa do picolé: enquanto há desconto e, por um tempo, depois que ele derreteu. */
+  const faixaPressa = pressa && camisetas > 0 && (q.pressaCents > 0 || (pressa.phase === "fim" && pressa.endedAt != null)) ? pressa : null;
+  const comPressa = q.pressaCents > 0;
   const pixSavings = p.hasPix ? Math.max(0, q.itemsCents - p.pix) : 0;
 
   // Selos, prazo e "continuar": presos no rodapé quando há altura; em tela baixa, no fim da lista, para sobrar lugar para as peças.
@@ -93,7 +102,8 @@ export function CartDrawer({
     </>
   );
 
-  const picks = suggestions.filter((s) => !lines.some((l) => l.productId === s.id)).slice(0, SUGGESTIONS_SHOWN);
+  const contaSugestao = (s: CartSuggestion) => contaNaPressa({ title: s.title, slug: s.slug, unitPriceCents: s.priceCents });
+  const picks = suggestions.filter((s) => !lines.some((l) => l.productId === s.id) && (!comPressa || contaSugestao(s))).slice(0, SUGGESTIONS_SHOWN);
 
   return (
     <div className={cn("fixed inset-0 z-[70]", open ? "visible" : "invisible")} aria-hidden={!open}>
@@ -107,7 +117,7 @@ export function CartDrawer({
           open ? "translate-x-0" : "translate-x-full",
         )}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b px-5">
+        <div className={cn("flex shrink-0 items-center justify-between px-5", faixaPressa ? "h-[52px]" : "h-16 border-b")}>
           <h2 className="font-wide text-sm font-bold tracking-[0.18em] uppercase">Carrinho ({hydrated ? count : 0})</h2>
           <button
             ref={closeRef}
@@ -120,11 +130,12 @@ export function CartDrawer({
           </button>
         </div>
 
+        {faixaPressa && <PressaNoCarrinho v={faixaPressa} units={camisetas} cents={q.pressaCents} pixSavings={pixSavings} />}
         {promo?.bundle && lines.length > 0 ? (
           <div className="shrink-0 border-b bg-neutral-50 px-5 py-3">
             <BundleProgress label={promo.label} rule={promo.bundle} bundle={q.bundle} />
           </div>
-        ) : threshold > 0 && lines.length > 0 && (
+        ) : threshold > 0 && lines.length > 0 && !(faixaPressa && missing === 0) && (
           <div className="shrink-0 border-b bg-neutral-50 px-5 py-3">
             <p className="text-[14px]">
               {missing > 0 ? (
@@ -170,19 +181,26 @@ export function CartDrawer({
             <GiftNote lines={lines} options={giftOptions} className="border-b py-3 [@media(max-height:820px)]:order-1 [@media(max-height:820px)]:border-t [@media(max-height:820px)]:border-b-0" />
             <ul className="divide-y">
               {lines.map((l) => {
-                const off = bundleOn ? q.bundle.byLine[l.variantId] : undefined;
+                const off = comPressa
+                  ? contaNaPressa(l)
+                    ? { units: l.quantity, discountCents: Math.min(pressa!.unitCents, l.unitPriceCents) * l.quantity }
+                    : undefined
+                  : bundleOn
+                    ? q.bundle.byLine[l.variantId]
+                    : undefined;
                 return (
-                  <li key={l.variantId} className="flex gap-4 py-4">
-                    <Link href={`/produto/${l.slug}`} onClick={() => setOpen(false)} className="relative aspect-[3/4] w-[84px] shrink-0 bg-white">
+                  <li key={l.variantId} data-peca={l.variantId} className={cn("flex scroll-my-3 gap-4 py-4", faixaPressa && "py-3")}>
+                    <Link href={`/produto/${l.slug}`} onClick={() => setOpen(false)} className={cn("relative aspect-[3/4] shrink-0 bg-white", faixaPressa ? "w-[72px]" : "w-[84px]")}>
                       {l.image && <ProductImage src={l.image} alt={l.title} sizes="84px" />}
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium">{l.title}</p>
+                          <p className={cn("text-sm font-medium", faixaPressa ? "line-clamp-2 leading-snug" : "truncate")}>{faixaPressa ? l.title.split(" — ")[0] : l.title}</p>
                           <p className="text-xs text-neutral-500">{l.variantLabel}</p>
                           <SaleNote slug={l.slug} className="mt-0.5 text-[11px]" />
-                          {off && promo?.bundle && (
+                          {comPressa && foraPeloPreco(l) && <p className="mt-0.5 text-[12px] leading-snug text-neutral-600">{FORA_PELO_PRECO}</p>}
+                          {off && !comPressa && promo?.bundle && (
                             <p className="mt-1 text-[11px] font-semibold text-brand">
                               {promo.bundle.kind === "tiers"
                                 ? `${promo.label}: ${q.bundle.percent}% OFF`
@@ -232,8 +250,9 @@ export function CartDrawer({
               })}
             </ul>
             {picks.length > 0 && (
-              <Suggestions title="Complete o pedido" picks={picks} pricing={pricing} open={open} missing={missing} onNavigate={() => setOpen(false)} className="order-2 border-t py-5" />
+              <Suggestions title={comPressa && pressa!.unitCents >= 500 ? `Leve outra com menos ${reais(pressa!.unitCents)}` : "Complete o pedido"} menosCents={comPressa ? pressa!.unitCents : 0} picks={picks} pricing={pricing} open={open} missing={missing} onNavigate={() => setOpen(false)} className="order-2 border-t py-5" />
             )}
+            {comPressa && <PressaRegra className="order-2 pb-5" />}
             <div className="order-3 hidden border-t pt-1 pb-4 [@media(max-height:820px)]:block">{extras}</div>
           </div>
         )}
@@ -254,6 +273,20 @@ export function CartDrawer({
                 </div>
               </dl>
             )}
+            {faixaPressa && p.hasPix ? (
+              <div className="border border-emerald-300 bg-emerald-50 px-3 py-2 text-emerald-950">
+                <p className="flex items-center justify-between gap-3">
+                  <span className="text-[14px] leading-tight">
+                    Total no Pix <s className="ml-1 whitespace-nowrap text-neutral-600">{formatBRL(subtotal)}</s>
+                  </span>
+                  <strong className="text-[26px] leading-none font-extrabold whitespace-nowrap tabular-nums">{formatBRL(p.pix)}</strong>
+                </p>
+                <p className="mt-1 text-[13px] leading-tight max-[375px]:text-[12px] max-[375px]:tracking-tight">
+                  <strong>Economiza {formatBRL(subtotal - p.pix)}</strong> · {p.installments > 1 ? `ou ${p.installments}x de ${formatBRL(Math.ceil(q.itemsCents / p.installments))} no cartão` : `ou ${formatBRL(q.itemsCents)} no cartão`}
+                </p>
+              </div>
+            ) : (
+            <>
             <div className="flex items-baseline justify-between">
               <span className="text-sm text-neutral-600">{bundleOn ? "Total" : "Subtotal"}</span>
               <span className="text-right">
@@ -262,12 +295,22 @@ export function CartDrawer({
               </span>
             </div>
             {p.hasPix && <PixHighlight pixCents={p.pix} savingsCents={pixSavings} percent={pricing.pixDiscountPercent} className="mt-2" />}
+            </>
+            )}
             <Link
               href="/checkout"
-              onClick={() => setOpen(false)}
-              className="font-wide mt-2.5 flex h-14 items-center justify-center bg-btn text-[15px] font-bold tracking-[0.22em] text-btn-ink uppercase transition hover:opacity-90"
+              onClick={() => {
+                if (comPressa) congelarPressa();
+                setOpen(false);
+              }}
+              className="font-wide mt-2.5 flex h-14 flex-col items-center justify-center bg-btn text-[15px] leading-tight font-bold tracking-[0.22em] text-btn-ink uppercase transition hover:opacity-90"
             >
               Finalizar compra
+              {comPressa && (
+                <span className="mt-0.5 font-sans text-[13px] font-semibold tracking-normal text-[#F4C93B] normal-case">
+                  {pressa!.canFreeze ? "e congelar" : "com"} {reais(q.pressaCents)} de desconto
+                </span>
+              )}
             </Link>
             <div className="[@media(max-height:820px)]:hidden">{extras}</div>
           </div>
@@ -289,6 +332,7 @@ function Suggestions({
   missing,
   onNavigate,
   className,
+  menosCents = 0,
 }: {
   title: string;
   picks: CartSuggestion[];
@@ -298,6 +342,8 @@ function Suggestions({
   missing: number;
   onNavigate: () => void;
   className?: string;
+  /** Desconto com pressa por camiseta: a sugestão já mostra o preço com ele. */
+  menosCents?: number;
 }) {
   const add = useCart((st) => st.add);
   const [aberto, setAberto] = useState<number | null>(null);
@@ -321,6 +367,11 @@ function Suggestions({
       quantity: 1,
       maxQuantity: o.stock,
     });
+    // a peça nova entra à vista: quem adiciona vê o que levou
+    window.setTimeout(() => {
+      const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelector(`[data-peca="${o.variantId}"]`)?.scrollIntoView({ block: "nearest", behavior: calmo ? "auto" : "smooth" });
+    }, 60);
     track("AddToCart", {
       value: o.priceCents,
       contentIds: [s.slug],
@@ -342,7 +393,8 @@ function Suggestions({
       )}
       <ul className="space-y-3">
         {picks.map((s) => {
-          const sp = priceLines(s.priceCents, pricing);
+          const menos = menosCents > 0 && contaNaPressa({ title: s.title, slug: s.slug, unitPriceCents: s.priceCents }) ? Math.min(menosCents, s.priceCents) : 0;
+          const sp = priceLines(s.priceCents - menos, pricing);
           const completesShipping = missing > 0 && s.priceCents >= missing;
           const opcoes = s.options ?? [];
           const escolhendo = aberto === s.id;
@@ -355,9 +407,10 @@ function Suggestions({
                 <Link href={`/produto/${s.slug}`} onClick={onNavigate} className="min-w-0 flex-1">
                   <span className="block text-[13px] leading-snug font-medium">{s.title}</span>
                   <span className="mt-0.5 block text-[13px]">
-                    {s.compareAtCents && s.compareAtCents > s.priceCents && <s className="mr-1.5 text-neutral-500">{formatBRL(s.compareAtCents)}</s>}
+                    {menos > 0 && <s className="mr-1.5 text-neutral-600">{formatBRL(s.priceCents)}</s>}
+                    {menos === 0 && s.compareAtCents && s.compareAtCents > s.priceCents && <s className="mr-1.5 text-neutral-500">{formatBRL(s.compareAtCents)}</s>}
                     <strong>
-                      {formatBRL(sp.hasPix ? sp.pix : s.priceCents)}
+                      {formatBRL(sp.hasPix ? sp.pix : s.priceCents - menos)}
                       {sp.hasPix && " no pix"}
                     </strong>
                   </span>
@@ -371,7 +424,7 @@ function Suggestions({
                       aria-expanded={opcoes.length > 1 ? escolhendo : undefined}
                       aria-label={opcoes.length === 1 ? `Adicionar ${s.title} ao carrinho` : `Escolher o tamanho de ${s.title}`}
                       className={cn(
-                        "flex h-10 w-10 items-center justify-center border text-xl leading-none font-bold transition",
+                        "flex h-11 w-11 items-center justify-center border text-xl leading-none font-bold transition",
                         escolhendo ? "border-black bg-black text-white" : "border-black bg-white hover:bg-black hover:text-white",
                       )}
                     >

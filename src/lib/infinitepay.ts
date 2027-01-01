@@ -145,6 +145,12 @@ export async function createCheckoutLink(
     delete body.address;
     res = await post();
   }
+  // Validade curta (desconto com pressa) recusada: melhor um link que vale mais tempo do que ninguém conseguir pagar.
+  if (!res.ok && res.status >= 400 && res.status < 500 && input.validHours && body.options) {
+    console.warn(`[infinitepay] validade de ${input.validHours} h recusada (HTTP ${res.status}); usando ${LINK_VALID_HOURS} h:`, (await res.text()).slice(0, 200));
+    (body.options as Record<string, unknown>).valid_until = new Date(Date.now() + LINK_VALID_HOURS * 3600_000).toISOString();
+    res = await post();
+  }
   const text = await res.text();
   let json: Record<string, unknown> | null = null;
   try {

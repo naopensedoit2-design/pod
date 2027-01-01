@@ -12,7 +12,9 @@ import { judgePaid, PIX_VALID_HOURS, type MpPix } from "@/lib/mercadopago-order"
 import { pixPercentOf } from "@/lib/payment-link";
 import { closeOpenPix, OPEN_CHARGE } from "@/lib/pix-close";
 import { qrPath } from "@/lib/pix-qr";
-import { chargeIsLive, pixState, type PixView } from "@/lib/pix-view";
+import { chargeIsLive, MIN_LEFT_MS, pixState, type PixView } from "@/lib/pix-view";
+import { PRESSA, pressaNoPedido } from "@/lib/pressa";
+import { vencerPressa } from "@/lib/pressa-server";
 import { getSettingsFresh } from "@/lib/settings";
 
 /**
@@ -69,6 +71,7 @@ async function waitForOther(id: number): Promise<PixCharge | null> {
  */
 export async function ensurePixCharge(orderId: number, baseUrl: string): Promise<EnsurePixResult> {
   try {
+    await vencerPressa(orderId, 0); // desconto com pressa fora do prazo: o código novo já sai pelo preço normal
     const order = await db.query.orders.findFirst({ where: eq(orders.id, orderId) });
     if (!order) return { ok: false, code: "not_found", error: "Pedido não encontrado." };
     if (isPaid(order)) return { ok: false, code: "paid", error: "Este pedido já foi pago." };
@@ -76,8 +79,12 @@ export async function ensurePixCharge(orderId: number, baseUrl: string): Promise
     const settings = await getSettingsFresh();
     if (order.paymentProvider === "teste" || !isPixInStore(settings)) return { ok: false, code: "not_configured", error: "O Pix da loja ainda não está disponível." };
 
+    // Com o desconto com pressa, o código vale só o prazo dele, e enquanto vale é o mesmo: pedir de novo não ganha mais tempo.
+    const comPressa = pressaNoPedido(order);
+    const validHours = comPressa ? PRESSA.payMs / 3600_000 : PIX_VALID_HOURS;
+    const minLeft = comPressa ? 0 : MIN_LEFT_MS;
     const last = await lastPixCharge(order.id);
-    if (last?.mpOrderId && OPEN_CHARGE.includes(last.status) && !chargeIsLive(last, Date.now())) {
+    if (last?.mpOrderId && OPEN_CHARGE.includes(last.status) && !chargeIsLive(last, Date.now(), minLeft)) {
       const r = await syncPixCharge(last.id, baseUrl).catch(() => null); // sem resposta agora: o código novo segue, e o antigo é conferido depois
       if (r?.paidNow) await processPaidOrder(order.id, baseUrl);
       if (r?.orderPaid) return { ok: false, code: "paid", error: "Este pedido já foi pago." };
@@ -88,7 +95,7 @@ export async function ensurePixCharge(orderId: number, baseUrl: string): Promise
       const [o] = await tx.select({ status: orders.status, paymentStatus: orders.paymentStatus }).from(orders).where(eq(orders.id, order.id)).for("update");
       if (!o || isPaid(o) || isClosed(o)) return null;
       const [c] = await tx.select().from(pixCharges).where(eq(pixCharges.orderId, order.id)).orderBy(desc(pixCharges.id)).limit(1);
-      if (c && chargeIsLive(c, Date.now())) return { charge: c, mine: false };
+      if (c && chargeIsLive(c, Date.now(), minLeft)) return { charge: c, mine: false };
       const [created] = await tx.insert(pixCharges).values({ orderId: order.id, key: randomUUID(), amountCents }).returning();
       return { charge: created, mine: true };
     });
@@ -98,7 +105,7 @@ export async function ensurePixCharge(orderId: number, baseUrl: string): Promise
       return c && c.status !== "failed" && c.status !== "creating" ? { ok: true, charge: c, created: false } : { ok: false, code: "failed", error: FAILED, reason: "a outra tentativa não terminou" };
     }
 
-    const input = { orderNumber: order.number, amountCents, email: order.email, description: `Pedido #${order.number} · ${settings.brand.name}` };
+    const input = { orderNumber: order.number, amountCents, email: order.email, description: `Pedido #${order.number} · ${settings.brand.name}`, validHours };
     let mp: MpPix;
     try {
       mp = await createPixOrder(input, claim.charge.key).catch((err) => {
@@ -120,7 +127,7 @@ export async function ensurePixCharge(orderId: number, baseUrl: string): Promise
       return { ok: false, code: "failed", error: FAILED, reason };
     }
 
-    const expiresAt = mp.expiresAt ?? new Date(Date.now() + PIX_VALID_HOURS * 3600_000);
+    const expiresAt = mp.expiresAt ?? new Date(Date.now() + validHours * 3600_000);
     const [charge] = await db
       .update(pixCharges)
       .set({ mpOrderId: mp.id.toUpperCase(), mpPaymentId: mp.paymentId, code: mp.code, status: "pending", expiresAt, updatedAt: new Date() })
@@ -204,7 +211,7 @@ async function applyPix(c: PixCharge, mp: MpPix, baseUrl: string): Promise<SyncP
       return result(await markCharge());
     }
     // O pedido primeiro, a cobrança depois: se algo cair no meio, a próxima conferência termina o serviço.
-    const first = await markOrderPaid(order.id, { ...info, source: "Pix na loja (Mercado Pago)" });
+    const first = await markOrderPaid(order.id, { ...info, source: "Pix na loja (Mercado Pago)" }, { precoDaPressa: order.pressaExpiredAt != null && c.createdAt < order.pressaExpiredAt });
     if (!first) await alreadyPaid(order.id, info, baseUrl);
     return result(await markCharge(), true, first);
   }

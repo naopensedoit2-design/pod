@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test:promo": "tsx scripts/promo-test.ts",
+    "test:pressa": "tsx scripts/pressa-test.ts",
     "test:lancamentos": "tsx scripts/lancamentos-test.ts",
     "test:envio": "tsx scripts/envio-test.ts",
     "test:meta": "tsx --conditions react-server scripts/meta-capi-test.ts",

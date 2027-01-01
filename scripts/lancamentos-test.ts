@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { PRESSA } from "../src/lib/pressa";
 import { blueArrives, dueLaunches, E01_300G, E08, E03_300G, launchDay, LAUNCHES, launchSlides, LINHA_300G_SLUGS, LUCKY_300G, NEW_LUXURY, nextLaunchAt, OUT_OF_CATALOG, PACE_300G } from "../src/lib/lancamentos";
 import { pixPrice } from "../src/lib/format";
 import { PROGRESSIVO_END, promoAt, PROMO_PHASES, textFitsPromo } from "../src/lib/promo";
@@ -39,8 +40,12 @@ const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
 const NO_DIA = ["new-luxury", "pace-300g", "lucky-300g", "linha-300g", "e08"];
 check("nada entra antes de 29/12", () => assert.deepEqual(ids(br("2026-12-28T23:59:59")), []));
 check("29/12: as 4 camisetas e o banner da linha", () => assert.deepEqual(ids(br("2026-12-29T00:00:00")), NO_DIA));
-check("04/01 23:59:59: os preços ainda não mudam", () => assert.deepEqual(ids(br("2027-01-04T23:59:59")), NO_DIA));
-check("05/01 00:00: mudam os preços da E01 e da E03", () => assert.deepEqual(ids(br("2027-01-05T00:00:00")), [...NO_DIA, "precos-300g"]));
+check("01/01 23:59:59: nenhum preço muda ainda", () => assert.deepEqual(ids(br("2027-01-01T23:59:59")), NO_DIA));
+check("02/01 00:00: muda só o da E01, no mesmo instante em que o desconto com pressa começa", () => {
+  assert.deepEqual(ids(br("2027-01-02T00:00:00")), [...NO_DIA, "preco-e01-300g"]);
+  assert.equal(PRESSA.startsAt, br("2027-01-02T00:00:00"));
+});
+check("05/01 00:00: muda o da E03", () => assert.deepEqual(ids(br("2027-01-05T00:00:00")), [...NO_DIA, "preco-e01-300g", "precos-300g"]));
 check("datas em ordem e à meia-noite de Brasília", () => {
   const at = LAUNCHES.map((l) => l.at);
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
@@ -48,7 +53,8 @@ check("datas em ordem e à meia-noite de Brasília", () => {
 });
 check("próxima data", () => {
   assert.equal(launchDay(LAUNCHES.at(-1)!.at), "terça, 5 de janeiro");
-  assert.equal(nextLaunchAt(br("2026-12-29T10:00:00")), br("2027-01-05T00:00:00"));
+  assert.equal(nextLaunchAt(br("2026-12-29T10:00:00")), br("2027-01-02T00:00:00"));
+  assert.equal(nextLaunchAt(br("2027-01-02T10:00:00")), br("2027-01-05T00:00:00"));
   assert.equal(nextLaunchAt(br("2027-01-05T00:00:00")), null);
 });
 
@@ -90,7 +96,7 @@ check("preços aprovados: 219,90 na linha, 139,90 na E08", () => {
     { slug: E01_300G, fromCents: 14990, toCents: 21990 },
     { slug: E03_300G, fromCents: 19990, toCents: 21990 },
   ]);
-  assert.equal(LAUNCHES.find((l) => l.prices)?.at, br("2027-01-05T00:00:00"));
+  assert.deepEqual(LAUNCHES.filter((l) => l.prices).map((l) => l.at), [br("2027-01-02T00:00:00"), br("2027-01-05T00:00:00")]);
 });
 check("R$ 219,90 com as regras do painel: 197,91 no Pix e 6x de R$ 36,65 sem juros", () => {
   const l = priceLines(21990, painel);

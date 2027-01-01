@@ -34,12 +34,12 @@ export const NO_CODE_MS = 90_000;
 export const MIN_LEFT_MS = 10 * 60_000;
 
 /** O código que existe ainda serve para mostrar a quem vai pagar agora? */
-export function chargeIsLive(c: Charge, now: number): boolean {
+export function chargeIsLive(c: Charge, now: number, minLeftMs = MIN_LEFT_MS): boolean {
   const age = now - c.createdAt.getTime();
   if (c.status === "creating") return age < CREATING_MS;
   if (c.status !== "pending") return false;
   if (!c.code) return age < NO_CODE_MS;
-  return !c.expiresAt || c.expiresAt.getTime() - now > MIN_LEFT_MS;
+  return !c.expiresAt || c.expiresAt.getTime() - now > minLeftMs;
 }
 
 export function pixState(c: Charge | null, order: { paid: boolean; closed: boolean }, now: number): PixState {

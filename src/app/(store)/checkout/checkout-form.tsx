@@ -20,6 +20,9 @@ import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
 import { checkCouponAction, createOrderAction, startPaymentAction, type CheckoutResult, type StartPaymentResult } from "../actions";
 import { RecessNote } from "@/components/store/recess-note";
 import { SaleNote } from "@/components/store/sale-note";
+import { PressaNoCheckout } from "@/components/store/pressa-avisos";
+import { acertarPressa, congelarPressa, firmarPressa, usePressa, usePressaAberta } from "@/components/store/pressa-client";
+import { contaNaPressa, PRESSA } from "@/lib/pressa";
 
 type Form = {
   email: string;
@@ -399,7 +402,9 @@ export function CheckoutForm({
   const subtotal = cartSubtotal(lines);
   // Mesmo cálculo do servidor: regra da fase, Leve 2 ou progressivo (cupom não acumula, vale o maior desconto), e Pix
   // só sobre os produtos.
-  const q = quoteCart({ lines: promoLines(lines), promo, coupon, pixPercent: pricing.pixDiscountPercent });
+  const pressa = usePressa();
+  const pressaAberta = usePressaAberta();
+  const q = quoteCart({ lines: promoLines(lines), promo, coupon, pixPercent: pricing.pixDiscountPercent, pressaUnitCents: pressa?.unitCents });
   const shipping = q.freeShippingCoupon ? 0 : (quote?.priceCents ?? 0);
   const total = Math.max(0, q.itemsCents + shipping);
   const pixTotal = q.pixItemsCents + shipping;
@@ -409,6 +414,15 @@ export function CheckoutForm({
   const freeShipping =
     Boolean(coupon?.freeShipping) || (pricing.freeShippingThresholdCents > 0 && subtotal >= pricing.freeShippingThresholdCents) || (quote != null && shipping === 0);
   const itemCount = lines.reduce((n, l) => n + l.quantity, 0);
+  // Desconto com pressa: aqui ele já está congelado (o toque em "Finalizar compra"). Quem chega direto, por um link de e-mail,
+  // congela ao abrir a página; para os outros, é só a conferência com o servidor.
+  const temCamiseta = lines.some(contaNaPressa);
+  const congelou = useRef(false);
+  useEffect(() => {
+    if (!hydrated || !temCamiseta || congelou.current || (!pressaAberta && !pressa?.unitCents)) return;
+    congelou.current = true;
+    congelarPressa();
+  }, [hydrated, temCamiseta, pressaAberta, pressa]);
   /** Botão principal da etapa aberta ("Continuar" ou "Ir para o pagamento"): com ele na tela, a barra fixa some. */
   const mainButtonRef = useRef<HTMLButtonElement>(null);
   const [mainButtonVisible, setMainButtonVisible] = useState(false);
@@ -815,7 +829,8 @@ export function CheckoutForm({
     });
     let res: CheckoutResult;
     try {
-      res = await createOrderAction({ ...order, utm: readUtm(), payment: pixInStore ? method : undefined });
+      const pressaChave = await firmarPressa();
+      res = await createOrderAction({ ...order, pressaChave, utm: readUtm(), payment: pixInStore ? method : undefined });
     } catch (err) {
       answered();
       if (stale()) return;
@@ -843,6 +858,7 @@ export function CheckoutForm({
       // a promoção virou ou um preço mudou: acerta o relógio e os preços; o resumo se recalcula sozinho
       setServerNow(res.refresh.serverNow);
       useCart.getState().reprice(res.refresh.prices);
+      acertarPressa(res.refresh.pressa, res.refresh.pressaNow, res.pressaUsada);
       if (cepDigits.length === 8) void fetchQuote(cepDigits);
     }
     // Erro de campo: abre a etapa do campo e leva a tela até ele (o aviso fica embaixo do próprio campo).
@@ -858,7 +874,7 @@ export function CheckoutForm({
       setCouponError(fieldErrors.couponCode);
     }
     // Erro geral: o aviso aparece em cima do botão, onde a pessoa está olhando, com "Tentar de novo" quando adianta.
-    if (res.refresh) showFailure("changed", FAILURE_TEXT.changed, true);
+    if (res.refresh) showFailure("changed", res.pressaUsada ? res.error : FAILURE_TEXT.changed, true);
     else if (res.kind === "link") showFailure("link", FAILURE_TEXT.link, true);
     else showFailure("other", res.error, false);
   }
@@ -991,6 +1007,7 @@ export function CheckoutForm({
       noValidate
     >
       <div className="space-y-4">
+        {hydrated && pressa && <PressaNoCheckout v={pressa} cents={q.pressaCents} className="-mx-4 -mt-5 lg:mx-0 lg:mt-0" />}
         <h1 className="font-wide text-lg font-extrabold tracking-[0.1em] uppercase lg:text-2xl">Finalizar compra</h1>
 
         {/* Resumo do pedido no celular: fechado, com o valor no Pix; abre para ver as peças e o desconto progressivo. */}
@@ -1022,6 +1039,12 @@ export function CheckoutForm({
                   <span>{formatBRL(l.unitPriceCents * l.quantity)}</span>
                 </li>
               ))}
+              {q.pressaCents > 0 && (
+                <li className="flex justify-between gap-3 py-2.5 text-[15px] font-semibold text-brand">
+                  <span>{PRESSA.label}</span>
+                  <span className="whitespace-nowrap">− {formatBRL(q.pressaCents)}</span>
+                </li>
+              )}
             </ul>
             {promo?.bundle && (
               <div className="border-t px-4 py-3">
@@ -1307,7 +1330,7 @@ export function CheckoutForm({
                         <div className="mt-3">
                           <div className="flex items-center justify-between border border-emerald-300 bg-emerald-50 px-3 py-2 text-[15px]">
                             <span>
-                              Cupom <strong>{coupon.code}</strong> aplicado
+                              Cupom <strong>{coupon.code}</strong> {q.couponDropped ? "guardado" : "aplicado"}
                             </span>
                             <button type="button" onClick={() => setCoupon(null)} className="h-11 px-1 text-[15px] underline">
                               Remover
@@ -1318,7 +1341,10 @@ export function CheckoutForm({
                               O cupom {coupon.code} vale para até 2 camisetas. Com 3 ou mais você já tem a faixa da promoção e a ecobag.
                             </p>
                           )}
-                          {promo && q.couponDropped && (
+                          {q.pressaCents > 0 && q.couponDropped && (
+                            <p className="mt-1.5 text-[14px] text-neutral-600">O cupom não soma com o {PRESSA.label}: vale o maior, e o seu já é ele.</p>
+                          )}
+                          {promo && q.pressaCents === 0 && q.couponDropped && (
                             <p className="mt-1.5 text-[14px] text-neutral-600">
                               Você já tem o {promo.label}. O cupom não soma: vale o maior desconto ({promo.label}).
                             </p>
@@ -1447,6 +1473,12 @@ export function CheckoutForm({
                 <dd>− {formatBRL(q.bundleCents)}</dd>
               </div>
             )}
+            {q.pressaCents > 0 && (
+              <div className="flex justify-between font-semibold text-brand">
+                <dt>{PRESSA.label}</dt>
+                <dd>− {formatBRL(q.pressaCents)}</dd>
+              </div>
+            )}
             {q.couponCents > 0 && q.coupon && (
               <div className="flex justify-between text-green-700">
                 <dt>Cupom {q.coupon.code}</dt>
@@ -1463,7 +1495,7 @@ export function CheckoutForm({
             </div>
             <p className="text-right text-xs text-neutral-500">{p.installmentLabel}</p>
           </dl>
-          {p.hasPix && <PixHighlight pixCents={pixTotal} savingsCents={Math.max(0, total - pixTotal)} percent={pricing.pixDiscountPercent} className="mt-4" />}
+          {p.hasPix && <PixHighlight pixCents={pixTotal} savingsCents={Math.max(0, total + q.pressaCents - pixTotal)} percent={pricing.pixDiscountPercent} className="mt-4" />}
           {quote?.days && cepDigits.length === 8 && <p className="mt-3 text-center text-[13px] font-semibold">Chega em até {daysText(quote.days)}</p>}
         </div>
       </aside>

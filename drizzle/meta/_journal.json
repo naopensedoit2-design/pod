@@ -127,6 +127,13 @@
       "when": 1798739042898,
       "tag": "0017_robust_prima",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798802984573,
+      "tag": "0018_ordinary_lucky_pierre",
+      "breakpoints": true
     }
   ]
 }

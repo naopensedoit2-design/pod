@@ -7,8 +7,9 @@
  * - quem aplica é src/lib/programacao.ts, uma vez só por lançamento, chamado pelo cron da meia-noite e "de carona" nas visitas;
  * - o banner entra quando a peça está à venda, logo depois do slide da promoção e antes dos banners do painel.
  *
- * Antecipados pelo dono em 29/12/2026: as camisetas e os banners entram todos nesse dia. Os preços da E01 e da E03 seguem
- * para 05/01, como aprovado em 26/12.
+ * Antecipados pelo dono em 29/12/2026: as camisetas e os banners entram todos nesse dia. O preço da E03 segue para 05/01, como
+ * aprovado em 26/12; o da E01 foi antecipado em 01/01/2027 ("podemos reajustar o valor da E01 300g") para o dia em que o
+ * desconto com pressa começa (src/lib/pressa.ts).
  */
 import type { PromoSlide } from "./promo";
 
@@ -117,14 +118,8 @@ export const LAUNCHES: readonly Launch[] = [
     }),
   },
   { id: "e08", at: LANCAMENTO, slug: E08 },
-  {
-    id: "precos-300g",
-    at: brasilia("2027-01-05"),
-    prices: [
-      { slug: E01_300G, fromCents: 14990, toCents: PRECO_300G },
-      { slug: E03_300G, fromCents: 19990, toCents: PRECO_300G },
-    ],
-  },
+  { id: "preco-e01-300g", at: brasilia("2027-01-02"), prices: [{ slug: E01_300G, fromCents: 14990, toCents: PRECO_300G }] },
+  { id: "precos-300g", at: brasilia("2027-01-05"), prices: [{ slug: E03_300G, fromCents: 19990, toCents: PRECO_300G }] },
 ];
 
 /** Peças da página 300G, na ordem em que aparecem (só as que já estão à venda): a mais nova primeiro. */

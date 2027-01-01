@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { HoraDoAparelho } from "@/components/store/hora-do-aparelho";
+import { Picole } from "@/components/store/picole";
 import { copyText } from "@/lib/copy-text";
 import { cn } from "@/lib/format";
 import type { PixView } from "@/lib/pix-view";
@@ -67,6 +69,8 @@ export function PixPanel({
   validUntil,
   card,
   whatsappHref,
+  pressa,
+  derreteu,
 }: {
   token: string;
   pix: Pick<PixView, "state" | "code" | "qr">;
@@ -79,6 +83,10 @@ export function PixPanel({
   /** Valor no cartão. */
   card: string;
   whatsappHref: string | null;
+  /** Desconto com pressa no pedido: "R$ 18" e até quando (ms). */
+  pressa?: { valor: string; ate: number } | null;
+  /** "R$ 18" que já derreteram: o valor desta tela é maior que o do e-mail, e a pessoa precisa saber por quê. */
+  derreteu?: string | null;
 }) {
   const { code, qr, state } = pix;
   const [copy, setCopy] = useState<"idle" | "copied" | "blocked">("idle");
@@ -92,6 +100,16 @@ export function PixPanel({
   return (
     <section aria-label="Pagamento com Pix" className="mt-5 md:grid md:grid-cols-[1fr_240px] md:items-start md:gap-10">
       <div className="max-w-md">
+        {pressa && (
+          <div className="mb-2 flex items-center gap-3 bg-[#d9f0ff] py-1.5 pr-4 pl-3 text-black">
+            <Picole p={0.7} gelo className="h-[74px] w-[52px] shrink-0" />
+            <p className="text-[14px] leading-snug">
+              <strong className="font-display block text-[19px] leading-tight font-black tracking-tight">Congelou! {pressa.valor} garantidos.</strong>
+              Pague até <HoraDoAparelho t={pressa.ate} />. Depois, o preço volta ao normal.
+            </p>
+          </div>
+        )}
+        {derreteu && <p className="mb-2 text-[14px] leading-snug text-neutral-700">O desconto de {derreteu} derreteu, e o pedido segue pelo preço normal.</p>}
         <p className="flex items-baseline justify-between gap-3 border-2 border-emerald-600 bg-emerald-50 px-4 py-2.5 text-emerald-950">
           <span className="text-[15px] font-semibold">
             Total no Pix

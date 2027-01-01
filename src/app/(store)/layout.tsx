@@ -6,15 +6,16 @@ import { CartDrawer, type CartSuggestion } from "@/components/store/cart-drawer"
 import { ClubPopup } from "@/components/store/club-popup";
 import { HelpButton } from "@/components/store/help-button";
 import { PromoProvider } from "@/components/store/promo-client";
+import { PressaProvider } from "@/components/store/pressa-client";
 import { TrackingScripts } from "@/components/store/tracking";
 import { MetaPixelInline } from "@/components/store/meta-pixel-inline";
 import { getCategories, getFooterPages, getGiftOptions, getQuickAddOptions, listProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { getPricing } from "@/lib/pricing-server";
-import { getServerPromoId, promoSimulatedNow } from "@/lib/promo-server";
+import { getServerPressa, getServerPromoId, promoSimulatedNow } from "@/lib/promo-server";
 
 export default async function StoreLayout({ children }: LayoutProps<"/">) {
-  const [settings, pages, categories, topSellers, promoId] = await Promise.all([
+  const [settings, pages, categories, topSellers, promoId, pressaAberta] = await Promise.all([
     getSettings(),
     getFooterPages(),
     getCategories(),
@@ -22,6 +23,8 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
     listProducts({ sort: "mais-vendidos", limit: 8 }),
     // Promoção do HTML gerado no servidor; o navegador confere pela hora atual e troca sozinho na virada.
     getServerPromoId(),
+    // Desconto com pressa (src/lib/pressa.ts): começa e termina sozinho.
+    getServerPressa(),
   ]);
   const pricing = getPricing(settings);
   const picks = topSellers.filter((p) => p.image && !p.soldOut).slice(0, 6);
@@ -39,6 +42,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
   }));
   return (
     <PromoProvider initial={promoId} simulatedNow={promoSimulatedNow()}>
+      <PressaProvider aberta={pressaAberta}>
       <MetaPixelInline pixelId={settings.tracking.metaPixelId} />
       <StoreHeader settings={settings} />
       <main className="min-h-[50vh]">{children}</main>
@@ -52,6 +56,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
       )}
       <HelpButton whatsapp={settings.company.whatsapp} storeName={settings.brand.name} />
       <TrackingScripts {...settings.tracking} />
+      </PressaProvider>
     </PromoProvider>
   );
 }

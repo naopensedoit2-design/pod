@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { LINHA_300G_START } from "./lancamentos";
+import { pressaAberta, pressaProximaVirada } from "./pressa";
 import { nextPromoChange, promoAt, type PromoId } from "./promo";
 
 /**
@@ -38,6 +39,15 @@ export async function getServerPromoId(): Promise<PromoId | null> {
   const now = promoNowServer();
   cacheUntil(nextPromoChange(now), now);
   return promoAt(now)?.id ?? null;
+}
+
+/** O desconto com pressa aceita gente nova agora? (src/lib/pressa.ts; mesma tag da virada das promoções) */
+export async function getServerPressa(): Promise<boolean> {
+  "use cache";
+  cacheTag("promo");
+  const now = promoNowServer();
+  cacheUntil(pressaProximaVirada(now), now);
+  return pressaAberta(now);
 }
 
 /** A página da linha 300G já tem link na loja? (de src/lib/lancamentos.ts; mesma tag da virada das promoções) */

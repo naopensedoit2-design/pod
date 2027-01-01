@@ -9,6 +9,7 @@ import { requireAdmin } from "@/lib/auth";
 import { formatBRL, formatDateTime, ORDER_STATUS_LABEL } from "@/lib/format";
 import { getSettingsFresh } from "@/lib/settings";
 import { AnunciosAgora, AnunciosCarregando } from "./anuncios-agora";
+import { PressaAgora } from "./pressa-agora";
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
@@ -50,6 +51,9 @@ export default async function DashboardPage() {
           <AnunciosAgora />
         </Suspense>
       </div>
+      <Suspense fallback={null}>
+        <PressaAgora />
+      </Suspense>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card title="Vendas dos últimos 14 dias">

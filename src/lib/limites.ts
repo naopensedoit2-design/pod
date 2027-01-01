@@ -18,6 +18,7 @@ export const LIMITES = {
   pedidoEmail: { max: 6, minutos: 60 },
   pagar: { max: 30, minutos: 15 },
   cupom: { max: 30, minutos: 10 },
+  pressa: { max: 120, minutos: 60 },
   rastreio: { max: 12, minutos: 15 },
   clube: { max: 8, minutos: 60 },
   lead: { max: 30, minutos: 60 },

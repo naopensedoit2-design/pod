@@ -18,6 +18,7 @@ import { GIFT, isShirt } from "@/lib/promo";
 import { isSaleSlug } from "@/lib/sale";
 import { SaleNote } from "@/components/store/sale-note";
 import { RecessNote } from "@/components/store/recess-note";
+import { PressaNoProduto, PressaRegra } from "@/components/store/pressa-avisos";
 
 const SIZE_ERROR = "Selecione um tamanho.";
 
@@ -288,6 +289,7 @@ export function ProductView({ product, colors, initialColor = null, sizes, prici
           )}
 
           <div ref={buyRef}>
+            {!soldOut && <PressaNoProduto title={product.title} slug={product.slug} priceCents={price} pixPercent={p.hasPix ? pricing.pixDiscountPercent : 0} className="mb-2.5" />}
             <button
               type="button"
               onClick={buy}
@@ -296,6 +298,7 @@ export function ProductView({ product, colors, initialColor = null, sizes, prici
             >
               {soldOut ? "Esgotado" : "Comprar"}
             </button>
+            {!soldOut && <PressaRegra peca={{ title: product.title, slug: product.slug, unitPriceCents: price }} className="mt-2" />}
             {error && !needSize && (
               <p className="mt-2 text-sm font-medium text-red-600" role="alert">
                 {error}
@@ -348,6 +351,7 @@ export function ProductView({ product, colors, initialColor = null, sizes, prici
           stickyOn ? "translate-y-0" : "invisible translate-y-full",
         )}
       >
+        {!soldOut && <PressaNoProduto curta title={product.title} slug={product.slug} priceCents={price} pixPercent={p.hasPix ? pricing.pixDiscountPercent : 0} className="-mx-4 -mt-3 mb-2.5" />}
         <div className="mx-auto flex max-w-[640px] items-center gap-3">
           <div className="min-w-0 flex-1 leading-tight">
             <p className="text-[17px] font-bold">

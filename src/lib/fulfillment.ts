@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, ne, sql } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
 import { db } from "@/db";
-import { coupons, orderEvents, orderItems, orders, productEvents, products, variants, type Order } from "@/db/schema";
+import { coupons, orderEvents, orderItems, orders, pressa, productEvents, products, variants, type Order } from "@/db/schema";
 import { getSettingsFresh } from "./settings";
 import { adminNotifyEmail, sendEmail } from "./email";
 import * as tpl from "./email-templates";
@@ -17,6 +17,7 @@ import { sendPurchaseToMeta } from "./meta-capi";
 import { closeOpenPix } from "./pix-close";
 import { joinClubFromOrder } from "./clube";
 import { cobreOPedido } from "./pagamento-valor";
+import { totalAceito } from "./pressa";
 
 /** Prefixo da referência externa enviada à YouDraw (ex.: LENTO-1001). */
 const REF_PREFIX = (process.env.ORDER_REF_PREFIX ?? "LENTO").toUpperCase();
@@ -81,7 +82,8 @@ export type PaymentInfo = {
 };
 
 /** Marca o pedido como pago (idempotente). Retorna true só na primeira vez. */
-export async function markOrderPaid(orderId: number, info: PaymentInfo): Promise<boolean> {
+/** `precoDaPressa`: pagou o valor com o desconto com pressa, num pedido que já tinha voltado ao preço normal (src/lib/pressa.ts). */
+export async function markOrderPaid(orderId: number, info: PaymentInfo, opts: { precoDaPressa?: boolean } = {}): Promise<boolean> {
   const now = new Date();
   const updated = await db
     .update(orders)
@@ -102,6 +104,9 @@ export async function markOrderPaid(orderId: number, info: PaymentInfo): Promise
     .where(and(eq(orders.id, orderId), ne(orders.paymentStatus, "paid")))
     .returning({ id: orders.id, couponCode: orders.couponCode, utm: orders.utm, provider: orders.paymentProvider });
   if (updated.length === 0) return false;
+  if (opts.precoDaPressa) await (await import("./pressa-server")).devolverPressa(orderId);
+  // Comprou com o desconto com pressa: ele vale uma vez por pessoa.
+  await db.update(pressa).set({ closedAt: now }).where(eq(pressa.orderId, orderId)).catch((err) => console.error("[pressa] linha não fechada:", err instanceof Error ? err.name : "erro"));
 
   if (updated[0].couponCode) {
     await db
@@ -193,7 +198,9 @@ export async function confirmInfinitePayPayment(input: {
   }
   const result = await check();
   if (!result.success || !result.paid) return { ok: false, first: false, orderId: order.id, reason: "pagamento não confirmado" };
-  if (!cobreOPedido(result, order.totalCents)) {
+  // Desconto com pressa: quem abriu o pagamento no prazo paga o valor que viu, mesmo que o aviso chegue depois.
+  const precoDaPressa = !cobreOPedido(result, order.totalCents) && cobreOPedido(result, totalAceito(order)) && order.pressaExpiredAt != null;
+  if (!precoDaPressa && !cobreOPedido(result, order.totalCents)) {
     const recebido = result.amount ?? result.paid_amount;
     const msg = `Entrou um pagamento pela InfinitePay ${recebido ? `de ${formatBRL(recebido)}` : "sem valor informado"}, e o pedido é de ${formatBRL(order.totalCents)}. O pedido NÃO foi aprovado nem enviado. Confira no app da InfinitePay.`;
     if (await addEventOnce(order.id, "pagamento_valor", msg)) await notifyAdmin(order.id, input.baseUrl, "Pagamento com valor diferente", msg);
@@ -209,12 +216,13 @@ export async function confirmInfinitePayPayment(input: {
     receiptUrl: input.receiptUrl ?? null,
     provider: "infinitepay",
     source: "InfinitePay",
-  });
-  if (first && result.amount && Math.abs(result.amount - order.totalCents) > 1) {
+  }, { precoDaPressa });
+  const combinado = precoDaPressa ? totalAceito(order) : order.totalCents;
+  if (first && result.amount && Math.abs(result.amount - combinado) > 1) {
     await addEvent(
       order.id,
       "warning",
-      `Atenção: valor do link (${formatBRL(result.amount)}) diferente do total do pedido (${formatBRL(order.totalCents)}). Confira antes de produzir.`,
+      `Atenção: valor do link (${formatBRL(result.amount)}) diferente do total do pedido (${formatBRL(combinado)}). Confira antes de produzir.`,
     );
   }
   return { ok: true, first, orderId: order.id };

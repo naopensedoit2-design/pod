@@ -81,6 +81,27 @@ body {
 }
 
 /* Faixa da Black: algarismo desliza ao trocar, ponto "ao vivo", brilho lento no nome. */
+@keyframes pressa-cai {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(3px);
+  }
+}
+
+/* Desconto com pressa: cada real que cai troca o número com um empurrão. */
+.animate-pressa-cai {
+  animation: pressa-cai 0.45s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pressa-cai {
+    animation: none;
+  }
+}
+
 @keyframes black-tick {
   from {
     transform: translateY(-70%);

@@ -1,3 +1,4 @@
+import { horaNoEmail, PRESSA, pressaNoPedido, reaisCurto } from "./pressa";
 import { caminhoDoPacote, nomeDasPecas, SITUACAO_LABEL, situacaoDoPacote, type Pacote, type PecaDoPacote } from "./envio";
 import "server-only";
 import { canonicalTrackingUrl, isJtTracking } from "@/lib/tracking-url";
@@ -33,7 +34,7 @@ function layout(settings: StoreSettings, baseUrl: string, title: string, body: s
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:4px;overflow:hidden">
 <tr><td style="background:${t.primary};height:6px"></td></tr>
-<tr><td align="center" style="padding:28px 24px 8px"><a href="${baseUrl}"><img src="${logo}" alt="${esc(settings.brand.name)}" width="160" style="display:block;border:0;max-width:160px"></a></td></tr>
+<tr><td align="center" style="padding:28px 24px 8px"><a href="${baseUrl}" style="color:${t.primary};text-decoration:none"><img src="${logo}" alt="${esc(settings.brand.name)}" width="160" style="display:block;border:0;max-width:160px;color:${t.primary};font-size:30px;font-weight:bold;letter-spacing:.06em;line-height:1.3;text-align:center;text-decoration:none"></a></td></tr>
 ${hero ? `<tr><td style="padding:14px 0 12px">${hero}</td></tr>
 ` : ""}<tr><td style="padding:8px 32px 32px;font-size:15px;line-height:1.55">${body}</td></tr>
 <tr><td style="background:#111;color:#bbb;font-size:12px;line-height:1.5;padding:20px 32px;text-align:center">
@@ -210,6 +211,11 @@ export function orderPendingPaymentEmail(settings: StoreSettings, baseUrl: strin
         parcela ? `<p style="margin:2px 0 0;color:#555;font-size:13px">${esc(parcela)}</p>` : ""
       }`;
 
+  const pressa =
+    pressaNoPedido(order) && order.pressaUntil
+      ? `<p style="margin:8px 0 0;padding:10px 14px;background:#d9f0ff;font-size:14px;color:#111"><strong>${reaisCurto(order.pressaCents)} de desconto congelados até ${horaNoEmail(order.pressaUntil, order.state)}.</strong> Depois, o pedido continua aqui, pelo preço normal.</p>`
+      : "";
+
   const garantias = [freteGratis ? "Frete grátis para todo o Brasil" : null, prazo ? `Chega em ${prazo}` : null, "Troca de tamanho grátis em até 30 dias"].filter(
     (g): g is string => Boolean(g),
   );
@@ -221,9 +227,11 @@ export function orderPendingPaymentEmail(settings: StoreSettings, baseUrl: strin
 <h1 style="font-size:22px;margin:8px 0 12px">Falta só o pagamento${nome ? `, ${esc(nome)}` : ""}</h1>
 <p>Recebemos o seu pedido <strong>#${order.number}</strong>. Assim que o pagamento for confirmado, a gente já começa a preparar a sua peça.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0 0">${itemRows(items)}
+${pressa ? summaryLine(PRESSA.label, `<span style="white-space:nowrap">− ${formatBRL(order.pressaCents)}</span>`) : ""}
 ${order.shippingCents ? summaryLine("Frete", formatBRL(order.shippingCents)) : summaryLine("Frete", "Grátis")}
 </table>
 ${totais}
+${pressa}
 ${button(payUrl, "Finalizar pagamento", settings.theme.button)}
 ${lista}
 ${recessLine(order, "4px 0 0")}

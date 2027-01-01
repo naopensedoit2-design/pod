@@ -27,6 +27,15 @@ Fila priorizada, base, portões e experimentos em `CRESCIMENTO.md`. Resumo da or
 8. [ ] (dono, de manhã) Configurações → Vendas e frete: prazo de 0 até 12; Termos de uso e Privacidade sem "produção"; ok para trocar o texto do anúncio ("troca grátis").
 Portão: sem aumentar verba de aquisição enquanto medição, jornada e CAC não passarem (regras em `CRESCIMENTO.md`).
 
+## Campanha "Desconto com pressa" (02 a 18/01/2027)
+Meta: menos gente desistindo entre o carrinho e o pagamento. Base: 59 carrinhos, 7 checkouts, 1 pago (24 a 30/12).
+1. [x] Loja, pedido, e-mail e painel, programados para 02/01.
+2. [ ] Conferir na virada (02/01, 00h05) e na rotina das 08:40.
+3. [ ] (ok) Banner da home.
+4. [ ] (ok) Posts e stories, a partir de 05/01.
+5. [ ] (ok) Anúncio novo, a partir de 05/01, dentro do teto da semana; antes, (dono) recarregar a Meta.
+6. [ ] 08/01: comparar carrinho → checkout → pago com a base e decidir se ajusta.
+
 ## Internacional (2027): parado até o portão de R$ 10 mil (decisão do dono, 24/12/2026)
 Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful pela API, loja internacional como segunda implantação). **Portão:** R$ 10 mil de faturamento em um único mês, e o mês fecha com sobra positiva depois de produção, frete, taxas e anúncio. Antes do portão: nenhum gasto, amostra ou anúncio fora.
 1. [ ] (dono) CNPJ e estrutura de empresa com o contador (hoje sem CNPJ; o CPF aparece no rodapé do site).

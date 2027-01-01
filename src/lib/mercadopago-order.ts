@@ -51,7 +51,7 @@ export function orderNumberFromReference(ref: unknown): number | null {
 }
 
 /** Duração no formato que a API pede (ISO 8601): 24 → "P1D", 2 → "PT2H". O Pix aceita de 30 minutos a 30 dias. */
-export const pixDuration = (hours: number) => (hours % 24 === 0 ? `P${hours / 24}D` : `PT${hours}H`);
+export const pixDuration = (hours: number) => (hours % 24 === 0 ? `P${hours / 24}D` : Number.isInteger(hours) ? `PT${hours}H` : `PT${Math.round(hours * 60)}M`);
 
 /** Corpo do POST /v1/orders para um Pix. No modo automático a validade vai dentro do pagamento, nunca no topo. */
 export function pixOrderBody(i: PixOrderInput): Record<string, unknown> {

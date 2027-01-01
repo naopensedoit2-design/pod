@@ -22,6 +22,9 @@ import type { StoreSettings } from "@/lib/settings-schema";
 import { cn, daysText, deliveryPromiseText, formatBRL, formatCep, formatDateTime, whatsappHref } from "@/lib/format";
 import { EVENTO_PESQUISA, recompensaDoEvento, recompensaVigente } from "@/lib/pos-venda";
 import { orderDiscountLabel } from "@/lib/promo";
+import { HoraDoAparelho } from "@/components/store/hora-do-aparelho";
+import { pressaNoPedido, pressaVenceu, reaisCurto } from "@/lib/pressa";
+import { vencerPressa } from "@/lib/pressa-server";
 import { simulatePaymentAction } from "../../actions";
 import { CheckoutHeader, CheckoutMarker } from "../../checkout/checkout-header";
 import { OrderClientEffects } from "./order-effects";
@@ -81,8 +84,12 @@ async function OrderContent({
   searchParams: PageProps<"/pedido/[token]">["searchParams"];
 }) {
   const { token } = await params;
-  const order = await db.query.orders.findFirst({ where: eq(orders.token, token), with: { items: true } });
-  if (!order) notFound();
+  const lerPedido = () => db.query.orders.findFirst({ where: eq(orders.token, token), with: { items: true } });
+  const lido = await lerPedido();
+  if (!lido) notFound();
+  let order = lido;
+  // Desconto com pressa fora do prazo: a página já mostra o preço normal, o mesmo que o botão vai cobrar.
+  if (pressaVenceu(order) && (await vencerPressa(order.id, 0))) order = (await lerPedido()) ?? order;
   const settings = await getSettings();
   const query = await searchParams;
   const bilhete = query.pesquisa === "1" ? await bilheteDestravado(order.id, settings) : null;
@@ -113,6 +120,9 @@ async function OrderContent({
   // Abrir a página nunca cria cobrança: só os botões criam (startPaymentAction).
   const pixLoja = payOpen && configured && isPixInStore(settings);
   const pix = pixLoja ? pixViewOf(order, await lastPixCharge(order.id)) : null;
+  // O código acabou de vencer entre uma leitura e outra: o preço da tela tem de ser o que o botão vai cobrar.
+  if (pix?.state === "expired" && pressaVenceu(order) && (await vencerPressa(order.id, 0))) order = (await lerPedido()) ?? order;
+  const pressaAtiva = payOpen && pressaNoPedido(order) && order.pressaUntil ? { valor: reaisCurto(order.pressaCents), ate: (pix?.state === "waiting" && pix.expiresAt ? new Date(pix.expiresAt) : order.pressaUntil).getTime() } : null;
   const pixNaTela = pix?.state === "waiting" || pix?.state === "generating";
   const pixPercent = pixLoja ? await pixPercentOf(order.id, settings) : 0;
   const estadoLink = payOpen && !pixLoja ? linkState(order, await linkCreatedAt(order.id, order.createdAt), Boolean(getInfinitePayConfig(settings).apiKey)) : "fresh";
@@ -176,7 +186,9 @@ async function OrderContent({
                 ? `Pagamento aprovado. Enviamos a confirmação para ${order.email}. Sua peça já está sendo preparada e você recebe o rastreio por e-mail assim que ela for enviada.`
                 : `Pagamento aprovado. Sua peça já está sendo preparada. Guarde o número do pedido (#${order.number}): com ele e seu e-mail você acompanha tudo em “Rastreie seu pedido”.`
               : pix?.state === "expired"
-                ? "O código Pix venceu, mas seu pedido continua guardado. É só gerar outro código."
+                ? order.pressaExpiredAt
+                  ? "Esse código venceu e o desconto derreteu, mas seu pedido continua aqui, pelo preço normal. É só gerar outro código."
+                  : "O código Pix venceu, mas seu pedido continua guardado. É só gerar outro código."
                 : "Assim que o pagamento for aprovado, esta página é atualizada automaticamente."}
         </p>
       )}
@@ -190,10 +202,17 @@ async function OrderContent({
           validUntil={pix.expiresAt ? validadeDoPix(pix.expiresAt) : null}
           card={formatBRL(order.totalCents)}
           whatsappHref={waAjuda}
+          pressa={pressaAtiva}
+          derreteu={order.pressaExpiredAt ? reaisCurto(order.pressaCents) : null}
         />
       )}
       {payOpen && !pixNaTela && (
         <div className="mt-6 space-y-3">
+          {pressaAtiva && (
+            <p className="max-w-md bg-[#d9f0ff] px-4 py-3 text-[15px] leading-snug">
+              <strong>{pressaAtiva.valor} de desconto congelados.</strong> Pague até <HoraDoAparelho t={pressaAtiva.ate} />. Depois, o preço volta ao normal.
+            </p>
+          )}
           {pixLoja && (
             <PagarPedido
               token={order.token}

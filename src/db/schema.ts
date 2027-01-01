@@ -236,6 +236,10 @@ export const orders = pgTable(
     couponCode: text("coupon_code"),
     /** Promoção que deu o desconto do pedido (src/lib/promo.ts, ex.: "leve2"); o valor fica em discountCents. */
     promo: text("promo"),
+    /** Desconto com pressa (src/lib/pressa.ts): quanto entrou em discountCents, até quando vale e quando o pedido voltou ao preço normal. */
+    pressaCents: integer("pressa_cents").notNull().default(0),
+    pressaUntil: timestamp("pressa_until", { withTimezone: true }),
+    pressaExpiredAt: timestamp("pressa_expired_at", { withTimezone: true }),
     shippingService: text("shipping_service").notNull().default(""),
     shippingDays: integer("shipping_days"),
 
@@ -554,6 +558,23 @@ export const expenses = pgTable(
 );
 
 export type Expense = typeof expenses.$inferSelect;
+
+/** Desconto com pressa: uma linha por pessoa (cookie). Guarda quando começou e com quanto congelou; nenhum dado pessoal. */
+export const pressa = pgTable(
+  "pressa",
+  {
+    id: serial("id").primaryKey(),
+    token: text("token").notNull().unique(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    frozenAt: timestamp("frozen_at", { withTimezone: true }),
+    frozenCents: integer("frozen_cents"),
+    /** Último pedido feito com ela. */
+    orderId: integer("order_id").references(() => orders.id, { onDelete: "set null" }),
+    /** Não vale mais (o CPF já comprou com este desconto). */
+    closedAt: timestamp("closed_at", { withTimezone: true }),
+  },
+  (t) => [index("pressa_started_idx").on(t.startedAt)],
+);
 
 /** Contagem de tentativas por ação (src/lib/limites.ts). A chave é um código, nunca o IP ou o e-mail. */
 export const rateLimits = pgTable("rate_limits", {

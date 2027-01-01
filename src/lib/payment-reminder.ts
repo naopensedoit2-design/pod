@@ -11,6 +11,7 @@ import { isPixDiscountEnabled, isPixInStore } from "@/lib/infinitepay";
 import { settleOrderPix } from "@/lib/pix-charges";
 import { promoAt, promoLastDay } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
+import { vencerPressa } from "@/lib/pressa-server";
 import { getSettingsFresh } from "@/lib/settings";
 
 const HOUR = 3600_000;
@@ -61,6 +62,7 @@ async function pixOfOrder(order: Order, fallbackPercent: number): Promise<{ perc
  * Cada envio (ou falha) fica no Histórico do pedido no painel.
  */
 export async function sendPaymentReminders(baseUrl: string, limit = 5): Promise<{ sent: number; failed: number }> {
+  await vencerPressa(); // desconto com pressa fora do prazo: o pedido (e o lembrete) volta ao valor normal
   if (!isEmailConfigured()) return { sent: 0, failed: 0 };
   const now = Date.now();
   let sent = 0;

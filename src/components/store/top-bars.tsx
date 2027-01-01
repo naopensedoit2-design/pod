@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PRESSA, reaisCurto } from "@/lib/pressa";
+import { usePressa, usePressaAberta } from "./pressa-client";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -50,8 +52,12 @@ export function PromoBar({ text, href, endsAt }: { text: string; href: string; e
 }
 
 /** Faixa preta com mensagens que se alternam. */
-export function MessageBar({ messages }: { messages: string[] }) {
+export function MessageBar({ messages: doPainel }: { messages: string[] }) {
   const [i, setI] = useState(0);
+  // Desconto com pressa no ar: a oferta abre a faixa, até a pessoa ter a dela (aí quem fala é o carrinho, com o valor certo).
+  const aberta = usePressaAberta();
+  const ja = usePressa() != null;
+  const messages = aberta && !ja ? [`Pôs no carrinho, ganhou ${reaisCurto(PRESSA.maxCents)}. Só que ele derrete.`, ...doPainel] : doPainel;
   useEffect(() => {
     if (messages.length < 2) return;
     const id = window.setInterval(() => setI((v) => (v + 1) % messages.length), 4000);

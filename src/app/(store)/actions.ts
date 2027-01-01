@@ -32,6 +32,8 @@ import { sendOrderPendingEmail } from "@/lib/order-created-email";
 import { ensurePaymentLink, paymentLinkInput } from "@/lib/payment-link";
 import { alertPixFailure, ensurePixCharge } from "@/lib/pix-charges";
 import { promoNowServer } from "@/lib/promo-server";
+import { horaCurta, PRESSA, pressaAt, type PressaState } from "@/lib/pressa";
+import { ligarPedidoNaPressa, pressaDaCompra } from "@/lib/pressa-server";
 import { dentroDoLimite, ipDentroDoLimite, MUITAS_TENTATIVAS } from "@/lib/limites";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
@@ -94,6 +96,8 @@ const checkoutSchema = z.object({
     .toUpperCase()
     .refine((v) => /^[A-Z]{2}$/.test(v), "UF inválida."),
   couponCode: z.string().trim().max(40).default(""),
+  /** Chave de reserva do desconto com pressa, para quem bloqueia cookies (src/lib/pressa-server.ts). */
+  pressaChave: z.string().max(60).optional().catch(undefined),
   items: z
     .array(z.object({ variantId: z.number().int().positive(), quantity: z.number().int().min(1).max(20) }))
     .min(1, "Seu carrinho está vazio.")
@@ -129,7 +133,9 @@ export type CheckoutResult =
       error: string;
       fieldErrors?: Record<string, string>;
       /** Valores do servidor para a tela se atualizar (hora para a promoção e preço atual de cada variação). */
-      refresh?: { serverNow: number; prices: Record<number, number> };
+      refresh?: { serverNow: number; prices: Record<number, number>; pressa: PressaState | null; pressaNow: number };
+      /** O CPF já comprou com o desconto com pressa: a mensagem explica o valor novo. */
+      pressaUsada?: boolean;
       /** "link": o pedido foi criado, mas a InfinitePay não devolveu o link de pagamento (a tela oferece "Tentar de novo"). */
       kind?: "link";
       /** Com kind "link": o pedido já existe; o "Tentar de novo" paga esse mesmo pedido (startPaymentAction), sem criar outro. */
@@ -207,15 +213,32 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     if (!c.ok) return { ok: false, error: c.error, fieldErrors: { couponCode: c.error } };
     coupon = { code: c.coupon.code, label: c.label, discountCents: c.discountCents, freeShipping: c.freeShipping };
   }
-  const q = quoteCart({
-    lines: lines.map((l) => ({ key: l.variantId ?? 0, unitPriceCents: l.unitPriceCents, quantity: l.quantity, title: l.title, slug: slugOf.get(l.variantId ?? 0) })),
-    promo,
-    coupon,
-    pixPercent,
+  // Desconto com pressa (src/lib/pressa.ts): quanto vale agora, pela hora do servidor.
+  const e = data.expected;
+  // Se só esta parte falhar, a compra segue pelo preço normal (a tela mostra o valor novo antes de cobrar).
+  const pr = await pressaDaCompra({ document: data.document, email: data.email, chave: data.pressaChave }).catch((err) => {
+    console.error("[pressa] desconto não lido:", (err as Error).name);
+    return null;
   });
+  const minha = pr && "state" in pr ? pr : null;
+  const conta = (pressaUnitCents: number) =>
+    quoteCart({
+      lines: lines.map((l) => ({ key: l.variantId ?? 0, unitPriceCents: l.unitPriceCents, quantity: l.quantity, title: l.title, slug: slugOf.get(l.variantId ?? 0) })),
+      promo,
+      coupon,
+      pixPercent,
+      pressaUnitCents,
+    });
+  let q = conta(minha ? pressaAt(minha.state, Date.now()).unitCents : 0);
+  if (minha && e && e.itemsCents !== q.itemsCents) {
+    // o valor virou entre a tela e o clique (um passo só, de R$ 1): vale o que a pessoa viu
+    const antes = conta(pressaAt(minha.state, Date.now() - PRESSA.stepMs).unitCents);
+    if (antes.itemsCents === e.itemsCents) q = antes;
+  }
   const discount = q.discountCents;
   const couponCode = q.coupon?.code ?? null;
   const promoId = q.bundleCents > 0 && promo ? promo.id : null;
+  const pressaUntil = q.pressaCents > 0 ? new Date(Date.now() + PRESSA.payMs) : null;
 
   const ship = await quoteShipping({ cep: data.cep, items: [...merged].map(([variantId, quantity]) => ({ variantId, quantity })), subtotalCents: subtotal, settings });
   if (!ship.ok) return { ok: false, error: ship.error, fieldErrors: { cep: ship.error } };
@@ -225,12 +248,15 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
 
   // O total do pedido e o link precisam bater com o que o cliente viu: se a promoção virou (ou um preço mudou)
   // entre a tela e o clique, nada é criado e a tela se atualiza com os valores do servidor.
-  const e = data.expected;
   if (e && (e.itemsCents !== q.itemsCents || e.pixPercent !== pixPercent || (e.shippingCents != null && e.shippingCents !== shipping))) {
     return {
       ok: false,
-      error: "Os valores do seu pedido foram atualizados (a promoção ou um preço mudou). Confira o resumo e toque no botão de pagar de novo.",
-      refresh: { serverNow: now, prices: Object.fromEntries(lines.map((l) => [l.variantId ?? 0, l.unitPriceCents])) },
+      error:
+        pr && "usada" in pr
+          ? `Este CPF já comprou com o ${PRESSA.label}, que vale uma vez por pessoa. O valor foi atualizado: confira e toque no botão de pagar de novo.`
+          : "Os valores do seu pedido foram atualizados (a promoção ou um preço mudou). Confira o resumo e toque no botão de pagar de novo.",
+      pressaUsada: Boolean(pr && "usada" in pr),
+      refresh: { serverNow: now, pressa: minha?.state ?? null, pressaNow: Date.now(), prices: Object.fromEntries(lines.map((l) => [l.variantId ?? 0, l.unitPriceCents])) },
     };
   }
 
@@ -288,7 +314,9 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
       shippingCents: shipping,
       totalCents: total,
       couponCode,
-      promo: promoId,
+      promo: promoId ?? (q.pressaCents > 0 ? PRESSA.id : null),
+      pressaCents: q.pressaCents,
+      pressaUntil,
       shippingService: ship.quote.name,
       shippingDays: ship.quote.days,
       paymentProvider: testMode ? "teste" : "infinitepay",
@@ -301,7 +329,9 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
     })
     .returning();
   await db.insert(orderItems).values([...lines, ...giftLines].map((l) => ({ ...l, orderId: order.id })));
+  if (minha) await ligarPedidoNaPressa(minha.id, order.id).catch((err) => console.error("[pressa] pedido não ligado:", (err as Error).name));
   const notes = [
+    pressaUntil ? `${PRESSA.label} −${formatBRL(q.pressaCents)} (vale até ${horaCurta(pressaUntil)})` : "",
     promoId && promo ? `${promo.label} −${formatBRL(q.bundleCents)}` : "",
     couponCode ? `cupom ${couponCode} −${formatBRL(q.couponCents)}` : "",
     q.couponDropped ? "cupom não acumula com a promoção (valeu o maior desconto)" : "",
@@ -369,7 +399,8 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
         },
         lines,
         gift: giftLines.length > 0,
-        promoLabel: promoId && promo ? promo.label : null,
+        promoLabel: promoId && promo ? promo.label : q.pressaCents > 0 ? PRESSA.label : null,
+        pressa: q.pressaCents > 0,
         pixPercent,
         installmentsNoInterest: assuredInstallments(total, settings),
         baseUrl,

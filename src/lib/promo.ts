@@ -19,6 +19,7 @@
  * Cupom NÃO acumula com a regra da fase: vale o maior desconto para o cliente (empate: a regra), e a tela explica qual
  * foi usado.
  */
+import { contaNaPressa, PRESSA } from "./pressa";
 import type { Banner } from "@/db/schema";
 import { pixPrice } from "./format";
 import { isSaleSlug } from "./sale";
@@ -364,6 +365,9 @@ export type CartQuote = {
   bundleDropped: boolean;
   /** Cupom de membro (soma com a fase) não vale: o pedido tem mais camisetas que o limite dele. */
   stackLimit: boolean;
+  /** Desconto com pressa aplicado (src/lib/pressa.ts) e em quantas camisetas. Não soma com a regra nem com cupom: vale o maior. */
+  pressaCents: number;
+  pressaUnits: number;
   discountCents: number;
   /** Produtos depois dos descontos (sem frete): o que vai para o link e para o pedido. */
   itemsCents: number;
@@ -377,7 +381,7 @@ export type CartQuote = {
  * Resumo do carrinho com a promoção da fase: o mesmo cálculo roda no navegador (o que o cliente vê) e no servidor
  * (o que é cobrado). `coupon` vem validado pelo servidor; `pixPercent` já é o efetivo (0 sem desconto no Pix).
  */
-export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: PromoPhase | null; coupon?: QuoteCoupon | null; pixPercent: number }): CartQuote {
+export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: PromoPhase | null; coupon?: QuoteCoupon | null; pixPercent: number; pressaUnitCents?: number }): CartQuote {
   const subtotalCents = input.lines.reduce((s, l) => s + l.unitPriceCents * Math.max(0, Math.floor(l.quantity)), 0);
   const bundle = bundleDiscount(input.lines, input.promo?.bundle ?? null);
   let bundleCents = bundle.discountCents;
@@ -405,12 +409,25 @@ export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: Prom
       coupon = null;
     }
   }
-  const couponCents = coupon?.stack
+  let couponCents = coupon?.stack
     ? Math.max(0, Math.min(stackCents, subtotalCents - bundleCents))
     : coupon && !coupon.freeShipping
       ? Math.max(0, Math.min(coupon.discountCents, subtotalCents - bundleCents))
       : 0;
-  const discountCents = bundleCents + couponCents;
+  const naPressa = (input.pressaUnitCents ?? 0) > 0 ? input.lines.filter(contaNaPressa) : [];
+  const pressaUnits = naPressa.reduce((n, l) => n + Math.max(0, Math.floor(l.quantity)), 0);
+  let pressaCents = naPressa.reduce((s, l) => s + Math.min(input.pressaUnitCents ?? 0, l.unitPriceCents) * Math.max(0, Math.floor(l.quantity)), 0);
+  if (pressaCents > 0 && bundleCents + couponCents > pressaCents) pressaCents = 0;
+  else if (pressaCents > 0) {
+    if (bundleCents > 0) bundleDropped = true;
+    bundleCents = 0;
+    if (coupon && !coupon.freeShipping) {
+      couponDropped = true;
+      coupon = null;
+    }
+    couponCents = 0;
+  }
+  const discountCents = bundleCents + couponCents + pressaCents;
   const itemsCents = subtotalCents - discountCents;
   const pixPercent = Math.max(0, input.pixPercent);
   return {
@@ -423,6 +440,8 @@ export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: Prom
     couponDropped,
     bundleDropped,
     stackLimit,
+    pressaCents,
+    pressaUnits,
     discountCents,
     itemsCents,
     freeShippingCoupon: Boolean(coupon?.freeShipping),
@@ -435,7 +454,7 @@ export function quoteCart(input: { lines: readonly PromoLineInput[]; promo: Prom
 
 /** Nome da promoção gravada no pedido (orders.promo). */
 export function promoOrderLabel(id: string): string {
-  return promoById(id)?.label ?? id;
+  return id === PRESSA.id ? PRESSA.label : (promoById(id)?.label ?? id);
 }
 
 /** Rótulo da linha de desconto do pedido: "Leve 2", "Cupom MEMBRO10" ou "Desconto". */

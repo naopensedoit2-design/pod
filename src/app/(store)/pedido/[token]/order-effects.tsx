@@ -1,5 +1,6 @@
 "use client";
 
+import { pressaComprada } from "@/components/store/pressa-client";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useCart } from "@/components/store/cart-store";
@@ -41,6 +42,7 @@ export function OrderClientEffects({
         void useCart.persist.rehydrate();
         clear();
         safeLocal.removeItem("loja-ultimo-pedido");
+        pressaComprada();
       }
     } catch {
       // ignore
