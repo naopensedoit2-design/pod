@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'); const { spawn } = require('child_process');
 const { CSS, AM, TINTA, VM, CR, AZ, arte, logo, gota, trio, AJUSTA } = require('./kit.js');
 const [Q, SOM, OUT] = process.argv.slice(2); const FPS = 30, DUR = 10.4, N = Math.round(FPS * DUR), ult = fs.readdirSync(Q).filter((f) => /^p\d+\.png$/.test(f)).length - 1;
-const F = { '9x16': { w: 1080, h: 1920, titulo: 268, num: 250, peca: [110, 592, 860], gota: 156, trio: 800, fim: 560 }, '4x5': { w: 1080, h: 1350, titulo: 62, num: 46, peca: [192, 372, 690], gota: 132, trio: 650, fim: 300 } };
+const F = { '9x16': { w: 1080, h: 1920, titulo: 268, num: 250, peca: [155, 552, 770], gota: 156, trio: 800, fim: 560 }, '4x5': { w: 1080, h: 1350, titulo: 62, num: 46, peca: [192, 372, 690], gota: 132, trio: 650, fim: 300 } };
 const html = (f) => `<!doctype html><meta charset="utf-8"><style>${CSS}
 #palco{position:relative;width:${f.w}px;height:${f.h}px;overflow:hidden;background:${AM}}#palco>*{position:absolute}#frio{inset:0;background:${AZ}}
 #num{white-space:nowrap}.ab{position:absolute}.cam{left:0;right:0;text-align:center}</style>
@@ -17,6 +17,7 @@ ${[0, 1, 2, 3, 4].map((i) => gota(0, 0, f.gota, `id="g${i}"`)).join('')}${[0, 1,
 <div id="fim" style="inset:0;background:${AM}"><img src="${logo('lento-logo')}" style="position:absolute;left:${(f.w - 470) / 2}px;top:${f.fim - 250}px;width:470px">
 <div class="cam" style="position:absolute;top:${f.fim + 78}px"><div class="x" style="font-size:78px">Escolha a sua</div><div class="x" style="font-size:78px;color:${VM};margin-top:6px">antes que derreta.</div><div class="i" style="font-size:42px;margin-top:34px;font-weight:700">Até 18/01 em lentoclub.com.br</div><div class="i" style="font-size:28px;margin-top:12px;font-weight:500">Uma compra por CPF. Não vale para moletom, ecobag e SALE.</div></div>
 <div style="position:absolute;left:0;top:${f.h - f.trio}px;width:${f.w}px;height:${f.trio}px">${trio(...(f.h > 1500 ? [[-92, 92, 540], [632, 92, 540], [190, 0, 700]] : [[-60, 84, 470], [670, 84, 470], [230, 0, 620]])).replaceAll('<img src', '<img class="ab" src').replaceAll('<div style="left', '<div class="ab" style="left')}</div></div></div>`;
+// No Reels, o cartão do anúncio cobre de y 1418 para baixo: no 9:16 a peça fica no alto, para as gotas aparecerem.
 // linha do tempo: t em segundos
 const MOVE = async (t, url, f) => {
   const $ = (i) => document.getElementById(i), lim = (x) => Math.min(1, Math.max(0, x)), sai = (x) => 1 - (1 - lim(x)) ** 3, mola = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2);
@@ -33,14 +34,14 @@ const MOVE = async (t, url, f) => {
   const fr = sai((t - C) / 0.26); $('frio').style.clipPath = `inset(${(1 - fr) * 100}% 0 0 0)`; const ec = mola((t - C - .06) / .34); mostra($('c1'), t > C + .06 && t < D ? 1 : 0); $('c1').style.transform = `scale(${.9 + .1 * ec})`; mostra($('c3'), t > C + .3 && t < D ? sai((t - C - .3) / .25) : 0);
   const tr = t > C && t < C + .4 ? Math.sin((t - C) * 70) * 9 * (1 - (t - C) / .4) : 0; const ba = 4.5 + 1.8 * Math.sin(Math.min(t, C) * 1.9); img.style.transform = `translate(${tr}px,0) rotate(${ba}deg) scale(${1 + .035 * lim((t - C) / 2.2)})`;
   // as gotas: cada real que cai solta uma, com "−R$ 1" escrito; congelou, param de cair
-  const [px, py, pw] = f.peca, barra = py + pw * .90, U = [.30, .60, .44, .66, .36];
-  const cai2 = (e, nasce, u, w) => { const d = t - nasce; if (d < 0 || d > 1.2 || t > C + .12) return mostra(e, 0); const y = barra + 1650 * d * d + 40 * d, k = Math.min(1, .25 + d / .16); mostra(e, 1); e.style.transform = `translate(${px + pw * u - w / 2}px,${y}px) scale(${k})`; e.style.transformOrigin = '50% 0'; };
-  U.forEach((u, n) => cai2($('g' + n), A + .45 + (n + 1) * passo - .04, u, f.gota)); [[.35, .34], [1.05, .62], [1.75, .47]].forEach(([n, u], q) => cai2($('m' + q), n, u, f.gota * .24));
+  const [px, py, pw] = f.peca, MANGA = [[.085, .50], [.925, .55]], BARRA = [[.34, .90], [.62, .90], [.47, .90]];
+  const cai2 = (e, nasce, [u, v], w) => { const d = t - nasce; if (d < 0 || d > 1.2 || t > C + .12) return mostra(e, 0); const y = py + pw * v + 1050 * d * d + 40 * d, k = Math.min(1, .25 + d / .16); mostra(e, 1); e.style.transform = `translate(${px + pw * u - w / 2}px,${y}px) scale(${k})`; e.style.transformOrigin = '50% 0'; };
+  [0, 1, 2, 3, 4].forEach((n) => cai2($('g' + n), A + .45 + (n + 1) * passo - .04, MANGA[n % 2], f.gota)); [.35, 1.05, 1.75].forEach((n, q) => cai2($('m' + q), n, BARRA[q], f.gota * .24));
   const ef = sai((t - D) / .34); $('fim').style.transform = `translateY(${(1 - ef) * f.h}px)`; mostra($('fim'), t >= D ? 1 : 0);
 };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
-  for (const [nome, f] of Object.entries(F)) {
+  for (const [nome, f] of Object.entries(F).filter(([n]) => !process.env.SO || n === process.env.SO)) {
     const pasta = `${OUT}/_${nome}`; fs.rmSync(pasta, { recursive: true, force: true }); fs.mkdirSync(pasta, { recursive: true }); const pg = `${pasta}/p.html`; fs.writeFileSync(pg, html(f)); let n = 0;
     await Promise.all(Array.from({ length: 4 }, async () => { const p = await b.newPage({ viewport: { width: f.w, height: f.h } }); await p.goto('file://' + pg); await p.evaluate(() => document.fonts.ready); await p.evaluate(AJUSTA);
       while (n < N) { const i = n++; await p.evaluate(eval(`(${MOVE.toString().replaceAll("'${VM}'", `'${VM}'`).replace('async (t, url, f)', 'async ([t, url, f])')})`), [i / FPS, `file://${path.resolve(Q)}/p${String(Math.min(i, ult)).padStart(3, '0')}.png`, f]); await p.screenshot({ path: `${pasta}/f${String(i).padStart(3, '0')}.jpg`, type: 'jpeg', quality: 95 }); } await p.close(); }));
