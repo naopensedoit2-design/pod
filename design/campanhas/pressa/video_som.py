@@ -1,7 +1,7 @@
 """Som do vídeo. Sem trilha: relógio, gotas, baque e gelo, feitos do zero. Com trilha: a música entra cortada no compasso (calma
 no gancho, virada no "R$ 20 OFF", calma de novo no gelo, virada no fim) e os efeitos caem nas batidas.
 Uso: python3 video_som.py <saida.wav> [i-like-it|clean-exit <trilha.wav, 48 kHz, estéreo, 16 bits>]
-Os tempos estão em tempos.json, o mesmo arquivo do video.js. As trilhas têm licença da Magnific: nunca entram no git."""
+Os tempos estão em tempos.json, o mesmo arquivo do video.js. As trilhas originais ficam fora desta pasta."""
 import json, os, re, subprocess, sys, wave
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools/.pylib"))
 import numpy as np

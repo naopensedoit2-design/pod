@@ -33,7 +33,7 @@ Meta: menos gente desistindo entre o carrinho e o pagamento. Base: 59 carrinhos,
 2. [ ] Conferir na virada (02/01, 00h05) e na rotina das 08:40.
 3. [x] Banner da home: aprovado em 01/01, entra com a campanha.
 4. [ ] (ok) Posts e stories, a partir de 05/01.
-5. [~] Dois anúncios do vídeo (um por trilha) em rascunho na conta LENTO, para 05/01. Falta: (ok) publicar e valor por dia; (dono) plano da Magnific, para saber se precisa de crédito; (dono) recarregar a conta LENTO.
+5. [~] Dois anúncios do vídeo (um por trilha) em rascunho na conta LENTO, para 05/01. Falta: (ok) publicar e valor por dia; (dono) recarregar a conta LENTO.
 6. [ ] 08/01: comparar carrinho → checkout → pago com a base e decidir se ajusta.
 
 ## Internacional (2027): parado até o portão de R$ 10 mil (decisão do dono, 24/12/2026)

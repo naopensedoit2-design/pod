@@ -19,8 +19,8 @@ A camiseta de verdade vira picolé: a barra derrete na cor do tecido, cada gota 
 
 "I Like It" (140 batidas por minuto) e "Clean Exit" (102), baixadas pelo dono na Magnific em 01/01. Nenhuma tem letra. A música fica calma em "A gente não tem pressa", vira no "R$ 20 OFF", cada real cai numa batida, ela para quando congela e volta no final. Os tempos dos cortes estão em `tempos.json`.
 
-- **Licença:** a Magnific libera uso comercial. Quem baixa com plano grátis ou Essential precisa dar crédito ("Music by Magnific" e o link `magnific.com/audio`); Premium para cima, não. Guardar o certificado, que fica no histórico de downloads de lá, para o caso de a Meta silenciar o vídeo.
-- Os arquivos das músicas não entram no git: a licença não permite redistribuir.
+- **Sem crédito no texto:** decisão do dono em 01/01 (ele já usou as músicas da Magnific outras vezes, sem problema). "I Like It" é o mesmo arquivo do vídeo V7a (`design/ads/v3/audio/LICENCA.md`).
+- Os arquivos originais destas trilhas ficam fora desta pasta; `video_som.py` recebe o caminho deles.
 
 ## Regra de escrita
 
