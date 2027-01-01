@@ -6,6 +6,16 @@ import type { ProductCard } from "./catalog";
  * estavam de 8 a 11 telas abaixo do topo, atrás de seis ecobags.
  */
 
+/** Campanha "Desconto com pressa": as camisetas-picolé, a heroína primeiro (design/campanhas/pressa). */
+const PICOLE = [
+  "camiseta-go-slow-oversized-classic",
+  "camiseta-manga-rosa-brasiliano-oversized-classic",
+  "camiseta-torra-lenta-oversized-cotton",
+  "camiseta-caipirinha-social-club-oversized-classic",
+  "camiseta-caramelo-oversized-classic",
+  "camiseta-creative-juice-oversized-classic",
+] as const;
+
 /** Peças que cada anúncio mostra, na ordem do vídeo. A chave é o utm_content do link do anúncio. */
 export const AD_SLUGS: Readonly<Record<string, readonly string[]>> = {
   // V6 curto (design/ads/v3/video-v6-folha.jpg), nas campanhas Frio e Duet
@@ -17,6 +27,9 @@ export const AD_SLUGS: Readonly<Record<string, readonly string[]>> = {
     "camiseta-e03-nothing-to-prove-off-white-oversized-classic",
     "camiseta-e07-chess-dept-preta-oversized-classic",
   ],
+  "picole-video": PICOLE,
+  "picole-foto": PICOLE,
+  "picole-story": PICOLE,
 };
 
 const isEcobag = (p: ProductCard) => /^ecobag/i.test(p.title.trim());

@@ -29,10 +29,10 @@ A camiseta de verdade vira picolé: a barra derrete na cor do tecido, cada gota 
 >
 > Pôs a camiseta no carrinho, ganhou R$ 20 OFF. Só que derrete: R$ 1 por minuto. Finalizou, congelou.
 >
-> Oversized com estampa grande nas costas, frete grátis e 10% no Pix. Até 18/01.
+> Oversized com estampa grande nas costas, frete grátis e 10% no Pix. Até 18/01, uma compra por CPF. Não vale para moletom, ecobag e SALE.
 
 Título: "R$ 20 OFF que derretem". Descrição: "Frete grátis para todo o Brasil". Botão: Comprar agora.
-Link: `https://lentoclub.com.br/colecao/camisetas?utm_source=meta&utm_medium=paid&utm_campaign=pressa-jan&utm_content=picole-video` (na imagem, `picole-foto`).
+Link: `https://lentoclub.com.br/produtos?utm_source=meta&utm_medium=paid&utm_campaign=pressa-jan&utm_content=picole-video` (na imagem, `picole-foto`). Esse endereço põe as camisetas do anúncio no topo da lista (`src/lib/listing-order.ts`).
 
 **Reels**
 
@@ -50,7 +50,7 @@ Link: `https://lentoclub.com.br/colecao/camisetas?utm_source=meta&utm_medium=pai
 >
 > Link na bio. Uma compra por CPF. Não vale para moletom, ecobag e SALE.
 
-**Adesivo de link nos stories:** "Escolher a minha" → `https://lentoclub.com.br/colecao/camisetas?utm_source=instagram&utm_medium=story&utm_campaign=pressa-jan`
+**Adesivo de link nos stories:** "Escolher a minha" → `https://lentoclub.com.br/produtos?utm_source=instagram&utm_medium=story&utm_campaign=pressa-jan&utm_content=picole-story`
 
 ## Como refazer
 

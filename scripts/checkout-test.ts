@@ -58,6 +58,9 @@ check("valor pago cobre: cheio, Pix com desconto, cartão com juros; não cobre:
   const loja = ["camiseta-nova", "ecobag-praia", "ecobag-nap", "moletom-x", "ecobag-cafe", ...[...v6].reverse(), "camiseta-antiga"].map((s) => card(s));
   const slugs = (l: Card[]) => l.map((p) => p.slug);
   check("ver tudo: quem vem do V6 vê as 6 peças do vídeo, na ordem dele", slugs(listingOrder(loja, "v6-curto-prog")), [...v6, "camiseta-nova", "moletom-x", "camiseta-antiga", "ecobag-praia", "ecobag-nap", "ecobag-cafe"]);
+  const picole = AD_SLUGS["picole-video"];
+  check("ver tudo: quem vem do vídeo do picolé vê a Go Slow e as outras camisetas dele no topo", slugs(listingOrder(["camiseta-nova", "ecobag-praia", ...[...picole].reverse()].map((s) => card(s)), "picole-video")), [...picole, "camiseta-nova", "ecobag-praia"]);
+  check("ver tudo: as 3 peças da campanha (vídeo, foto e story) abrem na mesma ordem", [AD_SLUGS["picole-foto"], AD_SLUGS["picole-story"]], [picole, picole]);
   const semAnuncio = ["camiseta-nova", "moletom-x", ...[...v6].reverse(), "camiseta-antiga", "ecobag-praia", "ecobag-nap", "ecobag-cafe"];
   check("ver tudo: sem anúncio (ou anúncio desconhecido), só as ecobags vão para o fim", [undefined, "", "outro", "constructor"].map((u) => slugs(listingOrder(loja, u))), Array(4).fill(semAnuncio));
   check("ver tudo: peça do anúncio esgotada ou fora do ar não abre a página", slugs(listingOrder([card("camiseta-nova"), card(v6[1], true), card(v6[2])], "v6-curto-prog")), [v6[2], "camiseta-nova", v6[1]]);
