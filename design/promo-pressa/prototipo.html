@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desconto com pressa</title>
+<meta name="claude:search" content="Protótipo interativo de uma promoção de loja de camisetas: um desconto de R$ 20 que derrete R$ 1 por minuto no carrinho e congela quando a pessoa toca em Finalizar compra. Traz três visuais (picolé, número e nível), com produto, carrinho, checkout, Pix e Pix vencido dentro de uma tela de celular, e um controle de tempo.">
+<style>
+@font-face{font-family:Arch;src:url(archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Int;src:url(inter.woff2);font-weight:100 900}
+:root{color-scheme:light;--y:#F4C93B;--r:#C4252F;--b:#1F3D9C;--c:#F1E9D8;--k:#0d0d0d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--k);font:16px/1.5 Int,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+main{max-width:1060px;margin:auto;padding:24px 16px 40px;display:grid;gap:18px 56px;grid-template-columns:minmax(0,1fr)}
+h1{font:900 clamp(34px,8vw,64px)/.98 Arch;font-stretch:110%;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.intro p{margin:12px 0 0;max-width:46ch}
+.seg{display:flex;background:#fff;border-radius:12px;padding:4px}
+.seg button{flex:1;border:0;background:none;min-height:44px;border-radius:9px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--k);color:#fff}
+.lab{font-weight:700;margin:0 0 6px;font-size:15px}
+.cel{width:100%;max-width:390px;margin:auto;height:720px;background:#fff;border-radius:34px;box-shadow:0 0 0 9px #0d0d0d,0 30px 50px -18px #0007;overflow:hidden;position:relative}
+.tela{position:absolute;inset:0;display:none;flex-direction:column;background:#fff}.tela.on{display:flex}
+.rola{flex:1;overflow-y:auto}
+.w{font-family:Arch;font-stretch:125%;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.topo{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#f6f0e6;height:62px;flex:none}
+.topo img{height:36px;display:block}
+.topo button,.x{border:0;background:none;min-height:44px;min-width:44px;font-size:15px}
+.x{font-size:24px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;background:var(--k);color:#fff;font-size:14px;letter-spacing:.16em}
+.foto{display:block;width:100%;height:330px;object-fit:contain;background:#fff}
+.pad{padding:0 20px}
+.isca{display:flex;gap:12px;align-items:center;background:var(--y);padding:10px 14px;margin:14px 0 10px;font-size:14.5px;line-height:1.35}
+.isca svg{width:34px;flex:none}
+.linha{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.derr{flex:none;position:relative;overflow:hidden;display:grid;align-items:center;transition:background .5s}
+.derr b.v{font:900 54px/.9 Arch;letter-spacing:-.035em;display:block;font-variant-numeric:tabular-nums;margin:6px 0 8px}
+.derr .t{font-weight:700;font-size:15px;line-height:1.25}.derr .s{display:block;font-size:14px;line-height:1.35}
+.derr.pic{background:var(--y);grid-template-columns:132px 1fr;gap:6px;padding:8px 16px 0 8px;height:200px}
+.derr.pic svg{height:192px;width:132px;display:block;align-self:end}
+.derr.num{background:var(--r);color:#fff;padding:10px 18px 12px}.derr.num svg{width:100%;height:128px;display:block}
+.derr.niv{background:var(--b);color:#fff;padding:10px 18px 14px}.derr.niv svg{width:100%;height:112px;display:block;margin:4px 0}
+.derr.fim{background:#eee6d6;padding:12px 18px 14px;gap:8px}.derr.fim svg{width:240px;height:38px;display:block}
+.derr.frio,.frio{background:#d9f0ff;color:#0d0d0d;padding:13px 18px;font-size:15px;line-height:1.35}
+@keyframes cai{0%{transform:translateY(-18px);opacity:0}60%{transform:translateY(4px)}100%{transform:none;opacity:1}}.cai{animation:cai .45s ease-out}
+.item{display:flex;gap:14px;padding:14px 20px;border-bottom:1px solid #e5e5e5}
+.item img{width:70px;height:88px;object-fit:contain;flex:none}
+.item p{margin:0;font-size:14px}.item div{flex:1}.cinza{color:#5f5f5f;font-size:14px}
+.pr{text-align:right;font-weight:700;font-size:14.5px;white-space:nowrap}s{color:#5f5f5f;font-weight:400}
+.mais{display:flex;align-items:center;gap:12px;margin:12px 20px;border:1.5px solid #0d0d0d;background:#fff;padding:8px 12px;text-align:left;width:calc(100% - 40px);font-size:14px}
+.mais img{width:40px;height:50px;object-fit:contain}.mais span{flex:1}.mais strong{font-size:22px}
+.calma{list-style:none;margin:0;padding:6px 20px 14px;font-size:14px;display:grid;gap:5px}
+.calma li{padding-left:22px;position:relative}.calma li::before{content:"";position:absolute;left:3px;top:4px;width:10px;height:5px;border:solid #0a7d4b;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.pe{flex:none;border-top:1px solid #ddd;padding:12px 20px 16px;box-shadow:0 -12px 18px -16px #0006}
+.pix{background:#e9fbf2;border:1px solid #a7e0c4;color:#06543a;padding:8px 12px;margin-bottom:10px;font-size:14px;line-height:1.35}
+.pix strong{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums;color:#06543a;white-space:nowrap}
+.cta{flex-direction:column;gap:3px;line-height:1.2}.cta.alto{min-height:64px}.cta small{font:600 14px/1.2 Int;letter-spacing:0;text-transform:none;color:var(--y)}
+.campo{border:1px solid #767676;padding:8px 12px;margin:0 0 10px;font-size:15px}.campo span{display:block;font-size:14px;color:#5f5f5f}
+.gelo{background:linear-gradient(#cdeaff,#f4fbff);text-align:center;padding:12px 20px 16px;color:#0d0d0d}
+.gelo svg{height:168px;max-width:100%;display:block;margin:auto}.gelo.num svg,.gelo.niv svg{width:280px;height:auto}
+.gelo h2{font:900 26px/1.05 Arch;letter-spacing:-.02em;margin:8px 0 6px;text-wrap:balance}.gelo p{margin:0;font-size:15px;text-wrap:balance}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}.op button{border:1.5px solid #767676;background:#fff;min-height:58px;font-size:15px;line-height:1.25;padding:6px}.op button[aria-pressed=true]{border:2.5px solid var(--k);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cod{font:14px/1.4 ui-monospace,monospace;background:#f3f3f3;padding:10px;overflow-wrap:anywhere;margin:0 0 12px}
+.ctl{background:#fff;border-radius:16px;padding:16px}
+input[type=range]{width:100%;height:44px;accent-color:var(--r);margin:0}
+.bts{display:flex;gap:8px;flex-wrap:wrap}.bts button{flex:1 1 130px;min-height:46px;border:2px solid var(--k);background:#fff;border-radius:10px;font-weight:600;font-size:15px}
+.nota{font-size:14px;margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.cai{animation:none}}
+@media(min-width:880px){main{grid-template-columns:minmax(0,1fr) 408px;padding-top:44px;grid-template-rows:auto auto auto 1fr}.cel{grid-column:2;grid-row:1/5}.intro{padding-top:30px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="goo" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8"/></filter>
+<filter id="goo2" x="-5%" y="-10%" width="110%" height="130%"><feGaussianBlur stdDeviation="1.5" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7"/></filter></defs></svg>
+<main>
+<div class="intro"><h1>A gente não tem pressa. Esse desconto tem.</h1><p>Toca em Comprar e vê o desconto derreter. Ao tocar em Finalizar compra, ele congela.</p></div>
+<div><p class="lab">Visual</p><div class="seg" id="vis"></div><p class="nota">Picolé é o recomendado: o desenho derrete e o número continua fácil de ler.</p></div>
+<div class="cel" id="cel"><p class="sr" role="status" id="voz"></p>
+ <section class="tela" id="s-produto"><div class="topo"><img src="logo.svg" alt="Lento Social Club"><span id="sac"></span></div>
+  <div class="rola"><img class="foto" src="e02.webp" alt="Camiseta E02 Run Club off-white de costas">
+  <div class="pad"><p class="w" style="font-size:15px;line-height:1.3;margin:8px 0">Camiseta E02 Run Club Off-White</p>
+  <p style="margin:0;font-size:22px;font-weight:600">R$ 107,91 no Pix</p><p class="cinza" style="margin:2px 0 0">R$ 119,90 no cartão, em até 3x sem juros</p>
+  <div id="isca"></div></div></div>
+  <div class="pe"><button class="cta w" id="comprar">Comprar</button></div></section>
+ <section class="tela" id="s-carrinho"><div class="linha" style="padding:4px 10px 4px 20px;align-items:center"><span class="w" style="font-size:14px" id="ttl"></span><button class="x" id="fechar" aria-label="Voltar para o produto">×</button></div>
+  <div id="derr"></div><div class="rola" id="itens"></div>
+  <div class="pe"><div class="pix" id="pixc"></div><button class="cta alto w" id="fin"></button></div></section>
+ <section class="tela" id="s-checkout"><div class="topo"><button id="volta">Voltar</button><img src="logo.svg" alt=""><span style="font-size:14px">Compra segura</span></div>
+  <div id="barra"></div>
+  <div class="rola pad" style="padding-top:14px"><p class="w" style="font-size:15px;margin:0 0 10px">Seus dados</p>
+  <div class="campo"><span>CPF</span>000.000.000-00</div><div class="campo"><span>E-mail</span>marina@exemplo.com</div><div class="campo"><span>Celular</span>(11) 90000-0000</div>
+  <p class="w" style="font-size:15px;margin:16px 0 10px">Entrega</p><div class="campo"><span>CEP</span>01310-100</div><div class="campo"><span>Número</span>100</div>
+  <p class="w" style="font-size:15px;margin:16px 0 10px">Pagamento</p><div class="op" id="op"></div><p class="cinza">Dados de exemplo, já preenchidos.</p></div>
+  <div class="pe"><button class="cta w" id="pagar" style="letter-spacing:.08em"></button></div></section>
+ <section class="tela" id="s-pix"><div class="topo"><span></span><img src="logo.svg" alt=""><span></span></div><div class="rola">
+  <div class="gelo" id="gelo"></div><div class="pad" style="padding-top:14px" id="paga"></div></div></section>
+</div>
+<div class="ctl"><p class="lab" id="tl"></p><input type="range" id="tempo" min="0" max="20" step="1" aria-label="Minutos desde que pôs no carrinho">
+ <div class="bts"><button id="vel"></button><button id="verfim">Ver o fim do desconto</button><button id="venc">Ver o Pix vencido</button><button id="zera">Começar de novo</button></div><p class="nota">Na loja, 1 minuto é 1 minuto. Aqui ele passa em 3 segundos, para você ver o efeito.</p></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),R=n=>'R$\u00a0'+n.toFixed(2).replace('.',','),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const V=[['pic','Picolé'],['num','Número'],['niv','Nível']],PRECO=119.9;
+let v='pic',cena='produto',m=0,ini=false,rapido=true,qtd=1,trava=null,ate='',pagto='pix',venceu=false,clk=0,mov=0,alt=1,dito=-1;
+const resta=()=>Math.max(0,20-Math.floor(m+1e-6)),un=()=>trava??resta(),desc=()=>un()*qtd,cheio=()=>PRECO*qtd,cart=()=>cheio()-desc(),pix=()=>Math.round(cart()*90)/100;
+const vezes=()=>Math.min(Math.floor(cart()/30),cart()>=200?6:3),hora=min=>{const d=new Date(Date.now()+min*6e4);return d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')};
+// Picolé: as três cores encolhem juntas; só as gotas passam pelo filtro que as deixa líquidas
+function picole(p,t,gelo,k){const x=100,bot=200,w=60*(.5+.5*Math.sqrt(p)),top=20+(1-p)*150,h=bot-top,r=Math.min(w,h*.62),o=i=>gelo?0:Math.sin(t*1.4+i*2)*3*(1.2-p),y1=top+h*.36,y2=top+h*.64;
+ const c=`M${x-w} ${bot-6}Q${x-w-3} ${(top+bot)/2} ${x-w+3+o(1)} ${top+r}C${x-w+5} ${top+r*.25+o(2)} ${x-w*.5} ${top+o(3)} ${x} ${top+o(4)}S${x+w-5} ${top+r*.25+o(5)} ${x+w-3+o(6)} ${top+r}Q${x+w+3} ${(top+bot)/2} ${x+w} ${bot-6}Q${x} ${bot+8} ${x-w} ${bot-6}Z`;
+ const onda=(y,a)=>`M20 ${y}q20 ${-a} 40 0t40 0 40 0 40 0`;let g='';
+ if(!gelo){for(let i=0;i<5;i++){const f=(t*.24+i*.37)%1,dx=x-w+12+i*(2*w-24)/4,l=10+(16+14*(1-p))*Math.min(1,f*1.5)*(.55+.45*Math.sin(i*9)**2);g+=`<rect x="${dx-5.5}" y="${bot-12}" width="11" height="${l+6}" rx="5.5"/>`;if(f>.66&&!calmo){const q=(f-.66)/.34;g+=`<circle cx="${dx}" cy="${bot+l+(284-bot-l)*q*q}" r="6.5"/>`}}g=`<g filter="url(#goo)" fill="#1F3D9C"><rect x="${x-w+5}" y="${bot-16}" width="${2*w-10}" height="17" rx="7"/>${g}</g>`}
+ const pd=gelo?0:1-p;
+ return `<svg viewBox="10 0 180 300" aria-hidden="true"><ellipse cx="100" cy="289" rx="${14+72*pd}" ry="${3+6*pd}" fill="#1F3D9C"/><rect x="87" y="150" width="26" height="136" rx="13" fill="#DDB27A"/><rect x="92" y="150" width="4" height="126" rx="2" fill="#fff" opacity=".28"/>${g}<clipPath id="cp${k}"><path d="${c}"/></clipPath><g clip-path="url(#cp${k})"><rect x="20" y="0" width="160" height="215" fill="#C4252F"/><path d="${onda(y1,7)}V215H20Z" fill="#FFF6E4"/><path d="${onda(y2,-7)}V215H20Z" fill="#1F3D9C"/></g><path d="M${x-w+14} ${bot-20}V${Math.min(bot-26,top+r)}" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>`+
+ (gelo?`<rect x="24" y="6" width="152" height="240" rx="20" fill="#8fd0ff" opacity=".34" stroke="#fff" stroke-width="5"/><path d="M42 46l34-28M42 74l64-54M150 228l14-12M132 230l32-28" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>`:'')+'</svg>'}
+const palito=`<svg viewBox="0 0 240 38" aria-hidden="true"><ellipse cx="122" cy="34" rx="96" ry="4" fill="#1F3D9C"/><rect y="1" width="232" height="33" rx="16.5" fill="#DDB27A"/><rect x="14" y="6" width="200" height="4" rx="2" fill="#fff" opacity=".3"/><text x="116" y="24" text-anchor="middle" font-family="Arch" font-weight="900" font-size="16" fill="#4a2c0a" letter-spacing="3">SEM PRESSA</text></svg>`;
+const txt=(n,y,f,e='')=>`<text x="6" y="${y}" font-family="Arch" font-weight="900" font-size="112" textLength="306" lengthAdjust="spacingAndGlyphs" fill="${f}"${e}>R$${n}</text>`;
+function numero(p,t,n,gelo){let g='';const xs=n<10?[28,92,158,250]:[22,70,122,196,270];if(!gelo)xs.forEach((x,i)=>{const f=(t*.22+i*.31)%1,l=6+(1-p)*14+20*Math.min(1,f*1.6)*(.5+.5*Math.sin(i*5)**2);g+=`<rect x="${x-6}" y="92" width="12" height="${l+6}" rx="6"/>`;if(f>.7&&!calmo){const q=(f-.7)/.3;g+=`<circle cx="${x}" cy="${98+l+(146-98-l)*q*q}" r="6.5"/>`}});const cor=gelo?'#1F3D9C':'#F4C93B';
+ return `<svg viewBox="0 0 320 ${gelo?112:152}" aria-hidden="true"><g filter="url(#goo2)" fill="${cor}">${txt(n,100,cor)}${g}${gelo?'':`<ellipse cx="160" cy="148" rx="${30+130*(1-p)}" ry="${4+4*(1-p)}"/>`}</g></svg>`}
+function nivel(p,t,n,gelo,k){const y=14+(1-p)*88,a=calmo||gelo?0:4;let d=`M-10 ${y}`;for(let x=-10;x<=330;x+=10)d+=`L${x} ${y+Math.sin(x/26+t*2.4)*a+Math.sin(x/13-t*1.7)*a*.4}`;
+ return `<svg viewBox="0 0 320 116" aria-hidden="true"><clipPath id="nv${k}">${txt(n,100,'#000')}</clipPath>${txt(n,100,gelo?'#7fb2e6':'#93a8e6')}<g clip-path="url(#nv${k})"><path d="${d}V130H-10Z" fill="${gelo?'#1F3D9C':'#F4C93B'}"/></g></svg>`}
+const arte=(g,k)=>{const p=g?Math.max(.3,un()/20):alt;return v==='pic'?picole(p,clk,g,k):v==='num'?numero(p,clk,desc(),g):nivel(p,clk,desc(),g,k)};
+const frio=()=>`<strong>R$ ${desc()} congelados até ${ate}.</strong> Agora pode ir sem pressa.`;
+function desenha(){if(cena!=='carrinho'||trava!==null||!resta())return;const a=document.querySelector('#derr .arte');if(a)a.innerHTML=arte(false,'a')}
+function topo(n){const e=$('derr'),f=resta()===0;e.className='derr '+(trava!==null?'frio':f?'fim':v);
+ const V=`<b class="v${n?' cai':''}">R$ ${desc()}</b>`,a='<div class="arte"></div>',t='<span class="t">Seu desconto está derretendo</span>',s=`<span class="s">Cai R$ ${qtd} por minuto. Finalize para congelar.</span>`;
+ e.innerHTML=trava!==null?`<div>${frio()}</div>`:f?`<span class="t">Derreteu. A camiseta continua aqui, sem pressa.</span>${palito}`:v==='pic'?`${a}<div>${t}${V}${s}</div>`:t+a+s;desenha()}
+const li=(f,n)=>`<div class="item"><img src="${f}" alt=""><div><p><strong>${n}</strong></p><p class="cinza">Off-White, M</p></div><p class="pr">${un()?`<s>${R(PRECO)}</s><br>${R(PRECO-un())}`:R(PRECO)}</p></div>`;
+function tudo(novo){const f=un()===0;
+ $('vis').innerHTML=V.map(([k,n])=>`<button data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join('');
+ ['produto','carrinho','checkout','pix'].forEach(s=>$('s-'+s).classList.toggle('on',s===cena));
+ $('tl').textContent=trava!==null?`Congelado em R$ ${desc()}`:`Minuto ${Math.floor(m)} de 20: desconto de R$ ${desc()}`;$('tempo').value=m;$('vel').textContent=rapido?'Ver em tempo real':'Acelerar o tempo';
+ $('sac').textContent=`Sacola (${ini?qtd:0})`;$('ttl').textContent=`Carrinho (${qtd})`;
+ $('isca').innerHTML=!ini?`<div class="isca">${picole(.85,1,false,'i')}<span>Pôs no carrinho, ganhou R$ 20: <strong>R$ 89,91 no Pix</strong>. Só que ele derrete.</span></div>`:f?'':`<div class="isca">${picole(alt,1,false,'i')}<span><strong>Seu desconto de R$ ${desc()}</strong> está esperando no carrinho.</span></div>`;
+ topo(novo);const pos=$('itens').scrollTop;
+ $('itens').innerHTML=li('e02.webp','Camiseta E02 Run Club')+(qtd>1?li('slow.webp','Camiseta Go Slow'):`<button class="mais" id="add"><img src="slow.webp" alt=""><span>${f?'Leva a Go Slow junto: <b>R$ 107,91 no Pix</b>':`Leva a Go Slow junto: <b>o desconto vai a R$ ${un()*2}</b>`}</span><strong>+</strong></button>`)+'<ul class="calma"><li>Não serviu? A troca de tamanho é grátis.</li><li>Não gostou? Você tem 7 dias para devolver e receber o dinheiro.</li><li>Frete grátis. Chega em até 12 dias úteis.</li></ul>';
+ $('itens').scrollTop=pos;if($('add'))$('add').onclick=()=>{qtd=2;mexe(2.5);tudo(true)};
+ $('pixc').innerHTML=`<div class="linha"><span>Total no Pix<br><s>${R(cheio())}</s></span><strong>${R(pix())}</strong></div><b>Você economiza ${R(cheio()-pix())}</b><br>ou ${vezes()}x de ${R(cart()/vezes())} sem juros no cartão`;
+ $('fin').innerHTML='Finalizar compra'+(f||trava!==null?'':`<small>e congelar R$ ${desc()} de desconto</small>`);
+ $('barra').className=f?'':'frio';$('barra').innerHTML=f?'':frio();
+ $('op').innerHTML=`<button data-p="pix" aria-pressed="${pagto==='pix'}">Pix<br>${R(pix())}</button><button data-p="cartao" aria-pressed="${pagto==='cartao'}">Cartão<br>${R(cart())}</button>`;
+ $('pagar').textContent=pagto==='pix'?'Gerar Pix de '+R(pix()):'Pagar com cartão';
+ if(cena==='pix'){const g=$('gelo'),n=!f&&!venceu;g.className='gelo '+(n?v:'');
+  g.innerHTML=venceu?`${palito.replace('<svg','<svg style="height:38px;margin:14px auto"')}<h2>Esse código venceu.</h2><p>Seu pedido continua aqui, pelo preço normal.</p>`:n?arte(true,'g')+`<h2>Congelou! R$ ${desc()} garantidos.</h2><p>${pagto==='pix'?'Pague':'Conclua no cartão'} até ${ate}. Depois, o preço volta ao normal.</p>`:`<h2>Pedido feito.</h2><p>O código Pix vale por 24 horas.</p>`;
+  const nv=Math.round(cheio()*90)/100;$('paga').innerHTML=venceu?`<button class="cta w" id="novo" style="letter-spacing:.06em">Gerar novo Pix de ${R(nv)}</button>`:`<div class="linha"><span>${pagto==='pix'?'Total no Pix':'Total no cartão'}</span><strong style="font-size:28px">${R(pagto==='pix'?pix():cart())}</strong></div>`+(pagto==='pix'?'<button class="cta w" id="cop" style="margin:12px 0;letter-spacing:.08em">Copiar código Pix</button><p class="cod">Protótipo: aqui aparecem o código e o QR Code de verdade.</p>':'<p class="cod" style="margin-top:12px">Protótipo: aqui abre a página do cartão, com este valor.</p>');
+  if($('cop'))$('cop').onclick=e=>{e.target.textContent='Copiado. Cole no app do banco'};if($('novo'))$('novo').onclick=()=>{venceu=false;trava=0;tudo()}}
+ if(ini&&trava===null&&resta()%5===0&&dito!==resta()){dito=resta();$('voz').textContent=dito?`Seu desconto agora é de R$ ${desc()}. Finalize a compra para congelar.`:'O desconto acabou. A camiseta continua no carrinho.'}}
+const mexe=s=>{mov=Math.max(mov,clk+s)};
+function zera(c){m=0;alt=1;ini=c!=='produto';trava=null;qtd=1;pagto='pix';venceu=false;dito=-1;cena=c;mexe(4);tudo()}
+function congela(){if(trava===null){trava=resta();ate=hora(30)}}
+$('vis').onclick=e=>{const b=e.target.closest('button');if(!b)return;v=b.dataset.v;if(cena==='produto'||cena==='checkout'){ini=true;cena='carrinho'}mexe(4);tudo()};
+$('comprar').onclick=()=>{ini=true;cena='carrinho';mexe(4);tudo()};$('fechar').onclick=()=>{cena='produto';tudo()};
+$('fin').onclick=()=>{congela();cena='checkout';tudo()};$('volta').onclick=()=>{cena='carrinho';tudo()};$('pagar').onclick=()=>{cena='pix';ate=hora(30);tudo()};
+$('op').onclick=e=>{const b=e.target.closest('button');if(b){pagto=b.dataset.p;tudo()}};
+$('zera').onclick=()=>zera('produto');$('vel').onclick=()=>{rapido=!rapido;tudo()};
+$('verfim').onclick=()=>{zera('carrinho');m=20;alt=0;tudo()};$('venc').onclick=()=>{if(trava===null||venceu||!trava){zera('carrinho');m=2;congela()}pagto='pix';venceu=true;cena='pix';tudo()};
+$('tempo').oninput=e=>{m=+e.target.value;alt=P();rapido=false;ini=true;trava=null;venceu=false;cena='carrinho';mexe(2.5);tudo(true)};
+function P(){return Math.max(.1,resta()/20)}
+let ult=0;function roda(a){requestAnimationFrame(roda);const dt=(a-ult)/1000;if(dt<.033)return;ult=a;const s=Math.min(dt,.1);
+ if(ini&&trava===null&&cena!=='pix'&&m<20){const r=resta();m=Math.min(20,m+s*(rapido?20:1)/60);if(resta()!==r){mexe(2.5);tudo(true)}}
+ if(clk<mov){if(!calmo)clk+=s;else mov=clk;alt+=(P()-alt)*(calmo?1:Math.min(1,s*3));desenha()}}
+tudo();requestAnimationFrame(roda);
+}</script></body></html>
