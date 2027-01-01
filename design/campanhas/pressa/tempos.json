@@ -1,0 +1,5 @@
+{
+  "sem-musica": { "bpm": 60, "t2": 1.0, "oferta": 2.7, "gotas": 3.6, "passo": 0.55, "congela": 6.2, "fim": 8.4, "dur": 10.4 },
+  "i-like-it": { "bpm": 140, "virada": 13.7, "volta": 82.2714, "calma": 1.4, "tom": [1568, 1975.5, 2349.3, 3136], "t2": 2, "oferta": 6, "gotas": 9, "passo": 1, "congela": 14, "fim": 20, "dur": 26 },
+  "clean-exit": { "bpm": 102, "virada": 9.011, "volta": 98.4228, "calma": 1.2, "tom": [1318.5, 1568, 1975.5, 2637], "t2": 2, "oferta": 4, "gotas": 7, "passo": 1, "congela": 12, "fim": 16, "dur": 20 }
+}

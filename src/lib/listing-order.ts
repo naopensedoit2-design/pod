@@ -28,6 +28,9 @@ export const AD_SLUGS: Readonly<Record<string, readonly string[]>> = {
     "camiseta-e07-chess-dept-preta-oversized-classic",
   ],
   "picole-video": PICOLE,
+  // o mesmo vídeo com duas trilhas: o nome diz qual música trouxe o pedido
+  "picole-ilikeit": PICOLE,
+  "picole-cleanexit": PICOLE,
   "picole-foto": PICOLE,
   "picole-story": PICOLE,
 };
