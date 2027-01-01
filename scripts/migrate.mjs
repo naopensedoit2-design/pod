@@ -2365,6 +2365,22 @@ async function applyNewLuxuryCores(sql) {
 }
 
 /**
+ * New Luxury: medidas da Heavy Boxy, do guia do painel da YouDraw (print do dono, 01/01/2027). Até aqui a tabela ficava escondida,
+ * porque a padrão da loja não vale para o corte boxy. Só entra se ninguém pôs outra pelo painel. Uma vez.
+ */
+async function applyNewLuxuryMedidas(sql) {
+  const id = "product:new-luxury:medidas:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const medidas = ["Tamanho | Largura (cm) | Comprimento (cm)", "P | 60 | 66", "M | 62 | 68,5", "G | 66 | 71", "GG | 69 | 73,5", "XG | 72 | 76"].join("\n");
+  await sql.begin(async (tx) => {
+    const on = await tx`update products set size_chart = ${medidas}, updated_at = now() where slug = 'camiseta-new-luxury-boxy' and trim(size_chart) = '' returning id`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(on.length ? "[migrate] New Luxury: tabela de medidas do corte boxy na página." : "[migrate] New Luxury: já tinha tabela de medidas; não mexi.");
+  });
+}
+
+/**
  * Lançamentos de 29/12/2026 na própria publicação, sem esperar a 1ª visita: o mesmo que src/lib/programacao.ts faz, com a mesma
  * marca em data_patches (quem chegar primeiro aplica; o outro não repete).
  */
@@ -2554,6 +2570,7 @@ try {
   await safeStep("new-luxury", () => applyNewLuxury(sql));
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
   await safeStep("new-luxury-cores", () => applyNewLuxuryCores(sql));
+  await safeStep("new-luxury-medidas", () => applyNewLuxuryMedidas(sql));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("bloqueio-30-12", () => applyBloqueio3012(sql));
   await safeStep("banner-brinde-fora", () => applyBannerBrindeFora(sql));
