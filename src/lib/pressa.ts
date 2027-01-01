@@ -1,3 +1,4 @@
+import type { PromoSlide } from "./promo";
 import { isSaleSlug } from "./sale";
 
 /**
@@ -10,6 +11,8 @@ import { isSaleSlug } from "./sale";
 export const PRESSA = {
   /** Trava de publicação: com false, nada aparece na loja e o servidor não dá desconto. Aprovada pelo dono em 01/01/2027. */
   aprovada: true,
+  /** Banner da home (PRESSA_SLIDE): só com o ok do dono para a arte. */
+  banner: false as boolean,
   id: "pressa",
   label: "Desconto com pressa",
   startsAt: Date.parse("2027-01-02T00:00:00-03:00"),
@@ -22,6 +25,20 @@ export const PRESSA = {
   /** Prazo para pagar depois do pedido feito (30 min é o mínimo de um código Pix no Mercado Pago). */
   payMs: 30 * 60_000,
 } as const;
+
+/** 1º banner da home enquanto a campanha recebe gente nova (arte: design/campanhas/pressa/kit.js). Entra e sai sozinho. */
+export const PRESSA_SLIDE: PromoSlide = {
+  id: -20,
+  eyebrow: "De 2 a 18 de janeiro",
+  title: "A gente não tem pressa. Esse desconto tem. Pôs a camiseta no carrinho, ganhou R$ 20 OFF. Só que derrete: R$ 1 por minuto",
+  subtitle: "",
+  ctaLabel: "Escolher a minha",
+  href: "/colecao/camisetas",
+  imageDesktop: "/banners/hero-6-pressa-desktop.jpg",
+  imageMobile: "/banners/hero-6-pressa-mobile.jpg",
+  bgColor: "#F4C93B",
+  textColor: "#111111",
+};
 
 /** Por quanto tempo o carrinho mostra "Derreteu tudo" depois do fim. Passado isso, volta a ser um carrinho comum. */
 export const PRESSA_FIM_MS = 2 * 3600_000;
