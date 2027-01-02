@@ -13,7 +13,7 @@ import { pixPercentOf } from "@/lib/payment-link";
 import { closeOpenPix, OPEN_CHARGE } from "@/lib/pix-close";
 import { qrPath } from "@/lib/pix-qr";
 import { chargeIsLive, MIN_LEFT_MS, pixState, type PixView } from "@/lib/pix-view";
-import { PRESSA, pressaNoPedido } from "@/lib/pressa";
+import { horasDoPrazo, PRESSA, pressaNoPedido } from "@/lib/pressa";
 import { vencerPressa } from "@/lib/pressa-server";
 import { getSettingsFresh } from "@/lib/settings";
 
@@ -81,7 +81,7 @@ export async function ensurePixCharge(orderId: number, baseUrl: string): Promise
 
     // Com o desconto com pressa, o código vale só o prazo dele, e enquanto vale é o mesmo: pedir de novo não ganha mais tempo.
     const comPressa = pressaNoPedido(order);
-    const validHours = comPressa ? PRESSA.payMs / 3600_000 : PIX_VALID_HOURS;
+    const validHours = comPressa ? horasDoPrazo(order.pressaUntil, PRESSA.payMs / 3600_000, PIX_VALID_HOURS) : PIX_VALID_HOURS;
     const minLeft = comPressa ? 0 : MIN_LEFT_MS;
     const last = await lastPixCharge(order.id);
     if (last?.mpOrderId && OPEN_CHARGE.includes(last.status) && !chargeIsLive(last, Date.now(), minLeft)) {

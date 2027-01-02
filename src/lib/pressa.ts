@@ -126,6 +126,12 @@ export function horaCurta(t: number | Date, fuso: string | null = "America/Sao_P
   return new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", hour12: false, ...(fuso ? { timeZone: fuso } : {}) }).format(t).replace(":", "h");
 }
 
+/** Até quando vale, para ler na tela: "14h35" se é hoje, "03/01 às 07h05" se cai em outro dia. */
+export function prazoCurto(t: number | Date, fuso: string | null = "America/Sao_Paulo", agora: number = Date.now()): string {
+  const dia = (x: number | Date) => new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", ...(fuso ? { timeZone: fuso } : {}) }).format(x);
+  return dia(t) === dia(agora) ? horaCurta(t, fuso) : `${dia(t)} às ${horaCurta(t, fuso)}`;
+}
+
 /** Estados com relógio diferente do de Brasília: no e-mail, a hora vai com "(horário de Brasília)". */
 const OUTRO_FUSO = ["AC", "AM", "MS", "MT", "RO", "RR"];
 export function horaNoEmail(t: number | Date, uf: string): string {
@@ -144,6 +150,11 @@ type PedidoPressa = { paymentStatus: string; subtotalCents: number; discountCent
 /** O desconto do pedido ainda está de pé (pago com ele, ou dentro do prazo)? */
 export function pressaNoPedido(o: Pick<PedidoPressa, "pressaCents" | "pressaExpiredAt">): boolean {
   return o.pressaCents > 0 && o.pressaExpiredAt == null;
+}
+
+/** Quantas horas o pagamento fica aberto: até o prazo do desconto no pedido, entre `min` (o Pix pede 30 min; o link do cartão, 1 h) e `max`. */
+export function horasDoPrazo(ate: Date | null | undefined, min: number, max: number, now: number = Date.now()): number {
+  return Math.min(max, Math.max(min, ate ? (ate.getTime() - now) / 3600_000 : min));
 }
 
 /** Folga da volta ao preço normal feita em lote, longe da tela de quem está pagando. */

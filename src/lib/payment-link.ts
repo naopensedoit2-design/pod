@@ -14,7 +14,7 @@ import {
 } from "@/lib/infinitepay";
 import { promoAt, promoById } from "@/lib/promo";
 import { promoNowServer } from "@/lib/promo-server";
-import { PRESSA, pressaNoPedido } from "@/lib/pressa";
+import { horasDoPrazo, PRESSA, pressaNoPedido } from "@/lib/pressa";
 import { vencerPressa } from "@/lib/pressa-server";
 import { alertPaymentLinkFailure } from "@/lib/link-alert";
 import { assuredInstallments } from "@/lib/pricing-server";
@@ -44,8 +44,9 @@ export function paymentLinkInput(a: {
   pixPercent: number;
   installmentsNoInterest: number;
   baseUrl: string;
-  /** Desconto com pressa no pedido: o link vale pouco. */
+  /** Desconto com pressa no pedido: o link vale 1 h, ou até o prazo, se o desconto foi devolvido por mais tempo. */
   pressa?: boolean;
+  pressaUntil?: Date | null;
 }): CheckoutLinkInput {
   const { order, lines } = a;
   const total = order.totalCents;
@@ -90,7 +91,7 @@ export function paymentLinkInput(a: {
     // a InfinitePay aplica o % sobre o total do link (frete incluso): ajusta para o desconto cair só nos produtos
     pixDiscountPercent: pixPercentOnProductsOnly(a.pixPercent, total - shipping, total),
     installmentsNoInterest: a.installmentsNoInterest,
-    ...(a.pressa ? { validHours: 1 } : {}),
+    ...(a.pressa ? { validHours: horasDoPrazo(a.pressaUntil, 1, LINK_VALID_HOURS) } : {}),
   };
 }
 
@@ -176,6 +177,7 @@ export async function ensurePaymentLink(orderId: number, baseUrl: string): Promi
       installmentsNoInterest: assuredInstallments(order.totalCents, settings),
       baseUrl,
       pressa: comPressa,
+      pressaUntil: order.pressaUntil,
     });
     let url: string;
     try {

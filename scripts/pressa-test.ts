@@ -2,7 +2,7 @@
 import { chargeIsLive } from "../src/lib/pix-view";
 import { pixDuration } from "../src/lib/mercadopago-order";
 import { cobreOPedido } from "../src/lib/pagamento-valor";
-import { contaNaPressa, foraPeloPreco, horaCurta, horaNoEmail, PRESSA, pressaAberta, pressaAt, pressaNoPedido, pressaVenceu, totalAceito } from "../src/lib/pressa";
+import { contaNaPressa, foraPeloPreco, horaCurta, horaNoEmail, horasDoPrazo, prazoCurto, PRESSA, pressaAberta, pressaAt, pressaNoPedido, pressaVenceu, totalAceito } from "../src/lib/pressa";
 import { promoOrderLabel, quoteCart, type QuoteCoupon } from "../src/lib/promo";
 
 let ok = 0;
@@ -36,6 +36,13 @@ check("próxima virada", em(novo, 2.5).nextAt, T + 3 * MIN);
 const frio = { startedAt: T, frozenAt: T + 2 * MIN, frozenCents: 1800 };
 check("congelado: não cai", [em(frio, 3).unitCents, em(frio, 31.9).unitCents, em(frio, 20).phase, em(frio, 20).canFreeze], [1800, 1800, "congelado", false]);
 check("congelado até", horaCurta(em(frio, 5).frozenUntil!), "20h32");
+{
+  const t = (s: string) => Date.parse(`2027-01-0${s}:00-03:00`);
+  check("prazo na tela: só a hora se é hoje; com o dia se é outro", [prazoCurto(t("2T07:30"), undefined, t("2T07:00")), prazoCurto(t("3T07:05"), undefined, t("2T07:05")), prazoCurto(t("3T00:20"), undefined, t("2T23:50"))], ["07h30", "03/01 às 07h05", "03/01 às 00h20"]);
+  check("o Pix e o cartão valem até o prazo: 30 min na compra, 24 h no desconto devolvido, nunca menos que o mínimo", [
+    horasDoPrazo(new Date(t("2T07:30") - 5), 0.5, 24, t("2T07:00")), horasDoPrazo(new Date(t("3T07:00")), 0.5, 24, t("2T07:00")), horasDoPrazo(new Date(t("3T07:00")), 1, 48, t("2T19:00")), horasDoPrazo(new Date(t("2T07:05")), 1, 48, t("2T07:00")), horasDoPrazo(null, 1, 48),
+  ], [0.5, 24, 12, 1, 1]);
+}
 check("30 min sem pedido: volta a derreter de onde parou", [em(frio, 32).unitCents, em(frio, 33).unitCents, em(frio, 33).phase, em(frio, 33).canFreeze], [1800, 1700, "derretendo", false]);
 check("e termina", [em(frio, 50).unitCents, em(frio, 50).phase], [0, "fim"]);
 

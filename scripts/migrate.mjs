@@ -2422,6 +2422,27 @@ async function applyMedidas(sql) {
   });
 }
 
+/**
+ * Devolve a um pedido aberto o desconto com pressa que venceu, por mais algumas horas. Só quando o dono pede, um pedido por vez:
+ * #1036 em 02/01/2027 ("Devolver o desconto"). Depois do novo prazo ele volta sozinho ao preço normal. Uma vez por pedido.
+ */
+async function devolverDesconto(sql, numero, horas) {
+  const id = `pedido-${numero}:desconto-de-volta:v1`;
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const brl = (c) => `R$ ${(c / 100).toFixed(2).replace(".", ",")}`;
+  await sql.begin(async (tx) => {
+    const [o] = await tx`
+      update orders set discount_cents = discount_cents + pressa_cents, total_cents = total_cents - pressa_cents, pressa_expired_at = null,
+             pressa_until = now() + make_interval(hours => ${horas}::int), checkout_url = null, updated_at = now()
+      where number = ${numero} and status = 'pending_payment' and payment_status = 'pending' and pressa_cents > 0 and pressa_expired_at is not null
+      returning id, pressa_cents, total_cents, to_char(pressa_until at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') as ate`;
+    if (o) await tx`insert into order_events (order_id, type, message) values (${o.id}, 'pressa_devolvida', ${`Desconto com pressa devolvido pelo dono: ${brl(o.pressa_cents)}, até ${o.ate}. O pedido ficou em ${brl(o.total_cents)}.`})`;
+    await tx`insert into data_patches (id) values (${id}) on conflict do nothing`;
+    console.log(o ? `[migrate] pedido #${numero}: desconto de ${brl(o.pressa_cents)} devolvido até ${o.ate}; total ${brl(o.total_cents)}.` : `[migrate] pedido #${numero}: não estava aberto com o desconto vencido; nada mudou.`);
+  });
+}
+
 /** No log de toda publicação, só leitura: peça de vestir à venda sem tabela de medidas, e variação à venda com código da YouDraw que já foi trocado. */
 async function logPecas(sql) {
   const sem = await sql`select slug from products where status = 'active' and title not ilike 'ecobag%' and trim(size_chart) = '' order by slug`;
@@ -2623,6 +2644,7 @@ try {
   await safeStep("new-luxury-cores", () => applyNewLuxuryCores(sql));
   await safeStep("medidas", () => applyMedidas(sql));
   await safeStep("pecas", () => logPecas(sql));
+  await safeStep("desconto-1036", () => devolverDesconto(sql, 1036, 24));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
   await safeStep("bloqueio-30-12", () => applyBloqueio3012(sql));
   await safeStep("banner-brinde-fora", () => applyBannerBrindeFora(sql));
