@@ -2461,6 +2461,19 @@ async function applyParcelas199(sql) {
   console.log(muda ? "[migrate] parcelas: 6x sem juros a partir de R$ 199." : `[migrate] parcelas: a regra do painel é outra (${era}); nada mudou.`);
 }
 
+/** A faixa preta dizia "Até 6x sem juros acima de R$ 200"; a regra é R$ 199 desde 02/01/2027 (ok do dono). Só troca esse trecho. Uma vez. */
+async function applyFaixa199(sql) {
+  const id = "store:faixa-6x-199:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const [row] = await sql`select data->'bars' as bars from settings where id = 'store'`;
+  const antes = JSON.stringify(row?.bars ?? null);
+  const depois = antes.replace(/sem juros acima de R\$[\s\u00a0]*200(?![\d.,])/g, "sem juros a partir de R$ 199");
+  if (depois !== antes) await sql`update settings set data = jsonb_set(data, '{bars}', (${depois})::text::jsonb), updated_at = now() where id = 'store'`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(depois !== antes ? "[migrate] faixa: 6x sem juros a partir de R$ 199." : "[migrate] faixa: o texto do 6x não estava lá; nada mudou.");
+}
+
 /** No log de toda publicação, só leitura: peça de vestir à venda sem tabela de medidas, e variação à venda com código da YouDraw que já foi trocado. */
 async function logPecas(sql) {
   const sem = await sql`select slug from products where status = 'active' and title not ilike 'ecobag%' and trim(size_chart) = '' order by slug`;
@@ -2662,6 +2675,7 @@ try {
   await safeStep("new-luxury-cores", () => applyNewLuxuryCores(sql));
   await safeStep("medidas", () => applyMedidas(sql));
   await safeStep("parcelas-199", () => applyParcelas199(sql));
+  await safeStep("faixa-199", () => applyFaixa199(sql));
   await safeStep("pecas", () => logPecas(sql));
   await safeStep("desconto-1036", () => devolverDesconto(sql, 1036, 24));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));
