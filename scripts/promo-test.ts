@@ -173,7 +173,7 @@ check("15/12 → 2 Classic + ecobag no progressivo (15% nas camisetas)", q(comEc
 
 const fim = promoAt(at("2026-12-31T23:59:59.999-03:00"));
 const ano = promoAt(PROGRESSIVO_END);
-const painel: PricingConfig = { pixDiscountPercent: 10, pixEnabled: true, pixInStore: false, installmentsNoInterest: 3, installmentsNoInterestHigh: 6, installmentsHighFromCents: 20000, maxInstallments: 12, freeShippingThresholdCents: 9000 };
+const painel: PricingConfig = { pixDiscountPercent: 10, pixEnabled: true, pixInStore: false, installmentsNoInterest: 3, installmentsNoInterestHigh: 6, installmentsHighFromCents: 19900, maxInstallments: 12, freeShippingThresholdCents: 9000 };
 check("31/12 23:59:59 → 3 Classic com 20%", q(tres, null, fim).bundleCents, 7194, true);
 const q01 = quoteCart({ lines: tres, promo: ano, pixPercent: resolvePricing(painel, ano).pixDiscountPercent });
 check("01/01 00:00 → sem regra: 3 Classic sem desconto", [q01.promo, q01.bundleCents, q01.itemsCents], [null, 0, 35970]);
@@ -232,10 +232,13 @@ if (GIFT) check("brinde: ecobags no carrinho não contam", resolveGift([{ title:
 if (GIFT) check("brinde: sem ecobag disponível → sem brinde", resolveGift(tresCam, [], 502), null);
 check("brinde encerrado em 01/01/2027: 3 camisetas não levam ecobag", GIFT ? null : resolveGift(tresCam, ECOS, 502), null);
 
-// Parcelas sem juros: 3x até R$ 199,99; 6x a partir de R$ 200 (decisão do dono, 15/12: o 6x só cabe na margem em pedido maior)
+// Parcelas sem juros: 3x até R$ 198,99; 6x a partir de R$ 199 (decisões do dono: 15/12, o 6x só cabe na margem em pedido maior; 02/01, R$ 199 em
+// vez de R$ 200, porque com o desconto com pressa a peça de R$ 219,90 e 2 camisetas Classic paravam centavos abaixo)
 check("parcelas: R$ 119,90 → 3x sem juros", installmentsFor(11990, painel), 3);
-check("parcelas: R$ 199,99 → 3x sem juros", installmentsFor(19999, painel), 3);
-check("parcelas: R$ 200,00 → 6x sem juros", installmentsFor(20000, painel), 6);
+check("parcelas: R$ 198,99 → 3x sem juros", installmentsFor(19899, painel), 3);
+check("parcelas: R$ 199,00 → 6x sem juros", installmentsFor(19900, painel), 6);
+check("parcelas: R$ 219,90 com R$ 20 de desconto → 6x de R$ 33,32", priceLines(19990, painel).installmentLabel, "ou 6x de R$ 33,32 sem juros");
+check("parcelas: 2 camisetas Classic com o desconto, R$ 199,80 → 6x de R$ 33,30", priceLines(19980, painel).installmentLabel, "ou 6x de R$ 33,30 sem juros");
 check("parcelas: R$ 239,80 → 6x de R$ 39,97", priceLines(23980, painel).installmentLabel, "ou 6x de R$ 39,97 sem juros");
 check("parcelas: R$ 60 → 2x (parcela mínima R$ 30)", installmentsFor(6000, painel), 2);
 

@@ -2443,6 +2443,24 @@ async function devolverDesconto(sql, numero, horas) {
   });
 }
 
+/**
+ * 6x sem juros a partir de R$ 199 (dono, 02/01/2027, "Publicar tudo"). Era R$ 200: com o desconto com pressa, a peça de R$ 219,90 caía para
+ * R$ 199,90, e 2 camisetas Classic para R$ 199,80, e o 6x que a página promete sumia no checkout. Só se a regra ainda é a de R$ 200: o que o
+ * dono puser no painel não muda. Uma vez.
+ */
+async function applyParcelas199(sql) {
+  const id = "store:6x-a-partir-de-199:v1";
+  const [done] = await sql`select 1 from data_patches where id = ${id}`;
+  if (done) return;
+  const [row] = await sql`select data from settings where id = 'store'`;
+  const sales = row?.data?.sales ?? {};
+  const era = sales.installmentsHighFromCents ?? 20000;
+  const muda = Boolean(row?.data) && era === 20000;
+  if (muda) await sql`update settings set data = jsonb_set(data, '{sales}', (${JSON.stringify({ ...sales, installmentsHighFromCents: 19900 })})::text::jsonb), updated_at = now() where id = 'store'`;
+  await sql`insert into data_patches (id) values (${id}) on conflict do nothing`;
+  console.log(muda ? "[migrate] parcelas: 6x sem juros a partir de R$ 199." : `[migrate] parcelas: a regra do painel é outra (${era}); nada mudou.`);
+}
+
 /** No log de toda publicação, só leitura: peça de vestir à venda sem tabela de medidas, e variação à venda com código da YouDraw que já foi trocado. */
 async function logPecas(sql) {
   const sem = await sql`select slug from products where status = 'active' and title not ilike 'ecobag%' and trim(size_chart) = '' order by slug`;
@@ -2643,6 +2661,7 @@ try {
   await safeStep("lancamentos-29-12", () => applyLancamentos2912(sql));
   await safeStep("new-luxury-cores", () => applyNewLuxuryCores(sql));
   await safeStep("medidas", () => applyMedidas(sql));
+  await safeStep("parcelas-199", () => applyParcelas199(sql));
   await safeStep("pecas", () => logPecas(sql));
   await safeStep("desconto-1036", () => devolverDesconto(sql, 1036, 24));
   await safeStep("300g-g3-esgotado", () => applyG3Esgotado300g(sql));

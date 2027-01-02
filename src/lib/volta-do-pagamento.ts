@@ -11,9 +11,9 @@ export const VOLTA_NO_AR: boolean = APROVADA || process.env.NEXT_PUBLIC_VOLTA ==
 
 /**
  * Trava da segunda parte: a faixa "ou no cartão" na barra fixa, o aviso "Seu pedido está guardado" no checkout e a mesma compra no mesmo
- * pedido (src/lib/mesmo-pedido.ts). Só liga com o ok do dono. Fora de produção, `NEXT_PUBLIC_AJUSTES=1` no build mostra tudo.
+ * pedido (src/lib/mesmo-pedido.ts). `false` deixa tudo como era. Ligada em 02/01 com o ok do dono.
  */
-const AJUSTES_APROVADOS = false;
+const AJUSTES_APROVADOS = true;
 export const AJUSTES_NO_AR: boolean = AJUSTES_APROVADOS || process.env.NEXT_PUBLIC_AJUSTES === "1";
 
 const CHAVE = "loja-foi-pagar";

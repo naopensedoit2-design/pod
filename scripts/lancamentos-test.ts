@@ -33,7 +33,7 @@ const photos = json<Photos>("../src/data/product-photos.json");
 const fixes = json<Record<string, { version: string; description?: string }>>("../src/data/product-fixes.json");
 const avif = json<Record<string, string>>("../src/data/banner-avif.json");
 /** Regras de pagamento do painel, conferidas no ar em 26/12/2026. */
-const painel = { pixDiscountPercent: 10, pixEnabled: true, installmentsNoInterest: 3, installmentsNoInterestHigh: 6, installmentsHighFromCents: 20000, maxInstallments: 12, freeShippingThresholdCents: 9000 } as PricingConfig;
+const painel = { pixDiscountPercent: 10, pixEnabled: true, installmentsNoInterest: 3, installmentsNoInterestHigh: 6, installmentsHighFromCents: 19900, maxInstallments: 12, freeShippingThresholdCents: 9000 } as PricingConfig;
 const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
 
 // ------------------------------------------------------------------ datas
