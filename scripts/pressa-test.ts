@@ -2,7 +2,7 @@
 import { chargeIsLive } from "../src/lib/pix-view";
 import { pixDuration } from "../src/lib/mercadopago-order";
 import { cobreOPedido } from "../src/lib/pagamento-valor";
-import { contaNaPressa, foraPeloPreco, horaCurta, horaNoEmail, horasDoPrazo, prazoCurto, PRESSA, pressaAberta, pressaAt, pressaNoPedido, pressaVenceu, totalAceito } from "../src/lib/pressa";
+import { amanha, contaNaPressa, foraPeloPreco, horaCurta, horaNoEmail, horasDoPrazo, prazoCurto, PRESSA, pressaAberta, pressaAt, pressaNoPedido, pressaRenova, pressaVenceu, temOutroAmanha, totalAceito } from "../src/lib/pressa";
 import { promoOrderLabel, quoteCart, type QuoteCoupon } from "../src/lib/promo";
 
 let ok = 0;
@@ -81,6 +81,20 @@ check("Pix de 30 minutos", [pixDuration(0.5), pixDuration(24)], ["PT30M", "P1D"]
 const codigo = { status: "pending", code: "x", createdAt: new Date(T), expiresAt: new Date(T + 30 * MIN), amountCents: 1 };
 check("código com 5 min: na pressa é o mesmo; fora dela ganha um novo", [chargeIsLive(codigo, T + 25 * MIN, 0), chargeIsLive(codigo, T + 25 * MIN), chargeIsLive(codigo, T + 31 * MIN, 0)], [true, false, false]);
 check("nome no pedido", promoOrderLabel("pressa"), "Desconto com pressa");
+
+{
+  // um desconto por dia (trava PRESSA.porDia; NEXT_PUBLIC_PORDIA=1 liga só no teste)
+  const sim = PRESSA.porDia || process.env.NEXT_PUBLIC_PORDIA === "1";
+  const d = (s: string) => Date.parse(`2027-01-${s}:00-03:00`);
+  const r = (s: Parameters<typeof pressaAt>[0], quando: string) => pressaRenova(s, d(quando));
+  check("por dia: derreteu às 20h20, hoje não tem outro; à meia-noite tem", [r(novo, "06T20:10"), r(novo, "06T20:21"), r(novo, "06T23:59"), r(novo, "07T00:00"), r(novo, "12T09:00")], [false, false, false, sim, sim]);
+  const virada = { startedAt: d("06T23:50"), frozenAt: null, frozenCents: null };
+  check("por dia: acabou de madrugada, o próximo é só no outro dia", [r(virada, "07T00:05"), r(virada, "07T12:00"), r(virada, "08T00:00")], [false, false, sim]);
+  const gelo = { startedAt: d("06T23:30"), frozenAt: d("06T23:45"), frozenCents: 1500 };
+  check("por dia: congelado ou ainda derretendo na virada não recomeça", [r(gelo, "07T00:10"), r(gelo, "07T00:20"), r(gelo, "07T00:31"), r(gelo, "08T00:00")], [false, false, false, sim]);
+  check("por dia: só se promete outro com a campanha no ar amanhã", [temOutroAmanha(d("01T20:00")), temOutroAmanha(d("02T10:00")), temOutroAmanha(d("17T23:59")), temOutroAmanha(d("18T00:00")), temOutroAmanha(d("18T22:00"))], [false, sim, sim, false, false]);
+  check("meia-noite de Brasília", [amanha(d("06T23:59")), amanha(d("07T00:00"))], [d("07T00:00"), d("08T00:00")]);
+}
 
 const dentro = pressaAberta(T);
 check("trava: sem aprovação a campanha não abre em data nenhuma", dentro, PRESSA.aprovada);

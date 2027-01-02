@@ -24,6 +24,7 @@ import { STEP1_FIELDS, showContactFields } from "../src/lib/checkout-fields";
 import { arrivalDate, arrivalText } from "../src/lib/arrival";
 import { paginaDaVolta, pedidoDaVolta, pedidoDestasPecas } from "../src/lib/volta-do-pagamento";
 import { mesmaCompra, type CompraNova, type PedidoAntigo } from "../src/lib/mesmo-pedido";
+import { PRESSA } from "../src/lib/pressa";
 import guiaMedidas from "../src/data/medidas-youdraw.json";
 import { medidasDaModelagem, tabelaDeMedidas } from "../src/lib/medidas";
 import { sortSizes } from "../src/lib/sizes";
@@ -93,6 +94,13 @@ check("valor pago cobre: cheio, Pix com desconto, cartão com juros; não cobre:
   check("aviso de pedido guardado: só com as mesmas peças, em qualquer ordem, e por 24 h", [
     pedidoDestasPecas(guardado, p, agora), pedidoDestasPecas(guardado, [...p].reverse(), agora), pedidoDestasPecas(guardado, [p[0]], agora), pedidoDestasPecas(guardado, [], agora), pedidoDestasPecas(guardado, p, agora + 25 * 3600_000), pedidoDestasPecas(null, p, agora), pedidoDestasPecas("x", p, agora),
   ], [t, t, null, null, null, null, null]);
+
+  {
+    const sim = process.env.NEXT_PUBLIC_PORDIA === "1" || PRESSA.porDia, dia = (s: string) => Date.parse(`2027-01-${s}:00-03:00`), g = JSON.stringify({ token: t, em: dia("05T22:00"), pecas: "12x2 7x1" });
+    check("aviso de pedido guardado: com desconto novo no dia seguinte, não manda para o pedido de ontem, que já está no preço cheio", [pedidoDestasPecas(g, p, dia("05T23:00")), pedidoDestasPecas(g, p, dia("06T09:00"))], [t, sim ? null : t]);
+    const fora = JSON.stringify({ token: t, em: Date.parse("2027-01-25T22:00:00-03:00"), pecas: "12x2 7x1" });
+    check("aviso de pedido guardado: depois da campanha vale por 24 h, também de um dia para o outro", pedidoDestasPecas(fora, p, Date.parse("2027-01-26T09:00:00-03:00")), t);
+  }
 
   const quem = { document: "1", email: "a@b.c", name: "Ana Lima", phone: "11", cep: "01310100", street: "Rua", streetNumber: "1", complement: "", neighborhood: "B", city: "C", state: "SP" };
   const itens = [{ variantId: 7, quantity: 1, unitPriceCents: 11990 }, { variantId: 40, quantity: 1, unitPriceCents: 0 }];

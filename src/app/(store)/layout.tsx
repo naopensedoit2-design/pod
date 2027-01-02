@@ -3,6 +3,7 @@ import { StoreHeader } from "@/components/store/header";
 import { StoreFooter } from "@/components/store/footer";
 import { paymentCredit } from "@/components/store/pricing";
 import { CartDrawer, type CartSuggestion } from "@/components/store/cart-drawer";
+import { AbaRenovada } from "@/components/store/aba-renovada";
 import { ClubPopup } from "@/components/store/club-popup";
 import { HelpButton } from "@/components/store/help-button";
 import { PromoProvider } from "@/components/store/promo-client";
@@ -55,6 +56,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
         </Suspense>
       )}
       <HelpButton whatsapp={settings.company.whatsapp} storeName={settings.brand.name} />
+      <AbaRenovada />
       <TrackingScripts {...settings.tracking} />
       </PressaProvider>
     </PromoProvider>

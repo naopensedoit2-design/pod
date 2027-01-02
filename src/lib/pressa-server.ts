@@ -8,7 +8,7 @@ import { onlyDigits } from "./format";
 import { addEvent } from "./fulfillment";
 import { ipDentroDoLimite } from "./limites";
 import { formatBRL } from "./format";
-import { PRESSA, PRESSA_FOLGA_MS, pressaAberta, pressaAt, type PressaState } from "./pressa";
+import { PRESSA, PRESSA_FOLGA_MS, pressaAberta, pressaAt, pressaRenova, type PressaState } from "./pressa";
 import { promoNowServer } from "./promo-server";
 
 /**
@@ -36,19 +36,30 @@ async function minhaLinha(chave = ""): Promise<Linha | null> {
 export type PressaResposta = { state: PressaState | null; chave: string; usada: boolean };
 const resposta = (l: Linha | null): PressaResposta => ({ state: estado(l), chave: l?.token ?? "", usada: Boolean(l?.closedAt) });
 
-/** Começa o desconto desta pessoa, ou devolve o que ela já tem (recarregar a página não recomeça). null = não há desconto. */
+/** Começa o desconto desta pessoa, ou devolve o que ela já tem (recarregar a página não recomeça; no dia seguinte, sim). null = não há. */
 export async function comecarPressa(chave?: string): Promise<PressaResposta> {
   return resposta(await comecar(chave));
 }
 
 async function comecar(chave?: string): Promise<Linha | null> {
   const minha = await minhaLinha(chave);
-  if (minha) return minha;
+  if (minha) {
+    const s = estado(minha);
+    if (!s || !pressaRenova(s, Date.now()) || !pressaAberta(promoNowServer())) return minha;
+    if (await pagouComEle(minha)) return (await db.update(pressa).set({ closedAt: new Date() }).where(eq(pressa.id, minha.id)).returning())[0] ?? minha;
+  }
   if (!pressaAberta(promoNowServer()) || !(await ipDentroDoLimite("pressa"))) return null;
   const token = randomBytes(18).toString("base64url");
   const [nova] = await db.insert(pressa).values({ token, startedAt: new Date() }).returning();
   (await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: COOKIE_DIAS * 86_400 });
   return nova;
+}
+
+/** A última compra feita com este desconto foi paga? É uma vez por CPF: no dia seguinte não vem outro. */
+async function pagouComEle(l: Linha): Promise<boolean> {
+  if (!l.orderId) return false;
+  const pago = and(eq(orders.id, l.orderId), eq(orders.paymentStatus, "paid"), sql`${orders.pressaCents} > 0`, isNull(orders.pressaExpiredAt));
+  return Boolean(await db.query.orders.findFirst({ columns: { id: true }, where: pago }));
 }
 
 /** Congela o valor de agora, uma vez só. Quem chega direto ao checkout, sem passar pelo carrinho, começa e congela na hora. */

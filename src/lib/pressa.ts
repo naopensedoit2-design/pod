@@ -13,6 +13,8 @@ export const PRESSA = {
   aprovada: true,
   /** Banner da home (PRESSA_SLIDE). Arte aprovada pelo dono em 01/01/2027. */
   banner: true as boolean,
+  /** Um desconto novo por dia para quem viu o dele derreter. Só liga com o ok do dono; fora de produção, NEXT_PUBLIC_PORDIA=1 no build. */
+  porDia: false as boolean,
   id: "pressa",
   label: "Desconto com pressa",
   startsAt: Date.parse("2027-01-02T00:00:00-03:00"),
@@ -95,6 +97,29 @@ export function pressaAt(s: PressaState, now: number): PressaNow {
   const d = congelado ? derretendo(s.frozenAt! + PRESSA.freezeMs, s.frozenCents!, now) : derretendo(s.startedAt, PRESSA.maxCents, now);
   return { ...d, phase: d.unitCents > 0 ? "derretendo" : "fim", frozenUntil: null, canFreeze: !congelado && d.unitCents > 0 };
 }
+
+const DIA_MS = 86_400_000;
+/** O Brasil não tem horário de verão: Brasília é sempre UTC−3. */
+const BRASILIA_MS = 3 * 3600_000;
+const diaDe = (t: number) => Math.floor((t - BRASILIA_MS) / DIA_MS);
+const porDia = PRESSA.porDia || process.env.NEXT_PUBLIC_PORDIA === "1";
+/** A próxima meia-noite em Brasília. */
+export const amanha = (now: number): number => (diaDe(now) + 1) * DIA_MS + BRASILIA_MS;
+
+/**
+ * Um desconto por dia (02/01/2027): o que derreteu ontem, ou antes, dá lugar a um novo; o de hoje, não. Sem isto, quem pôs a camiseta no
+ * carrinho e saiu ficava sem banner e sem desconto até o fim da campanha. Quem já comprou com ele não ganha outro (uma vez por CPF).
+ */
+export function pressaRenova(s: PressaState, now: number): boolean {
+  const { phase, endedAt } = pressaAt(s, now);
+  return porDia && phase === "fim" && endedAt != null && diaDe(endedAt) < diaDe(now);
+}
+
+/** Algo feito em `antes` ficou para trás por causa do desconto novo de hoje? O pedido de ontem já voltou ao preço normal, e refazer sai por menos. */
+export const descontoNovoDesde = (antes: number, now: number): boolean => porDia && pressaAberta(now) && diaDe(antes) < diaDe(now);
+
+/** Para quem viu derreter hoje: a campanha ainda vai estar no ar amanhã? No último dia, não se promete outro. */
+export const temOutroAmanha = (now: number): boolean => porDia && pressaAberta(now) && pressaAberta(amanha(now));
 
 /**
  * Camiseta com preço especial, sem folga para os R$ 20: só entra quando o preço cheio passa do piso. Pelo preço, e não pela

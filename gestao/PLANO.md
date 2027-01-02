@@ -64,6 +64,8 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
   - Regra daqui para a frente: quando uma variação sair da loja ou trocar de SKU, esconder a antiga no catálogo da Meta, porque a leitura de hora em hora não apaga.
 - [x] **Camiseta do telefone:** no ar em 29/12 como **E08**, por decisão do dono (só o código no nome; sem depender do INPI).
 - [ ] (dono) **Trocar a arte do peito na YouDraw, sem o ®:** E01 300G e E03 300G primeiro, com os 4 arquivos prontos; depois as outras 16 peças. O gerente manda os cliques e refaz as fotos da loja.
+- [ ] **Um desconto por dia e banner que não some** (02/01): pronto e testado; falta o ok do dono (`PRESSA.porDia` e `APROVADA` em `aba-renovada.tsx`). Publicar antes dos anúncios de 05/01, que levam de volta quem já viu derreter.
+  - Ideia para depois: o pedido de ontem, não pago, ganhar os R$ 20 de hoje na própria página, e o lembrete por e-mail dizer isso.
 - [x] **Cartão à vista na barra do checkout** (ideia do dono, publicada em 02/01): faixa "ou no cartão: 3x de R$ X sem juros" embaixo do botão fixo; o toque troca entre cartão e Pix. Com o 6x a partir de R$ 199.
 - [x] **Mesma compra, mesmo pedido** (publicado em 02/01): quem sai da tela do pedido e refaz a compra igual segue no pedido que já existe, e o checkout avisa "Seu pedido está guardado".
   - [ ] (gerente) 08/01: contar os pedidos com `refez_a_compra` no histórico e, na barra, quantos pagam no cartão antes e depois da faixa.

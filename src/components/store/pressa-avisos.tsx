@@ -13,7 +13,7 @@ function Voz({ v, cents }: { v: PressaView; cents: number }) {
   const exato = v.unitCents === passo;
   return (
     <p role="status" className="sr-only">
-      {v.phase === "fim" ? "O desconto acabou. A camiseta continua no carrinho." : v.phase === "derretendo" && exato ? `Seu desconto agora é de ${reais(cents)}. ${v.canFreeze ? "Finalize a compra para congelar." : "Faça o pedido para garantir."}` : ""}
+      {v.phase === "fim" ? `O desconto acabou.${v.outro ? " Amanhã tem outro desconto." : ""} A camiseta continua no carrinho.` : v.phase === "derretendo" && exato ? `Seu desconto agora é de ${reais(cents)}. ${v.canFreeze ? "Finalize a compra para congelar." : "Faça o pedido para garantir."}` : ""}
     </p>
   );
 }
@@ -40,7 +40,8 @@ export function PressaNoCarrinho({ v, units, cents, pixSavings }: { v: PressaVie
         <div className="min-w-0">
           <p className="font-display text-[22px] leading-tight font-black tracking-tight">Derreteu tudo.</p>
           <p className="mt-1 text-[14px] leading-snug">
-            {units > 1 ? "As camisetas continuam" : "A camiseta continua"} aqui{pixSavings > 0 ? <>, e no Pix você ainda economiza {formatBRL(pixSavings)}</> : null}.
+            {v.outro && <strong>Amanhã tem outro desconto. </strong>}
+            {units > 1 ? "As camisetas continuam" : "A camiseta continua"} aqui{pixSavings > 0 ? <>, e no Pix você ainda economiza <span className="whitespace-nowrap">{formatBRL(pixSavings)}</span></> : null}.
           </p>
         </div>
       ) : (
@@ -89,6 +90,15 @@ export function PressaNoProduto({ title, slug, priceCents, pixPercent, curta = f
   if (foraPeloPreco(peca)) return (aberta || v?.unitCents) && !curta ? <p className={cn("text-[13px] leading-snug text-neutral-600", className)}>{FORA_PELO_PRECO}</p> : null;
   if (!contaNaPressa(peca)) return null;
   const ativo = v && v.unitCents > 0 ? v : null;
+  if (v?.outro && !curta)
+    return (
+      <div className={cn("flex items-center gap-3 bg-[#f6e7b6] py-1.5 pr-3 pl-2 text-[14px] leading-snug text-black", className)}>
+        <Picole p={0} className="h-[62px] w-[44px] shrink-0" />
+        <p>
+          <strong>Seu desconto de hoje derreteu.</strong> Amanhã tem outro.
+        </p>
+      </div>
+    );
   if (!ativo && (v || !aberta)) return null;
   const unit = ativo ? ativo.unitCents : PRESSA.maxCents;
   const final = Math.round(((priceCents - unit) * (100 - pixPercent)) / 100);

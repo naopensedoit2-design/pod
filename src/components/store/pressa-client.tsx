@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
-import { contaNaPressa, horaCurta, PRESSA_FIM_MS, pressaAberta, pressaAt, pressaProximaVirada, type PressaNow, type PressaState } from "@/lib/pressa";
+import { amanha, contaNaPressa, horaCurta, PRESSA_FIM_MS, pressaAberta, pressaAt, pressaProximaVirada, pressaRenova, temOutroAmanha, type PressaNow, type PressaState } from "@/lib/pressa";
 import { safeLocal } from "@/lib/safe-storage";
 import { useCart } from "./cart-store";
 import { clientNow } from "./promo-client";
@@ -13,8 +13,8 @@ import { clientNow } from "./promo-client";
 const CHAVE = "loja-pressa";
 type Guardado = { state: PressaState | null; usada: boolean; offset: number; chave: string };
 
-/** `ate`: até que horas fica congelado, no relógio do aparelho ("14h35"); só com phase "congelado". */
-export type PressaView = PressaNow & { usada: boolean; ate: string };
+/** `ate`: até que horas fica congelado, no relógio do aparelho ("14h35"); só com phase "congelado". `outro`: o de hoje derreteu, e amanhã tem outro. */
+export type PressaView = PressaNow & { usada: boolean; ate: string; outro: boolean };
 
 let guardado: Guardado = { state: null, usada: false, offset: 0, chave: "" };
 /** O servidor já confirmou o valor congelado desta pessoa. */
@@ -30,18 +30,26 @@ const agora = () => Date.now() + guardado.offset;
 
 function recalcular() {
   window.clearTimeout(timer);
+  // Derreteu ontem, ou antes: hoje tem outro. A oferta volta, e o servidor confirma quando a camiseta entrar no carrinho.
+  if (guardado.state && pressaRenova(guardado.state, agora())) {
+    guardado = { ...guardado, state: null };
+    firme = false;
+  }
   const s = guardado.state;
   let nova: PressaView | null = s
-    ? { ...pressaAt(s, agora()), usada: guardado.usada, ate: "" }
+    ? { ...pressaAt(s, agora()), usada: guardado.usada, ate: "", outro: false }
     : guardado.usada
-      ? { unitCents: 0, phase: "fim", frozenUntil: null, canFreeze: false, nextAt: null, endedAt: null, usada: true, ate: "" }
+      ? { unitCents: 0, phase: "fim", frozenUntil: null, canFreeze: false, nextAt: null, endedAt: null, usada: true, ate: "", outro: false }
       : null;
   if (nova?.frozenUntil) nova.ate = horaCurta(nova.frozenUntil - guardado.offset, null);
+  if (nova?.phase === "fim" && !nova.usada) nova.outro = temOutroAmanha(clientNow());
   // "Derreteu tudo" sai do carrinho depois de um tempo
   if (nova?.phase === "fim" && nova.endedAt != null && agora() - nova.endedAt > PRESSA_FIM_MS) nova = { ...nova, endedAt: null };
   if (JSON.stringify(nova) !== JSON.stringify(view)) view = nova;
   ouvintes.forEach((f) => f());
-  if (ouvintes.size && nova?.nextAt) timer = window.setTimeout(recalcular, Math.max(0, nova.nextAt - agora()) + 30);
+  // a próxima virada do valor; com ele já derretido, a meia-noite, quando vem outro
+  const proxima = nova?.nextAt ?? (nova?.outro ? amanha(agora()) : null);
+  if (ouvintes.size && proxima) timer = window.setTimeout(recalcular, Math.max(0, proxima - agora()) + 30);
 }
 
 function ler() {

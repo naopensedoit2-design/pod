@@ -76,15 +76,15 @@ function Arrow({ side, onClick }: { side: "prev" | "next"; onClick: () => void }
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Carrossel da home. O 1º slide é o da promoção em vigor (src/lib/promo.ts) ou o do desconto com pressa (some para quem já viu o
- * dele derreter) e sai sozinho na virada; depois vêm os dos lançamentos à venda (src/lib/lancamentos.ts) e os do painel. Passa sozinho a cada 3 s, em volta contínua: no fim há
+ * Carrossel da home. O 1º slide é o da promoção em vigor (src/lib/promo.ts) ou o do desconto com pressa (some para quem já comprou
+ * com ele, porque é uma vez por CPF; quem viu derreter continua vendo, porque amanhã tem outro) e sai sozinho na virada; depois vêm os dos lançamentos à venda (src/lib/lancamentos.ts) e os do painel. Passa sozinho a cada 3 s, em volta contínua: no fim há
  * uma cópia do 1º, e ao chegar nela a posição volta ao começo sem ninguém ver.
  */
 export function HeroCarousel({ slides: panelSlides, launches = [] }: { slides: Slide[]; launches?: Slide[] }) {
   const promo = usePromo();
   const aberta = usePressaAberta();
   const minha = usePressa();
-  const pressa = PRESSA.banner && aberta && !(minha && minha.unitCents <= 0);
+  const pressa = PRESSA.banner && aberta && (!minha || minha.unitCents > 0 || minha.outro);
   const slides = [...(promo ? [promo.slide] : []), ...(pressa ? [PRESSA_SLIDE] : []), ...launches, ...panelSlides];
   const n = slides.length;
   const [index, setIndex] = useState(0);

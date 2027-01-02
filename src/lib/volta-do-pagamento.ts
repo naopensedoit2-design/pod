@@ -1,3 +1,4 @@
+import { descontoNovoDesde } from "./pressa";
 import { safeLocal, safeSession } from "./safe-storage";
 
 /**
@@ -56,7 +57,9 @@ const pecasDe = (p: Peca[]) => p.map((l) => `${l.variantId}x${l.quantity}`).sort
 /** O código guardado, se é destas mesmas peças e ainda vale. */
 export function pedidoDestasPecas(cru: string | null, pecas: Peca[], agora: number): string | null {
   const token = pedidoDaVolta(cru, agora);
-  return token && pecas.length && (JSON.parse(cru ?? "{}") as { pecas?: unknown }).pecas === pecasDe(pecas) ? token : null;
+  if (!token || !pecas.length) return null;
+  const g = JSON.parse(cru ?? "{}") as { pecas?: unknown; em: number };
+  return g.pecas === pecasDe(pecas) && !descontoNovoDesde(g.em, agora) ? token : null;
 }
 
 export function guardarPedido(token: string, pecas: Peca[]): void {
