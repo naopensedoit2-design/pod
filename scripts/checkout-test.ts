@@ -96,7 +96,7 @@ check("valor pago cobre: cheio, Pix com desconto, cartão com juros; não cobre:
   ], [t, t, null, null, null, null, null]);
 
   {
-    const sim = process.env.NEXT_PUBLIC_PORDIA === "1" || PRESSA.porDia, dia = (s: string) => Date.parse(`2027-01-${s}:00-03:00`), g = JSON.stringify({ token: t, em: dia("05T22:00"), pecas: "12x2 7x1" });
+    const sim = PRESSA.porDia, dia = (s: string) => Date.parse(`2027-01-${s}:00-03:00`), g = JSON.stringify({ token: t, em: dia("05T22:00"), pecas: "12x2 7x1" });
     check("aviso de pedido guardado: com desconto novo no dia seguinte, não manda para o pedido de ontem, que já está no preço cheio", [pedidoDestasPecas(g, p, dia("05T23:00")), pedidoDestasPecas(g, p, dia("06T09:00"))], [t, sim ? null : t]);
     const fora = JSON.stringify({ token: t, em: Date.parse("2027-01-25T22:00:00-03:00"), pecas: "12x2 7x1" });
     check("aviso de pedido guardado: depois da campanha vale por 24 h, também de um dia para o outro", pedidoDestasPecas(fora, p, Date.parse("2027-01-26T09:00:00-03:00")), t);

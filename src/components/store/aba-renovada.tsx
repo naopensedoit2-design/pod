@@ -10,9 +10,6 @@ import { useCart } from "./cart-store";
  * loja respondendo: sem internet, fica a página que já estava lá.
  */
 const VELHA_MS = 60 * 60_000;
-/** Só liga com o ok do dono; fora de produção, NEXT_PUBLIC_PORDIA=1 no build. */
-const APROVADA: boolean = false;
-const NO_AR = APROVADA || process.env.NEXT_PUBLIC_PORDIA === "1";
 const CHAVE = "loja-aberta-em";
 
 const comprando = () =>
@@ -30,7 +27,6 @@ async function renovar() {
 
 export function AbaRenovada() {
   useEffect(() => {
-    if (!NO_AR) return;
     // Reaberta do que o aparelho tinha salvo: nada veio da rede, e esta aba não foi aberta de verdade na última hora.
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const salva = nav != null && nav.type !== "reload" && nav.transferSize === 0 && nav.encodedBodySize > 0;

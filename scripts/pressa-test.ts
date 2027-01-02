@@ -83,8 +83,8 @@ check("código com 5 min: na pressa é o mesmo; fora dela ganha um novo", [charg
 check("nome no pedido", promoOrderLabel("pressa"), "Desconto com pressa");
 
 {
-  // um desconto por dia (trava PRESSA.porDia; NEXT_PUBLIC_PORDIA=1 liga só no teste)
-  const sim = PRESSA.porDia || process.env.NEXT_PUBLIC_PORDIA === "1";
+  // um desconto por dia (trava PRESSA.porDia)
+  const sim = PRESSA.porDia;
   const d = (s: string) => Date.parse(`2027-01-${s}:00-03:00`);
   const r = (s: Parameters<typeof pressaAt>[0], quando: string) => pressaRenova(s, d(quando));
   check("por dia: derreteu às 20h20, hoje não tem outro; à meia-noite tem", [r(novo, "06T20:10"), r(novo, "06T20:21"), r(novo, "06T23:59"), r(novo, "07T00:00"), r(novo, "12T09:00")], [false, false, false, sim, sim]);
