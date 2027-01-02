@@ -205,6 +205,11 @@ O gerente lê este arquivo no começo de cada conversa e atualiza no fim. Entrad
 - **Avaliar cada peça do pedido (22/12, no ar):** com mais de uma peça, a página do pedido mostra as fotos lado a lado para o cliente escolher. Uma avaliação por peça; o cupom é um por pedido e vale o maior desconto aprovado (sobe só se ainda não foi usado).
 - **Vídeo da avaliação pelo site (22/12, commit 5dcdeef, no ar):** até 15 s, comprimido no celular e sem som (até ~2,5 MB), guardado no banco. Em Avaliações: "Aprovar vídeo (20%)" e "Recusar vídeo" (recusado é apagado). O WhatsApp fica de reserva. Foto e vídeo só aparecem na loja se o cliente autorizar. Falta testar num iPhone de verdade.
 
+## 02/01/2027 (madrugada) — Campanha do picolé no ar
+- **Virada conferida na loja no ar** (00h08 a 00h10): 1º banner da home, oferta na Go Slow (R$ 89,91 no Pix com o desconto cheio), desconto derretendo no carrinho e congelando ao finalizar, lista e navegação sem erro. Os 2 anúncios do picolé estão ativos e agendados para 05/01, 6h.
+- **E01 300G a R$ 219,90:** entrou às 00h14 pelo agendamento (`/api/cron/promo`), na loja e no catálogo. No plano grátis ele roda em qualquer minuto da primeira hora, ou antes, na 1ª visita de cliente a um produto. Vale o mesmo para a E03 300G em 05/01.
+- **Raio-X de pedido não pago:** cada publicação escreve `[raio-x]` no registro, com os passos dos pedidos não pagos dos últimos 3 dias e o caminho da pessoa na loja, sem dado pessoal.
+
 ## 22/12/2026 — Frete grátis pra todo pedido nos textos e banner Run Club sem "troca grátis" (pedido do dono, publicado)
 - Faixa do progressivo: saiu o "Frete grátis acima de R$ 1" (o mínimo de R$ 1 do painel agora conta como frete grátis pra todo o Brasil); subtítulo do 1º slide sem "acima de R$ 90"; selo do checkout só "Frete grátis".
 - Banner Run Club: arte refeita ("Frete grátis ✦ 3x sem juros", sem "troca grátis") e texto do banner no banco (patch `banner:run-club:sem-troca:v1`). As faixas de cima já estavam certas no painel.

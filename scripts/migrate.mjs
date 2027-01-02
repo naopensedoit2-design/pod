@@ -791,6 +791,41 @@ async function reportPedidos(sql) {
 }
 
 /**
+ * Raio-X dos pedidos não pagos dos últimos 3 dias, SEM dado pessoal: cada passo com hora (e-mails, links e números longos mascarados), o
+ * Pix gerado, quais outros pedidos são da mesma pessoa (mesmo CPF, telefone, CEP ou conexão; só os números) e o caminho dela na loja antes
+ * e depois do pedido. Também quantas pessoas vieram de cada origem em 30 dias. Responde "o que aconteceu com essa compra?".
+ */
+async function reportRaioX(sql) {
+  const limpa = (s) => String(s ?? "").replace(/https?:\/\/\S+/g, "<link>").replace(/[^\s@"']+@[^\s@"']+/g, "<e-mail>").replace(/\d{6,}/g, "<n>").slice(0, 220);
+  const aparelho = (ua) => (!ua ? "-" : `${/iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "outro"}${/; wv\)|FBAN|FBAV|Instagram|ChatGPT/i.test(ua) ? " dentro de um app" : ""}`);
+  const hora = (coluna) => sql`to_char(${sql(coluna)} at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI:SS')`;
+  const pedidos = await sql`
+    select o.id, o.number, o.created_at, ${hora("created_at")} as criado, o.total_cents, o.pressa_cents, ${hora("pressa_until")} as prazo, o.checkout_url is not null as link, o.client_user_agent as ua,
+           (select string_agg(x.number || case when x.document = o.document then ' cpf' else '' end || case when x.phone = o.phone then ' telefone' else '' end
+                     || case when x.cep = o.cep then ' cep' else '' end || case when lower(x.email) = lower(o.email) then ' e-mail' else '' end
+                     || case when x.client_ip = o.client_ip then ' conexão' else '' end, '; ' order by x.number)
+              from orders x where x.id <> o.id and ((x.document <> '' and x.document = o.document) or (x.phone <> '' and x.phone = o.phone) or x.client_ip = o.client_ip or lower(x.email) = lower(o.email))) as mesma_pessoa
+    from orders o where o.created_at >= now() - interval '3 days' and o.payment_status <> 'paid' order by o.created_at`;
+  for (const o of pedidos) {
+    console.log(`[raio-x] #${o.number} · criado ${o.criado} · total agora ${(o.total_cents / 100).toFixed(2)} · desconto com pressa ${(o.pressa_cents / 100).toFixed(2)} até ${o.prazo ?? "-"} · link do cartão: ${o.link ? "sim" : "não"} · aparelho: ${aparelho(o.ua)} · mesma pessoa em: ${o.mesma_pessoa ?? "nenhum outro"}`);
+    for (const e of await sql`select type, message, ${hora("created_at")} as t from order_events where order_id = ${o.id} order by created_at`) console.log(`[raio-x] #${o.number} ${e.t} ${e.type}: ${limpa(e.message)}`);
+    for (const c of await sql`select status, amount_cents, ${hora("created_at")} as t from pix_charges where order_id = ${o.id} order by created_at`) console.log(`[raio-x] #${o.number} ${c.t} código Pix de ${(c.amount_cents / 100).toFixed(2)}: ${c.status}`);
+    const pessoas = await sql`select distinct session_id::text as s from product_events where type = 'checkout' and created_at between ${o.created_at}::timestamptz - interval '2 minutes' and ${o.created_at}::timestamptz + interval '1 minute'`;
+    for (const { s } of pessoas) {
+      const passos = await sql`select e.type, p.slug, v.option1 || ' ' || v.option2 as variacao, e.utm_source, ${hora("e.created_at")} as t
+        from product_events e join products p on p.id = e.product_id left join variants v on v.id = e.variant_id
+        where e.session_id = ${s}::uuid and e.created_at between ${o.created_at}::timestamptz - interval '24 hours' and ${o.created_at}::timestamptz + interval '12 hours' order by e.created_at, e.id`;
+      console.log(`[raio-x] #${o.number} caminho (${passos.length} passos): ${passos.slice(-60).map((p) => `${p.t.slice(6)} ${p.type} ${p.slug}${p.variacao ? ` (${p.variacao})` : ""}${p.utm_source ? ` [${p.utm_source}]` : ""}`).join(" | ")}`);
+    }
+  }
+  const origens = await sql`
+    select coalesce(nullif(utm_source, ''), 'direto') as origem, count(distinct session_id) filter (where type = 'view')::int as viram, count(distinct session_id) filter (where type = 'add_to_cart')::int as carrinho,
+           count(distinct session_id) filter (where type = 'checkout')::int as enviaram, min(to_char(created_at at time zone 'America/Sao_Paulo', 'DD/MM')) filter (where type = 'view') as desde
+    from product_events where created_at >= now() - interval '30 days' group by 1 order by 2 desc limit 15`;
+  console.log(`[raio-x] origem em 30 dias (viram produto/carrinho/enviaram pedido): ${origens.map((o) => `${o.origem} ${o.viram}/${o.carrinho}/${o.enviaram}`).join(" · ")}`);
+}
+
+/**
  * Resultado desde o início no log do build (o mesmo do topo de /admin/despesas, src/lib/breakeven.ts), sem dado pessoal:
  * número do pedido, valor pago e custo da fábrica. Imposto + taxa do Pix ESTIMADO em 7% (mesma constante de breakeven.ts).
  */
@@ -2642,6 +2677,7 @@ try {
   await safeStep("funil", () => reportFunil(sql));
   await safeStep("funil-anuncio", () => reportFunilAnuncios(sql));
   await safeStep("pedidos", () => reportPedidos(sql));
+  await safeStep("raio-x", () => reportRaioX(sql));
   await safeStep("resultado", () => reportResultado(sql));
   await safeStep("anuncios-agora", () => reportAnuncios(sql));
   await safeStep("caixa-email", () => reportCaixaEmail());
