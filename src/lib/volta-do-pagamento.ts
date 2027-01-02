@@ -5,8 +5,8 @@ import { safeSession } from "./safe-storage";
  * digitando a loja de novo. O cartão pode não ter passado, e a InfinitePay não conta à loja. Sem isto a pessoa caía no checkout de
  * novo, sem saber que o pedido estava guardado, e refazer a compra criava outro pedido. Fica só nesta aba: o código do pedido e a hora.
  */
-/** Trava: `false` deixa tudo como era. Só liga com o ok do dono. Fora de produção, `NEXT_PUBLIC_VOLTA=1` no build mostra a tela. */
-const APROVADA = false;
+/** Trava: `false` deixa tudo como era. Ligada em 02/01 com o ok do dono. */
+const APROVADA = true;
 export const VOLTA_NO_AR: boolean = APROVADA || process.env.NEXT_PUBLIC_VOLTA === "1";
 
 const CHAVE = "loja-foi-pagar";
