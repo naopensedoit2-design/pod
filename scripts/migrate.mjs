@@ -791,7 +791,7 @@ async function reportPedidos(sql) {
 }
 
 /**
- * Raio-X dos pedidos não pagos dos últimos 3 dias, SEM dado pessoal: cada passo com hora (e-mails, links e números longos mascarados), o
+ * Raio-X dos pedidos abertos e não pagos dos últimos 3 dias, SEM dado pessoal: cada passo com hora (e-mails, links e números longos mascarados), o
  * Pix gerado, quais outros pedidos são da mesma pessoa (mesmo CPF, telefone, CEP ou conexão; só os números) e o caminho dela na loja antes
  * e depois do pedido. Também quantas pessoas vieram de cada origem em 30 dias. Responde "o que aconteceu com essa compra?".
  */
@@ -805,7 +805,7 @@ async function reportRaioX(sql) {
                      || case when x.cep = o.cep then ' cep' else '' end || case when lower(x.email) = lower(o.email) then ' e-mail' else '' end
                      || case when x.client_ip = o.client_ip then ' conexão' else '' end, '; ' order by x.number)
               from orders x where x.id <> o.id and ((x.document <> '' and x.document = o.document) or (x.phone <> '' and x.phone = o.phone) or x.client_ip = o.client_ip or lower(x.email) = lower(o.email))) as mesma_pessoa
-    from orders o where o.created_at >= now() - interval '3 days' and o.payment_status <> 'paid' order by o.created_at`;
+    from orders o where o.created_at >= now() - interval '3 days' and o.status = 'pending_payment' and o.archived_at is null order by o.created_at`;
   for (const o of pedidos) {
     console.log(`[raio-x] #${o.number} · criado ${o.criado} · total agora ${(o.total_cents / 100).toFixed(2)} · desconto com pressa ${(o.pressa_cents / 100).toFixed(2)} até ${o.prazo ?? "-"} · link do cartão: ${o.link ? "sim" : "não"} · aparelho: ${aparelho(o.ua)} · mesma pessoa em: ${o.mesma_pessoa ?? "nenhum outro"}`);
     for (const e of await sql`select type, message, ${hora("created_at")} as t from order_events where order_id = ${o.id} order by created_at`) console.log(`[raio-x] #${o.number} ${e.t} ${e.type}: ${limpa(e.message)}`);
@@ -815,7 +815,8 @@ async function reportRaioX(sql) {
       const passos = await sql`select e.type, p.slug, v.option1 || ' ' || v.option2 as variacao, e.utm_source, ${hora("e.created_at")} as t
         from product_events e join products p on p.id = e.product_id left join variants v on v.id = e.variant_id
         where e.session_id = ${s}::uuid and e.created_at between ${o.created_at}::timestamptz - interval '24 hours' and ${o.created_at}::timestamptz + interval '12 hours' order by e.created_at, e.id`;
-      console.log(`[raio-x] #${o.number} caminho (${passos.length} passos): ${passos.slice(-60).map((p) => `${p.t.slice(6)} ${p.type} ${p.slug}${p.variacao ? ` (${p.variacao})` : ""}${p.utm_source ? ` [${p.utm_source}]` : ""}`).join(" | ")}`);
+      const linhas = passos.map((p) => `${p.t.slice(6)} ${p.type} ${p.slug}${p.variacao ? ` (${p.variacao})` : ""}`);
+      for (let i = 0; i < Math.min(linhas.length, 60); i += 12) console.log(`[raio-x] #${o.number} caminho, origem ${passos[0].utm_source || "direto"}, passos ${i + 1} a ${Math.min(i + 12, linhas.length)} de ${linhas.length}: ${linhas.slice(i, i + 12).join(" | ")}`);
     }
   }
   const origens = await sql`
