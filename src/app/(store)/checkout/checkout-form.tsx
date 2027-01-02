@@ -16,7 +16,7 @@ import { stepOfField, stepsFromForm, type CheckoutStepKey } from "@/lib/checkout
 import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf, onlyDigits, whatsappHref } from "@/lib/format";
 import { bundleMissing, quoteCart, type GiftOption, type QuoteCoupon } from "@/lib/promo";
 import { safeLocal } from "@/lib/safe-storage";
-import { foiPagar, paginaDaVolta, voltouDoPagamento } from "@/lib/volta-do-pagamento";
+import { AJUSTES_NO_AR, foiPagar, guardarPedido, paginaDaVolta, paginaDoAviso, pedidoGuardado, voltouDoPagamento } from "@/lib/volta-do-pagamento";
 import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
 import { checkCouponAction, createOrderAction, startPaymentAction, type CheckoutResult, type StartPaymentResult } from "../actions";
 import { RecessNote } from "@/components/store/recess-note";
@@ -573,7 +573,8 @@ export function CheckoutForm({
       const token = voltouDoPagamento();
       if (!token) return;
       setAbrindoPedido(true);
-      router.replace(paginaDaVolta(token));
+      if (AJUSTES_NO_AR) router.push(paginaDaVolta(token)); // push: o "Voltar" de lá cai aqui, no checkout, e não na página da peça
+      else router.replace(paginaDaVolta(token));
     };
     const onShow = (e: PageTransitionEvent) => {
       if (e.persisted) ir();
@@ -585,6 +586,18 @@ export function CheckoutForm({
       setAbrindoPedido(false); // o Next guarda esta tela escondida: ao voltar a ela, é o checkout normal
     };
   }, [router]);
+
+  // Já há um pedido com estas mesmas peças: um toque volta a ele, sem digitar nada de novo.
+  const [guardado, setGuardado] = useState<string | null>(null);
+  useEffect(() => {
+    setGuardado(hydrated ? pedidoGuardado(lines) : null);
+  }, [hydrated, lines]);
+  // Pelo "Voltar", o navegador abre a página no ponto em que a pessoa estava, lá no meio: o aviso fica no topo, então a tela vai até ele.
+  useEffect(() => {
+    if (!pedidoGuardado(useCart.getState().lines)) return;
+    const id = window.setTimeout(() => window.scrollTo(0, 0), 60);
+    return () => window.clearTimeout(id);
+  }, []);
 
   // Esperando a resposta há mais de 8 s: avisa que está demorando, para a tela não parecer travada.
   useEffect(() => {
@@ -853,7 +866,7 @@ export function CheckoutForm({
     let res: CheckoutResult;
     try {
       const pressaChave = await firmarPressa();
-      res = await createOrderAction({ ...order, pressaChave, utm: readUtm(), payment: pixInStore ? method : undefined });
+      res = await createOrderAction({ ...order, pressaChave, utm: readUtm(), payment: pixInStore ? method : undefined, anterior: safeLocal.getItem("loja-ultimo-pedido") ?? undefined });
     } catch (err) {
       answered();
       if (stale()) return;
@@ -866,7 +879,10 @@ export function CheckoutForm({
     }
     answered();
     // O pedido existe (mesmo que o link tenha falhado): o próximo toque, sem mudar nada, paga ele.
-    if (res.token) made.current = { sig, token: res.token };
+    if (res.token) {
+      made.current = { sig, token: res.token };
+      guardarPedido(res.token, lines);
+    }
     if (stale()) return; // veio atrasada e a pessoa já tentou de novo: vale a tentativa mais nova
 
     if (res.ok) {
@@ -1008,6 +1024,12 @@ export function CheckoutForm({
   const priceNote = inPix ? "no Pix" : pixInStore ? "no cartão" : "";
   const payShort = !pixInStore ? "Ir para o pagamento" : method === "pix" ? "Pagar com Pix" : "Pagar com cartão";
   const busyLabel = pixInStore && method === "pix" && !detour ? "Gerando o código Pix…" : "Abrindo pagamento…";
+  // Barra fixa: a outra forma de pagar fica à vista numa linha pequena (pedido do dono, 02/01: a barra só falava em Pix, e quem não
+  // rolasse até o fim não sabia do cartão). Com o Pix na loja, o toque troca a escolha ali mesmo.
+  const noCartao = p.installments > 1 ? `${p.installments}x de ${formatBRL(Math.ceil(total / p.installments))} sem juros` : formatBRL(total);
+  const outraForma = inPix
+    ? { antes: "ou no cartão:", valor: noCartao }
+    : { antes: "ou no Pix:", valor: `${formatBRL(pixTotal)}${p.hasPix ? `, com ${pricing.pixDiscountPercent}% OFF` : ""}` };
   const addressReady = STEP_FIELDS[2].every((k) => !localErrors[k]);
   /** O botão da própria etapa está à vista, ou o teclado está aberto: a barra fixa sai do caminho. */
   const hideBar = (mainButtonVisible && (step === 1 || showAddress)) || typing;
@@ -1039,6 +1061,16 @@ export function CheckoutForm({
       <div className="space-y-4">
         {hydrated && pressa && <PressaNoCheckout v={pressa} cents={q.pressaCents} className="-mx-4 -mt-5 lg:mx-0 lg:mt-0" />}
         <h1 className="font-wide text-lg font-extrabold tracking-[0.1em] uppercase lg:text-2xl">Finalizar compra</h1>
+        {guardado && (
+          <div role="status" className="flex items-center justify-between gap-4 border-2 border-neutral-900 bg-neutral-50 px-4 py-2">
+            <p className="text-[15px] leading-snug">
+              <strong>Seu pedido está guardado.</strong> Não precisa fazer outro.
+            </p>
+            <Link href={paginaDoAviso(guardado)} className="inline-flex min-h-11 shrink-0 items-center text-[15px] font-semibold underline underline-offset-4">
+              Abrir o pedido
+            </Link>
+          </div>
+        )}
 
         {/* Resumo do pedido no celular: fechado, com o valor no Pix; abre para ver as peças e o desconto progressivo. */}
         {hydrated && lines.length > 0 && (
@@ -1555,6 +1587,23 @@ export function CheckoutForm({
               </button>
             )}
           </div>
+          {!AJUSTES_NO_AR ? null : pixInStore ? (
+            <button
+              type="button"
+              tabIndex={hideBar ? -1 : 0}
+              disabled={submitting}
+              onClick={() => setMethod(method === "pix" ? "card" : "pix")}
+              className="mt-1 -mb-1 flex min-h-9 w-full items-center justify-center gap-1 text-[14px] text-neutral-700"
+            >
+              {outraForma.antes} <span className="font-semibold text-black underline underline-offset-4">{outraForma.valor}</span>
+            </button>
+          ) : (
+            p.hasPix && (
+              <p className="mt-2 text-center text-[14px] text-neutral-700">
+                {outraForma.antes} <span className="font-semibold text-black">{outraForma.valor}</span>
+              </p>
+            )
+          )}
         </div>
       )}
     </form>

@@ -129,8 +129,8 @@ async function OrderContent({
   const pixPercent = pixLoja ? await pixPercentOf(order.id, settings) : 0;
   // Foi à página de pagamento e voltou sem pagar (src/lib/volta-do-pagamento.ts). A InfinitePay não diz se o cartão foi recusado: o
   // texto só afirma o que a loja sabe, que o pagamento não chegou. Fica no histórico do pedido, uma vez.
-  const voltou = VOLTA_NO_AR && query.voltou === "1" && payOpen && !pixNaTela;
-  if (voltou) after(() => addEventOnce(order.id, "voltou_do_pagamento", "Voltou da página de pagamento sem concluir."));
+  const voltou = VOLTA_NO_AR && (query.voltou === "1" || query.voltou === "aviso") && payOpen && !pixNaTela;
+  if (voltou && query.voltou === "1") after(() => addEventOnce(order.id, "voltou_do_pagamento", "Voltou da página de pagamento sem concluir."));
   const estadoLink = payOpen && !pixLoja ? linkState(order, await linkCreatedAt(order.id, order.createdAt), Boolean(getInfinitePayConfig(settings).apiKey)) : "fresh";
   const pagarAgora = payOpen && !pixLoja && Boolean(order.checkoutUrl) && (estadoLink === "fresh" || !configured);
   const finalizar = payOpen && !pixLoja && configured && !pagarAgora;
@@ -157,6 +157,7 @@ async function OrderContent({
       <OrderClientEffects
         token={order.token}
         orderNumber={order.number}
+        open={payOpen}
         paid={paid}
         paidAtMs={order.paidAt?.getTime() ?? null}
         totalCents={order.paidAmountCents ?? order.totalCents}

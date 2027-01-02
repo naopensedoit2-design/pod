@@ -1,4 +1,4 @@
-import { safeSession } from "./safe-storage";
+import { safeLocal, safeSession } from "./safe-storage";
 
 /**
  * Quem sai do checkout para a página de pagamento (InfinitePay) e volta sem passar pela página do pedido: pelo botão do navegador ou
@@ -8,6 +8,13 @@ import { safeSession } from "./safe-storage";
 /** Trava: `false` deixa tudo como era. Ligada em 02/01 com o ok do dono. */
 const APROVADA = true;
 export const VOLTA_NO_AR: boolean = APROVADA || process.env.NEXT_PUBLIC_VOLTA === "1";
+
+/**
+ * Trava da segunda parte: a faixa "ou no cartão" na barra fixa, o aviso "Seu pedido está guardado" no checkout e a mesma compra no mesmo
+ * pedido (src/lib/mesmo-pedido.ts). Só liga com o ok do dono. Fora de produção, `NEXT_PUBLIC_AJUSTES=1` no build mostra tudo.
+ */
+const AJUSTES_APROVADOS = false;
+export const AJUSTES_NO_AR: boolean = AJUSTES_APROVADOS || process.env.NEXT_PUBLIC_AJUSTES === "1";
 
 const CHAVE = "loja-foi-pagar";
 const VALE_MS = 24 * 3600_000;
@@ -37,3 +44,31 @@ export function voltouDoPagamento(): string | null {
 
 /** Endereço da página do pedido para quem voltou sem pagar: ela diz que o pedido está guardado e oferece o Pix. */
 export const paginaDaVolta = (token: string) => `/pedido/${token}?voltou=1`;
+
+/**
+ * O último pedido deste navegador e as peças dele. Quem chega ao checkout com as mesmas peças vê "Seu pedido está guardado" e volta a ele
+ * com um toque, sem digitar nada (em 02/01 o dono saiu da tela do pedido sem querer, e o checkout fez outro igual).
+ */
+const CHAVE_GUARDADO = "loja-pedido-guardado";
+type Peca = { variantId: number; quantity: number };
+const pecasDe = (p: Peca[]) => p.map((l) => `${l.variantId}x${l.quantity}`).sort().join(" ");
+
+/** O código guardado, se é destas mesmas peças e ainda vale. */
+export function pedidoDestasPecas(cru: string | null, pecas: Peca[], agora: number): string | null {
+  const token = pedidoDaVolta(cru, agora);
+  return token && pecas.length && (JSON.parse(cru ?? "{}") as { pecas?: unknown }).pecas === pecasDe(pecas) ? token : null;
+}
+
+export function guardarPedido(token: string, pecas: Peca[]): void {
+  safeLocal.setItem(CHAVE_GUARDADO, JSON.stringify({ token, em: Date.now(), pecas: pecasDe(pecas) }));
+}
+
+export const pedidoGuardado = (pecas: Peca[]): string | null => (AJUSTES_NO_AR ? pedidoDestasPecas(safeLocal.getItem(CHAVE_GUARDADO), pecas, Date.now()) : null);
+
+/** Pago ou cancelado: o checkout não fala mais dele. */
+export function esquecerPedido(token: string): void {
+  if (safeLocal.getItem(CHAVE_GUARDADO)?.includes(`"${token}"`)) safeLocal.removeItem(CHAVE_GUARDADO);
+}
+
+/** O mesmo que `paginaDaVolta`, para quem veio pelo aviso do checkout (não conta como volta do pagamento). */
+export const paginaDoAviso = (token: string) => `/pedido/${token}?voltou=aviso`;

@@ -22,7 +22,8 @@ import { comoData } from "../src/lib/growth-queries.mjs";
 import { formatCpf, isValidCpf } from "../src/lib/format";
 import { STEP1_FIELDS, showContactFields } from "../src/lib/checkout-fields";
 import { arrivalDate, arrivalText } from "../src/lib/arrival";
-import { paginaDaVolta, pedidoDaVolta } from "../src/lib/volta-do-pagamento";
+import { paginaDaVolta, pedidoDaVolta, pedidoDestasPecas } from "../src/lib/volta-do-pagamento";
+import { mesmaCompra, type CompraNova, type PedidoAntigo } from "../src/lib/mesmo-pedido";
 import guiaMedidas from "../src/data/medidas-youdraw.json";
 import { medidasDaModelagem, tabelaDeMedidas } from "../src/lib/medidas";
 import { sortSizes } from "../src/lib/sizes";
@@ -88,6 +89,20 @@ check("valor pago cobre: cheio, Pix com desconto, cartão com juros; não cobre:
     g({ token: t, em: agora - 5_000 }), g({ token: t, em: agora - 24 * 3600_000 }), g({ token: t, em: agora + 1 }), "{", g({ token: "../admin/login?x=1", em: agora }), g({ token: 7, em: agora }), "null", null,
   ].map((c) => pedidoDaVolta(c, agora)), [t, null, null, null, null, null, null, null]);
   check("volta do pagamento: o endereço é sempre o da página do pedido", paginaDaVolta(t), `/pedido/${t}?voltou=1`);
+  const p = [{ variantId: 7, quantity: 1 }, { variantId: 12, quantity: 2 }], guardado = JSON.stringify({ token: t, em: agora - 60_000, pecas: "12x2 7x1" });
+  check("aviso de pedido guardado: só com as mesmas peças, em qualquer ordem, e por 24 h", [
+    pedidoDestasPecas(guardado, p, agora), pedidoDestasPecas(guardado, [...p].reverse(), agora), pedidoDestasPecas(guardado, [p[0]], agora), pedidoDestasPecas(guardado, [], agora), pedidoDestasPecas(guardado, p, agora + 25 * 3600_000), pedidoDestasPecas(null, p, agora), pedidoDestasPecas("x", p, agora),
+  ], [t, t, null, null, null, null, null]);
+
+  const quem = { document: "1", email: "a@b.c", name: "Ana Lima", phone: "11", cep: "01310100", street: "Rua", streetNumber: "1", complement: "", neighborhood: "B", city: "C", state: "SP" };
+  const itens = [{ variantId: 7, quantity: 1, unitPriceCents: 11990 }, { variantId: 40, quantity: 1, unitPriceCents: 0 }];
+  const velho = { ...quem, status: "pending_payment", paymentStatus: "pending", paymentProvider: "infinitepay", archivedAt: null, createdAt: new Date(agora - 60_000), totalCents: 9990, items: itens } as PedidoAntigo;
+  const nova: CompraNova = { ...quem, items: [...itens].reverse(), totalCents: 9990 };
+  const m = (o: Partial<PedidoAntigo>, n: Partial<CompraNova> = {}) => mesmaCompra({ ...velho, ...o }, { ...nova, ...n }, agora);
+  check("mesma compra: segue no pedido que já existe", [m({}), m({ totalCents: 8990 })], [true, true]);
+  check("mesma compra: outro CPF, e-mail, celular, nome ou endereço é outro pedido", [m({}, { document: "2" }), m({}, { email: "x@b.c" }), m({}, { phone: "12" }), m({}, { name: "Bia Lima" }), m({}, { streetNumber: "2" }), m({}, { complement: "ap 3" }), m({}, { cep: "01310200" })], Array(7).fill(false));
+  check("mesma compra: outra peça, outra quantidade, outro brinde ou valor menor na tela é outro pedido", [m({}, { items: [itens[0]] }), m({}, { items: [{ ...itens[0], quantity: 2 }, itens[1]] }), m({}, { items: [itens[0], { ...itens[1], variantId: 41 }] }), m({}, { totalCents: 9989 })], Array(4).fill(false));
+  check("mesma compra: pago, cancelado, arquivado, de teste ou com mais de 24 h nunca é reaproveitado", [m({ paymentStatus: "paid", status: "paid" }), m({ status: "canceled" }), m({ archivedAt: new Date() }), m({ paymentProvider: "teste" }), m({ createdAt: new Date(agora - 24 * 3600_000) })], Array(5).fill(false));
 }
 const boxy = medidasDaModelagem("Camiseta Oversized Heavy Boxy");
 check("medidas: a Heavy Boxy é a do painel da YouDraw", boxy.split("\n"), ["Tamanho | Largura (cm) | Comprimento (cm)", "P | 60 | 66", "M | 62 | 68,5", "G | 66 | 71", "GG | 69 | 73,5", "XG | 72 | 76"]);

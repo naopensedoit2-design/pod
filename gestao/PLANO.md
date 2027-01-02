@@ -64,8 +64,9 @@ Estratégia completa em `INTERNACIONAL.md` (Portugal primeiro, produtor Printful
   - Regra daqui para a frente: quando uma variação sair da loja ou trocar de SKU, esconder a antiga no catálogo da Meta, porque a leitura de hora em hora não apaga.
 - [x] **Camiseta do telefone:** no ar em 29/12 como **E08**, por decisão do dono (só o código no nome; sem depender do INPI).
 - [ ] (dono) **Trocar a arte do peito na YouDraw, sem o ®:** E01 300G e E03 300G primeiro, com os 4 arquivos prontos; depois as outras 16 peças. O gerente manda os cliques e refaz as fotos da loja.
-- [ ] **Cartão à vista na barra do checkout** (pedido do dono, 02/01): a barra fixa do celular só diz "Pagar com Pix"; pôr uma faixa pequena com "ou no cartão, 3x sem juros". Mostrar as telas e publicar com o ok.
-- [ ] **Depois do "pedido guardado"** (02/01): achar por que o checkout abriu com o carrinho vazio no teste do dono.
+- [ ] **Cartão à vista na barra do checkout** (ideia do dono, 02/01): pronta e testada, com a trava desligada. Falta o ok (`AJUSTES_APROVADOS` em `src/lib/volta-do-pagamento.ts`).
+- [ ] **Mesma compra, mesmo pedido** (02/01): quem sai da tela do pedido e refaz a compra igual segue no pedido que já existe. Pronto, na mesma trava e no mesmo ok.
+  - Ideia para depois: quando a pessoa muda algo e faz outro pedido, arquivar o antigo e mandar lembrete só do novo (em 02/01 a mesma pessoa recebeu lembretes de três).
 - [x] **Quem volta do cartão sem pagar** (publicado em 02/01, ok do dono): a página "Seu pedido está guardado", com o Pix a um toque e o mesmo pedido.
   - [ ] (gerente) 08/01, junto com a comparação da semana: contar os pedidos com `voltou_do_pagamento` no histórico e quantos pagaram depois, no Pix ou no cartão.
 - [x] **Tabela de medidas de cada modelagem** (01/01/2027): as 38 peças de vestir mostram a medida oficial da YouDraw, com todos os tamanhos à venda. Fonte: a Loppi, vitrine deles (`design/tools/medidas.py`); não precisa mais de print do dono.

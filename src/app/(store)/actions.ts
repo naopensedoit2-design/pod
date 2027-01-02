@@ -29,12 +29,14 @@ import {
 import { GIFT, giftUnits, promoAt, quoteCart, resolveGift, type QuoteCoupon } from "@/lib/promo";
 import { queryGiftOptions } from "@/lib/catalog";
 import { sendOrderPendingEmail } from "@/lib/order-created-email";
-import { ensurePaymentLink, paymentLinkInput } from "@/lib/payment-link";
-import { alertPixFailure, ensurePixCharge } from "@/lib/pix-charges";
+import { ensurePaymentLink, paymentLinkInput, pixPercentOf } from "@/lib/payment-link";
+import { alertPixFailure, ensurePixCharge, pixAmountOf } from "@/lib/pix-charges";
 import { promoNowServer } from "@/lib/promo-server";
 import { horaCurta, PRESSA, pressaAt, type PressaState } from "@/lib/pressa";
 import { ligarPedidoNaPressa, pressaDaCompra } from "@/lib/pressa-server";
 import { dentroDoLimite, ipDentroDoLimite, MUITAS_TENTATIVAS } from "@/lib/limites";
+import { mesmaCompra, type CompraNova } from "@/lib/mesmo-pedido";
+import { AJUSTES_NO_AR } from "@/lib/volta-do-pagamento";
 import { getSettingsFresh } from "@/lib/settings";
 import { quoteShipping } from "@/lib/shipping";
 import { getBaseUrl } from "@/lib/site-url";
@@ -98,6 +100,8 @@ const checkoutSchema = z.object({
   couponCode: z.string().trim().max(40).default(""),
   /** Chave de reserva do desconto com pressa, para quem bloqueia cookies (src/lib/pressa-server.ts). */
   pressaChave: z.string().max(60).optional().catch(undefined),
+  /** Código do último pedido feito neste navegador: a mesma compra, refeita, segue nele (src/lib/mesmo-pedido.ts). */
+  anterior: z.string().trim().max(64).optional().catch(undefined),
   items: z
     .array(z.object({ variantId: z.number().int().positive(), quantity: z.number().int().min(1).max(20) }))
     .min(1, "Seu carrinho está vazio.")
@@ -292,6 +296,19 @@ export async function createOrderAction(input: CheckoutInput): Promise<CheckoutR
       });
     }
   }
+  // A mesma compra de antes, ainda não paga (voltou do cartão, recarregou a página): segue no pedido que já existe.
+  const antes = AJUSTES_NO_AR && data.anterior && !testMode ? await db.query.orders.findFirst({ where: eq(orders.token, data.anterior), with: { items: true } }) : null;
+  const igual = antes && mesmaCompra(antes, { ...data, streetNumber: data.number, items: [...lines, ...giftLines] as CompraNova["items"], totalCents: total });
+  // No Pix também: o pedido antigo guarda o desconto do dia dele, e ninguém paga mais do que a tela mostrou.
+  if (antes && igual && pixAmountOf(antes, await pixPercentOf(antes.id, settings)) <= q.pixItemsCents + shipping) {
+    const r = await startPaymentAction(antes.token, data.payment ?? "card");
+    if (r.ok || r.paid) {
+      await addEvent(antes.id, "refez_a_compra", `Refez a mesma compra${data.payment === "pix" ? ", agora no Pix" : data.payment === "card" ? ", agora no cartão" : ""}: segue neste pedido, sem criar outro.`);
+      return { ok: true, redirectUrl: r.ok ? r.url : `/pedido/${antes.token}`, external: r.ok && r.external, token: antes.token, pixFailed: r.ok && r.pixFailed };
+    }
+    if (!r.gone) return { ok: false, kind: "link", token: antes.token, error: r.error };
+  }
+
   const token = randomBytes(18).toString("base64url");
   const [h, c] = await Promise.all([headers(), cookies()]);
   const [order] = await db

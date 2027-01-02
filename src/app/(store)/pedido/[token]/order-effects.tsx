@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useCart } from "@/components/store/cart-store";
 import { track } from "@/components/store/tracking";
 import { safeLocal } from "@/lib/safe-storage";
-import { voltouDoPagamento } from "@/lib/volta-do-pagamento";
+import { esquecerPedido, voltouDoPagamento } from "@/lib/volta-do-pagamento";
 
 /** O evento de compra só sai nas primeiras 6 h depois do pagamento (quem abre o link do pedido depois não conta de novo). */
 const PURCHASE_WINDOW_MS = 6 * 3600_000;
@@ -15,6 +15,7 @@ const PURCHASE_WINDOW_MS = 6 * 3600_000;
 export function OrderClientEffects({
   token,
   orderNumber,
+  open,
   paid,
   paidAtMs,
   totalCents,
@@ -24,6 +25,8 @@ export function OrderClientEffects({
   token: string;
   /** Número do pedido: o evento de compra usa "pedido-<número>", o mesmo id do servidor. */
   orderNumber: number | null;
+  /** Ainda dá para pagar (nem pago, nem cancelado). */
+  open: boolean;
   paid: boolean;
   /** Quando o pagamento foi aprovado (ms desde 1970); null = sem data. */
   paidAtMs: number | null;
@@ -45,6 +48,10 @@ export function OrderClientEffects({
     window.addEventListener("pageshow", onShow);
     return () => window.removeEventListener("pageshow", onShow);
   }, [router]);
+
+  useEffect(() => {
+    if (!open) esquecerPedido(token);
+  }, [open, token]);
 
   // Só com o pedido pago: quem ainda não pagou pode voltar ao checkout e trocar de ideia (outra peça, cartão no lugar do Pix).
   useEffect(() => {
