@@ -15,6 +15,7 @@ export function PagarPedido({
   card,
   whatsappHref,
   falhou = false,
+  voltou = false,
 }: {
   token: string;
   /** Valor no Pix ("R$ 134,95"), quando o Pix é pago na loja. */
@@ -23,6 +24,8 @@ export function PagarPedido({
   card?: string;
   whatsappHref: string | null;
   falhou?: boolean;
+  /** Voltou da página de pagamento sem pagar: o botão do cartão diz "de novo". */
+  voltou?: boolean;
 }) {
   const { pay, busy, note, error } = usePay(token, falhou ? FALHA : "");
   return (
@@ -43,7 +46,7 @@ export function PagarPedido({
             disabled={busy != null}
             className="flex min-h-14 w-full items-center justify-center border-2 border-neutral-900 bg-white px-3 text-[15px] font-semibold text-neutral-900 disabled:opacity-60"
           >
-            {busy === "card" ? "Abrindo pagamento…" : `Cartão ou Apple Pay · ${card}`}
+            {busy === "card" ? "Abrindo pagamento…" : `${voltou ? "Tentar o cartão de novo" : "Cartão ou Apple Pay"} · ${card}`}
           </button>
         </div>
       ) : (
@@ -53,7 +56,7 @@ export function PagarPedido({
           disabled={busy != null}
           className="font-wide inline-flex h-12 items-center bg-btn px-8 text-xs font-bold tracking-[0.2em] text-btn-ink uppercase disabled:opacity-60"
         >
-          {busy ? "Abrindo pagamento…" : error ? "Tentar de novo" : "Finalizar pagamento"}
+          {busy ? "Abrindo pagamento…" : error || voltou ? "Tentar de novo" : "Finalizar pagamento"}
         </button>
       )}
       <PayMessages note={note} error={error} whatsappHref={whatsappHref} />

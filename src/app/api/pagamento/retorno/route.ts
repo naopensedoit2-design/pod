@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { confirmInfinitePayPayment, processPaidOrder } from "@/lib/fulfillment";
 import { getBaseUrlFromRequest } from "@/lib/site-url";
+import { paginaDaVolta, VOLTA_NO_AR } from "@/lib/volta-do-pagamento";
 
 /**
  * Retorno do checkout da InfinitePay (redirect_url). Confirma o pagamento na hora,
@@ -42,5 +43,7 @@ export async function GET(req: Request) {
       console.error("[retorno] não foi possível confirmar o pagamento", err);
     }
   }
-  return NextResponse.redirect(new URL(`/pedido/${order.token}`, base), 303);
+  // Sem os dados do pagamento, a pessoa só voltou: a página do pedido diz que ele está guardado. Com eles, nunca: o aviso pode estar a caminho.
+  const soVoltou = VOLTA_NO_AR && order.paymentStatus !== "paid" && !transactionNsu && !slug;
+  return NextResponse.redirect(new URL(soVoltou ? paginaDaVolta(order.token) : `/pedido/${order.token}`, base), 303);
 }

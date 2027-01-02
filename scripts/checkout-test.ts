@@ -22,6 +22,7 @@ import { comoData } from "../src/lib/growth-queries.mjs";
 import { formatCpf, isValidCpf } from "../src/lib/format";
 import { STEP1_FIELDS, showContactFields } from "../src/lib/checkout-fields";
 import { arrivalDate, arrivalText } from "../src/lib/arrival";
+import { paginaDaVolta, pedidoDaVolta } from "../src/lib/volta-do-pagamento";
 import guiaMedidas from "../src/data/medidas-youdraw.json";
 import { medidasDaModelagem, tabelaDeMedidas } from "../src/lib/medidas";
 import { sortSizes } from "../src/lib/sizes";
@@ -81,6 +82,13 @@ check("valor pago cobre: cheio, Pix com desconto, cartão com juros; não cobre:
 }
 
 // --- prazo prometido: "chega em {texto}"
+{
+  const t = "abcDEF_-0123456789xyzABC", agora = 1_800_000_000_000, g = (o: unknown) => JSON.stringify(o);
+  check("volta do pagamento: vale por 24 h; vencido, do futuro, quebrado, com código estranho ou sem nada não leva a lugar nenhum", [
+    g({ token: t, em: agora - 5_000 }), g({ token: t, em: agora - 24 * 3600_000 }), g({ token: t, em: agora + 1 }), "{", g({ token: "../admin/login?x=1", em: agora }), g({ token: 7, em: agora }), "null", null,
+  ].map((c) => pedidoDaVolta(c, agora)), [t, null, null, null, null, null, null, null]);
+  check("volta do pagamento: o endereço é sempre o da página do pedido", paginaDaVolta(t), `/pedido/${t}?voltou=1`);
+}
 const boxy = medidasDaModelagem("Camiseta Oversized Heavy Boxy");
 check("medidas: a Heavy Boxy é a do painel da YouDraw", boxy.split("\n"), ["Tamanho | Largura (cm) | Comprimento (cm)", "P | 60 | 66", "M | 62 | 68,5", "G | 66 | 71", "GG | 69 | 73,5", "XG | 72 | 76"]);
 check("medidas: modelagem fora do guia, vazia ou com nome de objeto fica sem tabela", ["Camiseta Nova", "", null, "constructor"].map(medidasDaModelagem), ["", "", "", ""]);

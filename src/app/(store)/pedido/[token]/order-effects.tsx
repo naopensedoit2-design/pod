@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { useCart } from "@/components/store/cart-store";
 import { track } from "@/components/store/tracking";
 import { safeLocal } from "@/lib/safe-storage";
+import { voltouDoPagamento } from "@/lib/volta-do-pagamento";
 
 /** O evento de compra só sai nas primeiras 6 h depois do pagamento (quem abre o link do pedido depois não conta de novo). */
 const PURCHASE_WINDOW_MS = 6 * 3600_000;
@@ -33,6 +34,17 @@ export function OrderClientEffects({
 }) {
   const router = useRouter();
   const clear = useCart((s) => s.clear);
+
+  // Já está na página do pedido: a próxima ida ao checkout é normal. Voltou da página de pagamento e o navegador mostrou esta como
+  // estava: atualiza na hora, sem esperar os 8 segundos.
+  useEffect(() => {
+    voltouDoPagamento();
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) router.refresh();
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, [router]);
 
   // Só com o pedido pago: quem ainda não pagou pode voltar ao checkout e trocar de ideia (outra peça, cartão no lugar do Pix).
   useEffect(() => {

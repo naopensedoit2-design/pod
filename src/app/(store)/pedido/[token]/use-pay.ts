@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { useOnReturn } from "@/components/store/use-on-return";
+import { paginaDaVolta, VOLTA_NO_AR } from "@/lib/volta-do-pagamento";
 import { startPaymentAction, type StartPaymentResult } from "../../actions";
 
 const OFFLINE = "Sem conexão agora. Seu pedido está guardado: tente de novo quando a internet voltar.";
@@ -44,11 +45,15 @@ export function usePay(token: string, initialError = "") {
       return;
     }
     const { url, external, pixFailed } = r;
+    const sair = () => {
+      if (VOLTA_NO_AR) window.history.replaceState(null, "", paginaDaVolta(token)); // quem voltar encontra esta página dizendo que o pedido está guardado
+      window.location.href = url;
+    };
     if (!external) router.refresh(); // o código está pronto: a própria página mostra
     else if (pixFailed) {
       setNote("O código Pix não saiu agora. Estamos abrindo o pagamento pela InfinitePay, com o mesmo desconto.");
-      timers.current.push(window.setTimeout(() => (window.location.href = url), DETOUR_MS));
-    } else window.location.href = url;
+      timers.current.push(window.setTimeout(sair, DETOUR_MS));
+    } else sair();
     // a tela não trocou nesse tempo: solta os botões em vez de deixar a pessoa presa
     timers.current.push(window.setTimeout(release, external ? 20_000 : 10_000));
   }

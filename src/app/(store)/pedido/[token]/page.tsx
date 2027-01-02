@@ -13,6 +13,8 @@ import { orderEvents, orders, products } from "@/db/schema";
 import { isEmailConfigured } from "@/lib/email";
 import { dividirPecas, resumoDoEnvio, situacaoDoPacote } from "@/lib/envio";
 import { avisarEntrega, buscarPacotes } from "@/lib/envio-avisos";
+import { addEventOnce } from "@/lib/fulfillment";
+import { VOLTA_NO_AR } from "@/lib/volta-do-pagamento";
 import { getBaseUrl } from "@/lib/site-url";
 import { getInfinitePayConfig, isInfinitePayConfigured, isPaymentTestMode, isPixInStore } from "@/lib/infinitepay";
 import { linkCreatedAt, linkState, pixPercentOf } from "@/lib/payment-link";
@@ -55,17 +57,17 @@ async function bilheteDestravado(orderId: number, settings: StoreSettings) {
   return ev ? (recompensaDoEvento(ev.data) ?? recompensaVigente(settings)) : null;
 }
 
-/** Com o código Pix na tela, o mesmo cabeçalho do checkout: menos saídas e o botão de copiar mais perto do topo. */
-function Moldura({ pixNaTela, brand, children }: { pixNaTela: boolean; brand: StoreSettings["brand"]; children: React.ReactNode }) {
+/** Com o código Pix na tela, ou ao voltar da página de pagamento, o mesmo cabeçalho do checkout: menos saídas e o botão mais perto do topo. */
+function Moldura({ foco, brand, children }: { foco: boolean; brand: StoreSettings["brand"]; children: React.ReactNode }) {
   return (
     <>
-      {pixNaTela && (
+      {foco && (
         <>
           <CheckoutMarker />
           <CheckoutHeader logoUrl={brand.logoUrl} logoHeight={brand.logoHeight} name={brand.name} />
         </>
       )}
-      <div className={cn("mx-auto max-w-3xl px-4 lg:py-14", pixNaTela ? "py-6" : "py-10")}>{children}</div>
+      <div className={cn("mx-auto max-w-3xl px-4 lg:py-14", foco ? "py-6" : "py-10")}>{children}</div>
     </>
   );
 }
@@ -125,6 +127,10 @@ async function OrderContent({
   const pressaAtiva = payOpen && pressaNoPedido(order) && order.pressaUntil ? { valor: reaisCurto(order.pressaCents), ate: (pix?.state === "waiting" && pix.expiresAt ? new Date(pix.expiresAt) : order.pressaUntil).getTime() } : null;
   const pixNaTela = pix?.state === "waiting" || pix?.state === "generating";
   const pixPercent = pixLoja ? await pixPercentOf(order.id, settings) : 0;
+  // Foi à página de pagamento e voltou sem pagar (src/lib/volta-do-pagamento.ts). A InfinitePay não diz se o cartão foi recusado: o
+  // texto só afirma o que a loja sabe, que o pagamento não chegou. Fica no histórico do pedido, uma vez.
+  const voltou = VOLTA_NO_AR && query.voltou === "1" && payOpen && !pixNaTela;
+  if (voltou) after(() => addEventOnce(order.id, "voltou_do_pagamento", "Voltou da página de pagamento sem concluir."));
   const estadoLink = payOpen && !pixLoja ? linkState(order, await linkCreatedAt(order.id, order.createdAt), Boolean(getInfinitePayConfig(settings).apiKey)) : "fresh";
   const pagarAgora = payOpen && !pixLoja && Boolean(order.checkoutUrl) && (estadoLink === "fresh" || !configured);
   const finalizar = payOpen && !pixLoja && configured && !pagarAgora;
@@ -147,7 +153,7 @@ async function OrderContent({
   const waVideo = whatsappHref(settings.company.whatsapp, `Oi! Sou cliente, pedido #${order.number}. Quero mandar meu vídeo vestindo pra avaliação.`);
 
   return (
-    <Moldura pixNaTela={pixNaTela} brand={settings.brand}>
+    <Moldura foco={pixNaTela || voltou} brand={settings.brand}>
       <OrderClientEffects
         token={order.token}
         orderNumber={order.number}
@@ -169,7 +175,7 @@ async function OrderContent({
       )}
       <p className="font-wide text-[11px] tracking-[0.24em] text-neutral-500 uppercase">Pedido #{order.number}</p>
       <h1 className="font-wide mt-2 text-2xl font-extrabold tracking-[0.08em] uppercase lg:text-3xl">
-        {canceled ? "Pedido cancelado" : paid ? `Valeu, ${order.name.split(" ")[0]}!` : pixNaTela ? "Falta só o Pix" : "Aguardando pagamento"}
+        {canceled ? "Pedido cancelado" : paid ? `Valeu, ${order.name.split(" ")[0]}!` : pixNaTela ? "Falta só o Pix" : voltou ? "Seu pedido está guardado" : "Aguardando pagamento"}
       </h1>
       {!pixNaTela && (
         <p className="mt-2 text-sm text-neutral-600">
@@ -189,7 +195,11 @@ async function OrderContent({
                 ? order.pressaExpiredAt
                   ? "Esse código venceu e o desconto derreteu, mas seu pedido continua aqui, pelo preço normal. É só gerar outro código."
                   : "O código Pix venceu, mas seu pedido continua guardado. É só gerar outro código."
-                : "Assim que o pagamento for aprovado, esta página é atualizada automaticamente."}
+                : voltou
+                  ? pixLoja
+                    ? `Ainda não recebemos o pagamento. Se o cartão não passou, o Pix aprova na hora${pixPercent > 0 ? ` e sai com ${pixPercent}% de desconto` : ""}.`
+                    : "Ainda não recebemos o pagamento. É só tocar no botão para tentar de novo."
+                  : "Assim que o pagamento for aprovado, esta página é atualizada automaticamente."}
         </p>
       )}
 
@@ -213,6 +223,9 @@ async function OrderContent({
               <strong>{pressaAtiva.valor} de desconto congelados.</strong> Pague até <HoraDoAparelho t={pressaAtiva.ate} />. Depois, o preço volta ao normal.
             </p>
           )}
+          {voltou && order.pressaExpiredAt && (
+            <p className="max-w-md text-[15px] leading-snug text-neutral-700">O desconto de {reaisCurto(order.pressaCents)} derreteu, e o pedido segue pelo preço normal.</p>
+          )}
           {pixLoja && (
             <PagarPedido
               token={order.token}
@@ -220,6 +233,7 @@ async function OrderContent({
               card={formatBRL(order.totalCents)}
               whatsappHref={waAjuda}
               falhou={query.pagamento === "falhou"}
+              voltou={voltou}
             />
           )}
           {pagarAgora && order.checkoutUrl && (
@@ -227,7 +241,15 @@ async function OrderContent({
               Pagar agora
             </a>
           )}
-          {finalizar && <PagarPedido token={order.token} whatsappHref={waAjuda} falhou={query.pagamento === "falhou"} />}
+          {finalizar && <PagarPedido token={order.token} whatsappHref={waAjuda} falhou={query.pagamento === "falhou"} voltou={voltou} />}
+          {voltou && (
+            <div className="max-w-md space-y-2 pt-1 text-[15px] leading-snug text-neutral-700">
+              <p>Já pagou? Espere alguns segundos: esta página se atualiza sozinha.</p>
+              <Link href="/checkout" className="inline-flex min-h-11 items-center font-semibold text-black underline underline-offset-4">
+                Mudar dados ou peças
+              </Link>
+            </div>
+          )}
           {testMode && (
             <div className="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
               <p className="font-semibold">Modo de teste</p>

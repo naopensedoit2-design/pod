@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cartSubtotal, promoLines, useCart } from "@/components/store/cart-store";
 import { priceLines, type PricingConfig } from "@/components/store/pricing";
@@ -16,6 +16,7 @@ import { stepOfField, stepsFromForm, type CheckoutStepKey } from "@/lib/checkout
 import { cn, daysText, formatBRL, formatCep, formatCpf, formatPhone, isValidCpf, onlyDigits, whatsappHref } from "@/lib/format";
 import { bundleMissing, quoteCart, type GiftOption, type QuoteCoupon } from "@/lib/promo";
 import { safeLocal } from "@/lib/safe-storage";
+import { foiPagar, paginaDaVolta, voltouDoPagamento } from "@/lib/volta-do-pagamento";
 import { STEP1_FIELDS, showContactFields } from "@/lib/checkout-fields";
 import { checkCouponAction, createOrderAction, startPaymentAction, type CheckoutResult, type StartPaymentResult } from "../actions";
 import { RecessNote } from "@/components/store/recess-note";
@@ -564,6 +565,27 @@ export function CheckoutForm({
   }, [release]);
   useOnReturn(onReturn);
 
+  // Voltou da página de pagamento sem pagar: em vez do checkout de novo, a página do pedido que já existe, com o Pix a um toque.
+  // Vale para a página recarregada (roda ao montar) e para a que o navegador guardou como estava (iPhone: "pageshow" com persisted).
+  const [abrindoPedido, setAbrindoPedido] = useState(false);
+  useLayoutEffect(() => {
+    const ir = () => {
+      const token = voltouDoPagamento();
+      if (!token) return;
+      setAbrindoPedido(true);
+      router.replace(paginaDaVolta(token));
+    };
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) ir();
+    };
+    ir();
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      window.removeEventListener("pageshow", onShow);
+      setAbrindoPedido(false); // o Next guarda esta tela escondida: ao voltar a ela, é o checkout normal
+    };
+  }, [router]);
+
   // Esperando a resposta há mais de 8 s: avisa que está demorando, para a tela não parecer travada.
   useEffect(() => {
     if (!submitting) return;
@@ -759,9 +781,10 @@ export function CheckoutForm({
   }
 
   /** Vai para o pagamento: a InfinitePay ou a página do pedido, com o código Pix. O botão fica travado até a tela trocar. */
-  function leave(to: { url: string; external: boolean; pixFailed?: boolean }, stale: () => boolean) {
+  function leave(to: { url: string; external: boolean; pixFailed?: boolean }, token: string, stale: () => boolean) {
     setFailure(null);
     setSubmitting(true); // nada de segundo toque (vale também para a resposta que chegou depois da espera)
+    if (to.external) foiPagar(token);
     if (!to.external) router.push(to.url);
     else if (to.pixFailed) {
       setDetour(true);
@@ -787,8 +810,8 @@ export function CheckoutForm({
     }
     answered();
     if (stale()) return;
-    if (r.ok) return leave(r, stale);
-    if (r.paid) return leave({ url: `/pedido/${token}`, external: false }, stale);
+    if (r.ok) return leave(r, token, stale);
+    if (r.paid) return leave({ url: `/pedido/${token}`, external: false }, token, stale);
     release();
     if (r.gone) {
       made.current = null; // o pedido foi cancelado: este toque cria outro
@@ -850,7 +873,7 @@ export function CheckoutForm({
       safeLocal.setItem("loja-ultimo-pedido", res.token);
       // pedido criado: a próxima compra começa um lead novo
       safeLocal.removeItem("loja-lead");
-      return leave({ url: res.redirectUrl, external: res.external, pixFailed: res.pixFailed }, stale);
+      return leave({ url: res.redirectUrl, external: res.external, pixFailed: res.pixFailed }, res.token, stale);
     }
 
     release();
@@ -988,6 +1011,13 @@ export function CheckoutForm({
   const addressReady = STEP_FIELDS[2].every((k) => !localErrors[k]);
   /** O botão da própria etapa está à vista, ou o teclado está aberto: a barra fixa sai do caminho. */
   const hideBar = (mainButtonVisible && (step === 1 || showAddress)) || typing;
+
+  if (abrindoPedido)
+    return (
+      <p role="status" className="px-4 py-16 text-center text-[16px] text-neutral-700">
+        Abrindo seu pedido…
+      </p>
+    );
 
   return (
     <form
